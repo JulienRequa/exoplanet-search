@@ -1,0 +1,55 @@
+00:49 38/1356 {'done': 25} | free 41.5 GB | 29 min
+01:48 63/1356 {'done': 50} | free 39.9 GB | 87 min
+02:08 88/1356 {'done': 75} | free 38.3 GB | 108 min
+02:22 113/1356 {'done': 99, 'below6': 1} | free 37.4 GB | 121 min
+02:32 138/1356 {'done': 123, 'below6': 2} | free 36.9 GB | 132 min
+02:43 163/1356 {'done': 148, 'below6': 2} | free 36.4 GB | 142 min
+02:52 188/1356 {'done': 170, 'below6': 5} | free 36.0 GB | 152 min
+03:03 213/1356 {'done': 195, 'below6': 5} | free 35.6 GB | 163 min
+03:13 238/1356 {'done': 219, 'below6': 6} | free 35.2 GB | 172 min
+03:17 263/1356 {'done': 233, 'below6': 17} | free 35.0 GB | 177 min
+03:24 288/1356 {'done': 254, 'below6': 21} | free 34.7 GB | 184 min
+03:51 313/1356 {'done': 271, 'below6': 21, 'search_failed': 8} | free 34.5 GB | 211 min
+04:12 338/1356 {'done': 291, 'below6': 21, 'search_failed': 13} | free 33.1 GB | 232 min
+04:34 363/1356 {'done': 307, 'below6': 21, 'search_failed': 22} | free 32.1 GB | 253 min
+04:58 388/1356 {'done': 327, 'below6': 21, 'search_failed': 27} | free 30.8 GB | 277 min
+05:24 413/1356 {'done': 350, 'below6': 21, 'search_failed': 29} | free 29.4 GB | 304 min
+05:45 438/1356 {'done': 372, 'below6': 23, 'search_failed': 30} | free 28.1 GB | 324 min
+06:07 463/1356 {'done': 397, 'below6': 23, 'search_failed': 30} | free 26.7 GB | 347 min
+06:29 488/1356 {'done': 417, 'below6': 23, 'search_failed': 35} | free 25.5 GB | 369 min
+06:52 513/1356 {'done': 441, 'below6': 23, 'search_failed': 36} | free 24.3 GB | 391 min
+07:09 538/1356 {'done': 462, 'below6': 24, 'search_failed': 39} | free 23.3 GB | 409 min
+07:29 563/1356 {'done': 483, 'below6': 25, 'search_failed': 42} | free 22.3 GB | 428 min
+07:48 588/1356 {'done': 506, 'below6': 25, 'search_failed': 44} | free 21.1 GB | 447 min
+08:06 613/1356 {'done': 527, 'below6': 25, 'search_failed': 48} | free 20.1 GB | 466 min
+08:24 638/1356 {'done': 551, 'below6': 25, 'search_failed': 49} | free 19.1 GB | 484 min
+08:38 663/1356 {'done': 571, 'below6': 25, 'search_failed': 54} | free 18.4 GB | 498 min
+08:56 688/1356 {'done': 592, 'below6': 26, 'search_failed': 57} | free 17.6 GB | 515 min
+09:07 713/1356 {'done': 613, 'below6': 29, 'search_failed': 58} | free 17.0 GB | 527 min
+09:18 738/1356 {'done': 632, 'below6': 30, 'search_failed': 63} | free 16.5 GB | 538 min
+09:35 763/1356 {'done': 646, 'below6': 34, 'search_failed': 70} | free 16.2 GB | 555 min
+09:44 788/1356 {'done': 661, 'below6': 38, 'search_failed': 76} | free 15.8 GB | 563 min
+09:55 813/1356 {'done': 675, 'below6': 43, 'search_failed': 82} | free 15.4 GB | 575 min
+10:05 838/1356 {'done': 689, 'below6': 48, 'search_failed': 88} | free 15.1 GB | 584 min
+10:14 863/1356 {'done': 696, 'below6': 59, 'search_failed': 95} | free 15.0 GB | 593 min
+10:27 888/1356 {'done': 708, 'below6': 66, 'search_failed': 101} | free 13.6 GB | 606 min
+10:35 913/1356 {'done': 721, 'below6': 72, 'search_failed': 107} | free 13.4 GB | 614 min
+10:45 938/1356 {'done': 732, 'below6': 80, 'search_failed': 113} | free 13.2 GB | 625 min
+10:57 963/1356 {'done': 742, 'below6': 89, 'search_failed': 119} | free 13.0 GB | 636 min
+11:07 988/1356 {'done': 754, 'below6': 99, 'search_failed': 122} | free 12.8 GB | 646 min
+11:17 1013/1356 {'done': 764, 'below6': 106, 'search_failed': 130} | free 12.5 GB | 657 min
+11:24 1038/1356 {'done': 774, 'below6': 116, 'search_failed': 135} | free 12.3 GB | 663 min
+11:30 1063/1356 {'done': 781, 'below6': 124, 'search_failed': 145} | free 12.2 GB | 670 min
+11:40 1088/1356 {'done': 790, 'below6': 136, 'search_failed': 149} | free 12.1 GB | 680 min
+11:51 1113/1356 {'done': 797, 'below6': 146, 'search_failed': 157} | free 12.0 GB | 690 min
+11:55 1138/1356 {'done': 804, 'below6': 162, 'search_failed': 159} | free 11.9 GB | 694 min
+12:13 1163/1356 {'done': 814, 'below6': 171, 'search_failed': 165} | free 12.0 GB | 712 min
+12:20 1188/1356 {'done': 822, 'below6': 182, 'search_failed': 171} | free 11.9 GB | 720 min
+12:26 1213/1356 {'done': 829, 'below6': 194, 'search_failed': 177} | free 13.0 GB | 725 min
+12:31 1238/1356 {'done': 837, 'below6': 206, 'search_failed': 182} | free 12.8 GB | 731 min
+12:36 1263/1356 {'done': 844, 'below6': 220, 'search_failed': 186} | free 12.7 GB | 735 min
+12:39 1288/1356 {'done': 848, 'below6': 239, 'search_failed': 188} | free 12.6 GB | 739 min
+12:45 1313/1356 {'done': 856, 'below6': 249, 'search_failed': 195} | free 12.3 GB | 744 min
+12:50 1338/1356 {'done': 864, 'below6': 259, 'search_failed': 202} | free 13.3 GB | 749 min
+12:54 1356/1356 {'done': 868, 'below6': 270, 'search_failed': 205} | free 13.2 GB | 753 min
+FINISHED

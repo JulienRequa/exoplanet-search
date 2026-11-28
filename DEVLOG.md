@@ -985,3 +985,10 @@ a week during school, listing only the decisions Julien needs to make.
     WASP-100 b): no Gaia orbit solution → PASS. Only WASP-18 b's pull is large enough for Gaia.
 - Pixel-file plan (Julien, D4 detail): process-and-delete in batches (~5 GB working space), 2 sectors
   per star for vetting; full pixel files kept only for flagged candidates; each batch needs Julien's OK.
+
+## 2026-11-28 — Sibling-pool download FINISHED (12:54; not stopped by the 10 GB floor)
+- All 1,356 pool stars checked: 881 with ≥ 6 sectors of 2-min SPOC data downloaded (880 complete, 1
+  missing one file); 270 fewer than 6 sectors (nothing downloaded); 205 no 2-min SPOC data found
+  (all PC-only hosts; some may be MAST overload glitches — a retry pass is cheap).
+- CP/KP hosts: 266 complete + 1 partial, 21 below 6 sectors. PC-only: 614 complete, 249 below 6, 205 none.
+- 17,166 files (~34 GB). ~/.lightkurve now 43 GB; 13.2 GB free.
