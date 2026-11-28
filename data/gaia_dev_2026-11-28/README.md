@@ -1,0 +1,1 @@
+Gaia DR3 (VizieR mirror vizier.cfa.harvard.edu) and TIC v8 (MAST) snapshots for the v3 Gaia checks, fetched 2026-11-28 by scripts/gaia_v3.py fetch. Dev stars only (no blind_v3). Cones of 5" at TIC positions moved to J2016.0; `tic` = the queried TIC, `_r` = distance (arcsec) from the cone centre.

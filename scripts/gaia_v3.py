@@ -140,35 +140,63 @@ def fetch():
     ra = tic["ra"].to_numpy() + dt * pmra / np.cos(np.radians(tic["dec"].to_numpy()))
     de = tic["dec"].to_numpy() + dt * pmde
     coords = SkyCoord(ra, de, unit="deg")
-    v = Vizier(columns=["**", "_r", "_q"], row_limit=-1)
-    v.VIZIER_SERVER = VIZIER
+    COLS = {"I/355/gaiadr3": ["Source", "RA_ICRS", "DE_ICRS", "Plx", "RPlx", "RUWE", "Gmag", "pmRA",
+                              "pmDE", "NSS", "VarFlag"],
+            "I/355/paramp": ["Source", "Teff", "logg", "Rad", "Rad-Flame", "Mass-Flame", "Flags-Flame"],
+            "I/358/veb": ["Source", "Freq"]}
+    for t in SB_TABLES:
+        COLS[f"I/357/{t}"] = ["Source", "NSSmodel", "Per", "K1"]
+    for t in ["tboeb", "tbooc", "tbooac", "tbooavc", "tbootsc", "tbootsvc"]:
+        COLS[f"I/357/{t}"] = ["Source", "NSSmodel", "Per"]
+    for t in ["acc7", "acc9", "linspec1", "linspec2", "vimfl"]:
+        COLS[f"I/357/{t}"] = ["Source", "NSSmodel"]
     cats = (["I/355/gaiadr3", "I/355/paramp", "I/358/veb"] +
             [f"I/357/{t}" for t in sorted(set(SB_TABLES + EB_NSS_TABLES + OTHER_NSS))])
+    import time
     for cat in cats:
+        fout = f"{SNAP}/{cat.replace('/', '_')}.csv"
+        if os.path.exists(fout):                            # resumable: catalogue already saved
+            continue
         parts = []
-        for k in range(0, len(coords), 100):
-            for a in range(3):
+        v = Vizier(columns=COLS[cat] + ["_r", "_q"], row_limit=-1)
+        v.VIZIER_SERVER = VIZIER
+        v.TIMEOUT = 300
+        big = cat in ("I/355/gaiadr3", "I/355/paramp")        # huge tables: one star per request
+        step = 1 if big else 25
+
+        def one(k):
+            for a in range(4):
                 try:
-                    r = v.query_region(coords[k:k + 100], radius=5 * u.arcsec, catalog=cat)
+                    r = v.query_region(coords[k:k + step] if step > 1 else coords[k],
+                                       radius=5 * u.arcsec, catalog=cat)
                     break
                 except Exception:
-                    if a == 2:
+                    if a == 3:
                         raise
+                    time.sleep((30, 90, 180)[a])
+            out = []
             for t in r.values():
+                unit = str(t["_r"].unit or "")
                 t = t.to_pandas()
-                t["_q"] = t["_q"] + k                       # _q: 1-based index into this chunk
-                parts.append(t)
+                t["_r"] = t["_r"] * (60.0 if "arcmin" in unit else (3600.0 if unit == "deg" else 1.0))
+                t["_q"] = (t["_q"] + k) if "_q" in t.columns else k + 1   # 1-based star index
+                out.append(t)
+            return out
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4 if big else 1) as ex:
+            for o in ex.map(one, range(0, len(coords), step)):
+                parts += o
         t = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
         if len(t):
             t["tic"] = tic["ID"].to_numpy()[t["_q"].astype(int) - 1]
             t = t[[c for c in t.columns if not c.startswith("corvec")]]
-        t.to_csv(f"{SNAP}/{cat.replace('/', '_')}.csv", index=False)
+        t.to_csv(fout, index=False)
         print(f"{cat}: {len(t)} rows")
     with open(f"{SNAP}/README.md", "w") as f:
         f.write(f"Gaia DR3 (VizieR mirror {VIZIER}) and TIC v8 (MAST) snapshots for the v3 Gaia "
                 f"checks, fetched {DATE} by scripts/gaia_v3.py fetch. Dev stars only (no blind_v3). "
                 f"Cones of 5\" at TIC positions moved to J2016.0; `tic` = the queried TIC, `_r` = "
-                f"distance (arcmin, VizieR) from the cone centre.\n")
+                f"distance (arcsec) from the cone centre.\n")
     print(f"{len(tics)} TICs; {sum(d['tic'].isna())} rows without a TIC")
 
 
@@ -185,7 +213,7 @@ def gaia_match(tic_row, gaia):
     c = gaia[gaia["tic"] == tic_row["ID"]].copy()
     if not len(c):
         return None
-    c["sep"] = c["_r"] * 60.0                               # arcmin → arcsec
+    c["sep"] = c["_r"]                                      # arcsec (converted at fetch)
     c = c[c["sep"] <= MATCH_ARCSEC]
     if np.isfinite(tic_row.get("GAIAmag", np.nan)):
         c = c[(c["Gmag"] - tic_row["GAIAmag"]).abs() <= DG_MAX]
