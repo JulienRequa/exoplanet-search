@@ -49,6 +49,15 @@ def run_check(name, z):
         v2 = "FAIL" if (s2 > 3 and r2 > 0.1) else "PASS"
         r = secondary_v3(t, f, popt, float(z["teff"]))
         return v2, r["status"], r["detail"], r
+    if name == "oddeven":
+        from v3_lc_checks import oddeven_v3
+        sec = z["sector"]
+        lc["sector"] = sec
+        with contextlib.redirect_stdout(io.StringIO()):
+            _, _, s2 = pl.odd_even(lc, popt)
+        v2 = "N/A" if s2 is None else ("FAIL" if s2 >= 3 else "PASS")
+        r = oddeven_v3(t, f, sec, popt)
+        return v2, r["status"], r["detail"], r
     raise ValueError(name)
 
 
@@ -73,6 +82,7 @@ def main(name, prep):
         o["other FAIL"] = bool((r[others] == "FAIL").any()) if not err else False
         o["v2 any FAIL"] = bool((r[chk] == "FAIL").any()) if not err else False
         o["v3 any FAIL"] = o["other FAIL"] or o["v3"] == "FAIL"
+        o["_both_others"] = bool((r[[x for x in chk if x not in COL.values()]] == "FAIL").any()) if not err else False
         o["v2 failing checks"] = ", ".join(c[7:] for c in chk if r.get(c) == "FAIL") if not err else ""
         rows.append(o)
     c = pd.DataFrame(rows)
@@ -108,6 +118,18 @@ def report(name, c, out):
     L += ["", f"## The {len(bl)} blind_v2 planet losses (no names)", "| # | v2 failing checks | v2 this check | v3 this check | still lost under v3 |", "|---|---|---|---|---|"]
     for i, (_, r) in enumerate(bl.iterrows(), 1):
         L.append(f"| {i} | {r['v2 failing checks']} | {r['v2 stored']} | {r['v3']} | {'yes' if r['v3 any FAIL'] else 'no'} |")
+    sec_f = f"results/v3_dev_secondary_{DATE}/checks.csv"
+    if name == "oddeven" and os.path.exists(sec_f):
+        sc = pd.read_csv(sec_f)[["star", "v3"]].rename(columns={"v3": "v3 secondary"})
+        tt = t.merge(sc, on="star", how="left")
+        tt["both"] = tt["_both_others"] | (tt["v3"] == "FAIL") | (tt["v3 secondary"] == "FAIL")
+        p2, f2 = tt[tt.is_planet], tt[~tt.is_planet]
+        L += ["## (b) and (a) together (v2 secondary and odd/even both replaced by v3)", "| | v2 | v3 (a)+(b) |", "|---|---|---|",
+              f"| planets lost | {int(p2['v2 any FAIL'].sum())}/{len(p2)} | {int(p2['both'].sum())}/{len(p2)} |",
+              f"| FPs caught | {int(f2['v2 any FAIL'].sum())}/{len(f2)} | {int(f2['both'].sum())}/{len(f2)} |"]
+        bl2 = p2[(p2.kind == "blind planet") & p2["v2 any FAIL"]]
+        L.append(f"- blind_v2 planet losses still lost with (a)+(b): {int(bl2['both'].sum())}/{len(bl2)}")
+        L.append("")
     kp = t[t.kind == "known planet"]
     L += ["", "## Known planets", "| star | v2 | v3 | detail |", "|---|---|---|---|"]
     L += [f"| {r.star} | {r['v2 stored']} | {r.v3} | {r.v3_detail} |" for _, r in kp.iterrows()]
