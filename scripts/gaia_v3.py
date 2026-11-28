@@ -65,6 +65,34 @@ Validation (design (d)); PASS requires V1, V2 and V5:
   V5. Every check returns one of PASS / WEAK / FAIL / CANNOT_RUN with a non-empty reason on every row.
   Also reported (not a gate): every dev planet that G2 FAILs, by kind and count only.
 A FAIL is not fixed by changing these rules on the same data: any change is a new committed version.
+
+=== G2 VERSION 2 (Julien 2026-11-28; committed before re-running; replaces the K1 > 1 km/s rule) ===
+Why: v1 FAILed WASP-18 b (known planet): Gaia's SB1 orbit at its period, K1 1.9 km/s, is the
+  ~10 M_Jup planet's own pull. A velocity cut is not a mass cut.
+    python scripts/gaia_v3.py fetch2      → extra columns (orbit errors, eccentricity, K2, star mass errors)
+    python scripts/gaia_v3.py check v1|v2 → results/gaia_v3_dev_2026-11-28{,_g2v2}/
+Rule (only the spectroscopic-orbit part of G2 changes; EB solutions at the period still FAIL):
+  - SB2 orbit (tbosb2, tbosb2c) at the period → FAIL: the companion's own lines are seen, so it is
+    luminous, i.e. a star.
+  - SB1 orbit (tbosb1, tbosb1c, tboasb1c) at the period → minimum companion mass from the mass
+    function f = P K1³ (1 − e²)^1.5 / (2πG) = (M2 sin i)³ / (M1 + M2)², solved for M2 with sin i = 1.
+    Uncertainty by Monte Carlo (20,000 draws, seed 2026112802): K1 ~ normal(K1, e_K1) (> 0);
+    e ~ normal(e, e_e) clipped to [0, 0.99] (0 for circular solutions); P fixed (Gaia error tiny);
+    M1 ~ lognormal with relative error σ. M1 source: TIC mass (σ = e_mass/mass, at least 0.10) →
+    Gaia FLAME mass (σ = half the 16–84% range / mass, at least 0.10; flag A ≤ 1) → GSP-Phot
+    main-sequence mass as in the density fallback (σ = 0.20) → none: M1 fixed at 0.08 M_sun (the
+    smallest star; gives the smallest M2, so the bound stays conservative).
+    Lower bound = 0.135th percentile of M2 sin i (one-sided 3σ, matching D3's ~0.1% per check).
+    - lower bound > 80 M_Jup (hydrogen-burning limit) → FAIL "companion is a star".
+    - lower bound > 13 M_Jup (deuterium-burning limit) → WEAK, label "likely brown dwarf: needs
+      follow-up" (feeds design (f) FP-type labels; not a plain fail).
+    - otherwise → PASS "orbit consistent with a planet/brown dwarf below 13 M_Jup" (detail gives M2 sin i).
+  - Other binary solutions (period unrelated) → WEAK as in v1.
+Re-run on all dev rows; report: V1–V5 as before; planets lost (any G2 FAIL, density or size FAIL);
+  FPs caught by G2 and FPs newly caught (v2 verdict not LIKELY FALSE POSITIVE); every SB orbit at the
+  period with M2 sin i (median and lower bound); known planets by name (WASP-18 b and the other heavy
+  hot Jupiters: KELT-9 b, WASP-33 b, HAT-P-7 b, WASP-121 b, WASP-19 b, WASP-43 b, WASP-100 b),
+  others by kind only.
 """
 import os, sys, socket, warnings
 warnings.filterwarnings("ignore")
@@ -88,6 +116,9 @@ OTHER_NSS = ["tbooc", "tbooac", "tbooavc", "tbootsc", "tbootsvc", "acc7", "acc9"
 R_JUP = 0.10045                                   # Jupiter radius in solar radii (as pipeline.py)
 G_CGS, RSUN, MSUN = 6.674e-8, 6.957e10, 1.989e33
 RUWE_MAX, MATCH_ARCSEC, DG_MAX, HARM_TOL, K1_MAX = 1.4, 2.0, 1.0, 0.01, 1.0
+M_STAR_MJ, M_BD_MJ, N_MC, SEED_MC = 80.0, 13.0, 20000, 2026112802
+MJUP_KG, MSUN_KG, G_SI = 1.898e27, 1.989e30, 6.674e-11
+SB1_TABLES, SB2_TABLES = ["tbosb1", "tbosb1c", "tboasb1c"], ["tbosb2", "tbosb2c"]
 LNR_FLAG = 0.3
 
 
@@ -259,6 +290,85 @@ def check_binary(g, P, nss):
     return "PASS", "no Gaia binary solution"
 
 
+def m2_min_draws(P_d, K, eK, e, ee, M1, sM1, rng):
+    """Draws of M2 sin i (M_Jup) from the mass function (sin i = 1 → minimum mass)."""
+    Kd = np.abs(rng.normal(K, eK if np.isfinite(eK) and eK > 0 else 0.0, N_MC)) * 1e3   # m/s
+    ed = np.clip(rng.normal(e, ee if np.isfinite(ee) and ee > 0 else 0.0, N_MC), 0, 0.99)
+    M1d = M1 * np.exp(rng.normal(0, sM1, N_MC)) * MSUN_KG
+    f = P_d * 86400.0 * Kd ** 3 * (1 - ed ** 2) ** 1.5 / (2 * np.pi * G_SI)
+    m2 = (f * M1d ** 2) ** (1 / 3)                         # start: M2 << M1
+    for _ in range(60):                                    # fixed point m2 = (f (M1 + m2)²)^(1/3)
+        m2 = (f * (M1d + m2) ** 2) ** (1 / 3)
+    return m2 / MJUP_KG
+
+
+def star_mass(tic_row, g, ap2):
+    """(M1 in M_sun, relative σ, source) for the mass function."""
+    if tic_row is not None and np.isfinite(tic_row.get("mass", np.nan)) and tic_row["mass"] > 0:
+        em = tic_row.get("e_mass", np.nan)
+        return float(tic_row["mass"]), max(em / tic_row["mass"] if np.isfinite(em) else 0.1, 0.1), "TIC"
+    if g is not None:
+        a = ap2[ap2["Source"] == g["Source"]]
+        if len(a):
+            a = a.iloc[0]
+            mf, lo, hi, fl = (a.get(k, np.nan) for k in ("Mass-Flame", "b_Mass-Flame", "B_Mass-Flame", "Flags-Flame"))
+            if np.isfinite(mf) and np.isfinite(fl) and int(fl) // 10 <= 1:
+                sig = (hi - lo) / 2 / mf if np.isfinite(lo) and np.isfinite(hi) else 0.1
+                return float(mf), max(sig, 0.1), "Gaia FLAME"
+            rg, lg = a.get("Rad", np.nan), a.get("logg", np.nan)
+            if np.isfinite(rg) and np.isfinite(lg) and lg >= 3.8 and 0.1 <= rg <= 1.5:
+                return float(rg) ** 1.25, 0.2, "Gaia GSP-Phot + MS mass"
+    return 0.08, 0.0, "none (M1 = 0.08 M_sun, conservative)"
+
+
+def check_binary_v2(g, P, nss, tic_row, ap2, rng, orbits_out, star_label):
+    if g is None:
+        return "CANNOT_RUN", "no Gaia DR3 match within 2″", ""
+    if not np.isfinite(P):
+        return "CANNOT_RUN", "no period", ""
+    for _, r in nss.get("veb", pd.DataFrame()).iterrows():
+        if r.get("Freq", 0) and at_period(1.0 / r["Freq"], P):
+            return "FAIL", f"Gaia eclipsing binary at P_EB = {1 / r['Freq']:.4f} d (P = {P:.4f} d)", "EB (Gaia)"
+    for t in EB_NSS_TABLES:
+        for _, r in nss.get(t, pd.DataFrame()).iterrows():
+            if at_period(r.get("Per", np.nan), P):
+                return "FAIL", f"Gaia eclipsing-binary orbit ({t}) at {r['Per']:.4f} d", "EB (Gaia)"
+    for t in SB2_TABLES:
+        for _, r in nss.get(t, pd.DataFrame()).iterrows():
+            if at_period(r.get("Per", np.nan), P):
+                orbits_out.append({"star": star_label, "table": t, "Per": r["Per"], "M2sini_med": np.nan,
+                                   "M2sini_lo": np.nan, "M1": np.nan, "M1_source": "", "status": "FAIL"})
+                return "FAIL", f"Gaia double-lined orbit ({t}) at {r['Per']:.4f} d: companion is luminous (a star)", "SB2 (Gaia)"
+    best = None
+    for t in SB1_TABLES:
+        for _, r in nss.get(t, pd.DataFrame()).iterrows():
+            if at_period(r.get("Per", np.nan), P) and np.isfinite(r.get("K1", np.nan)):
+                M1, sM1, msrc = star_mass(tic_row, g, ap2)
+                m2 = m2_min_draws(r["Per"], r["K1"], r.get("e_K1", np.nan), r.get("ecc", 0.0) if np.isfinite(r.get("ecc", np.nan)) else 0.0,
+                                  r.get("e_ecc", np.nan), M1, sM1, rng)
+                lo, med = float(np.percentile(m2, 0.135)), float(np.median(m2))
+                st = "FAIL" if lo > M_STAR_MJ else ("WEAK" if lo > M_BD_MJ else "PASS")
+                orbits_out.append({"star": star_label, "table": t, "Per": r["Per"], "K1": r["K1"],
+                                   "e_K1": r.get("e_K1", np.nan), "M2sini_med": med, "M2sini_lo": lo,
+                                   "M1": M1, "M1_source": msrc, "status": st})
+                rank = {"FAIL": 2, "WEAK": 1, "PASS": 0}[st]
+                if best is None or rank > best[0]:
+                    best = (rank, st, t, r, med, lo, msrc)
+    if best is not None:
+        _, st, t, r, med, lo, msrc = best
+        txt = (f"Gaia SB1 orbit ({t}) at {r['Per']:.4f} d, K1 {r['K1']:.2f} km/s → M2 sin i {med:.1f} M_Jup "
+               f"(3σ lower bound {lo:.1f}; M1 from {msrc})")
+        if st == "FAIL":
+            return "FAIL", txt + ": companion is a star", "stellar companion (Gaia SB1)"
+        if st == "WEAK":
+            return "WEAK", txt + ": likely brown dwarf: needs follow-up", "likely brown dwarf: needs follow-up"
+        return "PASS", txt + ": consistent with a planet or a companion below 13 M_Jup", ""
+    found = [t for t, x in nss.items() if len(x)]
+    if found:
+        return "WEAK", "Gaia binary solution, period unrelated: " + ", ".join(sorted(found)), ""
+    return "PASS", "no Gaia binary solution", ""
+
+
 def gaia_star(g, ap):
     """(R, M, source, reason) from Gaia: FLAME, else GSP-Phot + main-sequence mass."""
     if g is None:
@@ -311,8 +421,16 @@ def size_status(rprs, flags, R):
 V2MAP = {"PASS": "PASS", "WEAK": "WEAK", "FAIL": "FAIL", "N/A": "CANNOT_RUN"}
 
 
-def check():
+def check(version="v2"):
+    global OUT
+    OUT = f"results/gaia_v3_dev_{DATE}" + ("_g2v2" if version == "v2" else "")
     os.makedirs(OUT, exist_ok=True)
+    rng = np.random.default_rng(SEED_MC)
+    orbits = []
+    if version == "v2":
+        ap2 = _load("paramp_mass_g2v2")
+        tic2 = pd.read_csv(f"{SNAP}/tic_mass_g2v2.csv")
+        sb2 = {t: _load(f"I_357_{t}_g2v2") for t in SB1_TABLES + SB2_TABLES}
     d = dev_rows()
     rt = pd.read_csv(f"{SNAP}/dev_rows_tic.csv")
     d["tic"] = rt["tic"].to_numpy()
@@ -338,7 +456,18 @@ def check():
         o["G1 RUWE"], o["G1 detail"] = check_ruwe(g)
         nss = {} if g is None else {t: x[x["Source"] == g["Source"]] for t, x in nss_all.items()
                                      if "Source" in x.columns}
-        o["G2 binary"], o["G2 detail"] = check_binary(g, P, nss)
+        o["v2 verdict"] = r.get("verdict", "")
+        if version == "v2":
+            nss2 = dict(nss)
+            if g is not None:
+                for t, x in sb2.items():
+                    nss2[t] = x[x["Source"] == g["Source"]] if "Source" in x.columns else x
+            t2 = tic2[tic2["ID"] == r["tic"]]
+            label = r["star"] if r["kind"] == "known planet" else r["kind"]
+            o["G2 binary"], o["G2 detail"], o["G2 label"] = check_binary_v2(
+                g, P, nss2, t2.iloc[0] if len(t2) else None, ap2, rng, orbits, label)
+        else:
+            o["G2 binary"], o["G2 detail"] = check_binary(g, P, nss)
         # G3: TIC vs Gaia radius
         Rt = tr.iloc[0]["rad"] if len(tr) else np.nan
         Rg = gaia_radius_any(g, ap)
@@ -389,10 +518,12 @@ def check():
         rows.append(o)
     c = pd.DataFrame(rows)
     c.to_csv(f"{OUT}/checks.csv", index=False)
-    summary(c)
+    if version == "v2":
+        pd.DataFrame(orbits).to_csv(f"{OUT}/sb_orbits_at_period.csv", index=False)
+    summary(c, orbits if version == "v2" else None)
 
 
-def summary(c):
+def summary(c, orbits=None):
     L = [f"# Gaia v3 checks on dev data — {DATE}", "",
          "Rules: scripts/gaia_v3.py header (committed before the fetch). Dev data only; blind_v3 never queried.",
          f"Rows: {len(c)} ({int(c.is_planet.sum())} planets, {int((~c.is_planet).sum())} FPs).", ""]
@@ -439,11 +570,88 @@ def summary(c):
     gf = pl[pl["G2 binary"] == "FAIL"]
     L += ["## Dev planets failed by the Gaia binary check (reported)",
           f"{len(gf)}" + (": " + ", ".join(f"{k} {n}" for k, n in gf["kind"].value_counts().items()) if len(gf) else ""), ""]
+    if orbits is not None:
+        caught_v2 = c["v2 verdict"].astype(str).str.contains("FALSE POSITIVE")
+        fp = ~c.is_planet
+        g2f = c["G2 binary"] == "FAIL"
+        anyf = g2f | (c["v3 density"] == "FAIL") | (c["v3 size"] == "FAIL")
+        L += ["## G2 version 2: companion-mass rule (reported)",
+              f"Planets lost: any G2 FAIL {int((g2f & c.is_planet).sum())}; G2 or density or size FAIL "
+              f"{int((anyf & c.is_planet).sum())}; v2 verdict lost {int((caught_v2 & c.is_planet).sum())}.",
+              f"FPs caught by G2: {int((g2f & fp).sum())}; of these not already caught by v2: {int((g2f & fp & ~caught_v2).sum())}. "
+              f"FPs caught by G2/density/size but not by v2: {int((anyf & fp & ~caught_v2).sum())}.",
+              "Labels: " + (", ".join(f"{k} {n}" for k, n in c.loc[c['G2 label'].fillna('') != '', 'G2 label'].value_counts().items()) or "none"),
+              "", "SB orbits at the period (known planets by name, others by kind):",
+              "| star | table | P (d) | K1 (km/s) | M2 sin i median | 3σ lower | M1 source | status |", "|---|---|---|---|---|---|---|---|"]
+        for o in orbits:
+            L.append(f"| {o['star']} | {o['table']} | {o['Per']:.4f} | {o.get('K1', float('nan')):.2f} | "
+                     f"{o['M2sini_med']:.1f} | {o['M2sini_lo']:.1f} | {o['M1_source']} | {o['status']} |")
+        kp = c[c.kind == "known planet"]
+        L += ["", "Known planets (G2): " + "; ".join(f"{r['star']} {r['G2 binary']}" for _, r in kp.iterrows()), ""]
     overall = v1 and v2ok and v5
     L += [f"## Overall: {'PASS' if overall else 'FAIL'} (V1, V2, V5)"]
     open(f"{OUT}/SUMMARY.md", "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
 
+def fetch2():
+    """G2 v2 extra columns: orbit errors/eccentricity/K2 (SB tables), TIC mass errors, FLAME mass range."""
+    from astroquery.mast import Catalogs
+    from astroquery.vizier import Vizier
+    import astropy.units as u
+    from astropy.coordinates import SkyCoord
+    import time
+    tic = pd.read_csv(f"{SNAP}/tic.csv")
+    assert_no_blind_v3(tic["ID"].astype(float))
+    ids = [int(x) for x in tic["ID"]]
+    t2 = pd.concat([Catalogs.query_criteria(catalog="Tic", ID=ids[k:k + 200]).to_pandas()
+                    for k in range(0, len(ids), 200)], ignore_index=True)
+    t2[["ID", "mass", "e_mass"]].to_csv(f"{SNAP}/tic_mass_g2v2.csv", index=False)
+    pos = pd.read_csv(f"{SNAP}/I_355_gaiadr3.csv")                       # cone rows (all candidates)
+    cols = {"tbosb1": ["Per", "e_Per", "ecc", "e_ecc", "K1", "e_K1"], "tbosb1c": ["Per", "e_Per", "K1", "e_K1"],
+            "tboasb1c": ["Per", "e_Per", "ecc", "e_ecc", "K1", "e_K1"],
+            "tbosb2": ["Per", "e_Per", "ecc", "e_ecc", "K1", "e_K1", "K2", "e_K2"],
+            "tbosb2c": ["Per", "e_Per", "K1", "e_K1", "K2", "e_K2"]}
+    coords = SkyCoord(pos["RA_ICRS"].to_numpy(), pos["DE_ICRS"].to_numpy(), unit="deg")
+    def q(v, cat, cc):
+        for a in range(4):
+            try:
+                return v.query_region(cc, radius=1 * u.arcsec, catalog=cat)
+            except Exception:
+                if a == 3:
+                    raise
+                time.sleep((30, 90, 180)[a])
+    for t, cl in cols.items():
+        v = Vizier(columns=["Source", "NSSmodel"] + cl, row_limit=-1)
+        v.VIZIER_SERVER, v.TIMEOUT = VIZIER, 300
+        parts = []
+        for k in range(0, len(coords), 25):
+            for x in q(v, f"I/357/{t}", coords[k:k + 25]).values():
+                parts.append(x.to_pandas())
+        x = pd.concat(parts, ignore_index=True).drop_duplicates("Source") if parts else pd.DataFrame()
+        x.to_csv(f"{SNAP}/I_357_{t}_g2v2.csv", index=False)
+        print(f"{t}: {len(x)} rows")
+    # FLAME mass range: only sources that have any SB orbit (the only ones that need M1)
+    src = set()
+    for t in cols:
+        x = _load(f"I_357_{t}_g2v2")
+        if "Source" in x.columns:
+            src |= set(x["Source"])
+    sel = pos[pos["Source"].isin(src)].drop_duplicates("Source")
+    v = Vizier(columns=["Source", "Rad", "logg", "Mass-Flame", "b_Mass-Flame", "B_Mass-Flame", "Flags-Flame"], row_limit=-1)
+    v.VIZIER_SERVER, v.TIMEOUT = VIZIER, 300
+    parts = []
+    for _, r in sel.iterrows():
+        for x in q(v, "I/355/paramp", SkyCoord(r["RA_ICRS"], r["DE_ICRS"], unit="deg")).values():
+            parts.append(x.to_pandas())
+    x = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["Source"])
+    x = x[x["Source"].isin(src)]
+    x.to_csv(f"{SNAP}/paramp_mass_g2v2.csv", index=False)
+    print(f"FLAME mass rows: {len(x)} for {len(src)} SB sources")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "check": check}[sys.argv[1]]()
+    if sys.argv[1] == "check":
+        check(sys.argv[2] if len(sys.argv) > 2 else "v2")
+    else:
+        {"fetch": fetch, "fetch2": fetch2}[sys.argv[1]]()
