@@ -969,3 +969,19 @@ a week during school, listing only the decisions Julien needs to make.
   changed on the same data; a fix (e.g. companion minimum mass from K1, P and the stellar mass,
   FAIL only above the hydrogen-burning limit ~80 M_Jup) needs Julien's decision and a new
   committed version.
+
+## 2026-11-28 — Gaia G2 version 2: companion-mass rule (Julien)
+- Julien: replace "K1 > 1 km/s" with the minimum companion mass (Gaia K1, P, e, star mass; Monte Carlo
+  3σ lower bound): > 80 M_Jup FAIL; > 13 M_Jup "likely brown dwarf: needs follow-up" (feeds (f));
+  SB2 at the period FAIL (luminous companion). Rules committed before the re-run (6db21d2); extra
+  orbit/mass columns fetched after (data/gaia_dev_2026-11-28/*_g2v2.csv).
+- Re-run on all 493 dev rows (results/gaia_v3_dev_2026-11-28_g2v2/): validation still PASS (V1, V2, V5).
+  - Planets lost to G2: 0 (v1: 1, WASP-18 b). Planets lost to G2/density/size: 5 (all density/size, as v2).
+  - FPs caught by G2: 11 (9 stellar SB1 companions, 2 SB2); 7 of them not caught by v2. FPs caught by
+    G2/density/size but not by v2: 12. Labelled "likely brown dwarf: needs follow-up": 3 FPs (M2 sin i
+    medians 84–100 M_Jup, lower bounds 59–78 — probably low-mass stars, but not proven at 3σ).
+  - WASP-18 b: M2 sin i 10.5 M_Jup (3σ lower bound 7.2) → PASS (published ≈ 10.4 M_Jup).
+  - Other heavy hot Jupiters (KELT-9 b, WASP-33 b, HAT-P-7 b, WASP-121 b, WASP-19 b, WASP-43 b,
+    WASP-100 b): no Gaia orbit solution → PASS. Only WASP-18 b's pull is large enough for Gaia.
+- Pixel-file plan (Julien, D4 detail): process-and-delete in batches (~5 GB working space), 2 sectors
+  per star for vetting; full pixel files kept only for flagged candidates; each batch needs Julien's OK.

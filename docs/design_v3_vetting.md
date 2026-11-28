@@ -316,7 +316,11 @@ PASS requires 1–5.
 - D2: build order: Gaia (d) first, then secondary eclipse (b) and odd/even (a), then the pixel check (c),
   then the rest ((e), (f)).
 - D3: strong failure = ~5σ (0.1% false rate) per check.
-- D4: pixel files in batches, with Julien's OK each time.
+- D4: pixel files in batches, with Julien's OK each time. Detail (2026-11-28): process-and-delete
+  (~5 GB working space): download a batch, save the difference images and fit results, delete the
+  pixel files; 2 sectors per star for vetting; full pixel files kept only for flagged candidates.
+- (d) G2 version 2 (2026-11-28): Gaia spectroscopic orbits judged by minimum companion mass (3σ lower
+  bound > 80 M_Jup FAIL, > 13 M_Jup "likely brown dwarf: needs follow-up"), not by K1.
 
 ## Decisions as proposed (kept for the record)
 - **D1. blind_v2's status.**
