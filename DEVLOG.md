@@ -992,3 +992,19 @@ a week during school, listing only the decisions Julien needs to make.
   (all PC-only hosts; some may be MAST overload glitches — a retry pass is cheap).
 - CP/KP hosts: 266 complete + 1 partial, 21 below 6 sectors. PC-only: 614 complete, 249 below 6, 205 none.
 - 17,166 files (~34 GB). ~/.lightkurve now 43 GB; 13.2 GB free.
+
+## 2026-11-28 — v3 (b) secondary and (a) odd/even: built, validated — both NOT adopted as is
+- Rules committed before results: (b) e2ebc9b, (a) cfed14a. Dev light curves re-prepared with the frozen
+  v2 pipeline (scripts/v3_dev_prep.py; 448 testable rows, reproduce stored v2 statuses 100%).
+- (b) sim (975ebb7): rule 1 PASS — planets falsely failed 0.2% (v2 4.0%; spotted P_rot < 2 d: 0% vs 16%).
+  Rule 2 FAIL — strong circular EBs caught 75% (v2 25%; target 90%). Causes: (i) on orbits < ~2 d the
+  null exclusion (4·T14/P around transit and phase 0.5) leaves no room → CANNOT_RUN for 23% of stars;
+  (ii) rule 2's subset (≥ 2× limit, ≥ 5σ white) is unreachable with the 3σ FAIL margin chosen for D3.
+- (a) sim (5fccd47): rule 1 FAIL — planets 1.5% (v2 5.1%); rule 2 FAIL — quiet EBs 74% (v2 89%); rule 3
+  PASS (68%). Causes: same short-period null problem (10% CANNOT_RUN); planet z spread 1.5× the null's —
+  likely because cleaning masks real transits but not the fake null positions (null too quiet).
+- Dev (rule 4): (b) FAIL — 0 known planets newly failed, but WASP-18, KELT-9, WASP-33 CANNOT_RUN
+  (short period). (a) PASS. Verdict level: planets lost 18 → 17 ((b)), 18 → 18 ((a)), 17 ((a)+(b));
+  FPs caught 115 → 106 / 111 / 102 of 218. blind_v2 planet losses (9 rows with a FAIL in the stored
+  file): 6 still lost with (a)+(b); the 3 "recovered" are odd/even losses, 2 of them only because v3
+  could not run.

@@ -8,7 +8,8 @@ blind_v3 is never touched (asserted).
     python scripts/v3_dev_prep.py OUTDIR [WORKERS]
 Saves OUTDIR/<star>.npz (t, f, sector, popt, teff, logg, rad, n_sectors) and OUTDIR/index.csv.
 """
-import os, sys, io, contextlib, warnings
+import os, sys, io, contextlib, warnings, socket
+socket.setdefaulttimeout(120)
 warnings.filterwarnings("ignore")
 sys.path.insert(0, ".")
 import numpy as np
