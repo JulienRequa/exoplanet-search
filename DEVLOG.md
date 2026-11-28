@@ -946,3 +946,26 @@ a week during school, listing only the decisions Julien needs to make.
 - D2: build order Gaia (d) → secondary (b) + odd/even (a) → pixel check (c) → (e), (f).
 - D3: strong failure = ~5σ (0.1% false rate) per check.  D4: pixel files in batches, OK each time.
 - Sibling download continues to its 20 GB floor. Gaia build starts tomorrow during the day.
+
+## 2026-11-28 — v3 (d) Gaia checks built and validated on dev data (PASS)
+- Julien's go-ahead (D2: Gaia first). Rules and code committed before any Gaia fetch (4dab440):
+  scripts/gaia_v3.py, tests/test_gaia_v3.py. Snapshots: data/gaia_dev_2026-11-28/ (618559d, 300 KB).
+  The ESA Gaia archive was down for maintenance; the same DR3 tables came from VizieR's CfA mirror.
+  Fetch-only fixes after timeouts (one star per request, fewer columns, match distances in arcsec);
+  no rule changed.
+- 493 dev rows (233 planets, 260 FPs; incl. blind_v2 as dev data). blind_v3 asserted absent, never queried.
+- Validation PASS (V1, V2, V5): TIC vs Gaia radius median |ln| 0.035, 90th pct 0.111 (TIC radii come
+  from Gaia DR2, so not independent); planets lost to density/size 5 → 5; every check has a status
+  and reason on every row.
+- Coverage (V3): density runs on 87% → 92% of rows that have a fit (79% → 84% of all rows; the rest
+  are 45 rows without a v2 fit and 26 faint stars without Gaia parameters). Design expected > 95%:
+  not reached.
+- Fallback effect: 8 more FPs fail density/size, 0 planets.
+- Flags (V4), planets vs FPs: RUWE > 1.4 5.6% vs 27.7% (5×); Gaia binary at the period 0.4% vs
+  5.4%; Gaia binary at another period 0.4% vs 6.5%; radius mismatch 0% vs 1.2%. All "useful".
+- Problem found: the binary check FAILs WASP-18 b (known planet). Gaia DR3 has an SB1 orbit at the
+  planet's period with K1 1.9 km/s — that is the planet's own pull (WASP-18 b is ~10 M_Jup). The
+  pre-registered "K1 > 1 km/s = too large for a planet" is wrong for massive hot Jupiters. Not
+  changed on the same data; a fix (e.g. companion minimum mass from K1, P and the stellar mass,
+  FAIL only above the hydrogen-burning limit ~80 M_Jup) needs Julien's decision and a new
+  committed version.
