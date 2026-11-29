@@ -1098,3 +1098,9 @@ a week during school, listing only the decisions Julien needs to make.
   off target; reason: 34/38 version-1 planet FAILs came from that path. Same 3 rules and limits, same jitter, new
   seeds 170,000,000+. "if v2 fails any rule, the pixel check is left out of the v3 verdict and appears only as
   supporting evidence on candidate reports; no further attempts." Code check: version-1 results reproduce exactly.
+- Pixel check version 2 simulation (seeds 170,000,000+): **all 3 rules PASS** — planets FAIL 4/1000 = 0.4% (≤ 1%);
+  NEBs ≥ 0.4 px with S/N ≥ 10 in both sectors caught 98.7% of 224 (≥ 85%); correct source 99.7% of 372 (≥ 80%).
+  Cost of the change: all NEBs caught 37% (version 1: 52%); single-sector cases now WEAK. Planets: 193 PASS,
+  431 WEAK, 372 CANNOT_RUN (mostly S/N < 5). Nothing changed after the result. Dev re-check (rule 4, reported
+  only) runs tonight.
+- (a) version 3 dev comparison (8a47b54): dev rule PASS. Simulation still running.
