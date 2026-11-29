@@ -1085,3 +1085,10 @@ a week during school, listing only the decisions Julien needs to make.
   ~49 MB/file, each star's files deleted before the next; 25-min stall watchdog; driver stops below 9 GB
   free). One-star test on WASP-18 (index 0, ~100 MB downloaded and deleted): PASS, 0.01 / 0.04 px from target,
   30 s. Full run scheduled to start 20:00 tonight (~4 h).
+- Pixel check (c) simulation (rules committed in 22f647b; seeds 150,000,000+; finished ~09:20): **rule 1 FAIL** —
+  planets falsely failed 38/1000 = 3.8% (limit ≤ 1%); rule 2 PASS (NEBs ≥ 0.4 px, S/N ≥ 10 in both sectors: 97.9% of
+  240); rule 3 PASS (correct source 96.9% of 522 caught NEBs). 34 of the 38 planet FAILs had one sector below
+  S/N 5, i.e. they failed by the "1 of 1 usable sector, offset ≥ 0.5 px" rule. Planets: 174 PASS, 396 WEAK, 392
+  CANNOT_RUN. 1 NEB errored (PSF fit did not converge in the unchanged go/no-go measurement code). Recorded as is,
+  nothing changed or re-run. Summary formatting: to_markdown needs the uninstalled 'tabulate' package, so the
+  summary prints plain tables instead (formatting only).

@@ -200,13 +200,13 @@ def summary(csv=OUT):
          f"| 2 NEBs ≥ 0.4 px, S/N ≥ 10 caught | {R['r2'][0]:.1%} | {R['r2'][1]} | ≥ 85% | {'PASS' if R['r2'][2] else 'FAIL'} |",
          f"| 3 correct source match | {R['r3'][0]:.1%} | {R['r3'][1]} | ≥ 80% | {'PASS' if R['r3'][2] else 'FAIL'} |",
          "", f"**Overall: {'PASS' if ok else 'FAIL'}** (rules pre-registered in sims/pixel_v3_sim.py)", "",
-         "## Status counts", "", d.groupby(["kind", "status"]).size().unstack(fill_value=0).to_markdown(), "",
+         "## Status counts", "", "```\n" + d.groupby(["kind", "status"]).size().unstack(fill_value=0).to_string() + "\n```", "",
          "## NEBs caught (FAIL) by separation", ""]
     nb = nb.assign(sep_bin=pd.cut(nb.sep_px, [0.1, 0.2, 0.4, 0.7, 1.0, 1.5, 2.0]),
                    dT_bin=pd.cut(nb.dT, [0, 2, 4, 6]))
-    L += [nb.groupby("sep_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_markdown(), ""]
+    L += [nb.groupby("sep_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_string(), ""]
     L += ["## NEBs caught (FAIL) by brightness difference ΔT", "",
-          nb.groupby("dT_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_markdown(), ""]
+          nb.groupby("dT_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_string(), ""]
     out = f"sims/pixel_v3_sim_results_{DATE}.md"
     open(out, "w").write("\n".join(L) + "\n")
     print("\n".join(L))
