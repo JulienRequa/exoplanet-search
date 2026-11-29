@@ -34,6 +34,10 @@ Detailed findings live in docs/PAPER_NOTES.md (M = methods, R = results, L = lim
 - Dev results (method development only): 121/124 kept, 67/127 caught (VETTING_RULES).
 - **Blind (headline)**: 91/99 planets kept (92%), 43/85 FPs caught (51%), 0 crashes.
   Losses: 5 odd/even, 2 density, 1 size (DEVLOG blind_v2 entry).
+  Plus 1 planet not testable: period mismatch (v2 locked onto a different period; SNR 1.8 there),
+  excluded by the pre-set dev_set.summary rule, as on dev. State both: 91/99 testable (92%), and
+  strictly 91/100 (91%) counting it as lost. (Reconciled 2026-11-28: "9" in the v3 comparison files
+  counted this row; "8" is correct for testable planets.)
 - Evidence: results/blind_v2_results_2026-11-25.csv, data/blind_v2.csv (md5 66805c4c…).
 
 ## 5. Hunt results

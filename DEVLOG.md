@@ -1008,3 +1008,40 @@ a week during school, listing only the decisions Julien needs to make.
   FPs caught 115 → 106 / 111 / 102 of 218. blind_v2 planet losses (9 rows with a FAIL in the stored
   file): 6 still lost with (a)+(b); the 3 "recovered" are odd/even losses, 2 of them only because v3
   could not run.
+
+## 2026-11-28 — Julien's decisions on (b)/(a) v1; blind_v2 count reconciled; D3 corrected
+- Julien: "Yes, write version-2 rules for (b) and (a), committed before any re-run, tested on new
+  simulated stars (new seeds)": shorter windows on short orbits (as the report cards); (b) target from
+  physics; (a) fake positions cleaned like the real transits. Also: D3 — "my error. Keep the 0.1%
+  false-failure rate per check, measured in simulation; drop '5σ' from the record."
+- **D3 corrected:** strong failure = 0.1% false-failure rate per check, measured in simulation. "~5σ"
+  dropped (design note updated). 0.1% ≈ 3.09σ one-sided ((b)), 3.29σ two-sided ((a)).
+- **(b) v1's rule 2 was unreachable, logged plainly:** it asked ≥ 90% catches of secondaries ≥ 2× the
+  planet limit at ≥ 5σ (white), but v1 FAILs only if depth − 3σ > limit; at depth = 2× limit that needs
+  ≥ 6σ even before noise. No method meeting v1's FAIL rule could pass that target.
+- **blind_v2 planet losses: 8 is right.** The stored file has 9 blind planets with a FAIL; the 9th is
+  the one period-mismatch planet (v2 found a different period, SNR 1.8 there), which dev_set.summary
+  counts as not testable (as for every dev run). The v1 comparison script (v3_dev_checks.py) did not
+  apply that exclusion; fixed (period-mismatch rows now excluded). Paper: 91/99 testable kept (92%),
+  8 lost (5 odd/even, 2 density, 1 size), plus 1 period mismatch; strictly 91/100 (91%). Outline updated.
+- Pushed the 6 local commits (e2ebc9b … b0621ea) with OK (Julien wrote "7"; there were 6).
+
+## 2026-11-28 — (b) and (a) VERSION 2: method and rules committed before any v2 result
+- Code: scripts/v3_lc_checks.py `secondary_v3b`, `oddeven_v3b` (v1 functions kept unchanged).
+  Rules: sims/secondary_v3b_sim.py (seeds 130M+), sims/oddeven_v3b_sim.py (seeds 140M+); 5,000
+  planets + 2,000 EBs each (5,000 needed to measure a 0.1% rate). Dev: scripts/v3_dev_checks.py
+  secondary2 / oddeven2; prep scripts/v3_dev_prep.py --raw saves uncleaned light curves + the exact v2
+  cleaning settings and checks re-cleaning reproduces the saved cleaned light curve bit for bit.
+- Both: report-card window (2·T14) when T14 > P/20; events' own points dropped from other fits so
+  fake positions need only 1.25·T14 clearance; on short orbits σ = max(fake-position spread,
+  event-to-event scatter).
+- (b): joint fit of baseline + eclipse shape (unbiased full depth); FAIL if depth − 3.09σ > limit.
+  Rule 2 from physics: quiet circular EBs ≥ 2× limit and ≥ 10σ_true caught ≥ 90% (derivation in header).
+- (a): each fake event set measured on a light curve re-cleaned with the fake events masked like the
+  real transits; phase-0.5 exclusion dropped. Rule 2 from physics: quiet EBs Δ ≥ 6σ_true caught ≥ 90%.
+- Rule 1 (both): planets falsely failed ≤ 0.2% of 5,000 overall (consistent with 0.1%), ≤ 0.5% per
+  subgroup. New rule: CANNOT_RUN ≤ 5% (all and short orbits).
+- Before this commit (development only, disclosed): (i) σ/σ_true checked on 48 old-seed (v1) simulated
+  quiet planets to set the 10σ / 6σ derivations (σ̂ ≈ 0.8–1.2 σ_true for (b), 0.8–1.4 for (a));
+  (ii) a code smoke test on WASP-18, HAT-P-7, KELT-9, WASP-33 (all PASS both checks). No rule was
+  changed after (ii). Also fixed: v1 (a) printed D in flux units as "% of depth" (z unaffected).

@@ -26,7 +26,8 @@ v2 stays frozen. v3 never changes paper 1's numbers.
   This is the M2 / report-card method, so red noise and variability are inside the error bar.
 - **Multiple checks.** About 8 checks are applied to every planet. If each falsely fails a
   planet with probability p, about 8p of planets are lost. So a "strong" failure is set at a
-  false-failure rate of about 0.1% per check (≈ 5σ for Gaussian nulls). Then the planets lost
+  false-failure rate of about 0.1% per check, measured in simulation (D3, corrected 2026-11-28:
+  no "5σ"; 0.1% is about 3.1σ one-sided or 3.3σ two-sided for Gaussian nulls). Then the planets lost
   to strong failures stay ≤ ~1%, which fits the 95%-kept bar.
 
 ---
@@ -112,6 +113,8 @@ PASS requires 1–4.
 **Pass/fail rules.**
 1. Planets FAIL at ≤ 1% overall, and ≤ 2% for planets with phase curves of 200–500 ppm.
 2. EBs whose secondary is ≥ 2 × planet_limit and ≥ 5σ in white noise are caught at ≥ 90%.
+   (Version 1 only. This target was unreachable with a 3σ FAIL margin — see DEVLOG 2026-11-28.
+   Version 2, sims/secondary_v3b_sim.py, replaces it with ≥ 10σ of the true noise, from physics.)
 3. Eccentric EBs: catch rate reported, not a gate.
 4. Dev set: no dev known planet newly lost. The change in dev FP catches is reported. The hot
    Jupiters with real measured secondaries (e.g. WASP-18, KELT-9, WASP-33) must PASS, not FAIL:
@@ -217,16 +220,16 @@ cost real planets: the 8 blind_v2 losses were mostly 3–5σ.
 **Rule.** Strong-failure thresholds are set by the multiple-checks argument in the shared rules
 (about 0.1% false rate per check), using each check's simulated null distribution.
 - **Likely false positive:** at least one strong failure. Strong failures are:
-  - secondary too deep for a planet at ≥ 5σ;
-  - odd/even ≥ 5σ;
+  - secondary too deep for a planet at the 0.1% level;
+  - odd/even different at the 0.1% level;
   - pixel FAIL in ≥ 2 sectors;
   - a Gaia EB or SB orbit at P, 2P or P/2;
   - size > 2.5 R_Jup with b well measured (2σ upper limit on b < 0.9);
-  - density mismatch ≥ 5σ with stellar values from TIC or FLAME.
+  - density mismatch at the 0.1% level with stellar values from TIC or FLAME.
 - **Planet candidate:** no FAIL or WEAK. The three key checks (secondary, odd/even, pixel) all
   ran. The star is in the normal or strict noise tier.
 - **Needs follow-up:** everything else. Examples:
-  - 3–5σ failures;
+  - failures between the v2 level (3σ) and the 0.1% level;
   - a single off-target sector;
   - a key check that could not run;
   - RUWE > 1.4 with otherwise clean checks;
@@ -315,10 +318,16 @@ PASS requires 1–5.
   claims). blind_v3 is the v3 blind test.
 - D2: build order: Gaia (d) first, then secondary eclipse (b) and odd/even (a), then the pixel check (c),
   then the rest ((e), (f)).
-- D3: strong failure = ~5σ (0.1% false rate) per check.
+- D3: strong failure = 0.1% false-failure rate per check, measured in simulation. (Corrected
+  2026-11-28 by Julien: the earlier "~5σ" was an error and is dropped; 0.1% ≈ 3.1σ one-sided,
+  3.3σ two-sided.)
 - D4: pixel files in batches, with Julien's OK each time. Detail (2026-11-28): process-and-delete
   (~5 GB working space): download a batch, save the difference images and fit results, delete the
   pixel files; 2 sectors per star for vetting; full pixel files kept only for flagged candidates.
+- (b) and (a) version 2 (2026-11-28, after both v1 versions failed validation): shorter windows on
+  short orbits (report-card window when T14 > P/20); (b) catch target from physics (≥ 2× limit and
+  ≥ 10σ of the true noise); (a) fake events re-cleaned like the real transits. Rules:
+  sims/secondary_v3b_sim.py, sims/oddeven_v3b_sim.py (committed before any v2 result).
 - (d) G2 version 2 (2026-11-28): Gaia spectroscopic orbits judged by minimum companion mass (3σ lower
   bound > 80 M_Jup FAIL, > 13 M_Jup "likely brown dwarf: needs follow-up"), not by K1.
 
