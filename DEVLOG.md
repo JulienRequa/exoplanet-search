@@ -1045,3 +1045,15 @@ a week during school, listing only the decisions Julien needs to make.
   quiet planets to set the 10σ / 6σ derivations (σ̂ ≈ 0.8–1.2 σ_true for (b), 0.8–1.4 for (a));
   (ii) a code smoke test on WASP-18, HAT-P-7, KELT-9, WASP-33 (all PASS both checks). No rule was
   changed after (ii). Also fixed: v1 (a) printed D in flux units as "% of depth" (z unaffected).
+
+## 2026-11-28/29 (night) — v2 dev results; pixel check (c) built, not run
+- Pushed 8c2cd57, ea95ded, f19006f (approved). 205 'search_failed' stars re-checked: all searched cleanly, all 0
+  two-minute sectors (no hidden MAST errors).
+- Dev prep with uncleaned light curves: 448/448 stars re-clean exactly; 45 errors = no 2-min data (as before).
+- (b) v2 dev (6ed1def): dev rule PASS, 0 known planets newly failed; WASP-18, KELT-9, WASP-33 PASS.
+- (a) v2 dev (4a5921e): dev rule PASS, 0 known planets newly failed; verdict-level planet losses 11 → 4/223.
+- Pixel check (c): code, tests (14 v3 tests pass), simulation with pre-registered rules and the dev
+  driver (refuses to run without --approved) written. Choices made while building are listed in
+  docs/design_v3_vetting.md (c). Code test: pointing jitter dominates position scatter (0.05 px/cadence →
+  ~0.17 px); settings kept as designed. Full simulation and dev run wait for Julien's OK.
+- D3 open-question text: "≈ 5σ" removed (Julien's correction).

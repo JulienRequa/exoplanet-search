@@ -166,6 +166,18 @@ PASS requires 1, 2 and 4.
 
 PASS requires 1–3. The independent test is blind_v3.
 
+**Built 2026-11-28/29 (night): scripts/v3_pixel_check.py, sims/pixel_v3_sim.py, scripts/v3_pixel_dev.py.
+Not run on dev stars; no pixel files downloaded.** Choices made while building (for Julien to confirm):
+- Measurement kept exactly as in the go/no-go (diffimage_check.sector_result: out-of-transit window
+  0.75–1.75 × T14, not the "1–3 × T14" written above), because the 0.19 px floor was measured with it.
+- "Unclear" sector (offset > 0.19 px but ≤ 3σ) is not covered above; it is counted as WEAK, since
+  "on target" cannot be shown.
+- Crowded stamp: another catalogue star at least as bright as the target within 0.19 px of it.
+- Simulation: target-position error 0.06 px per axis (from the dev go/no-go median offset); "caught"
+  = FAIL; "S/N ≥ 10" = in both sectors. Pointing jitter U(0.01, 0.05) px per 2-min cadence as written
+  above; at 0.05 px it alone gives ~0.17 px of position scatter on a bright star (code test), so the
+  upper end may be pessimistic for real 2-min TESS data. Not changed.
+
 ---
 
 ## (d) Gaia upgrades: RUWE, binary catalogues, Gaia radius and mass, and explicit CANNOT_RUN
@@ -340,7 +352,7 @@ PASS requires 1–5.
     it is never used for accuracy claims.
 - **D2. Build order.** Proposed: (d) first (catalogue work, cheap), then (b), (a), (c), (e), (f).
   (e) and (f) depend on the others.
-- **D3. The strong-failure level.** About 0.1% false rate per check (≈ 5σ), from the
-  multiple-checks argument. Or another level.
+- **D3. The strong-failure level.** About 0.1% false rate per check, from the
+  multiple-checks argument. Or another level. (Decided: 0.1%, measured in simulation; see above.)
 - **D4. Pixel data.** (c) needs pixel files for the dev stars, and later for blind_v3 and the
   hunt: about 10–50 MB per star per sector. Downloads in batches, with OK.
