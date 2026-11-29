@@ -1057,3 +1057,8 @@ a week during school, listing only the decisions Julien needs to make.
   docs/design_v3_vetting.md (c). Code test: pointing jitter dominates position scatter (0.05 px/cadence →
   ~0.17 px); settings kept as designed. Full simulation and dev run wait for Julien's OK.
 - D3 open-question text: "≈ 5σ" removed (Julien's correction).
+- (a) v2 simulation (new seeds 140,000,000+; finished 00:19): rules 2–4 PASS, **rule 1 FAIL** — planets
+  falsely failed 25/5000 = 0.5% (95% 0.3–0.7%; limit ≤ 0.2%; v2 pipeline 4.3%); quiet and spotted
+  subgroups 0.6% (limit ≤ 0.5%). z spread on quiet planets 0.98 (calibrated core), so the excess is in the
+  tails. Recorded as is: no rule, threshold or setting changed, no re-run (Julien's instruction). (a) v2 is
+  therefore NOT adopted as is, although its dev rule passed (0 known planets newly failed).
