@@ -244,6 +244,13 @@ FAKE_MIN = 1.25
 MIN_EV_SCATTER = 8
 Z_B2 = 3.09             # D3 (corrected): 0.1% one-sided
 Z_A2 = 3.29             # D3: 0.1% two-sided
+# (a) version 3 (2026-11-29, final attempt): the only change from version 2 is the cut. D3 defines the
+# strong-failure level as a 0.1% false-failure rate MEASURED IN SIMULATION; 3.29 assumed Gaussian z,
+# but the version-2 simulation (old seeds 140,000,000+, now development data) showed heavier tails
+# (0.5% of 5,000 planets beyond 3.29; core calibrated, 1.4826·MAD(z) = 0.98). Cut = 95% upper bound
+# (bootstrap, 2,000 resamples, seed 0) of the 99.9th percentile of |z| over those 5,000 planets:
+# point estimate 4.04, 95% range 3.68–4.47. The upper bound keeps the 0.1% target with margin.
+Z_A3 = 4.47
 
 
 def window_half(T14, P):
@@ -451,7 +458,7 @@ def _oe_stat2(rows):
     return num / den, vs, vt / den ** 2
 
 
-def oddeven_v3b(raw, clean_par, popt, seed=NULL_SEED, stitch=True, noise=None, fmt=None):
+def oddeven_v3b(raw, clean_par, popt, seed=NULL_SEED, stitch=True, noise=None, fmt=None, z_cut=Z_A2):
     """(a) version 2. raw: list of (time, flux, flux_err, sector) per sector, uncleaned;
     clean_par: (P, T0, D) used by the v2 cleaning mask. Returns dict(status, detail, D, sigma,
     sigma_null, sigma_ev, z, n_events, short, var_flag, sigma_true)."""
@@ -506,6 +513,11 @@ def oddeven_v3b(raw, clean_par, popt, seed=NULL_SEED, stitch=True, noise=None, f
     txt = (f"odd − even = {D * 100:+.2f}% of depth ± {sig * 100:.2f}% ({z:+.1f}σ, {len(rows)} transits, "
            f"local fits, fake events re-cleaned{', short-orbit window' if out['short'] else ''})"
            + ("; variability near orbital period" if out["var_flag"] else ""))
-    if abs(z) >= Z_A2:
+    if abs(z) >= z_cut:
         return dict(out, status="FAIL", detail=txt + " → odd/even depths differ")
     return dict(out, status="PASS", detail=txt)
+
+
+def oddeven_v3c(raw, clean_par, popt, seed=NULL_SEED, stitch=True, noise=None, fmt=None):
+    """(a) version 3 = version 2 with the simulation-measured cut Z_A3 (see Z_A3). Nothing else changes."""
+    return oddeven_v3b(raw, clean_par, popt, seed=seed, stitch=stitch, noise=noise, fmt=fmt, z_cut=Z_A3)

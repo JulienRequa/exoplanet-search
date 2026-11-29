@@ -4,6 +4,7 @@ compare with v2. Dev data only (incl. blind_v2, D1); blind_v3 never touched.
     python scripts/v3_dev_checks.py secondary PREPDIR   → results/v3_dev_secondary_2026-11-28/
     python scripts/v3_dev_checks.py secondary2 PREPDIR  → (b) version 2 (needs nothing extra)
     python scripts/v3_dev_checks.py oddeven2 PREPDIR    → (a) version 2 (PREPDIR from v3_dev_prep.py --raw)
+    python scripts/v3_dev_checks.py oddeven3 PREPDIR    → (a) version 3 (final; same data)
 
 Verdict-level comparison: each dev row keeps all its stored v2 check statuses (the frozen v2 results
 files) except the check under test, which is replaced by the v3 status (CANNOT_RUN counts as not a
@@ -23,10 +24,11 @@ RESULTS = ["results/devfull93_multistart_2026-11-25.csv", "results/devfull200_mu
            "results/blind_v2_results_2026-11-25.csv"]
 PLANETS = {"known planet", "dev planet", "dev3 planet", "blind planet"}
 COL = {"secondary": "check: Secondary eclipse", "oddeven": "check: Odd/even depths",
-       "secondary2": "check: Secondary eclipse", "oddeven2": "check: Odd/even depths"}
+       "secondary2": "check: Secondary eclipse", "oddeven2": "check: Odd/even depths",
+       "oddeven3": "check: Odd/even depths"}
 MUST_PASS = {"secondary": ["WASP-18", "KELT-9", "WASP-33"], "oddeven": [],
-             "secondary2": ["WASP-18", "KELT-9", "WASP-33"], "oddeven2": []}
-PARTNER = {"oddeven": "secondary", "oddeven2": "secondary2"}
+             "secondary2": ["WASP-18", "KELT-9", "WASP-33"], "oddeven2": [], "oddeven3": []}
+PARTNER = {"oddeven": "secondary", "oddeven2": "secondary2", "oddeven3": "secondary2"}
 
 
 def stored():
@@ -58,8 +60,8 @@ def run_check(name, z):
         else:
             r = secondary_v3(t, f, popt, float(z["teff"]))
         return v2, r["status"], r["detail"], r
-    if name == "oddeven2":
-        from v3_lc_checks import oddeven_v3b
+    if name in ("oddeven2", "oddeven3"):
+        from v3_lc_checks import oddeven_v3b, oddeven_v3c
         lc["sector"] = z["sector"]
         with contextlib.redirect_stdout(io.StringIO()):
             _, _, s2 = pl.odd_even(lc, popt)
@@ -67,7 +69,8 @@ def run_check(name, z):
         rs = z["raw_sec"]
         _, first = np.unique(rs, return_index=True)
         raw = [(z["raw_t"][rs == s], z["raw_f"][rs == s], z["raw_fe"][rs == s], int(s)) for s in rs[np.sort(first)]]
-        r = oddeven_v3b(raw, tuple(z["clean_par"]), popt, stitch=bool(z["stitch"]), fmt=str(z["time_format"]))
+        fn = oddeven_v3c if name == "oddeven3" else oddeven_v3b
+        r = fn(raw, tuple(z["clean_par"]), popt, stitch=bool(z["stitch"]), fmt=str(z["time_format"]))
         return v2, r["status"], r["detail"], r
     if name == "oddeven":
         from v3_lc_checks import oddeven_v3

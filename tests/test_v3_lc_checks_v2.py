@@ -44,3 +44,11 @@ def test_fake_phases_avoid_events():
     assert len(ph) == 200
     d0 = np.minimum(ph, 1 - ph); d5 = np.abs(ph - 0.5)
     assert d0.min() >= 0.125 and d5.min() >= 0.125
+
+
+def test_oddeven_v3c_only_changes_the_cut():
+    import inspect
+    import v3_lc_checks as L
+    assert L.Z_A3 == 4.47 and L.Z_A2 == 3.29
+    assert inspect.signature(L.oddeven_v3b).parameters["z_cut"].default == L.Z_A2
+    assert "z_cut=Z_A3" in inspect.getsource(L.oddeven_v3c)

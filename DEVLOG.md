@@ -1074,3 +1074,10 @@ a week during school, listing only the decisions Julien needs to make.
   with v2's odd/even check and there are no further attempts.
 - Pixel check (c): the 4 build choices approved. Full simulation run started 08:46. Dev-star run tonight,
   process-and-delete, batches of about 2–3 GB, at least 8 GB free.
+- (a) version 3 committed before any run (sims/oddeven_v3c_sim.py, header has the fix, reason, rules, seeds):
+  only change = FAIL cut |z| ≥ 4.47 instead of 3.29. Diagnosis on the version-2 (old-seed) stars: failures are not
+  single bad transits and not only low σ (a perfect noise floor still leaves 0.26%); z has heavier tails than a
+  Gaussian. D3 = 0.1% measured in simulation, so the cut is the 95% upper bound of the measured 99.9th percentile of
+  |z| (4.04; bootstrap 3.68–4.47). Rejected: Student-t cut from independent fake windows (kills catches). Same 5 rules,
+  same limits, new seeds 160,000,000+. "If v3 fails any rule, v3 freezes with v2's odd/even check and there are no
+  further attempts." Code check on one old-seed star only (reproduces version-2 z exactly).
