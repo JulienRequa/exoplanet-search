@@ -67,8 +67,10 @@ def classify_sector(r):
     return "unclear", ""
 
 
-def combine(sectors):
-    """sectors: list of sector_result dicts (or None). Returns (status, detail, per-sector classes)."""
+def combine(sectors, single_fail=True):
+    """sectors: list of sector_result dicts (or None). Returns (status, detail, per-sector classes).
+    single_fail=False is version 2 (2026-11-29): a star with only one usable sector is at most WEAK;
+    FAIL needs off target in ≥ 2 usable sectors."""
     if not sectors:
         return "CANNOT_RUN", "no TPF", []
     cls = [classify_sector(r) for r in sectors]
@@ -78,7 +80,7 @@ def combine(sectors):
         return "CANNOT_RUN", "no usable sector (" + ", ".join(reasons) + ")", cls
     n_off = sum(c == "off" for c, _ in use)
     n_unc = sum(c == "unclear" for c, _ in use)
-    if n_off >= 2 or (len(use) == 1 and n_off == 1 and use[0][1]["off_px"] >= BIG):
+    if n_off >= 2 or (single_fail and len(use) == 1 and n_off == 1 and use[0][1]["off_px"] >= BIG):
         st = "FAIL"
     elif n_off or n_unc:
         st = "WEAK"
@@ -125,7 +127,7 @@ def source_match(src, nb, aperture, depth_obs):
     return best
 
 
-def pixel_v3(tpfs, tic, t0, P, T14, depth_obs, nb):
+def pixel_v3(tpfs, tic, t0, P, T14, depth_obs, nb, version=1):
     """Full check on a star. tpfs: list of TPF-like objects (≤ 2 sectors for vetting), may be empty.
     nb: catalogue stars (dicts tic, ra, dec, tmag) around the target, the target included.
     Returns dict(status, detail, sectors=[...], match)."""
@@ -139,7 +141,24 @@ def pixel_v3(tpfs, tic, t0, P, T14, depth_obs, nb):
             ap = getattr(tpf, "pipeline_mask", None)
             r["match"] = source_match(r["src"], nbs, None if ap is None else np.asarray(ap, bool), depth_obs)
         secs.append(r)
-    st, det, cls = combine(secs)
+    st, det, cls = combine(secs, single_fail=(version == 1))
     off = [r for (c, _), r in zip(cls, secs) if c == "off"]
     match = off[0]["match"] if off else None
     return dict(status=st, detail=det, sectors=secs, classes=cls, match=match)
+
+
+def sector_rows(res):
+    """Raw per-sector measurements from a pixel_v3 result, so any version of the rules can be re-scored
+    later without the pixel files."""
+    out = []
+    for (c, why), r in zip(res["classes"], res["sectors"]):
+        row = dict(usable=c != "unusable", sector_class=c, reason=why)
+        if r is not None:
+            m = r.get("match") or {}
+            row.update(sector=r["sector"], n_transits=r["n_transits"], diff_snr=r["diff_snr"], off_px=r["off_px"],
+                       off_err=r["off_err"], off_sigma=r["off_sigma"], rel_oot_px=r["rel_oot_px"],
+                       crowded=r.get("crowded"), src_x=r["src"][0], src_y=r["src"][1], tgt_x=r["tgt"][0],
+                       tgt_y=r["tgt"][1], match_tic=m.get("tic"), match_dist_px=m.get("dist_px"),
+                       match_f_n=m.get("f_n"))
+        out.append(row)
+    return out

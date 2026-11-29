@@ -1092,3 +1092,9 @@ a week during school, listing only the decisions Julien needs to make.
   CANNOT_RUN. 1 NEB errored (PSF fit did not converge in the unchanged go/no-go measurement code). Recorded as is,
   nothing changed or re-run. Summary formatting: to_markdown needs the uninstalled 'tabulate' package, so the
   summary prints plain tables instead (formatting only).
+- Julien (2026-11-29): pixel dev run tonight at 20:00 as planned, saving each sector's raw measurements
+  (scripts/v3_pixel_dev.py now writes sectors.csv and scores version 1 and 2). Pixel check version 2 committed before
+  any run (sims/pixel_v3b_sim.py): one change, single-usable-sector stars at most WEAK, FAIL needs ≥ 2 usable sectors
+  off target; reason: 34/38 version-1 planet FAILs came from that path. Same 3 rules and limits, same jitter, new
+  seeds 170,000,000+. "if v2 fails any rule, the pixel check is left out of the v3 verdict and appears only as
+  supporting evidence on candidate reports; no further attempts." Code check: version-1 results reproduce exactly.

@@ -8,7 +8,9 @@ For each dev star in the batch (index range in v3_dev_prep.targets() order):
   1. download ≤ 2 SPOC 2-min target pixel files (first two distinct sectors) into OUTDIR/_tpf_tmp
      (a folder of its own, NOT ~/.lightkurve; the survivors' kept pixel files are never touched);
   2. run v3_pixel_check.pixel_v3; save the difference and out-of-transit images and the results to
-     OUTDIR/<star>.npz and one row to OUTDIR/pixel_v3.csv;
+     OUTDIR/<star>.npz, one row to OUTDIR/pixel_v3.csv (status under version 1 and version 2 rules), and
+     every sector's raw measurements (offset, error, S/N, usable or not, source and target positions,
+     source match) to OUTDIR/sectors.csv, so any version of the rules can be re-scored without the files;
   3. delete OUTDIR/_tpf_tmp (only that folder) before the next star.
 Disk guard: stops if free space would fall below 8 GB + 1 GB margin.
 """
@@ -64,11 +66,12 @@ def main():
     if not a.approved:
         sys.exit("Refusing to run: pixel downloads need Julien's OK for each batch (D4). Add --approved.")
     from v3_dev_prep import targets
-    from v3_pixel_check import pixel_v3
+    from v3_pixel_check import pixel_v3, combine, sector_rows
     lo, hi = (int(x) for x in a.batch.split(":"))
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "_tpf_tmp")
     csv = os.path.join(a.out, "pixel_v3.csv")
+    scsv = os.path.join(a.out, "sectors.csv")
     done = set(pd.read_csv(csv).star) if os.path.exists(csv) else set()
     for star, P, kind, toi, _ in targets()[lo:hi]:
         if star in done or not os.path.exists(os.path.join(a.prep, star.replace(" ", "_") + ".npz")):
@@ -83,7 +86,10 @@ def main():
             nb = neighbours(tpfs[0]) if tpfs else []
             tic = int(star[4:]) if star.startswith("TIC ") else int(tpfs[0].hdu[0].header["TICID"]) if tpfs else -1
             r = pixel_v3(tpfs, tic, inp["t0"], inp["P"], inp["T14"], inp["depth"], nb)
-            rec.update(status=r["status"], detail=r["detail"],
+            srows = [dict(star=star, kind=kind, n_tpf=len(tpfs), **x) for x in sector_rows(r)] or \
+                    [dict(star=star, kind=kind, n_tpf=0, usable=False, reason="no TPF")]
+            pd.DataFrame(srows).to_csv(scsv, mode="a", header=not os.path.exists(scsv), index=False)
+            rec.update(status=r["status"], status_v2=combine(r["sectors"], single_fail=False)[0], detail=r["detail"],
                        match=f"TIC {r['match']['tic']} ({r['match']['dist_px']:.2f} px)" if r["match"] else "")
             imgs = {f"S{s['sector']}_{k}": s[k] for s in r["sectors"] if s for k in ("dimg", "oimg")}
             np.savez_compressed(os.path.join(a.out, star.replace(" ", "_") + ".npz"), **imgs)

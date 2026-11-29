@@ -70,3 +70,11 @@ def test_end_to_end_neb_fails_and_matches():
     r = _check(_star(True))
     assert r["status"] == "FAIL", r["detail"]
     assert r["match"]["tic"] == 2
+
+
+def test_version2_single_sector_is_at_most_weak():
+    one = [sec(0.8, 9), None]
+    assert pc.combine(one)[0] == "FAIL"                       # version 1
+    assert pc.combine(one, single_fail=False)[0] == "WEAK"    # version 2
+    assert pc.combine([sec(0.4, 8), sec(0.4, 8)], single_fail=False)[0] == "FAIL"
+    assert pc.combine([sec(0.1, 1), sec(0.15, 2)], single_fail=False)[0] == "PASS"

@@ -137,7 +137,8 @@ def sector(rng, s, k, fixed=None):
 
 
 def one(args):
-    seed, neb = args
+    seed, neb, *rest = args
+    version = rest[0] if rest else 1                  # pixel check rules version (2: sims/pixel_v3b_sim.py)
     import warnings; warnings.filterwarnings("ignore")
     from v3_pixel_check import pixel_v3
     rng = np.random.default_rng(seed)
@@ -149,7 +150,7 @@ def one(args):
         nb.append(dict(tic=st["tic"], ra=float(ra), dec=float(dec), tmag=st["tmag"]))
     tpfs = [sector(rng, s, k) for k in range(2)]
     try:
-        r = pixel_v3(tpfs, 1, s["t0"], s["P"], s["T14"], s["d_obs"], nb)
+        r = pixel_v3(tpfs, 1, s["t0"], s["P"], s["T14"], s["d_obs"], nb, version=version)
         err = ""
     except Exception as e:
         r, err = None, f"{type(e).__name__}: {e}"[:150]
@@ -165,9 +166,9 @@ def one(args):
     return rec
 
 
-def run(workers, n_pl, n_neb, seed0, out):
+def run(workers, n_pl, n_neb, seed0, out, version=1):
     from multiprocessing import Pool
-    jobs = [(seed0 + i, False) for i in range(n_pl)] + [(seed0 + 500_000 + i, True) for i in range(n_neb)]
+    jobs = [(seed0 + i, False, version) for i in range(n_pl)] + [(seed0 + 500_000 + i, True, version) for i in range(n_neb)]
     rows = []
     with Pool(workers) as p:
         for i, rec in enumerate(p.imap_unordered(one, jobs, chunksize=4)):
@@ -188,12 +189,12 @@ def rules(d):
     return dict(r1=(r1, len(pl), r1 <= 0.01), r2=(r2, len(sub), r2 >= 0.85), r3=(r3, len(f), r3 >= 0.80))
 
 
-def summary(csv=OUT):
+def summary(csv=OUT, out=None, title=None):
     d = pd.read_csv(csv)
     R = rules(d)
     ok = all(v[2] for v in R.values())
     pl, nb = d[d.kind == "planet"], d[d.kind == "NEB"]
-    L = [f"# v3 (c) pixel check simulation — {DATE}", "", f"Stars: {len(pl)} planets, {len(nb)} NEBs; "
+    L = [title or f"# v3 (c) pixel check simulation — {DATE}", "", f"Stars: {len(pl)} planets, {len(nb)} NEBs; "
          f"errors {(d.status == 'ERROR').sum()}.", "",
          "| rule | measured | n | target | result |", "|---|---|---|---|---|",
          f"| 1 planets FAIL | {R['r1'][0]:.1%} | {R['r1'][1]} | ≤ 1% | {'PASS' if R['r1'][2] else 'FAIL'} |",
@@ -207,7 +208,7 @@ def summary(csv=OUT):
     L += [nb.groupby("sep_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_string(), ""]
     L += ["## NEBs caught (FAIL) by brightness difference ΔT", "",
           nb.groupby("dT_bin", observed=True).status.apply(lambda s: f"{(s == 'FAIL').mean():.0%} of {len(s)}").to_string(), ""]
-    out = f"sims/pixel_v3_sim_results_{DATE}.md"
+    out = out or f"sims/pixel_v3_sim_results_{DATE}.md"
     open(out, "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 

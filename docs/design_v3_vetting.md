@@ -178,6 +178,11 @@ Not run on dev stars; no pixel files downloaded.** Choices made while building (
   above; at 0.05 px it alone gives ~0.17 px of position scatter on a bright star (code test), so the
   upper end may be pessimistic for real 2-min TESS data. Not changed.
 
+**Version 1 failed rule 1 (3.8% of planets FAIL; limit 1%). Version 2 (final, 2026-11-29, sims/pixel_v3b_sim.py):**
+one change — a star with only one usable sector is at most WEAK; FAIL needs ≥ 2 usable sectors off target. Same 3
+rules and limits, same jitter, new seeds. If v2 fails any rule, the pixel check is left out of the v3 verdict and
+appears only as supporting evidence on candidate reports; no further attempts.
+
 ---
 
 ## (d) Gaia upgrades: RUWE, binary catalogues, Gaia radius and mass, and explicit CANNOT_RUN
