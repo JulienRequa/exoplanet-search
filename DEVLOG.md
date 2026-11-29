@@ -1081,3 +1081,7 @@ a week during school, listing only the decisions Julien needs to make.
   |z| (4.04; bootstrap 3.68–4.47). Rejected: Student-t cut from independent fake windows (kills catches). Same 5 rules,
   same limits, new seeds 160,000,000+. "If v3 fails any rule, v3 freezes with v2's odd/even check and there are no
   further attempts." Code check on one old-seed star only (reproduces version-2 z exactly).
+- Pixel dev run prepared: scripts/v3_pixel_dev_batches.sh (batches of 25 stars ≈ 2.4 GB of pixel files at
+  ~49 MB/file, each star's files deleted before the next; 25-min stall watchdog; driver stops below 9 GB
+  free). One-star test on WASP-18 (index 0, ~100 MB downloaded and deleted): PASS, 0.01 / 0.04 px from target,
+  30 s. Full run scheduled to start 20:00 tonight (~4 h).
