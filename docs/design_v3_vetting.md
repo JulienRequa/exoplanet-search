@@ -336,6 +336,7 @@ PASS requires 1–5.
 - D4: pixel files in batches, with Julien's OK each time. Detail (2026-11-28): process-and-delete
   (~5 GB working space): download a batch, save the difference images and fit results, delete the
   pixel files; 2 sectors per star for vetting; full pixel files kept only for flagged candidates.
+- (b) version 2 ADOPTED for v3 (2026-11-29, Julien; all rules passed). (a) version 2 failed rule 1; one final version 3 allowed.
 - (b) and (a) version 2 (2026-11-28, after both v1 versions failed validation): shorter windows on
   short orbits (report-card window when T14 > P/20); (b) catch target from physics (≥ 2× limit and
   ≥ 10σ of the true noise); (a) fake events re-cleaned like the real transits. Rules:

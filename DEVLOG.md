@@ -1062,3 +1062,15 @@ a week during school, listing only the decisions Julien needs to make.
   subgroups 0.6% (limit ≤ 0.5%). z spread on quiet planets 0.98 (calibrated core), so the excess is in the
   tails. Recorded as is: no rule, threshold or setting changed, no re-run (Julien's instruction). (a) v2 is
   therefore NOT adopted as is, although its dev rule passed (0 known planets newly failed).
+
+## 2026-11-29 — Julien's decisions: (b) v2 adopted; (a) one final attempt; pixel simulation and dev run
+- Pushed 6ed1def … 6fd1c70 (approved).
+- **(b) secondary eclipse version 2 ADOPTED for v3** (all pre-registered rules passed). Trade-off, logged as
+  asked: at verdict level (all other v2 checks kept) v3 (b) catches 104/212 dev false positives vs v2's
+  110/212, with the same planets lost (11/223). On its own it fails 13 FPs vs v2's 26, because v2's
+  secondary falsely fails ~4% of simulated planets and v3 (b) 0.06%.
+- (a) v2 failed rule 1 (recorded 6fd1c70). Julien: one final version 3 aimed only at the rare large
+  outliers, same 5 rules and limits, new seeds, committed before running; if v3 fails any rule, v3 freezes
+  with v2's odd/even check and there are no further attempts.
+- Pixel check (c): the 4 build choices approved. Full simulation run started 08:46. Dev-star run tonight,
+  process-and-delete, batches of about 2–3 GB, at least 8 GB free.
