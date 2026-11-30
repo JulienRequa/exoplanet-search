@@ -29,7 +29,18 @@ One star model shared by every check, so the light curve and the pixel stamps de
     table (quiet hosts, seeds 997,000,000+, α grid 0–1.5, 150 per α), because the rednoise table came from a
     different star model (white noise 3–5 ppt); (2) quiet hosts then get α = this table's inverse at a random dev
     star's beta_2h; (3) `calibrate` re-picks SPOT_FRAC on the same grid and seeds 996,000,000+; the match to the
-    dev (baseline) tier mix is reported, not gated; spotted
+    dev (baseline) tier mix is reported, not gated. TIER-MIX RETRY, "match the whole spread" (Julien 2026-11-30,
+    method committed before fitting or running): (4) `fit_alpha_weights` chooses how often each α on ALPHA_GRID
+    is used so that the simulated MEASURED beta_2h distribution matches the dev stars' measured beta_2h
+    distribution (the 448 dev rerun stars, results/v3_dev_verdict_2026-11-30_e3/verdicts.csv; unmeasured beta
+    is its own bin). Kernel K[bin, α] = share of the α table's quiet hosts (seeds 997,000,000+, already run)
+    measured in each bin; bins: <0.90, 0.90–0.95, 0.95–1.00, 1.00–1.05, 1.05–1.10, 1.10–1.15, 1.15–1.20,
+    1.20–1.30, 1.30–1.40, 1.40–1.60, 1.60–1.80, 1.80–2.00, 2.00–2.50, 2.50–3.00, 3.00–3.50, 3.50–4.00, ≥4.00,
+    unmeasured. Weights w ≥ 0, Σw = 1, by non-negative least squares on Σ_bins (K·w − dev share)² (sum-to-one
+    as a heavily weighted extra row). Saved to ALPHA_W. (5) Quiet hosts then get α drawn from w (grid values
+    exactly) instead of the median-table inverse. (6) `calibrate` re-picks SPOT_FRAC on the same grid and the
+    same seeds 996,000,000+. Adoption rule: the retry is used for the run only if its best distance is below
+    0.186 (the current method's); otherwise the current method stays. Reported, either way; spotted
     (rotation log-U 0.5–20 d, semi-amplitude log-U 0.1–3%, evolving spots as the (b) simulation). Spotted
     stars get no extra AR(1) noise (a dev star's beta_2h already contains its spot residual; using both
     double-counts variability — found in the smoke test, before any run).
@@ -97,6 +108,10 @@ DEV_TIERS = dict(normal=288 / 448, strict=113 / 448, tier3=47 / 448)   # dev rer
 SEED_ACAL = 997_000_000
 ALPHA_GRID = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5)
 ALPHA_CAL = "sims/verdict_v3_sim_alphacal_2026-11-30.csv"      # this simulation's own α → beta_2h table (calibrate_alpha)
+ALPHA_W = "sims/verdict_v3_sim_alphaweights_2026-11-30.csv"     # α weights, "match the whole spread" (fit_alpha_weights)
+ADOPT_ALPHA_W = False     # set True only if the retry passes its adoption rule (header, step 6)
+USE_ALPHA_W = ADOPT_ALPHA_W or os.environ.get("V3SIM_SPREAD") == "1"    # V3SIM_SPREAD=1: retry calibration only
+BETA_EDGES = (0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.30, 1.40, 1.60, 1.80, 2.00, 2.50, 3.00, 3.50, 4.00)
 
 
 def alpha_for_beta(b):
@@ -248,7 +263,13 @@ def light_curves(tr, rng, devb):
     # Red noise: quiet stars get AR(1) with α from a random dev star's beta_2h. Spotted stars get the spots
     # only: a dev star's beta_2h already includes its own spot residual after cleaning, so adding both
     # would count stellar variability twice (found in the smoke test, before any run).
-    alpha = 0.0 if tr["spotted"] else alpha_for_beta(devb[rng.integers(devb.size)])
+    if tr["spotted"]:
+        alpha = 0.0
+    elif USE_ALPHA_W and devb.size > 1:          # devb of size 1 = the α-table calibration (fixed α)
+        w = pd.read_csv(ALPHA_W)
+        alpha = float(rng.choice(w.alpha.values, p=w.weight.values / w.weight.sum()))
+    else:
+        alpha = alpha_for_beta(devb[rng.integers(devb.size)])
     tr.update(sigma_w=sw, alpha=alpha)
     P, t0, k, a, b = tr["P"], tr["t0"], tr["k"], tr["a"], tr["b"]
     lcs = []
@@ -437,11 +458,11 @@ def calibrate(workers, n=300):
     tab = pd.crosstab(d.frac, d.tier, normalize="index").reindex(columns=list(DEV_TIERS), fill_value=0)
     tab["distance"] = sum((tab[k] - v).abs() for k, v in DEV_TIERS.items())
     best = float(tab.distance.idxmin())
-    out = "\n".join([f"# Spot calibration for sims/verdict_v3_sim.py ({DATE})", "",
+    out = "\n".join([f"# Spot calibration for sims/verdict_v3_sim.py ({DATE})" + (" — whole-spread α weights" if USE_ALPHA_W else ""), "",
                       f"Dev tier mix: " + ", ".join(f"{k} {v:.1%}" for k, v in DEV_TIERS.items()),
                       f"{n} planet hosts per spotted fraction, calibration seeds {SEED_CAL:,}+.", "", "```",
                       tab.round(3).to_string(), "```", "", f"Closest: SPOT_FRAC = {best}"])
-    open(f"sims/verdict_v3_sim_spotcal_{DATE}.md", "w").write(out + "\n")
+    open(f"sims/verdict_v3_sim_spotcal{'_spread' if USE_ALPHA_W else ''}_{DATE}.md", "w").write(out + "\n")
     print(out)
 
 
@@ -466,6 +487,38 @@ def calibrate_alpha(workers, n=150):
     d = pd.DataFrame(res, columns=["alpha", "tier", "beta"])
     d.to_csv(ALPHA_CAL, index=False)
     print(d.groupby("alpha").beta.median().round(3).to_string())
+
+
+def _beta_bins(beta):
+    b = np.asarray(beta, float)
+    idx = np.digitize(b, BETA_EDGES)
+    return np.where(np.isfinite(b), idx, len(BETA_EDGES) + 1)          # last bin = unmeasured
+
+
+def fit_alpha_weights():
+    """Pre-declared (header, step 4): α weights so the measured beta_2h spread matches the dev stars'. No
+    simulation is run: uses the α table already built on calibration seeds 997,000,000+."""
+    from scipy.optimize import nnls
+    nb = len(BETA_EDGES) + 2
+    c = pd.read_csv(ALPHA_CAL)
+    grid = np.array(sorted(c.alpha.unique()))
+    K = np.array([np.bincount(_beta_bins(c[c.alpha == a].beta), minlength=nb) / (c.alpha == a).sum() for a in grid]).T
+    dev = pd.read_csv("results/v3_dev_verdict_2026-11-30_e3/verdicts.csv").beta_2h
+    h = np.bincount(_beta_bins(dev), minlength=nb) / len(dev)
+    big = 1e3
+    w, _ = nnls(np.vstack([K, big * np.ones(grid.size)]), np.concatenate([h, [big]]))
+    w = w / w.sum()
+    pd.DataFrame(dict(alpha=grid, weight=w)).to_csv(ALPHA_W, index=False)
+    lab = ["< 0.90"] + [f"{a:.2f}–{b:.2f}" for a, b in zip(BETA_EDGES[:-1], BETA_EDGES[1:])] + [f"≥ {BETA_EDGES[-1]:.2f}", "unmeasured"]
+    T = pd.DataFrame(dict(beta_bin=lab, dev=h, fitted=K @ w, old_median_method=np.nan))
+    L = [f"# α weights, 'match the whole spread' ({DATE})", "", f"Dev stars: {len(dev)} (dev rerun, version 3).",
+         "Kernel: α table on calibration seeds 997,000,000+ (150 quiet hosts per α).", "",
+         "| α | weight |", "|---|---|"] + [f"| {a} | {x:.3f} |" for a, x in zip(grid, w)] + [
+         "", "Measured beta_2h share per bin, dev vs fitted:", "```",
+         T.drop(columns="old_median_method").round(3).to_string(index=False), "```",
+         f"Sum of |fitted − dev| over bins: {np.abs(K @ w - h).sum():.3f}"]
+    open(f"sims/verdict_v3_sim_alphaweights_{DATE}.md", "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
 
 
 def jobs(seed0, counts):
@@ -560,5 +613,7 @@ if __name__ == "__main__":
         summary()
     elif cmd == "calibrate_alpha":
         calibrate_alpha(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+    elif cmd == "fit_alpha_weights":
+        fit_alpha_weights()
     elif cmd == "calibrate":
         calibrate(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
