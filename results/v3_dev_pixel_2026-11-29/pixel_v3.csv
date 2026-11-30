@@ -1,0 +1,449 @@
+star,kind,TOI,status,status_v2,detail,match
+WASP-18,known planet,,PASS,PASS,"S2: on, 0.01 px (0.4σ), S/N 51; S3: on, 0.04 px (2.0σ), S/N 79",
+WASP-121,known planet,,PASS,PASS,"S7: on, 0.04 px (4.0σ), S/N 117; S33: on, 0.03 px (2.3σ), S/N 80",
+WASP-19,known planet,,WEAK,WEAK,"S9: off, 0.23 px (24.4σ), S/N 108; S36: on, 0.06 px (5.7σ), S/N 68",TIC 35516889 (0.23 px)
+WASP-43,known planet,,PASS,PASS,"S9: on, 0.05 px (3.6σ), S/N 80; S35: on, 0.07 px (4.3σ), S/N 63",
+HD 189733,known planet,,PASS,PASS,"S41: on, 0.11 px (4.1σ), S/N 65; S54: on, 0.14 px (11.1σ), S/N 118",
+HD 209458,known planet,,PASS,PASS,"S56: on, 0.05 px (3.3σ), S/N 100; S82: on, 0.06 px (1.8σ), S/N 166",
+KELT-9,known planet,,WEAK,WEAK,"S14: off, 0.25 px (3.1σ), S/N 10; S15: unclear, 0.19 px (2.6σ), S/N 10",TIC 16740101 (0.22 px)
+WASP-33,known planet,,PASS,PASS,"S18: on, 0.09 px (1.6σ), S/N 8; S58: on, 0.05 px (2.5σ), S/N 42",
+HAT-P-7,known planet,,PASS,PASS,"S14: on, 0.03 px (0.9σ), S/N 31; S15: on, 0.07 px (1.6σ), S/N 14",
+WASP-62,known planet,,PASS,PASS,"S1: on, 0.05 px (1.8σ), S/N 45; S2: on, 0.09 px (8.4σ), S/N 54",
+WASP-100,known planet,,PASS,PASS,"S1: on, 0.06 px (1.9σ), S/N 10; S2: on, 0.02 px (0.7σ), S/N 36",
+WASP-126,known planet,,PASS,PASS,"S1: on, 0.12 px (1.4σ), S/N 11; S2: on, 0.01 px (0.1σ), S/N 14",
+pi Men,known planet,,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 29336129,v1 FP,2933.01,FAIL,WEAK,"S63: off, 0.54 px (4.4σ), S/N 6",TIC 29336131 (0.19 px)
+TIC 269450900,v1 FP,1127.01,FAIL,FAIL,"S13: off, 1.23 px (27.2σ), S/N 8; S67: off, 1.21 px (6.1σ), S/N 7",TIC 269450906 (0.20 px)
+TIC 263203229,v1 FP,6741.01,FAIL,WEAK,"S93: off, 0.63 px (9.1σ), S/N 9",TIC 263203214 (0.19 px)
+TIC 28873762,v1 FP,3684.01,PASS,PASS,"S42: on, 0.08 px (1.3σ), S/N 9; S43: on, 0.12 px (1.9σ), S/N 9",
+TIC 68322189,v1 FP,5016.01,WEAK,WEAK,"S65: off, 0.20 px (7.0σ), S/N 34",TIC 68322189 (0.17 px)
+TIC 66356824,v1 FP,315.01,PASS,PASS,"S29: on, 0.09 px (0.7σ), S/N 10",
+TIC 308396509,v1 FP,2625.01,PASS,PASS,"S61: on, 0.05 px (1.9σ), S/N 39; S62: on, 0.00 px (0.0σ), S/N 69",
+TIC 144043410,v1 FP,2554.01,PASS,PASS,"S34: on, 0.11 px (7.2σ), S/N 19",
+TIC 686072378,v1 FP,2438.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 146846569,v1 FP,734.01,FAIL,FAIL,"S9: off, 0.28 px (4.2σ), S/N 42; S10: off, 0.27 px (6.4σ), S/N 36",TIC 146846559 (0.99 px)
+TIC 441738827,v1 FP,2084.02,CANNOT_RUN,CANNOT_RUN,"no usable sector (< 3 transits, S/N < 5)",
+TIC 231076038,v1 FP,2618.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 285233023,v1 FP,6298.01,WEAK,WEAK,"S78: unclear, 0.25 px (2.9σ), S/N 8",
+TIC 294315741,v1 FP,4985.01,WEAK,WEAK,"S87: off, 0.20 px (3.2σ), S/N 14",TIC 294315737 (0.07 px)
+TIC 140706664,v1 FP,1020.01,FAIL,WEAK,"S35: off, 1.51 px (74.8σ), S/N 51",TIC 140706707 (0.13 px)
+TIC 306547699,v1 FP,3216.01,WEAK,WEAK,"S64: off, 0.39 px (4.1σ), S/N 19",TIC 306547723 (0.13 px)
+TIC 279769094,v1 FP,4047.01,FAIL,WEAK,"S57: off, 1.80 px (9.2σ), S/N 6",TIC 279769105 (0.20 px)
+TIC 2758565,dev FP,287.01,PASS,PASS,"S29: on, 0.07 px (2.0σ), S/N 19; S69: on, 0.07 px (0.8σ), S/N 13",
+TIC 449050247,dev FP,951.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 275384718,dev FP,1996.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 99330090,dev FP,3883.01,PASS,PASS,"S48: on, 0.07 px (3.3σ), S/N 41",
+TIC 307377219,dev FP,5434.01,FAIL,FAIL,"S71: off, 0.76 px (6.7σ), S/N 9; S72: off, 1.07 px (7.7σ), S/N 7",TIC 307377228 (0.18 px)
+TIC 256621916,dev FP,1342.01,FAIL,FAIL,"S41: off, 1.42 px (13.0σ), S/N 22; S54: off, 1.19 px (31.2σ), S/N 27",TIC 256621927 (0.28 px)
+TIC 155947004,dev FP,3975.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 367099243,dev FP,1365.01,FAIL,WEAK,"S52: off, 1.60 px (160.7σ), S/N 170",TIC 367099236 (0.08 px)
+TIC 154927364,dev FP,1647.01,PASS,PASS,"S40: on, 0.07 px (4.3σ), S/N 46; S41: on, 0.08 px (5.7σ), S/N 41",
+TIC 42015200,dev FP,848.01,CANNOT_RUN,CANNOT_RUN,"no usable sector (< 3 transits, S/N < 5)",
+TIC 437740083,dev FP,6242.01,PASS,PASS,"S84: on, 0.12 px (0.9σ), S/N 14",
+TIC 285524410,dev FP,2848.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 317507345,dev FP,1615.01,PASS,PASS,"S18: on, 0.04 px (1.6σ), S/N 20; S52: on, 0.03 px (3.0σ), S/N 53",
+TIC 239136269,dev FP,3810.01,PASS,PASS,"S45: on, 0.02 px (0.1σ), S/N 6",
+TIC 336267424,dev FP,2138.01,PASS,PASS,"S14: on, 0.09 px (4.2σ), S/N 33; S26: on, 0.07 px (1.6σ), S/N 27",
+TIC 307734817,dev FP,1808.01,FAIL,FAIL,"S22: off, 0.37 px (5.5σ), S/N 8; S49: off, 0.42 px (9.5σ), S/N 12",TIC 307734818 (0.09 px)
+TIC 279740441,dev FP,273.01,FAIL,FAIL,"S1: off, 2.45 px (96.3σ), S/N 35; S2: off, 2.13 px (33.9σ), S/N 60",TIC 279740439 (0.19 px)
+TIC 22712134,dev FP,6287.01,PASS,PASS,"S85: on, 0.17 px (1.4σ), S/N 7",
+TIC 347098457,dev FP,976.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 100099031,dev FP,353.01,PASS,PASS,"S29: on, 0.05 px (0.6σ), S/N 16; S30: on, 0.03 px (0.6σ), S/N 13",
+TIC 89759617,dev FP,1335.01,FAIL,FAIL,"S41: off, 1.76 px (67.7σ), S/N 46; S54: off, 2.06 px (71.7σ), S/N 37",TIC 89759624 (0.08 px)
+TIC 277871306,dev FP,2664.01,WEAK,WEAK,"S35: unclear, 0.20 px (2.7σ), S/N 15; S45: on, 0.17 px (4.8σ), S/N 21",
+TIC 17129975,dev FP,6969.01,PASS,PASS,"S75: on, 0.10 px (2.0σ), S/N 19",
+TIC 365952328,dev FP,6768.01,PASS,PASS,"S93: on, 0.13 px (1.5σ), S/N 14",
+TIC 400395395,dev FP,3004.01,FAIL,FAIL,"S89: off, 0.88 px (27.9σ), S/N 54; S90: off, 0.86 px (17.3σ), S/N 12",TIC 400395391 (0.04 px)
+TIC 1717732429,dev FP,1172.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 325680697,dev FP,414.01,PASS,PASS,"S31: on, 0.10 px (2.7σ), S/N 26",
+TIC 129319156,dev FP,1089.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 4999813,dev FP,2878.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 289988797,dev FP,4178.01,PASS,PASS,"S10: on, 0.09 px (1.1σ), S/N 12",
+TIC 16187321,dev FP,3542.01,PASS,PASS,"S55: on, 0.12 px (2.4σ), S/N 12; S75: on, 0.06 px (2.3σ), S/N 31",
+TIC 269217040,dev planet,6686.01,PASS,PASS,"S67: on, 0.06 px (1.0σ), S/N 56; S94: on, 0.15 px (3.2σ), S/N 10",
+TIC 262662119,dev planet,4531.01,PASS,PASS,"S42: on, 0.12 px (2.1σ), S/N 22; S70: on, 0.09 px (2.2σ), S/N 32",
+TIC 61538902,dev planet,752.01,PASS,PASS,"S10: on, 0.01 px (0.5σ), S/N 20; S37: on, 0.07 px (2.2σ), S/N 6",
+TIC 124379043,dev planet,2803.01,PASS,PASS,"S87: on, 0.04 px (2.8σ), S/N 47; S107: on, 0.08 px (3.1σ), S/N 65",
+TIC 118956453,dev planet,1925.01,PASS,PASS,"S35: on, 0.14 px (6.0σ), S/N 47; S61: on, 0.08 px (3.0σ), S/N 30",
+TIC 114299824,dev planet,1923.01,PASS,PASS,"S34: on, 0.06 px (0.9σ), S/N 25",
+TIC 65412605,dev planet,626.01,WEAK,WEAK,"S33: unclear, 0.42 px (2.7σ), S/N 11; S34: on, 0.03 px (1.3σ), S/N 30",
+TIC 166527623,dev planet,6551.01,PASS,PASS,"S38: on, 0.03 px (1.1σ), S/N 10",
+TIC 178879588,dev planet,1900.01,PASS,PASS,"S31: on, 0.04 px (0.5σ), S/N 13; S32: on, 0.03 px (0.7σ), S/N 52",
+TIC 169249234,dev planet,2524.01,PASS,PASS,"S45: on, 0.16 px (3.5σ), S/N 58; S46: on, 0.05 px (1.0σ), S/N 27",
+TIC 204317710,dev planet,255.01,PASS,PASS,"S2: on, 0.06 px (0.2σ), S/N 10; S29: on, 0.09 px (1.9σ), S/N 13",
+TIC 281541555,dev planet,115.01,PASS,PASS,"S1: on, 0.18 px (1.0σ), S/N 13; S2: on, 0.03 px (0.9σ), S/N 23",
+TIC 259377017,dev planet,270.01,WEAK,WEAK,"S4: off, 0.24 px (4.4σ), S/N 7",TIC 259377017 (0.41 px)
+TIC 90850770,dev planet,2207.01,PASS,PASS,"S27: on, 0.06 px (3.6σ), S/N 31",
+TIC 336732544,dev planet,7486.01,PASS,PASS,"S92: on, 0.08 px (0.9σ), S/N 18",
+TIC 269859655,dev planet,3053.01,PASS,PASS,"S64: on, 0.09 px (3.1σ), S/N 24",
+TIC 39414571,dev planet,2364.01,PASS,PASS,"S87: on, 0.09 px (1.7σ), S/N 12",
+TIC 237922465,dev planet,2416.01,PASS,PASS,"S28: on, 0.08 px (2.4σ), S/N 18",
+TIC 81247740,dev planet,1855.01,PASS,PASS,"S50: on, 0.10 px (2.1σ), S/N 20",
+TIC 252479260,dev planet,1771.01,PASS,PASS,"S21: on, 0.05 px (2.1σ), S/N 13; S48: on, 0.11 px (4.8σ), S/N 47",
+TIC 138017750,dev3 FP,1608.01,PASS,PASS,"S18: on, 0.09 px (1.3σ), S/N 7; S58: on, 0.09 px (2.4σ), S/N 23",
+TIC 468977648,dev3 FP,3001.01,FAIL,FAIL,"S62: off, 0.41 px (9.4σ), S/N 33; S63: off, 0.37 px (5.6σ), S/N 11",TIC 859781883 (0.03 px)
+TIC 134315574,dev3 FP,2759.01,FAIL,WEAK,"S61: off, 0.65 px (10.5σ), S/N 20",TIC 134315577 (0.06 px)
+TIC 86280613,dev3 FP,1786.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 143257766,dev3 FP,1120.01,WEAK,WEAK,"S27: off, 0.34 px (13.6σ), S/N 24",TIC 143257768 (0.16 px)
+TIC 330944099,dev3 FP,6196.01,WEAK,WEAK,"S76: on, 0.14 px (2.6σ), S/N 23; S83: off, 0.32 px (7.2σ), S/N 30",TIC 330944097 (0.03 px)
+TIC 260271203,dev3 FP,207.01,PASS,PASS,"S1: on, 0.02 px (1.0σ), S/N 61; S2: on, 0.01 px (0.6σ), S/N 21",
+TIC 19155785,dev3 FP,4605.01,FAIL,WEAK,"S71: off, 0.72 px (7.8σ), S/N 7",TIC 19155783 (0.10 px)
+TIC 188593930,dev3 FP,320.01,WEAK,WEAK,"S29: on, 0.15 px (1.7σ), S/N 10; S42: unclear, 0.33 px (2.6σ), S/N 8",
+TIC 459997997,dev3 FP,1888.01,FAIL,FAIL,"S36: off, 0.68 px (10.6σ), S/N 32; S37: off, 0.48 px (34.0σ), S/N 59",TIC 459997974 (0.20 px)
+TIC 453464017,dev3 FP,1993.01,PASS,PASS,"S37: on, 0.03 px (2.2σ), S/N 33; S38: on, 0.14 px (4.5σ), S/N 15",
+TIC 329864959,dev3 FP,1385.01,WEAK,WEAK,"S16: off, 0.20 px (9.7σ), S/N 35; S17: on, 0.11 px (11.8σ), S/N 77",TIC 329864959 (0.20 px)
+TIC 40779013,dev3 FP,3512.01,PASS,PASS,"S54: on, 0.09 px (3.3σ), S/N 41; S55: on, 0.05 px (1.6σ), S/N 46",
+TIC 374400599,dev3 FP,1582.01,FAIL,WEAK,"S52: off, 1.56 px (85.0σ), S/N 48",TIC 374400604 (0.08 px)
+TIC 158551257,dev3 FP,4433.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 67247610,dev3 FP,3528.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 113295476,dev3 FP,4233.01,FAIL,WEAK,"S61: off, 0.51 px (3.4σ), S/N 12",TIC 113295484 (0.27 px)
+TIC 443042089,dev3 FP,3078.01,PASS,PASS,"S63: on, 0.14 px (1.5σ), S/N 14; S64: on, 0.16 px (2.1σ), S/N 12",
+TIC 33153766,dev3 FP,653.01,FAIL,FAIL,"S9: off, 2.69 px (196.4σ), S/N 112; S35: off, 2.54 px (73.7σ), S/N 52",TIC 33153801 (0.11 px)
+TIC 309257814,dev3 FP,171.02,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 28643432,dev3 FP,5184.01,FAIL,FAIL,"S74: off, 0.64 px (4.5σ), S/N 6; S80: off, 0.72 px (17.2σ), S/N 18",TIC 28643433 (0.19 px)
+TIC 132534906,dev3 FP,4849.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 193708920,dev3 FP,3562.01,WEAK,WEAK,"S55: off, 0.41 px (8.1σ), S/N 14",TIC 193708921 (0.12 px)
+TIC 131581531,dev3 FP,3347.01,WEAK,WEAK,"S88: unclear, 0.32 px (1.9σ), S/N 7",
+TIC 335483600,dev3 FP,1480.01,PASS,PASS,"S57: on, 0.09 px (2.2σ), S/N 7; S58: on, 0.15 px (2.1σ), S/N 8",
+TIC 308307606,dev3 FP,517.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 382188882,dev3 FP,276.01,PASS,PASS,"S3: on, 0.03 px (0.4σ), S/N 15",
+TIC 324395151,dev3 FP,1989.01,PASS,PASS,"S37: on, 0.07 px (3.3σ), S/N 19; S38: on, 0.04 px (0.6σ), S/N 17",
+TIC 470974162,dev3 FP,3781.01,WEAK,WEAK,"S47: unclear, 0.39 px (2.6σ), S/N 7",
+TIC 198616607,dev3 FP,4116.01,PASS,PASS,"S53: on, 0.15 px (3.0σ), S/N 17",
+TIC 101497191,dev3 FP,690.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 96246348,dev3 FP,1014.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 259502942,dev3 FP,6367.01,WEAK,WEAK,"S73: unclear, 0.20 px (2.1σ), S/N 16",
+TIC 288185138,dev3 FP,1200.01,PASS,PASS,"S40: on, 0.05 px (0.8σ), S/N 11; S41: on, 0.18 px (3.9σ), S/N 16",
+TIC 319968129,dev3 FP,5070.01,FAIL,WEAK,"S71: off, 0.81 px (21.0σ), S/N 9",TIC 319968110 (0.08 px)
+TIC 312548415,dev3 FP,3981.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 41422753,dev3 FP,5855.01,FAIL,FAIL,"S74: off, 0.33 px (4.7σ), S/N 15; S75: off, 0.28 px (5.1σ), S/N 13",TIC 41422736 (0.05 px)
+TIC 314724818,dev3 FP,4368.01,PASS,PASS,"S38: on, 0.10 px (2.3σ), S/N 9; S65: on, 0.14 px (3.1σ), S/N 12",
+TIC 271439193,dev3 FP,3963.01,FAIL,FAIL,"S57: off, 1.13 px (4.3σ), S/N 5; S58: off, 0.66 px (5.1σ), S/N 14",TIC 271439180 (0.33 px)
+TIC 38680052,dev3 FP,2208.01,WEAK,WEAK,"S27: on, 0.08 px (1.5σ), S/N 19; S28: off, 0.23 px (5.0σ), S/N 24",TIC 38680052 (0.24 px)
+TIC 258777137,dev3 FP,1183.01,PASS,PASS,"S14: on, 0.09 px (2.1σ), S/N 31; S15: on, 0.04 px (1.0σ), S/N 18",
+TIC 176772671,dev3 FP,2603.01,PASS,PASS,"S35: on, 0.16 px (3.1σ), S/N 31; S62: on, 0.11 px (4.6σ), S/N 35",
+TIC 399956873,dev3 FP,5283.01,FAIL,WEAK,"S56: off, 0.87 px (10.7σ), S/N 13",TIC 399956872 (0.10 px)
+TIC 297967252,dev3 FP,1025.01,FAIL,WEAK,"S9: off, 1.98 px (126.5σ), S/N 17",TIC 297967252 (1.98 px)
+TIC 151930063,dev3 FP,2872.01,PASS,PASS,"S61: on, 0.16 px (1.2σ), S/N 8; S88: on, 0.06 px (0.7σ), S/N 8",
+TIC 113919944,dev3 FP,5353.01,FAIL,FAIL,"S70: off, 1.11 px (22.5σ), S/N 22; S71: off, 1.03 px (30.5σ), S/N 27",TIC 113919941 (0.07 px)
+TIC 277987172,dev3 FP,5887.01,FAIL,WEAK,"S81: off, 1.04 px (16.1σ), S/N 45",TIC 277987162 (0.18 px)
+TIC 419858461,dev3 FP,3165.01,PASS,PASS,"S64: on, 0.08 px (2.1σ), S/N 21; S65: on, 0.06 px (1.3σ), S/N 34",
+TIC 418971787,dev3 FP,4846.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 333821572,dev3 FP,974.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 32283946,dev3 FP,845.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 229285649,dev3 FP,2591.01,PASS,PASS,"S71: on, 0.05 px (1.3σ), S/N 29",
+TIC 175180796,dev3 FP,816.01,FAIL,WEAK,"S7: off, 2.49 px (103.6σ), S/N 37",TIC 175180762 (0.07 px)
+TIC 321436679,dev3 FP,3733.01,PASS,PASS,"S59: on, 0.06 px (1.6σ), S/N 14; S73: on, 0.13 px (3.5σ), S/N 12",
+TIC 374847873,dev3 FP,2947.01,PASS,PASS,"S90: on, 0.08 px (0.6σ), S/N 13",
+TIC 373785851,dev3 FP,2062.01,FAIL,WEAK,"S52: off, 0.95 px (7.9σ), S/N 21",TIC 373785833 (0.05 px)
+TIC 184869170,dev3 FP,5513.01,PASS,PASS,"S71: on, 0.10 px (1.2σ), S/N 10",
+TIC 269892793,dev3 FP,1636.01,PASS,PASS,"S18: on, 0.09 px (2.4σ), S/N 14; S58: on, 0.05 px (4.4σ), S/N 60",
+TIC 66151343,dev3 FP,2846.01,FAIL,FAIL,"S61: off, 0.50 px (3.0σ), S/N 5; S87: off, 0.80 px (6.8σ), S/N 13",TIC 66151336 (0.24 px)
+TIC 361998994,dev3 FP,3189.01,FAIL,WEAK,"S63: off, 0.55 px (7.1σ), S/N 25",TIC 361998993 (0.07 px)
+TIC 82362447,dev3 FP,639.01,FAIL,FAIL,"S8: off, 1.16 px (98.0σ), S/N 87; S35: off, 1.17 px (176.3σ), S/N 244",TIC 82362447 (1.27 px)
+TIC 151728428,dev3 FP,5850.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 258871793,dev3 FP,1843.01,PASS,PASS,"S23: on, 0.10 px (1.3σ), S/N 12",
+TIC 219821826,dev3 FP,2258.01,PASS,PASS,"S24: on, 0.12 px (3.0σ), S/N 27",
+TIC 269269740,dev3 FP,3549.01,WEAK,WEAK,"S54: unclear, 0.47 px (2.7σ), S/N 8; S55: off, 0.67 px (10.6σ), S/N 12",TIC 269269731 (0.09 px)
+TIC 363635669,dev3 FP,4275.01,FAIL,FAIL,"S63: off, 0.49 px (3.9σ), S/N 9; S64: off, 0.48 px (6.5σ), S/N 8",TIC 363635665 (0.05 px)
+TIC 199688472,dev3 FP,1292.01,PASS,PASS,"S14: on, 0.13 px (10.0σ), S/N 31; S15: on, 0.16 px (14.2σ), S/N 68",
+TIC 103865797,dev3 FP,5695.01,WEAK,WEAK,"S78: off, 0.20 px (4.3σ), S/N 35",TIC 103865797 (0.24 px)
+TIC 239722954,dev3 FP,5447.01,FAIL,WEAK,"S59: off, 0.98 px (6.8σ), S/N 6",TIC 239722949 (0.18 px)
+TIC 130191319,dev3 FP,3379.01,FAIL,WEAK,"S61: off, 0.96 px (17.0σ), S/N 25",TIC 130191330 (0.13 px)
+TIC 346418409,dev3 FP,1423.01,FAIL,FAIL,"S16: off, 0.31 px (3.6σ), S/N 14; S56: off, 0.52 px (4.3σ), S/N 24",TIC 346418402 (0.11 px)
+TIC 66497310,dev3 FP,343.01,WEAK,WEAK,"S29: off, 0.41 px (3.7σ), S/N 10",TIC 2052060639 (0.30 px)
+TIC 33091633,dev3 FP,984.01,WEAK,WEAK,"S33: off, 0.49 px (8.7σ), S/N 30",TIC 33091638 (0.09 px)
+TIC 466318137,dev3 FP,3153.01,FAIL,FAIL,"S63: off, 0.54 px (7.0σ), S/N 7; S64: off, 0.48 px (7.5σ), S/N 17",TIC 924329774 (0.14 px)
+TIC 120585579,dev3 FP,242.01,PASS,PASS,"S2: on, 0.08 px (3.4σ), S/N 36; S69: on, 0.10 px (5.9σ), S/N 64",
+TIC 161223358,dev3 FP,2415.01,PASS,PASS,"S28: on, 0.09 px (1.4σ), S/N 18",
+TIC 64531556,dev3 FP,4477.01,PASS,PASS,"S41: on, 0.03 px (0.9σ), S/N 128",
+TIC 71854732,dev3 FP,3658.01,PASS,PASS,"S58: on, 0.14 px (1.1σ), S/N 16",
+TIC 404610583,dev3 FP,5966.01,PASS,PASS,"S56: on, 0.04 px (2.6σ), S/N 60; S83: on, 0.05 px (2.9σ), S/N 59",
+TIC 334597566,dev3 FP,6020.01,PASS,PASS,"S57: on, 0.10 px (0.9σ), S/N 15",
+TIC 262499797,dev3 FP,4858.01,WEAK,WEAK,"S61: on, 0.09 px (2.0σ), S/N 31; S62: off, 0.22 px (7.9σ), S/N 34",TIC 262499797 (0.20 px)
+TIC 360816293,dev3 FP,3146.01,PASS,PASS,"S93: on, 0.06 px (2.5σ), S/N 24",
+TIC 9725627,dev3 planet,239.01,WEAK,WEAK,"S2: on, 0.04 px (0.6σ), S/N 8; S29: unclear, 0.21 px (1.2σ), S/N 6",
+TIC 157266693,dev3 planet,1929.01,PASS,PASS,"S36: on, 0.16 px (4.3σ), S/N 28; S37: on, 0.09 px (2.9σ), S/N 29",
+TIC 8767448,dev3 planet,1767.01,WEAK,WEAK,"S21: unclear, 0.20 px (2.5σ), S/N 7",
+TIC 239277658,dev3 planet,7165.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 51637609,dev3 planet,6170.01,PASS,PASS,"S83: on, 0.09 px (3.6σ), S/N 43",
+TIC 77156657,dev3 planet,1903.01,PASS,PASS,"S31: on, 0.07 px (2.1σ), S/N 36; S32: on, 0.11 px (2.9σ), S/N 21",
+TIC 310003988,dev3 planet,1629.01,PASS,PASS,"S23: on, 0.13 px (1.8σ), S/N 7; S24: on, 0.11 px (2.0σ), S/N 38",
+TIC 44898913,dev3 planet,4306.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 360742636,dev3 planet,1076.01,PASS,PASS,"S13: on, 0.19 px (3.1σ), S/N 18; S27: on, 0.05 px (1.7σ), S/N 43",
+TIC 388104525,dev3 planet,112.01,PASS,PASS,"S1: on, 0.11 px (8.6σ), S/N 60; S2: on, 0.02 px (2.2σ), S/N 90",
+TIC 165598669,dev3 planet,7393.01,PASS,PASS,"S76: on, 0.09 px (3.0σ), S/N 29; S77: on, 0.18 px (3.7σ), S/N 27",
+TIC 141205978,dev3 planet,3862.01,PASS,PASS,"S48: on, 0.14 px (1.5σ), S/N 11; S49: on, 0.06 px (0.6σ), S/N 11",
+TIC 281885301,dev3 planet,5145.01,PASS,PASS,"S46: on, 0.04 px (0.7σ), S/N 18",
+TIC 439842788,dev3 planet,4521.01,PASS,PASS,"S42: on, 0.02 px (0.3σ), S/N 32; S55: on, 0.02 px (0.6σ), S/N 31",
+TIC 162922904,dev3 planet,1931.01,PASS,PASS,"S36: on, 0.13 px (2.4σ), S/N 10; S37: on, 0.03 px (0.7σ), S/N 14",
+TIC 181949561,dev3 planet,5675.01,PASS,PASS,"S51: on, 0.07 px (1.9σ), S/N 190; S91: on, 0.01 px (0.1σ), S/N 30",
+TIC 6663331,dev3 planet,1068.01,PASS,PASS,"S13: on, 0.15 px (1.7σ), S/N 18; S67: on, 0.07 px (1.5σ), S/N 28",
+TIC 137903329,dev3 planet,4485.01,WEAK,WEAK,"S40: on, 0.11 px (1.1σ), S/N 6; S41: unclear, 0.20 px (1.1σ), S/N 7",
+TIC 323687123,dev3 planet,5557.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 26826078,dev3 planet,5096.01,PASS,PASS,"S44: on, 0.09 px (1.7σ), S/N 18; S45: on, 0.04 px (2.5σ), S/N 70",
+TIC 270380593,dev3 planet,465.01,WEAK,WEAK,"S4: unclear, 0.19 px (1.0σ), S/N 5; S31: on, 0.08 px (2.0σ), S/N 15",
+TIC 401125028,dev3 planet,2368.01,PASS,PASS,"S62: on, 0.03 px (1.0σ), S/N 44; S63: on, 0.05 px (1.8σ), S/N 37",
+TIC 305243225,dev3 planet,5798.01,PASS,PASS,"S54: on, 0.03 px (2.3σ), S/N 50; S55: on, 0.05 px (2.8σ), S/N 63",
+TIC 404243877,dev3 planet,4520.01,WEAK,WEAK,"S42: unclear, 0.26 px (2.4σ), S/N 13",
+TIC 411839167,dev3 planet,2461.01,PASS,PASS,"S32: on, 0.11 px (0.9σ), S/N 15; S43: on, 0.11 px (3.4σ), S/N 28",
+TIC 271042217,dev3 planet,4428.01,PASS,PASS,"S54: on, 0.11 px (1.8σ), S/N 14",
+TIC 35857242,dev3 planet,400.01,PASS,PASS,"S31: on, 0.07 px (1.1σ), S/N 8",
+TIC 229400092,dev3 planet,1826.01,PASS,PASS,"S23: on, 0.04 px (1.4σ), S/N 8; S24: on, 0.09 px (2.7σ), S/N 39",
+TIC 194795551,dev3 planet,3331.01,PASS,PASS,"S66: on, 0.08 px (2.6σ), S/N 68; S91: on, 0.03 px (1.4σ), S/N 39",
+TIC 122596693,dev3 planet,4435.01,PASS,PASS,"S40: on, 0.09 px (1.5σ), S/N 15; S41: on, 0.05 px (0.6σ), S/N 17",
+TIC 386259537,dev3 planet,1932.01,WEAK,WEAK,"S34: on, 0.12 px (2.9σ), S/N 21; S61: unclear, 0.33 px (1.4σ), S/N 6",
+TIC 84339983,dev3 planet,4624.01,PASS,PASS,"S43: on, 0.18 px (6.4σ), S/N 78; S44: on, 0.06 px (1.7σ), S/N 37",
+TIC 33521996,dev3 planet,468.01,PASS,PASS,"S6: on, 0.06 px (5.7σ), S/N 123; S32: on, 0.12 px (4.7σ), S/N 53",
+TIC 380589029,dev3 planet,1084.01,PASS,PASS,"S13: on, 0.08 px (3.0σ), S/N 46; S39: on, 0.07 px (4.3σ), S/N 59",
+TIC 86263325,dev3 planet,3884.01,PASS,PASS,"S46: on, 0.15 px (4.8σ), S/N 56; S49: on, 0.10 px (2.0σ), S/N 34",
+TIC 284326455,dev3 planet,4618.01,PASS,PASS,"S43: on, 0.05 px (2.0σ), S/N 67; S44: on, 0.04 px (1.8σ), S/N 32",
+TIC 127530399,dev3 planet,822.01,PASS,PASS,"S38: on, 0.05 px (1.7σ), S/N 38",
+TIC 299798795,dev3 planet,1224.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 411608801,dev3 planet,1494.01,PASS,PASS,"S42: on, 0.07 px (2.6σ), S/N 49",
+TIC 189625051,dev3 planet,2604.01,PASS,PASS,"S62: on, 0.17 px (2.6σ), S/N 9",
+TIC 243641947,dev3 planet,3235.01,WEAK,WEAK,"S64: on, 0.04 px (2.8σ), S/N 70; S101: off, 0.21 px (14.7σ), S/N 107",TIC 243641947 (0.05 px)
+TIC 393831507,dev3 planet,1820.01,PASS,PASS,"S49: on, 0.08 px (2.1σ), S/N 18",
+TIC 267572272,dev3 planet,4489.01,FAIL,FAIL,"S26: off, 2.22 px (291.6σ), S/N 24; S40: off, 2.13 px (361.6σ), S/N 27",TIC 267572277 (0.07 px)
+TIC 281408474,dev3 planet,628.01,WEAK,WEAK,"S87: off, 0.19 px (3.1σ), S/N 12",TIC 281408474 (0.19 px)
+TIC 212957629,dev3 planet,2406.01,PASS,PASS,"S30: on, 0.11 px (0.6σ), S/N 8; S42: on, 0.18 px (1.4σ), S/N 10",
+TIC 98796344,dev3 planet,455.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 322307342,dev3 planet,117.01,PASS,PASS,"S28: on, 0.07 px (2.4σ), S/N 21; S29: on, 0.10 px (4.0σ), S/N 22",
+TIC 68952448,dev3 planet,7484.01,PASS,PASS,"S92: on, 0.16 px (6.1σ), S/N 37",
+TIC 285048486,dev3 planet,1728.01,PASS,PASS,"S20: on, 0.11 px (2.8σ), S/N 14; S47: on, 0.12 px (5.0σ), S/N 19",
+TIC 375942197,dev3 planet,5815.01,PASS,PASS,"S55: on, 0.05 px (0.6σ), S/N 14; S82: on, 0.01 px (0.3σ), S/N 41",
+TIC 198588220,dev3 planet,2014.01,WEAK,WEAK,"S24: on, 0.09 px (0.7σ), S/N 12; S26: unclear, 0.26 px (1.9σ), S/N 6",
+TIC 368805700,dev3 planet,5674.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 280210963,dev3 planet,535.01,PASS,PASS,"S6: on, 0.16 px (2.0σ), S/N 12; S33: on, 0.09 px (1.3σ), S/N 17",
+TIC 394561119,dev3 planet,1107.01,PASS,PASS,"S38: on, 0.04 px (1.1σ), S/N 9; S39: on, 0.09 px (4.4σ), S/N 52",
+TIC 175772482,dev3 planet,5673.01,PASS,PASS,"S51: on, 0.04 px (1.4σ), S/N 38",
+TIC 92449173,dev3 planet,6719.01,PASS,PASS,"S68: on, 0.15 px (1.6σ), S/N 7; S95: on, 0.14 px (4.5σ), S/N 14",
+TIC 138819293,dev3 planet,1796.01,WEAK,WEAK,"S22: on, 0.16 px (2.7σ), S/N 15; S49: off, 0.26 px (8.2σ), S/N 32",TIC 138819293 (1.07 px)
+TIC 346338552,dev3 planet,1388.01,PASS,PASS,"S56: on, 0.08 px (1.3σ), S/N 55; S83: on, 0.02 px (0.6σ), S/N 57",
+TIC 176685457,dev3 planet,1935.01,WEAK,WEAK,"S35: unclear, 0.22 px (2.7σ), S/N 9; S62: on, 0.09 px (1.3σ), S/N 13",
+TIC 256722647,dev3 planet,4329.01,PASS,PASS,"S52: on, 0.12 px (1.0σ), S/N 12; S57: on, 0.07 px (0.6σ), S/N 15",
+TIC 52640302,dev3 planet,473.01,PASS,PASS,"S6: on, 0.02 px (0.8σ), S/N 38; S7: on, 0.09 px (1.0σ), S/N 14",
+TIC 8400842,dev3 planet,1676.01,PASS,PASS,"S19: on, 0.08 px (4.4σ), S/N 40; S59: on, 0.08 px (1.2σ), S/N 19",
+TIC 112099249,dev3 planet,1921.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 4616072,dev3 planet,466.01,PASS,PASS,"S6: on, 0.04 px (0.7σ), S/N 15; S7: on, 0.01 px (0.3σ), S/N 17",
+TIC 162802770,dev3 planet,2641.01,WEAK,WEAK,"S36: unclear, 0.25 px (2.5σ), S/N 9; S37: on, 0.04 px (0.8σ), S/N 23",
+TIC 467971286,dev3 planet,2204.01,PASS,PASS,"S27: on, 0.09 px (2.4σ), S/N 23; S67: on, 0.04 px (1.5σ), S/N 33",
+TIC 268644785,dev3 planet,505.01,PASS,PASS,"S7: on, 0.13 px (7.0σ), S/N 39; S9: on, 0.13 px (6.2σ), S/N 48",
+TIC 437261733,dev3 planet,1910.01,PASS,PASS,"S36: on, 0.05 px (1.3σ), S/N 26; S63: on, 0.06 px (1.0σ), S/N 14",
+TIC 292152376,dev3 planet,6031.01,PASS,PASS,"S58: on, 0.11 px (4.2σ), S/N 71",
+TIC 95057860,dev3 planet,4201.01,PASS,PASS,"S87: on, 0.06 px (2.2σ), S/N 42; S98: on, 0.03 px (1.2σ), S/N 44",
+TIC 181804752,dev3 planet,736.01,WEAK,WEAK,"S9: on, 0.05 px (0.6σ), S/N 42; S36: unclear, 0.23 px (2.6σ), S/N 10",
+TIC 180991313,dev3 planet,2330.01,PASS,PASS,"S36: on, 0.12 px (3.3σ), S/N 32; S37: on, 0.05 px (1.7σ), S/N 26",
+TIC 296739893,dev3 planet,620.01,PASS,PASS,"S8: on, 0.13 px (1.3σ), S/N 7; S35: on, 0.12 px (1.5σ), S/N 27",
+TIC 321857016,dev3 planet,1420.01,PASS,PASS,"S16: on, 0.06 px (5.0σ), S/N 72; S24: on, 0.08 px (3.1σ), S/N 28",
+TIC 272212970,dev3 planet,1902.01,PASS,PASS,"S37: on, 0.15 px (5.9σ), S/N 28; S64: on, 0.05 px (1.4σ), S/N 31",
+TIC 61098812,dev3 planet,1833.01,PASS,PASS,"S23: on, 0.08 px (0.9σ), S/N 9; S46: on, 0.14 px (3.2σ), S/N 41",
+TIC 51234631,dev3 planet,1721.01,PASS,PASS,"S20: on, 0.01 px (0.5σ), S/N 14; S47: on, 0.17 px (4.5σ), S/N 50",
+TIC 92352620,dev3 planet,107.01,PASS,PASS,"S27: on, 0.04 px (1.4σ), S/N 23",
+TIC 104024556,dev3 planet,748.01,PASS,PASS,"S10: on, 0.06 px (3.0σ), S/N 66; S37: on, 0.04 px (2.5σ), S/N 36",
+TIC 123357034,dev3 planet,4129.01,PASS,PASS,"S53: on, 0.06 px (1.4σ), S/N 19",
+TIC 69356857,dev3 planet,5232.01,PASS,PASS,"S75: on, 0.13 px (2.3σ), S/N 38",
+TIC 220029715,dev3 planet,825.01,PASS,PASS,"S11: on, 0.07 px (0.8σ), S/N 17; S37: on, 0.12 px (1.8σ), S/N 15",
+TIC 288735205,dev3 planet,1259.01,PASS,PASS,"S14: on, 0.04 px (5.3σ), S/N 87; S17: on, 0.06 px (6.2σ), S/N 64",
+TIC 284475976,dev3 planet,1628.01,PASS,PASS,"S23: on, 0.06 px (1.5σ), S/N 15; S26: on, 0.05 px (2.2σ), S/N 48",
+TIC 287591638,dev3 planet,3585.01,PASS,PASS,"S56: on, 0.09 px (1.5σ), S/N 10; S82: on, 0.13 px (1.6σ), S/N 17",
+TIC 267650535,dev3 planet,3597.01,PASS,PASS,"S57: on, 0.07 px (3.0σ), S/N 44; S84: on, 0.02 px (1.6σ), S/N 51",
+TIC 454248975,dev3 planet,3023.01,PASS,PASS,"S64: on, 0.16 px (2.6σ), S/N 20; S65: on, 0.05 px (2.2σ), S/N 44",
+TIC 203214138,dev3 planet,5081.01,PASS,PASS,"S44: on, 0.06 px (1.0σ), S/N 12; S45: on, 0.07 px (0.5σ), S/N 8",
+TIC 158324245,dev3 planet,1161.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 237320326,dev3 planet,2414.01,PASS,PASS,"S28: on, 0.10 px (4.5σ), S/N 39; S68: on, 0.12 px (5.0σ), S/N 37",
+TIC 8348911,dev3 planet,2266.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 170102285,dev3 planet,477.01,PASS,PASS,"S6: on, 0.06 px (5.1σ), S/N 71; S34: on, 0.01 px (0.4σ), S/N 37",
+TIC 237158650,dev3 planet,7901.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 63189173,dev3 planet,5093.01,PASS,PASS,"S44: on, 0.12 px (5.5σ), S/N 66; S46: on, 0.16 px (10.1σ), S/N 63",
+TIC 368739874,dev3 planet,5680.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 436478932,dev3 planet,5963.01,PASS,PASS,"S56: on, 0.06 px (5.1σ), S/N 62; S83: on, 0.09 px (2.5σ), S/N 30",
+TIC 58046864,blind FP,3343.01,FAIL,FAIL,"S66: off, 0.24 px (4.0σ), S/N 30; S93: off, 0.30 px (3.7σ), S/N 24",TIC 58046840 (0.10 px)
+TIC 355732304,blind FP,5839.01,WEAK,WEAK,"S80: on, 0.16 px (4.9σ), S/N 56; S81: off, 0.21 px (3.5σ), S/N 16",TIC 355732304 (0.21 px)
+TIC 1405997635,blind FP,4414.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 350995812,blind FP,1145.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 284450803,blind FP,1142.01,PASS,PASS,"S40: on, 0.07 px (1.4σ), S/N 33; S41: on, 0.12 px (1.0σ), S/N 8",
+TIC 294173437,blind FP,5901.01,WEAK,WEAK,"S75: off, 0.82 px (10.4σ), S/N 22; S76: unclear, 0.66 px (2.3σ), S/N 6",TIC 294173447 (0.17 px)
+TIC 354442783,blind FP,3712.01,PASS,PASS,"S59: on, 0.12 px (1.4σ), S/N 9; S73: on, 0.15 px (2.5σ), S/N 17",
+TIC 142938659,blind FP,4668.01,PASS,PASS,"S97: on, 0.07 px (1.3σ), S/N 19; S105: on, 0.16 px (1.8σ), S/N 7",
+TIC 169187982,blind FP,3566.01,FAIL,FAIL,"S54: off, 0.35 px (10.3σ), S/N 56; S55: off, 0.44 px (17.2σ), S/N 26",TIC 169187996 (0.10 px)
+TIC 395514100,blind FP,3137.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 101395259,blind FP,623.01,PASS,PASS,"S9: on, 0.12 px (1.9σ), S/N 38",
+TIC 1001477809,blind FP,3864.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 103245940,blind FP,2967.01,FAIL,WEAK,"S90: off, 0.52 px (15.9σ), S/N 11",TIC 103245932 (0.11 px)
+TIC 458856474,blind FP,1978.01,WEAK,WEAK,"S36: on, 0.09 px (7.4σ), S/N 51; S37: off, 0.93 px (5.2σ), S/N 6",TIC 458856459 (0.14 px)
+TIC 280212554,blind FP,2743.01,WEAK,WEAK,"S87: unclear, 0.39 px (1.6σ), S/N 9",
+TIC 91869778,blind FP,2736.01,WEAK,WEAK,"S71: off, 0.27 px (4.7σ), S/N 11; S72: unclear, 0.30 px (2.4σ), S/N 17",TIC 91869777 (0.14 px)
+TIC 121966220,blind FP,1688.01,PASS,PASS,"S59: on, 0.09 px (2.4σ), S/N 20",
+TIC 147895461,blind FP,5258.01,WEAK,WEAK,"S74: unclear, 0.23 px (2.4σ), S/N 9; S75: unclear, 0.21 px (1.9σ), S/N 8",
+TIC 27244707,blind FP,3759.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 380517859,blind FP,5867.01,WEAK,WEAK,"S75: on, 0.14 px (1.2σ), S/N 11; S81: off, 0.28 px (3.1σ), S/N 13",TIC 380517859 (0.30 px)
+TIC 432008938,blind FP,643.01,CANNOT_RUN,CANNOT_RUN,"no usable sector (< 3 transits, S/N < 5)",
+TIC 429414530,blind FP,3631.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 1133072,blind FP,566.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 141663464,blind FP,1962.01,WEAK,WEAK,"S38: off, 0.38 px (6.2σ), S/N 5",TIC 141663460 (0.18 px)
+TIC 294090620,blind FP,587.01,PASS,PASS,"S34: on, 0.12 px (2.6σ), S/N 21",
+TIC 456042145,blind FP,3924.01,FAIL,FAIL,"S77: off, 0.46 px (8.5σ), S/N 18; S78: off, 0.39 px (5.0σ), S/N 8",TIC 456042137 (0.10 px)
+TIC 20182165,blind FP,1830.01,PASS,PASS,"S24: on, 0.03 px (0.9σ), S/N 31",
+TIC 319068154,blind FP,1541.01,PASS,PASS,"S77: on, 0.07 px (2.4σ), S/N 22",
+TIC 441732151,blind FP,1555.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 341544930,blind FP,1182.01,PASS,PASS,"S41: on, 0.07 px (3.1σ), S/N 36",
+TIC 279605855,blind FP,4048.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 49705089,blind FP,4759.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 90504905,blind FP,1234.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 145982812,blind FP,599.01,FAIL,FAIL,"S35: off, 1.55 px (33.2σ), S/N 44; S36: off, 1.70 px (34.0σ), S/N 67",TIC 145982836 (0.09 px)
+TIC 357416482,blind FP,2017.01,PASS,PASS,"S24: on, 0.06 px (3.0σ), S/N 32",
+TIC 114103134,blind FP,2829.01,WEAK,WEAK,"S61: unclear, 0.23 px (2.3σ), S/N 8",
+TIC 238374636,blind FP,1023.01,FAIL,FAIL,"S34: off, 0.49 px (5.8σ), S/N 11; S35: off, 0.45 px (33.2σ), S/N 25",TIC 238374630 (0.24 px)
+TIC 219164808,blind FP,504.01,PASS,PASS,"S5: on, 0.07 px (1.2σ), S/N 14; S7: on, 0.17 px (2.4σ), S/N 10",
+TIC 31858844,blind FP,1070.01,WEAK,WEAK,"S27: unclear, 0.19 px (2.0σ), S/N 12",
+TIC 445822015,blind FP,689.01,FAIL,WEAK,"S9: off, 2.21 px (44.6σ), S/N 17",TIC 445822016 (0.02 px)
+TIC 462162963,blind FP,2959.01,WEAK,WEAK,"S90: off, 0.24 px (3.9σ), S/N 13",TIC 462162959 (0.09 px)
+TIC 199162630,blind FP,6181.01,WEAK,WEAK,"S76: unclear, 0.26 px (1.8σ), S/N 6; S77: off, 0.43 px (5.6σ), S/N 18",TIC 199162626 (0.02 px)
+TIC 322862882,blind FP,3205.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 350445771,blind FP,258.01,PASS,PASS,"S2: on, 0.09 px (1.1σ), S/N 8",
+TIC 317951248,blind FP,995.01,FAIL,WEAK,"S33: off, 1.39 px (20.5σ), S/N 18",TIC 317951245 (0.04 px)
+TIC 251209368,blind FP,2789.01,PASS,PASS,"S87: on, 0.13 px (0.8σ), S/N 6",
+TIC 382474101,blind FP,349.01,PASS,PASS,"S2: on, 0.04 px (2.0σ), S/N 21; S69: on, 0.09 px (1.8σ), S/N 80",
+TIC 82707763,blind FP,1991.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 100769500,blind FP,6128.01,WEAK,WEAK,"S83: unclear, 0.44 px (2.5σ), S/N 7",
+TIC 83053699,blind FP,4002.01,FAIL,FAIL,"S57: off, 0.82 px (9.8σ), S/N 21; S58: off, 0.79 px (8.6σ), S/N 12",TIC 83053718 (0.07 px)
+TIC 48276576,blind FP,4263.01,WEAK,WEAK,"S62: unclear, 0.28 px (2.2σ), S/N 8",
+TIC 260609205,blind FP,219.01,PASS,PASS,"S2: on, 0.06 px (2.3σ), S/N 30",
+TIC 458857720,blind FP,1979.01,FAIL,FAIL,"S36: off, 1.00 px (26.1σ), S/N 9; S37: off, 1.01 px (33.2σ), S/N 42",TIC 458857684 (0.06 px)
+TIC 305478010,blind FP,3580.01,WEAK,WEAK,"S83: off, 0.46 px (32.2σ), S/N 42",TIC 305478013 (0.08 px)
+TIC 166190643,blind FP,5942.01,WEAK,WEAK,"S76: off, 0.49 px (9.3σ), S/N 18",TIC 166190654 (0.07 px)
+TIC 7439481,blind FP,4339.01,WEAK,WEAK,"S38: on, 0.19 px (8.6σ), S/N 25; S64: off, 0.21 px (8.7σ), S/N 25",TIC 7439480 (0.04 px)
+TIC 92359850,blind FP,387.01,FAIL,WEAK,"S4: off, 1.12 px (12.7σ), S/N 8",TIC 651667038 (0.12 px)
+TIC 341729521,blind FP,997.01,PASS,PASS,"S34: on, 0.11 px (2.7σ), S/N 27",
+TIC 100267480,blind FP,2341.01,PASS,PASS,"S67: on, 0.14 px (4.0σ), S/N 21; S94: on, 0.16 px (5.0σ), S/N 17",
+TIC 354151219,blind FP,3663.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 350332997,blind FP,832.01,WEAK,WEAK,"S11: unclear, 0.20 px (1.8σ), S/N 11; S13: on, 0.05 px (0.4σ), S/N 8",
+TIC 42763678,blind FP,2728.01,PASS,PASS,"S87: on, 0.11 px (4.6σ), S/N 34",
+TIC 258777134,blind FP,1299.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),
+TIC 327210623,blind FP,3313.01,WEAK,WEAK,"S93: off, 0.48 px (3.4σ), S/N 20",TIC 327210642 (0.12 px)
+TIC 274762761,blind FP,1256.01,FAIL,FAIL,"S14: off, 4.86 px (914.2σ), S/N 113; S15: off, 4.85 px (746.4σ), S/N 106",TIC 274762833 (3.34 px)
+TIC 37084932,blind FP,879.01,FAIL,WEAK,"S33: off, 1.28 px (28.3σ), S/N 6",TIC 37161293 (0.10 px)
+TIC 9830791,blind FP,3766.01,WEAK,WEAK,"S73: off, 0.28 px (3.2σ), S/N 8",TIC 668511279 (0.20 px)
+TIC 27844066,blind FP,3536.01,PASS,PASS,"S55: on, 0.10 px (3.6σ), S/N 32",
+TIC 279177746,blind FP,1353.01,FAIL,FAIL,"S55: off, 1.13 px (5.8σ), S/N 6; S56: off, 1.10 px (18.2σ), S/N 38",TIC 279177792 (0.08 px)
+TIC 362709886,blind FP,4420.01,WEAK,WEAK,"S39: off, 0.27 px (8.7σ), S/N 36",TIC 362709882 (0.08 px)
+TIC 412257781,blind FP,2863.01,FAIL,FAIL,"S87: off, 0.77 px (7.4σ), S/N 13; S88: off, 0.91 px (12.2σ), S/N 13",TIC 412257791 (0.19 px)
+TIC 237751146,blind FP,538.01,FAIL,WEAK,"S6: off, 1.18 px (21.9σ), S/N 17",TIC 237751130 (0.05 px)
+TIC 123106490,blind FP,2874.01,FAIL,FAIL,"S61: off, 0.29 px (4.0σ), S/N 8; S62: off, 0.45 px (6.0σ), S/N 13",TIC 123106484 (0.25 px)
+TIC 384386061,blind FP,4281.01,WEAK,WEAK,"S66: unclear, 0.21 px (2.5σ), S/N 10; S93: off, 0.33 px (4.6σ), S/N 16",TIC 384386062 (0.16 px)
+TIC 45465399,blind FP,4879.01,FAIL,FAIL,"S62: off, 1.18 px (9.7σ), S/N 11; S63: off, 1.20 px (19.1σ), S/N 20",TIC 45465407 (0.05 px)
+TIC 41330864,blind FP,1168.01,PASS,PASS,"S75: on, 0.13 px (5.2σ), S/N 24",
+TIC 117689799,blind FP,3504.01,PASS,PASS,"S54: on, 0.07 px (1.7σ), S/N 16; S55: on, 0.09 px (4.0σ), S/N 39",
+TIC 304025075,blind FP,2951.01,PASS,PASS,"S63: on, 0.03 px (0.8σ), S/N 55; S64: on, 0.03 px (1.3σ), S/N 23",
+TIC 249812036,blind FP,1378.01,WEAK,WEAK,"S56: unclear, 0.21 px (1.5σ), S/N 5; S57: unclear, 0.20 px (2.7σ), S/N 25",
+TIC 184679932,blind FP,1645.01,PASS,PASS,"S18: on, 0.15 px (3.2σ), S/N 7; S58: on, 0.07 px (3.6σ), S/N 61",
+TIC 313408643,blind FP,3533.01,PASS,PASS,"S55: on, 0.13 px (2.2σ), S/N 29; S75: on, 0.09 px (3.3σ), S/N 42",
+TIC 224418572,blind FP,5830.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 450327768,blind FP,1788.01,PASS,PASS,"S48: on, 0.07 px (1.9σ), S/N 34",
+TIC 194179013,blind FP,3332.01,FAIL,FAIL,"S91: off, 0.50 px (5.8σ), S/N 12; S92: off, 0.41 px (4.6σ), S/N 10",TIC 194179013 (0.49 px)
+TIC 468845640,blind FP,1396.01,FAIL,FAIL,"S76: off, 1.49 px (19.9σ), S/N 12; S77: off, 1.50 px (13.3σ), S/N 137",TIC 468845656 (0.11 px)
+TIC 463203560,blind FP,2958.01,WEAK,WEAK,"S63: off, 0.43 px (3.5σ), S/N 9",TIC 463203555 (0.04 px)
+TIC 12611594,blind planet,7493.01,PASS,PASS,"S92: on, 0.13 px (3.2σ), S/N 29",
+TIC 67512645,blind planet,6894.01,WEAK,WEAK,"S72: off, 0.22 px (8.2σ), S/N 39",TIC 67512645 (0.27 px)
+TIC 271893367,blind planet,150.01,WEAK,WEAK,"S9: on, 0.09 px (2.9σ), S/N 23; S10: unclear, 0.25 px (2.2σ), S/N 21",
+TIC 28230919,blind planet,1144.01,PASS,PASS,"S14: on, 0.10 px (1.6σ), S/N 27; S15: on, 0.11 px (1.3σ), S/N 24",
+TIC 425817867,blind planet,6681.01,PASS,PASS,"S67: on, 0.02 px (0.9σ), S/N 26; S94: on, 0.12 px (3.4σ), S/N 27",
+TIC 145368316,blind planet,7472.01,PASS,PASS,"S91: on, 0.11 px (3.9σ), S/N 58",
+TIC 165464482,blind planet,3894.01,PASS,PASS,"S49: on, 0.08 px (3.9σ), S/N 54; S76: on, 0.14 px (1.4σ), S/N 9",
+TIC 164280385,blind planet,6174.01,PASS,PASS,"S83: on, 0.06 px (0.4σ), S/N 7",
+TIC 402026209,blind planet,232.01,PASS,PASS,"S2: on, 0.03 px (2.7σ), S/N 104; S28: on, 0.10 px (3.9σ), S/N 73",
+TIC 183537452,blind planet,192.01,PASS,PASS,"S2: on, 0.04 px (2.9σ), S/N 14; S29: on, 0.03 px (2.1σ), S/N 43",
+TIC 248111245,blind planet,770.01,PASS,PASS,"S10: on, 0.10 px (1.6σ), S/N 17; S11: on, 0.07 px (1.0σ), S/N 12",
+TIC 77202722,blind planet,7479.01,PASS,PASS,"S92: on, 0.08 px (3.0σ), S/N 32",
+TIC 97735908,blind planet,4612.01,PASS,PASS,"S43: on, 0.11 px (3.0σ), S/N 38; S44: on, 0.04 px (1.7σ), S/N 26",
+TIC 289661991,blind planet,3807.01,PASS,PASS,"S47: on, 0.09 px (1.0σ), S/N 6; S60: on, 0.05 px (0.5σ), S/N 8",
+TIC 124778445,blind planet,2503.01,PASS,PASS,"S33: on, 0.02 px (0.5σ), S/N 17; S87: on, 0.14 px (4.2σ), S/N 40",
+TIC 328081248,blind planet,5799.01,PASS,PASS,"S54: on, 0.06 px (0.5σ), S/N 7",
+TIC 11439959,blind planet,7503.01,WEAK,WEAK,"S92: off, 0.23 px (4.0σ), S/N 21",TIC 11439959 (0.24 px)
+TIC 413376180,blind planet,781.01,PASS,PASS,"S10: on, 0.04 px (2.2σ), S/N 50; S36: on, 0.05 px (2.1σ), S/N 41",
+TIC 200322593,blind planet,540.01,WEAK,WEAK,"S4: unclear, 0.30 px (2.0σ), S/N 7",
+TIC 91051152,blind planet,5969.01,PASS,PASS,"S56: on, 0.07 px (1.4σ), S/N 24; S83: on, 0.01 px (0.6σ), S/N 80",
+TIC 290131778,blind planet,123.01,PASS,PASS,"S1: on, 0.13 px (0.8σ), S/N 5; S28: on, 0.05 px (1.3σ), S/N 57",
+TIC 234825296,blind planet,536.01,PASS,PASS,"S33: on, 0.15 px (1.9σ), S/N 7",
+TIC 460205581,blind planet,837.01,CANNOT_RUN,CANNOT_RUN,"no usable sector (< 3 transits, S/N < 5)",
+TIC 187309502,blind planet,7469.01,PASS,PASS,"S91: on, 0.05 px (0.6σ), S/N 39",
+TIC 453064665,blind planet,6043.01,PASS,PASS,"S59: on, 0.10 px (3.3σ), S/N 58; S73: on, 0.09 px (2.4σ), S/N 78",
+TIC 332534326,blind planet,2714.01,PASS,PASS,"S108: on, 0.09 px (3.5σ), S/N 33",
+TIC 236387002,blind planet,2119.01,WEAK,WEAK,"S24: off, 0.19 px (6.1σ), S/N 30; S25: on, 0.09 px (3.6σ), S/N 33",TIC 236387002 (0.16 px)
+TIC 25375553,blind planet,143.01,PASS,PASS,"S1: on, 0.09 px (2.2σ), S/N 20; S28: on, 0.04 px (0.4σ), S/N 10",
+TIC 152476657,blind planet,415.01,PASS,PASS,"S5: on, 0.06 px (3.1σ), S/N 74",
+TIC 348755728,blind planet,1883.01,WEAK,WEAK,"S35: on, 0.09 px (0.7σ), S/N 14; S61: off, 0.21 px (3.4σ), S/N 17",TIC 348755728 (0.23 px)
+TIC 17865622,blind planet,3540.01,PASS,PASS,"S56: on, 0.09 px (3.5σ), S/N 36; S82: on, 0.16 px (1.9σ), S/N 13",
+TIC 288246496,blind planet,6015.01,PASS,PASS,"S57: on, 0.06 px (1.1σ), S/N 27; S84: on, 0.07 px (3.2σ), S/N 18",
+TIC 176220787,blind planet,2380.01,PASS,PASS,"S29: on, 0.01 px (0.1σ), S/N 15; S42: on, 0.05 px (1.1σ), S/N 430",
+TIC 161032923,blind planet,1080.01,WEAK,WEAK,"S13: unclear, 0.25 px (1.8σ), S/N 12; S66: on, 0.14 px (0.9σ), S/N 10",
+TIC 53458803,blind planet,1913.01,WEAK,WEAK,"S33: on, 0.11 px (1.2σ), S/N 22; S34: off, 0.32 px (3.9σ), S/N 6",TIC 53458803 (0.34 px)
+TIC 343628284,blind planet,1448.01,FAIL,WEAK,"S15: off, 1.25 px (3.3σ), S/N 5",TIC 343628284 (1.19 px)
+TIC 398572544,blind planet,4518.01,PASS,PASS,"S42: on, 0.10 px (2.0σ), S/N 54; S70: on, 0.10 px (4.6σ), S/N 50",
+TIC 452006073,blind planet,3071.01,PASS,PASS,"S64: on, 0.03 px (0.4σ), S/N 14; S90: on, 0.06 px (0.6σ), S/N 6",
+TIC 441763252,blind planet,4468.01,PASS,PASS,"S41: on, 0.05 px (3.4σ), S/N 81; S60: on, 0.10 px (5.1σ), S/N 67",
+TIC 201248411,blind planet,129.01,PASS,PASS,"S1: on, 0.12 px (3.3σ), S/N 23; S2: on, 0.14 px (2.3σ), S/N 19",
+TIC 13021029,blind planet,439.01,PASS,PASS,"S5: on, 0.11 px (4.7σ), S/N 20; S32: on, 0.06 px (2.6σ), S/N 20",
+TIC 364186197,blind planet,1408.01,WEAK,WEAK,"S16: unclear, 0.25 px (1.1σ), S/N 6",
+TIC 219015370,blind planet,1294.01,PASS,PASS,"S40: on, 0.05 px (0.9σ), S/N 13; S41: on, 0.04 px (1.0σ), S/N 21",
+TIC 382391899,blind planet,391.01,PASS,PASS,"S4: on, 0.09 px (2.8σ), S/N 27; S31: on, 0.10 px (4.0σ), S/N 40",
+TIC 60286662,blind planet,5162.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 399870368,blind planet,624.01,PASS,PASS,"S32: on, 0.06 px (3.3σ), S/N 68; S98: on, 0.12 px (1.9σ), S/N 14",
+TIC 371188886,blind planet,2000.01,CANNOT_RUN,CANNOT_RUN,"no usable sector (< 3 transits, S/N < 5)",
+TIC 73448352,blind planet,1603.01,PASS,PASS,"S58: on, 0.09 px (2.7σ), S/N 35; S85: on, 0.02 px (0.3σ), S/N 11",
+TIC 158588995,blind planet,674.01,PASS,PASS,"S9: on, 0.12 px (4.3σ), S/N 24; S10: on, 0.14 px (7.5σ), S/N 29",
+TIC 7548817,blind planet,2583.01,PASS,PASS,"S40: on, 0.05 px (1.8σ), S/N 71; S52: on, 0.02 px (0.5σ), S/N 18",
+TIC 446549906,blind planet,2107.01,PASS,PASS,"S67: on, 0.09 px (1.3σ), S/N 17; S93: on, 0.17 px (3.1σ), S/N 14",
+TIC 27990610,blind planet,4482.01,PASS,PASS,"S41: on, 0.11 px (2.0σ), S/N 11",
+TIC 374530847,blind planet,5797.01,PASS,PASS,"S54: on, 0.01 px (0.4σ), S/N 46; S81: on, 0.04 px (2.5σ), S/N 64",
+TIC 336732616,blind planet,103.01,PASS,PASS,"S1: on, 0.07 px (1.3σ), S/N 17; S92: on, 0.03 px (0.7σ), S/N 18",
+TIC 37718056,blind planet,1908.01,PASS,PASS,"S70: on, 0.08 px (1.3σ), S/N 101",
+TIC 379929661,blind planet,625.01,PASS,PASS,"S34: on, 0.03 px (0.8σ), S/N 8; S61: on, 0.02 px (0.2σ), S/N 20",
+TIC 431701493,blind planet,5970.01,PASS,PASS,"S56: on, 0.08 px (1.7σ), S/N 16; S83: on, 0.04 px (2.5σ), S/N 73",
+TIC 67646988,blind planet,1779.01,WEAK,WEAK,"S21: on, 0.17 px (8.2σ), S/N 49; S48: off, 0.24 px (11.1σ), S/N 21",TIC 67646988 (0.13 px)
+TIC 1528696,blind planet,448.01,PASS,PASS,"S5: on, 0.03 px (0.6σ), S/N 15; S32: on, 0.02 px (0.3σ), S/N 15",
+TIC 232982938,blind planet,1828.01,WEAK,WEAK,"S23: unclear, 0.53 px (1.7σ), S/N 5; S24: on, 0.09 px (1.2σ), S/N 14",
+TIC 459837008,blind planet,2267.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 53735810,blind planet,661.01,PASS,PASS,"S9: on, 0.03 px (2.0σ), S/N 52",
+TIC 328513434,blind planet,6383.01,WEAK,WEAK,"S73: off, 0.27 px (6.0σ), S/N 20",TIC 328513434 (0.21 px)
+TIC 147797743,blind planet,6072.01,PASS,PASS,"S47: on, 0.04 px (2.3σ), S/N 129; S60: on, 0.16 px (1.8σ), S/N 8",
+TIC 229510866,blind planet,1181.01,PASS,PASS,"S24: on, 0.03 px (1.5σ), S/N 20; S25: on, 0.06 px (1.6σ), S/N 38",
+TIC 16288184,blind planet,1049.01,FAIL,FAIL,"S12: off, 0.25 px (3.5σ), S/N 9; S39: off, 0.24 px (3.7σ), S/N 51",TIC 16288184 (0.26 px)
+TIC 258510872,blind planet,1885.01,PASS,PASS,"S24: on, 0.04 px (1.0σ), S/N 23; S25: on, 0.02 px (0.3σ), S/N 18",
+TIC 380255458,blind planet,7512.01,CANNOT_RUN,CANNOT_RUN,no usable sector (< 3 transits),
+TIC 293435336,blind planet,2403.01,PASS,PASS,"S30: on, 0.18 px (3.1σ), S/N 12; S42: on, 0.07 px (4.5σ), S/N 86",
+TIC 160390955,blind planet,3568.01,PASS,PASS,"S55: on, 0.10 px (1.2σ), S/N 11; S56: on, 0.03 px (0.3σ), S/N 15",
+TIC 66818296,blind planet,1050.01,PASS,PASS,"S12: on, 0.11 px (2.4σ), S/N 23; S38: on, 0.15 px (3.1σ), S/N 22",
+TIC 248075138,blind planet,769.01,PASS,PASS,"S10: on, 0.05 px (1.7σ), S/N 33; S37: on, 0.07 px (3.9σ), S/N 64",
+TIC 306362738,blind planet,479.01,PASS,PASS,"S6: on, 0.03 px (1.6σ), S/N 31; S33: on, 0.05 px (3.3σ), S/N 39",
+TIC 234112540,blind planet,537.01,PASS,PASS,"S6: on, 0.06 px (0.9σ), S/N 24; S33: on, 0.01 px (0.2σ), S/N 13",
+TIC 376939759,blind planet,4532.01,PASS,PASS,"S42: on, 0.06 px (1.3σ), S/N 12",
+TIC 349827430,blind planet,1148.01,PASS,PASS,"S14: on, 0.08 px (4.7σ), S/N 20; S20: on, 0.03 px (0.9σ), S/N 52",
+TIC 137881699,blind planet,1781.01,WEAK,WEAK,"S21: on, 0.05 px (1.3σ), S/N 13; S48: unclear, 0.23 px (2.5σ), S/N 30",
+TIC 102192004,blind planet,1919.01,PASS,PASS,"S37: on, 0.02 px (0.3σ), S/N 23; S64: on, 0.12 px (1.1σ), S/N 9",
+TIC 404467699,blind planet,857.01,PASS,PASS,"S30: on, 0.17 px (4.2σ), S/N 14",
+TIC 452808876,blind planet,453.01,PASS,PASS,"S5: on, 0.04 px (1.5σ), S/N 18; S98: on, 0.10 px (2.0σ), S/N 22",
+TIC 99224131,blind planet,4486.01,PASS,PASS,"S41: on, 0.19 px (6.2σ), S/N 21; S55: on, 0.03 px (0.6σ), S/N 14",
+TIC 178289267,blind planet,1936.01,PASS,PASS,"S31: on, 0.09 px (7.0σ), S/N 32; S107: on, 0.08 px (3.3σ), S/N 111",
+TIC 102264230,blind planet,4539.01,PASS,PASS,"S42: on, 0.06 px (0.9σ), S/N 24; S92: on, 0.02 px (0.6σ), S/N 90",
+TIC 53728859,blind planet,6013.01,PASS,PASS,"S57: on, 0.06 px (1.7σ), S/N 29; S84: on, 0.03 px (1.4σ), S/N 74",
+TIC 98545929,blind planet,1916.01,WEAK,WEAK,"S33: off, 0.20 px (3.8σ), S/N 17; S34: on, 0.11 px (2.4σ), S/N 13",TIC 98545929 (0.20 px)
+TIC 159098316,blind planet,4475.01,CANNOT_RUN,CANNOT_RUN,no usable sector (S/N < 5),
+TIC 346626688,blind planet,3666.01,PASS,PASS,"S58: on, 0.10 px (4.6σ), S/N 78; S85: on, 0.11 px (2.8σ), S/N 25",
+TIC 393495970,blind planet,5142.01,WEAK,WEAK,"S45: off, 0.20 px (10.6σ), S/N 40; S46: on, 0.13 px (5.8σ), S/N 45",TIC 393495970 (0.24 px)
+TIC 19684256,blind planet,1901.01,PASS,PASS,"S35: on, 0.15 px (6.3σ), S/N 48; S62: on, 0.14 px (12.3σ), S/N 56",
+TIC 46432937,blind planet,7716.01,PASS,PASS,"S98: on, 0.01 px (0.9σ), S/N 74; S107: on, 0.11 px (9.9σ), S/N 79",
+TIC 427685831,blind planet,7168.01,PASS,PASS,"S83: on, 0.06 px (2.8σ), S/N 43",
+TIC 229047362,blind planet,767.01,PASS,PASS,"S10: on, 0.10 px (2.3σ), S/N 13; S101: on, 0.14 px (8.7σ), S/N 40",
+TIC 103751498,blind planet,2579.01,PASS,PASS,"S40: on, 0.12 px (11.8σ), S/N 80; S41: on, 0.07 px (4.6σ), S/N 48",
+TIC 125739286,blind planet,1934.01,PASS,PASS,"S38: on, 0.06 px (1.8σ), S/N 61; S102: on, 0.06 px (1.7σ), S/N 22",
+TIC 291685334,blind planet,6021.01,PASS,PASS,"S57: on, 0.17 px (6.3σ), S/N 46; S84: on, 0.10 px (2.3σ), S/N 26",
+TIC 363851359,blind planet,1920.01,PASS,PASS,"S37: on, 0.06 px (0.7σ), S/N 10; S64: on, 0.12 px (0.9σ), S/N 5",
+TIC 248853232,blind planet,5823.01,PASS,PASS,"S55: on, 0.04 px (1.0σ), S/N 33; S81: on, 0.09 px (2.0σ), S/N 61",
+TIC 170634116,blind planet,413.01,WEAK,WEAK,"S4: off, 0.19 px (9.1σ), S/N 31; S5: on, 0.02 px (1.0σ), S/N 35",TIC 170634116 (0.19 px)
+TIC 427332229,blind planet,4523.01,PASS,PASS,"S42: on, 0.12 px (5.5σ), S/N 25",
+TIC 293457754,blind planet,4621.01,PASS,PASS,"S42: on, 0.12 px (7.4σ), S/N 48; S43: on, 0.12 px (2.6σ), S/N 31",
+TIC 250386181,dev3 FP,390.01,FAIL,FAIL,"S4: off, 0.37 px (3.3σ), S/N 11; S30: off, 0.36 px (7.3σ), S/N 14",TIC 250386182 (0.06 px)
+TIC 49043968,dev3 planet,6275.01,PASS,PASS,"S63: on, 0.08 px (4.4σ), S/N 45; S90: on, 0.12 px (1.4σ), S/N 39",
+TIC 329277372,blind FP,1421.01,CANNOT_RUN,CANNOT_RUN,no usable sector (crowded stamp),

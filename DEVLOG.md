@@ -1131,3 +1131,9 @@ a week during school, listing only the decisions Julien needs to make.
   "needs follow-up" instead of a flag, because the minimum mass already rules out a planet. Stellar-mass orbits stay
   a strong failure; Gaia binary solutions at unrelated periods stay a flag. Everything else unchanged. Tests updated
   (12 pass). The overnight launcher was stopped before the pixel run ended and restarted after this commit.
+- Pixel dev run finished 21:35 (448 stars). Technical failure: 3 stars hit dropped network connections while
+  downloading, and error rows were written with shifted columns (scripts/v3_pixel_dev.py). Fix: fixed column
+  order; errored stars are retried. The 3 error rows were removed and the 3 stars re-run (same code and settings);
+  0 errors remain. Rule 4 (reported only): known planets FAIL 2/230 = 0.9% (≤ 3%, met); NEB controls caught
+  8/21 = 38% under version 2 (≥ 80%, not met; version 1: 15/21 = 71%, not met). Recorded as is
+  (results/v3_dev_pixel_2026-11-29/SUMMARY.md).

@@ -72,7 +72,7 @@ def main():
     tmp = os.path.join(a.out, "_tpf_tmp")
     csv = os.path.join(a.out, "pixel_v3.csv")
     scsv = os.path.join(a.out, "sectors.csv")
-    done = set(pd.read_csv(csv).star) if os.path.exists(csv) else set()
+    done = set(pd.read_csv(csv).query("status != 'ERROR'").star) if os.path.exists(csv) else set()   # retry errors
     for star, P, kind, toi, _ in targets()[lo:hi]:
         if star in done or not os.path.exists(os.path.join(a.prep, star.replace(" ", "_") + ".npz")):
             continue
@@ -97,7 +97,8 @@ def main():
             rec.update(status="ERROR", detail=f"{type(e).__name__}: {e}"[:200])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)                 # only our own temporary folder
-        pd.DataFrame([rec]).to_csv(csv, mode="a", header=not os.path.exists(csv), index=False)
+        cols = ["star", "kind", "TOI", "status", "status_v2", "detail", "match"]       # fixed order (error rows too)
+        pd.DataFrame([rec]).reindex(columns=cols).to_csv(csv, mode="a", header=not os.path.exists(csv), index=False)
         print(star if not kind.startswith("blind") else "(blind_v2 star)", rec["status"], flush=True)
 
 
