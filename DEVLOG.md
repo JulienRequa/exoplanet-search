@@ -1142,10 +1142,11 @@ a week during school, listing only the decisions Julien needs to make.
   measurable → tier 3, which is the existing A1 rule. The whole rerun was repeated (catalogue snapshots reused);
   0 errors, 448 stars scored, 45 not testable. Results recorded as is (results/v3_dev_verdict_2026-11-30/):
   (e) rule 4 PASS (planets → likely FP 2/230 = 0.9%; both by pixel FAIL), rule 5 **FAIL** (dev FPs → likely FP
-  76/218 = 34.9% vs bar 82.2% = v2 87.2% − 5 pp), rule 6 PASS (follow-up 18.3%); planets → candidate 88.3%.
+  76/218 = 34.9% vs bar 47.8% = v2 52.8% − 5 pp [corrected 2026-11-30: scoring bug, first reported as bar 82.2% = v2 87.2%]), rule 6 PASS (follow-up 18.3%); planets → candidate 88.3%.
   (f) rule 5 **FAIL** (label = ExoFOP comment type 34/64 = 53.1%, bar 60%). New-EB list: 26 known EB, 65 possibly
-  new EB. Of the 124 FPs v2 caught that v3 does not, 70 are now planet candidates (72 of all 85 FP candidates carry
-  flags); their v2 failures were mostly size (31), secondary (16), odd/even (12). WASP-18, WASP-19, KELT-9 and
+  new EB. Of the 66 FPs v2 caught that v3 does not, 31 are now planet candidates and 35 need follow-up
+  [corrected 2026-11-30, first reported as 124 and 70]; 72 of all 85 FP candidates carry flags; the 66's v2 failures
+  were mostly size (31), secondary (16), odd/even (12). WASP-18, WASP-19, KELT-9 and
   WASP-33 are tier 3 (beta_2h 2.0–3.4) → needs follow-up. Nothing changed after seeing results.
 - (e)/(f) combined simulation built, NOT run (Julien: "build the (e) and (f) simulations and commit their rules,
   but don't run them"): sims/verdict_v3_sim.py, rules in its header (design limits unchanged; "strong signature"
@@ -1156,3 +1157,12 @@ a week during school, listing only the decisions Julien needs to make.
   test and fixed before any run: spotted stars no longer also get dev-drawn red noise (double counting). Open
   for Julien: smoke planets still land in tier 3 more often than dev stars (5/16 vs 10% on dev), driven by the
   spot model (half the stars spotted, rotation 0.5–20 d, amplitude 0.1–3%). The run refuses without --approved.
+
+## 2026-11-30
+- Scoring bug (not a rule change): scripts/v3_dev_rerun.py counted any v2 verdict other than the exact text
+  "PLANET CANDIDATE" as a v2 false-positive catch, so "PLANET CANDIDATE (some checks weak or not run)" and
+  "CANDIDATE WITH WARNINGS" were counted as caught. v2's false-positive verdict is only "LIKELY FALSE POSITIVE"
+  (any FAIL, pipeline.vet_star). Fixed; results/v3_dev_verdict_2026-11-30/SUMMARY.md regenerated from the same
+  verdicts.csv (nothing re-run): v2 dev catch rate 52.8% (not 87.2%), so (e) rule 5's bar is 47.8% (not 82.2%);
+  rule 5 still FAILs (34.9%). The 2026-11-29 entry's numbers corrected in place (marked). The (f) label score is
+  unaffected (it compares v3 labels with ExoFOP comments only; SUMMARY unchanged there: 34/64 = 53.1%).

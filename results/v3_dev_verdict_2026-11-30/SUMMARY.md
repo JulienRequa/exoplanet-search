@@ -21,7 +21,7 @@ v1 FP                             3                5                 9
 ## (e) dev rules
 
 4. Known planets → likely FP ≤ 3%: 2/230 = 0.9% (95% 0.2%–3.1%) → PASS
-5. Dev FPs → likely FP ≥ v2 catch rate − 5 pp (v2 87.2% → bar 82.2%): 76/218 = 34.9% (95% 28.8%–41.4%) → FAIL
+5. Dev FPs → likely FP ≥ v2 catch rate − 5 pp (v2 52.8% → bar 47.8%): 76/218 = 34.9% (95% 28.8%–41.4%) → FAIL
 6. Needs follow-up ≤ 35% of all dev stars: 82/448 = 18.3% (95% 15.0%–22.1%) → PASS
 (reported) planets → planet candidate: 203/230 = 88.3% (95% 83.5%–91.8%)
 

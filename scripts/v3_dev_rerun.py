@@ -27,6 +27,8 @@ import pandas as pd
 IN = dict(sec="results/v3_dev_secondary2_2026-11-28/checks.csv", oe="results/v3_dev_oddeven3_2026-11-28/checks.csv",
           pix="results/v3_dev_pixel_2026-11-29/pixel_v3.csv", gaia="results/gaia_v3_dev_2026-11-28_g2v2/checks.csv")
 PLANETS = {"known planet", "dev planet", "dev3 planet", "blind planet"}
+V2_FP = "LIKELY FALSE POSITIVE"   # v2's only false-positive verdict (pipeline.vet_star: any FAIL). Its candidate verdicts:
+                                  # "PLANET CANDIDATE", "PLANET CANDIDATE (some checks weak or not run)", "CANDIDATE WITH WARNINGS"
 V2MAP = {"PASS": "PASS", "WEAK": "WEAK", "FAIL": "FAIL", "N/A": "CANNOT_RUN"}
 # ExoFOP comment words → (f) label, checked in this order (word match, case-insensitive)
 COMMENT_LABELS = [(r"\bNEB\b|nearby EB|nearby eclipsing", "neighbour EB"), (r"\bBEB\b|blend", "blended EB"),
@@ -168,7 +170,7 @@ def summary(d):
     pl_, fp = ok[ok.is_planet], ok[~ok.is_planet]
     v2t = d[d.v2_testable & d.v3_class.isin(ok.v3_class.unique())]
     v2fp = v2t[~v2t.is_planet]
-    v2_catch = (v2fp.v2_verdict != "PLANET CANDIDATE").mean() if len(v2fp) else np.nan
+    v2_catch = (v2fp.v2_verdict == V2_FP).mean() if len(v2fp) else np.nan        # v2 FP = any FAIL
     n4 = int((pl_.v3_class == "likely false positive").sum())
     r4 = n4 / len(pl_) <= 0.03 if len(pl_) else False
     n5 = int((fp.v3_class == "likely false positive").sum())
@@ -181,7 +183,7 @@ def summary(d):
              f"{_rate(n5, len(fp))} → {'PASS' if r5 else 'FAIL'}")
     L.append(f"6. Needs follow-up ≤ 35% of all dev stars: {_rate(n6, len(ok))} → {'PASS' if r6 else 'FAIL'}")
     L.append(f"(reported) planets → planet candidate: {_rate(int((pl_.v3_class == 'planet candidate').sum()), len(pl_))}\n")
-    lost = pl_[(pl_.v3_class == "likely false positive") & (pl_.v2_verdict == "PLANET CANDIDATE")]
+    lost = pl_[(pl_.v3_class == "likely false positive") & (pl_.v2_verdict != V2_FP)]
     L.append(f"Planets v2 passed but v3 calls likely FP: {len(lost)}" +
              (" — known planets: " + ", ".join(lost[lost.kind == "known planet"].star) if (lost.kind == "known planet").any() else "") + "\n")
     lab = ok[ok.label.notna()] if "label" in ok else ok.iloc[:0]
