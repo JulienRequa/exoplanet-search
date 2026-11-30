@@ -1220,3 +1220,9 @@ a week during school, listing only the decisions Julien needs to make.
   catalogued EB at the target's own position). Rules: EM1 chance FAIL rate ≤ 1% (epoch-shift and period-scale
   scrambles), EM2 no named known planet and ≤ 1% of dev planets newly FAILed. Extra check only; baseline unchanged.
   7 unit tests.
+- Ephemeris matching on dev stars (results/v3_ephem_match_2026-11-30/): **FAIL** — EM1 PASS (chance FAIL rate 0.08% /
+  0.12%), **EM2 FAIL** (7 named known planets newly FAILed: WASP-18, -19, -43, -33, -62, -100, -126; 26/230 dev planets,
+  limit 1%). Recorded as is; baseline unchanged. Cause: 38 of the 51 FAILs come from the TESS EB catalogue
+  (J/ApJS/258/16) listing the target itself at its ephemeris (21 planets, 17 FPs) — the catalogue includes transiting-
+  planet hosts, so "catalogued as an EB at its own position" is not evidence of an EB. Neighbour matches alone: 11 FAILs
+  (6 planets, 5 FPs; 4 FPs newly caught). Newly caught FPs overall: 11/218.
