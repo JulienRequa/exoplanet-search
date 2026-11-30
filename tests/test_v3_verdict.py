@@ -38,6 +38,16 @@ def test_pixel_weak_never_fp_and_never_turns_pass_into_fail():
             assert not (b == "likely false positive" and a != "likely false positive")
 
 
+def test_gaia_orbits():
+    bd = dict(g2_status="WEAK", g2_label="likely brown dwarf: needs follow-up")
+    c, strong, fu = V.verdict(clean(**bd))
+    assert c == "needs follow-up" and not strong and any("brown dwarf" in x for x in fu)
+    assert not any("Gaia orbit" in x for x in V.flags(clean(**bd)))           # a reason, not also a flag
+    assert V.verdict(clean(g2_status="FAIL", g2_label="stellar companion (Gaia SB1)"))[0] == "likely false positive"
+    assert V.verdict(clean(g2_status="WEAK", g2_label=None))[0] == "planet candidate"   # period unrelated: flag
+    assert V.verdict(clean(pix_status="WEAK", **bd))[0] == "needs follow-up"
+
+
 def test_strong_failures():
     for kw in (dict(sec_status="FAIL"), dict(oe_status="FAIL"), dict(pix_status="FAIL"), dict(g2_status="FAIL"),
                dict(size_status="FAIL", rp_jup=3.0, b_upper=0.5),
@@ -48,6 +58,7 @@ def test_strong_failures():
 def test_followup_reasons_only():
     for kw in (dict(sec_status="CANNOT_RUN"), dict(oe_status="CANNOT_RUN"),
                dict(neighbor="FAIL"), dict(grazing="FAIL"),
+               dict(g2_status="WEAK", g2_label="likely brown dwarf: needs follow-up"),
                dict(tier="tier3"), dict(tier="strict", snr=20), dict(tier="normal", snr=10.5), dict(tier=None)):
         assert V.verdict(clean(**kw))[0] == "needs follow-up", kw
     assert V.verdict(clean(tier="strict", snr=26))[0] == "planet candidate"
@@ -59,7 +70,8 @@ def test_soft_warnings_are_flags_not_blocks():
                dict(dens_status="FAIL", dens_sigma=5, stellar_source="Gaia GSP-Phot + MS mass"),
                dict(oe_z=3.5), dict(oe_z=-3.0),                                          # 3σ ≤ |z| < 4.47
                dict(pix_status="WEAK"), dict(pix_status="CANNOT_RUN"),
-               dict(ruwe_status="WEAK"), dict(g2_status="WEAK"), dict(g3_status="WEAK"), dict(dens_status="WEAK"),
+               dict(ruwe_status="WEAK"), dict(g2_status="WEAK"), dict(g2_status="WEAK", g2_label=""),
+               dict(g3_status="WEAK"), dict(dens_status="WEAK"),
                dict(size_status="WEAK"), dict(centroid="FAIL"), dict(neighbor="WEAK"), dict(grazing="WEAK")):
         assert V.verdict(clean(**kw))[0] == "planet candidate", kw
         assert V.flags(clean(**kw)), kw

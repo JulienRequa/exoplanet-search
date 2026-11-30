@@ -77,10 +77,15 @@ def strong_failures(s):
     return out
 
 
+def gaia_brown_dwarf(s):
+    """(d) G2 version 2: Gaia SB1 orbit at P, 2P or P/2 whose 3σ lower bound on M2 sin i is 13–80 M_Jup."""
+    return _st(s, "g2_status") == "WEAK" and "brown dwarf" in str(s.get("g2_label") or "")
+
+
 def followup_reasons(s):
     """Reasons that block "planet candidate" (Julien, 2026-11-29, version 2 of (e)): the secondary or odd/even
-    check could not run; an old v2 check FAILs (grazing, neighbour depth); SNR / noise tier below the
-    candidate level (normal-tier 10.0–11.6 band or below, strict tier below 25.5, tier 3, tier not measured)."""
+    check could not run; an old v2 check FAILs (grazing, neighbour depth); a Gaia orbit at the period with a
+    brown-dwarf minimum mass (Julien, 2026-11-29, before the run); SNR / noise tier below the candidate level (normal-tier 10.0–11.6 band or below, strict tier below 25.5, tier 3, tier not measured)."""
     out = []
     for k, nm in (("sec", "secondary eclipse"), ("oe", "odd/even")):
         if _st(s, f"{k}_status") == "CANNOT_RUN":
@@ -88,6 +93,8 @@ def followup_reasons(s):
     for k, nm in (("grazing", "grazing"), ("neighbor", "neighbour depth")):
         if s.get(k) == "FAIL":
             out.append(f"{nm} FAIL (v2 check, not a strong failure in v3)")
+    if gaia_brown_dwarf(s):
+        out.append("Gaia orbit at the transit period, minimum companion mass 13–80 M_Jup (brown dwarf): rules out a planet")
     tier, snr = s.get("tier"), _num(s, "snr")
     if tier == "tier3":
         out.append("tier 3 (too noisy): low confidence, never claimed")
@@ -113,8 +120,8 @@ def flags(s):
         out.append(f"odd/even {oz:+.1f}σ: between v2's 3σ and the 0.1% level")
     if _st(s, "ruwe_status") == "WEAK":
         out.append("RUWE > 1.4 (possible unresolved companion)")
-    if _st(s, "g2_status") == "WEAK":
-        out.append("Gaia orbit: " + (s.get("g2_label") or "possible companion"))
+    if _st(s, "g2_status") == "WEAK" and not gaia_brown_dwarf(s):
+        out.append("Gaia orbit: " + (s.get("g2_label") or "binary solution, period unrelated"))
     if _st(s, "g3_status") == "WEAK":
         out.append("TIC and Gaia radii disagree")
     d = _st(s, "dens_status")

@@ -1126,3 +1126,8 @@ a week during school, listing only the decisions Julien needs to make.
   Effective Temperature Sequence", version 2022.04.16, downloaded 2026-11-29 from
   https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt (md5 afa3e0c8b249e8b9511b917c03aceb84),
   saved in data/mamajek_2026-11-29/; cite Pecaut & Mamajek (2013, ApJS 208, 9). 112 rows with a radius.
+- (e) version 2, one more change before the run (Julien, 2026-11-29): a Gaia orbit at the transit period with a
+  brown-dwarf minimum mass (3σ lower bound on M2 sin i 13–80 M_Jup, (d) G2 version 2 "likely brown dwarf") now gives
+  "needs follow-up" instead of a flag, because the minimum mass already rules out a planet. Stellar-mass orbits stay
+  a strong failure; Gaia binary solutions at unrelated periods stay a flag. Everything else unchanged. Tests updated
+  (12 pass). The overnight launcher was stopped before the pixel run ended and restarted after this commit.

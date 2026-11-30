@@ -24,6 +24,8 @@ dev stars, before any verdict results). Pass/fail rules and limits below are unc
 **Needs follow-up** = no strong failure, and at least one of:
 - (b) secondary or (a) odd/even CANNOT_RUN;
 - an old v2 check FAILs: grazing, neighbour depth;
+- a Gaia orbit at P, 2P or P/2 whose 3σ minimum companion mass is 13–80 M_Jup (brown dwarf; the minimum mass
+  already rules out a planet; Julien, 2026-11-29, before the run). Stellar-mass orbits stay a strong failure;
 - SNR / noise tier below the candidate level: normal tier with SNR < 11.6 (incl. R2's 10.0–11.6 band),
   strict tier with SNR < 25.5, tier 3 (never claimed), tier not measurable.
 
@@ -31,7 +33,7 @@ dev stars, before any verdict results). Pass/fail rules and limits below are unc
 
 **Flags** (listed on the star's report; never block "planet candidate", never make "likely false positive"):
 (c) pixel WEAK or CANNOT_RUN; density WEAK, or density FAIL below 3.29σ / with GSP-Phot values; RUWE > 1.4;
-Gaia orbit WEAK (likely brown dwarf); TIC/Gaia radius disagreement; size WEAK, or size FAIL with b poorly
+Gaia binary solution with an unrelated period; TIC/Gaia radius disagreement; size WEAK, or size FAIL with b poorly
 measured; (a) PASS with 3.0 ≤ |z| < 4.47; v2 grazing / neighbour-depth WEAK; v2 centroid WEAK/FAIL
 (replaced by (c)). A pixel WEAK never gives "likely false positive" (unit-tested exhaustively).
 
