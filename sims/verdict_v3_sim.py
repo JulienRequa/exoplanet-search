@@ -503,7 +503,8 @@ def fit_alpha_weights():
     c = pd.read_csv(ALPHA_CAL)
     grid = np.array(sorted(c.alpha.unique()))
     K = np.array([np.bincount(_beta_bins(c[c.alpha == a].beta), minlength=nb) / (c.alpha == a).sum() for a in grid]).T
-    dev = pd.read_csv("results/v3_dev_verdict_2026-11-30_e3/verdicts.csv").beta_2h
+    dev = pd.read_csv("results/v3_dev_verdict_2026-11-30_e3/verdicts.csv")
+    dev = dev[dev.tier.notna()].beta_2h          # the 448 scored stars (NOT_TESTABLE rows have no tier)
     h = np.bincount(_beta_bins(dev), minlength=nb) / len(dev)
     big = 1e3
     w, _ = nnls(np.vstack([K, big * np.ones(grid.size)]), np.concatenate([h, [big]]))
