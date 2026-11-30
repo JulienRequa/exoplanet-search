@@ -1184,3 +1184,9 @@ a week during school, listing only the decisions Julien needs to make.
   already gives more strict-tier stars. SPOT_FRAC = 0.0 committed. Simulation NOT started: Julien changed the plan
   (2026-11-30): v3 not frozen this week; this verdict is the baseline; next the hot-Jupiter noise fix (estimate
   first), then a combined evidence score, adopted only if it beats the baseline on simulation and dev stars.
+- Hot-Jupiter noise fix (Julien 2026-11-30): scripts/v3_noise_fix.py removes the phase curve (harmonics at P and
+  P/2, fitted out of transit and eclipse) before measuring beta_2h. Rules committed before any run in
+  sims/noise_fix_sim.py: A1/A2 (does not hide real red noise on simulated noise stars at α 0, 0.091, 0.153,
+  0.402: median ratio ≥ 0.98, ≤ 2% moved to a less strict tier), B1 (removes an injected phase curve: median
+  ratio ≤ 1.05); new seeds 190,000,000+ and 191,000,000+. Dev tiers re-measured as a report only
+  (scripts/v3_noise_fix_dev.py); the baseline verdict is not changed. 2 unit tests.
