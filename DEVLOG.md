@@ -1115,3 +1115,14 @@ a week during school, listing only the decisions Julien needs to make.
   scripts/v3_overnight_rerun.sh (starts the rerun when the pixel run ends; only after Julien's OK); rules in
   sims/verdict_v3_rules.md, committed before any run; 10 unit tests, including an exhaustive check that a pixel
   WEAK never makes a likely false positive. Not yet built: the (e) and (f) simulations (rules 1–3 of each).
+- (e) version 2 (Julien, 2026-11-29, before any verdict run): changed after seeing single-check WEAK rates on dev
+  stars, before any verdict results. Likely FP still needs a strong failure. Needs follow-up = secondary or
+  odd/even could not run, v2 grazing / neighbour-depth FAIL, or SNR / tier below the candidate level (normal
+  < 11.6 incl. the 10.0–11.6 band, strict < 25.5, tier 3, tier not measured). Pixel WEAK and CANNOT_RUN, density
+  WEAK, RUWE and the other soft warnings are flags on the report (verdict.flags) and never block a planet
+  candidate. All pass/fail rules and limits unchanged (sims/verdict_v3_rules.md). Tests updated: exhaustive
+  check that pixel WEAK / CANNOT_RUN never change the class, so never give "likely false positive".
+- Main-sequence radius table: the from-memory table is replaced by Mamajek's "A Modern Mean Dwarf Stellar Color and
+  Effective Temperature Sequence", version 2022.04.16, downloaded 2026-11-29 from
+  https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt (md5 afa3e0c8b249e8b9511b917c03aceb84),
+  saved in data/mamajek_2026-11-29/; cite Pecaut & Mamajek (2013, ApJS 208, 9). 112 rows with a radius.

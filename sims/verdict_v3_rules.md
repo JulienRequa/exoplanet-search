@@ -18,19 +18,22 @@ the Gaia fallback), v2 stored statuses for grazing, centroid and neighbour depth
 - size FAIL with Rp > 2.5 R_Jup and 95% upper limit on b < 0.9;
 - density FAIL at ≥ 3.29σ with stellar values from TIC or Gaia FLAME.
 
-**Planet candidate** = no follow-up reason at all (list below), so: no FAIL, no WEAK; (a), (b), (c) all ran;
-normal tier with SNR ≥ 11.6 or strict tier with SNR ≥ 25.5.
+**(e) version 2 (Julien, 2026-11-29, before any verdict run; changed after seeing single-check WEAK rates on
+dev stars, before any verdict results). Pass/fail rules and limits below are unchanged.**
 
-**Needs follow-up** = everything else. Follow-up reasons:
-- (a), (b) or (c) CANNOT_RUN;
-- (a) PASS but |z| ≥ 3.0 (between v2's level and the strong level);
-- **(c) WEAK. A pixel WEAK always means "needs follow-up". It is never a strong failure and never by itself
-  turns a PASS into a FAIL (Julien, 2026-11-29; unit-tested exhaustively).**
-- RUWE > 1.4; Gaia orbit WEAK (likely brown dwarf); TIC/Gaia radius disagreement; density WEAK;
-- density FAIL below 3.29σ or with stellar values from GSP-Phot; size FAIL with b poorly measured; size WEAK;
-- v2 grazing, centroid or neighbour-depth WEAK/FAIL (not strong failures in v3);
-- tier 3; strict tier with SNR < 25.5; normal tier with SNR < 11.6 (10.0–11.6 = R2's follow-up band);
-  tier not measurable.
+**Needs follow-up** = no strong failure, and at least one of:
+- (b) secondary or (a) odd/even CANNOT_RUN;
+- an old v2 check FAILs: grazing, neighbour depth;
+- SNR / noise tier below the candidate level: normal tier with SNR < 11.6 (incl. R2's 10.0–11.6 band),
+  strict tier with SNR < 25.5, tier 3 (never claimed), tier not measurable.
+
+**Planet candidate** = no strong failure and no follow-up reason.
+
+**Flags** (listed on the star's report; never block "planet candidate", never make "likely false positive"):
+(c) pixel WEAK or CANNOT_RUN; density WEAK, or density FAIL below 3.29σ / with GSP-Phot values; RUWE > 1.4;
+Gaia orbit WEAK (likely brown dwarf); TIC/Gaia radius disagreement; size WEAK, or size FAIL with b poorly
+measured; (a) PASS with 3.0 ≤ |z| < 4.47; v2 grazing / neighbour-depth WEAK; v2 centroid WEAK/FAIL
+(replaced by (c)). A pixel WEAK never gives "likely false positive" (unit-tested exhaustively).
 
 ## (e) Pass rules (design, unchanged)
 Simulation (combined population, new seeds; NOT YET BUILT, see below):
@@ -59,7 +62,7 @@ PASS requires 1–6. Stars with no prepared light curve are "not testable" and a
 6. **Unclassified**.
 Measured for every labelled star: period, secondary depth ± error (phase 0.5), odd − even ± error, companion
 temperature (TESS-band Planck surface-brightness ratio, full occultation), its main-sequence radius
-(abridged Pecaut & Mamajek dwarf table), and the transit-depth radius.
+(Mamajek dwarf table, version 2022.04.16, data/mamajek_2026-11-29/; cite Pecaut & Mamajek 2013, ApJS 208, 9), and the transit-depth radius.
 **New-EB list** (labels 1–3): any catalogue row within 2′ (target included) at P, 2P or P/2 → "known EB";
 otherwise "possibly new EB". Catalogue queries saved as dated snapshots (data/v3_eb_xmatch_<date>/).
 

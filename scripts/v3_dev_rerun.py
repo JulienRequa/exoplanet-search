@@ -132,7 +132,8 @@ def main():
             rec.update({k: s.get(k) for k in ("sec_status", "oe_status", "oe_z", "pix_status", "ruwe_status", "g2_status",
                                               "dens_status", "dens_sigma", "size_status", "rp_jup", "tier", "beta_2h",
                                               "snr", "ls_ratio", "single_sector", "single_event")})
-            rec.update(v3_class=cls, strong="; ".join(strong), followup="; ".join(fu), label=lab, label_why=why,
+            rec.update(v3_class=cls, strong="; ".join(strong), followup="; ".join(fu), flags="; ".join(V.flags(s)),
+                       label=lab, label_why=why,
                        eb_list=V.eb_list_status(lab, s["P"], s["cat_rows"]), comment_label=comment_label(v2row.get("Comments")),
                        **(V.measured(s) if lab else {}))
         except Exception as e:

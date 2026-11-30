@@ -22,18 +22,20 @@ def test_clean_star_is_candidate():
 
 
 def test_pixel_weak_never_fp_and_never_turns_pass_into_fail():
-    # Julien 2026-11-29: pixel WEAK → needs follow-up, never likely FP
+    # (e) version 2 (Julien 2026-11-29): pixel WEAK is a flag only: never likely FP, never blocks a candidate
     c, strong, fu = V.verdict(clean(pix_status="WEAK"))
-    assert c == "needs follow-up" and not strong and any("pixel check WEAK" in x for x in fu)
-    # exhaustive: with every other status combination, switching pixel PASS → WEAK never creates a likely FP
+    assert c == "planet candidate" and not strong and not fu
+    assert any("pixel check WEAK" in x for x in V.flags(clean(pix_status="WEAK")))
+    # exhaustive: with every other status combination, switching pixel PASS → WEAK or CANNOT_RUN never changes the class
     st = ["PASS", "WEAK", "FAIL", "CANNOT_RUN"]
     for sec, oe, g2, dens, size, ruwe in itertools.product(st, st, st, st, st, st):
         base = clean(sec_status=sec, oe_status=oe, g2_status=g2, dens_status=dens, dens_sigma=5,
                      size_status=size, rp_jup=3, b_upper=0.3, ruwe_status=ruwe)
         a = V.verdict(dict(base, pix_status="PASS"))[0]
-        b = V.verdict(dict(base, pix_status="WEAK"))[0]
-        assert not (b == "likely false positive" and a != "likely false positive")
-        assert b != "planet candidate"
+        for px in ("WEAK", "CANNOT_RUN"):
+            b = V.verdict(dict(base, pix_status=px))[0]
+            assert b == a, (base, px)
+            assert not (b == "likely false positive" and a != "likely false positive")
 
 
 def test_strong_failures():
@@ -43,20 +45,29 @@ def test_strong_failures():
         assert V.verdict(clean(**kw))[0] == "likely false positive", kw
 
 
-def test_marginal_cases_are_followup():
+def test_followup_reasons_only():
+    for kw in (dict(sec_status="CANNOT_RUN"), dict(oe_status="CANNOT_RUN"),
+               dict(neighbor="FAIL"), dict(grazing="FAIL"),
+               dict(tier="tier3"), dict(tier="strict", snr=20), dict(tier="normal", snr=10.5), dict(tier=None)):
+        assert V.verdict(clean(**kw))[0] == "needs follow-up", kw
+    assert V.verdict(clean(tier="strict", snr=26))[0] == "planet candidate"
+
+
+def test_soft_warnings_are_flags_not_blocks():
     for kw in (dict(size_status="FAIL", rp_jup=3.0, b_upper=0.95),                     # b not well measured
                dict(dens_status="FAIL", dens_sigma=3.1),                                 # below 0.1% level
                dict(dens_status="FAIL", dens_sigma=5, stellar_source="Gaia GSP-Phot + MS mass"),
                dict(oe_z=3.5), dict(oe_z=-3.0),                                          # 3σ ≤ |z| < 4.47
-               dict(sec_status="CANNOT_RUN"), dict(oe_status="CANNOT_RUN"), dict(pix_status="CANNOT_RUN"),
-               dict(ruwe_status="WEAK"), dict(g2_status="WEAK"), dict(dens_status="WEAK"),
-               dict(tier="tier3"), dict(tier="strict", snr=20), dict(tier="normal", snr=10.5),
-               dict(tier=None), dict(centroid="FAIL"), dict(neighbor="FAIL"), dict(grazing="FAIL")):
-        assert V.verdict(clean(**kw))[0] == "needs follow-up", kw
-    assert V.verdict(clean(oe_z=2.9))[0] == "planet candidate"
-    assert V.verdict(clean(tier="strict", snr=26))[0] == "planet candidate"
-    # non-key checks that cannot run do not block a candidate
+               dict(pix_status="WEAK"), dict(pix_status="CANNOT_RUN"),
+               dict(ruwe_status="WEAK"), dict(g2_status="WEAK"), dict(g3_status="WEAK"), dict(dens_status="WEAK"),
+               dict(size_status="WEAK"), dict(centroid="FAIL"), dict(neighbor="WEAK"), dict(grazing="WEAK")):
+        assert V.verdict(clean(**kw))[0] == "planet candidate", kw
+        assert V.flags(clean(**kw)), kw
+    assert not V.flags(clean())
     assert V.verdict(clean(ruwe_status="CANNOT_RUN", dens_status="CANNOT_RUN", size_status="CANNOT_RUN"))[0] == "planet candidate"
+
+
+FU = dict(tier="normal", snr=10.5)       # a neutral follow-up reason, so the star gets a label
 
 
 def test_labels_in_order():
@@ -66,14 +77,15 @@ def test_labels_in_order():
     faint = [dict(cat="B/vsx/vsx", name="X", type="EA", period=6.0, sep_arcsec=40, needed_depth=3)]
     assert V.fp_label(clean(oe_status="FAIL", cat_rows=faint))[0] == "EB on target"
     assert V.fp_label(clean(sec_status="FAIL"))[0] == "EB on target"
-    assert V.fp_label(clean(dens_status="FAIL", dens_sigma=3.1))[0] == "blended EB"
-    assert V.fp_label(clean(ruwe_status="WEAK", ls_ratio=2.0))[0] == "variability"
-    assert V.fp_label(clean(ruwe_status="WEAK", v2_oe="FAIL"))[0] == "variability"
-    assert V.fp_label(clean(ruwe_status="WEAK", single_sector=True))[0] == "systematic"
-    assert V.fp_label(clean(ruwe_status="WEAK", P=13.75))[0] == "systematic"
-    assert V.fp_label(clean(ruwe_status="WEAK"))[0] == "unclassified"
+    assert V.fp_label(clean(dens_status="FAIL", dens_sigma=3.1, **FU))[0] == "blended EB"
+    assert V.fp_label(clean(ls_ratio=2.0, **FU))[0] == "variability"
+    assert V.fp_label(clean(v2_oe="FAIL", **FU))[0] == "variability"
+    assert V.fp_label(clean(single_sector=True, **FU))[0] == "systematic"
+    assert V.fp_label(clean(P=13.75, **FU))[0] == "systematic"
+    assert V.fp_label(clean(**FU))[0] == "unclassified"
+    assert V.fp_label(clean(ruwe_status="WEAK"))[0] is None                  # candidate: not labelled
     # pixel WEAK alone is never labelled neighbour EB
-    assert V.fp_label(clean(pix_status="WEAK", pix_match_tic=99))[0] != "neighbour EB"
+    assert V.fp_label(clean(pix_status="WEAK", pix_match_tic=99, **FU))[0] != "neighbour EB"
 
 
 def test_companion_temperature_roundtrip():
@@ -86,7 +98,7 @@ def test_companion_temperature_roundtrip():
 
 def test_blended_by_secondary_brightness():
     # 0.1% transit (R ≈ 0.03 R_sun) with a secondary implying a ~5000 K star: too bright → blended EB
-    s = clean(ruwe_status="WEAK", depth=0.001, sec_depth_ppm=1e3 * V.sb_ratio(5000, 5800), sec_z=5)
+    s = clean(tier="normal", snr=10.5, depth=0.001, sec_depth_ppm=1e3 * V.sb_ratio(5000, 5800), sec_z=5)
     assert V.fp_label(s)[0] == "blended EB"
 
 
@@ -141,7 +153,7 @@ def test_dev_rerun_assemble_and_summary():
     assert s["tier"] == "normal" and abs(s["depth"] - 0.0105) < 0.003 and not s["single_sector"]
     assert V.verdict(s)[0] == "planet candidate"
     s2 = R.assemble(v2, sec, oe, dict(status_v2="WEAK", match="TIC 5 (0.40 px)"), gaia, z=z)
-    assert V.verdict(s2)[0] == "needs follow-up" and s2["pix_match_tic"] == 5
+    assert V.verdict(s2)[0] == "planet candidate" and V.flags(s2) and s2["pix_match_tic"] == 5
     assert R.comment_label("likely NEB on TIC 123") == "neighbour EB" and R.comment_label("SB2") == "EB on target"
     assert R.comment_label("V-shaped, possible BEB") == "blended EB" and R.comment_label("nothing") is None
     d = pd.DataFrame([dict(kind="known planet", star="A", is_planet=True, v2_verdict="PLANET CANDIDATE", v2_testable=True,

@@ -5,16 +5,20 @@ Pure functions on one star's check results (a dict, see STAR_KEYS), so the same 
 simulation, the dev rerun (scripts/v3_dev_rerun.py), blind_v3 and the hunt.
 
   verdict(s)          → (class, strong_reasons, followup_reasons)
+  flags(s)            → soft warnings for the report (never change the class)
                          class ∈ "planet candidate" / "needs follow-up" / "likely false positive"
   fp_label(s)         → (label, why)          for needs-follow-up and likely-FP stars only
   companion(s)        → companion temperature and radii (measured quantities for labelled stars)
   eb_list_status(...) → "known EB" / "possibly new EB" (catalogue cross-match, labels 1–3)
   lc_measures(...)    → light-curve quantities used by labels 4–5 (periodogram, single sector/event)
 
-Pixel check (c): only a pixel FAIL (version 2 rules: off target in ≥ 2 usable sectors that agree) is a
-strong failure. A pixel WEAK always means "needs follow-up", never "likely false positive", and can never
-turn a PASS into a FAIL by itself (Julien, 2026-11-29). Unit tests: tests/test_v3_verdict.py.
+Version 2 of (e) (Julien, 2026-11-29, before any verdict run): only a strong failure makes a likely FP;
+"needs follow-up" = secondary or odd/even could not run, v2 grazing / neighbour-depth FAIL, or SNR / tier
+below the candidate level. WEAK results from pixel, density, RUWE (and the other soft warnings) and a pixel
+"could not run" are flags(s) on the report: they never block a planet candidate and never make a likely FP.
+Pixel: only a FAIL (off target in ≥ 2 usable sectors that agree) is strong. Unit tests: tests/test_v3_verdict.py.
 """
+import os
 import numpy as np
 
 # ---- (e) levels -----------------------------------------------------------------------------------
@@ -24,7 +28,6 @@ DENS_STRONG = 3.29          # density: 0.1% two-sided Gaussian (D3); density's �
 DENS_STRONG_SOURCES = ("v2 (header/TIC)", "Gaia FLAME", "v2 radius; density from Gaia FLAME")
 SIZE_RJ, B_WELL = 2.5, 0.9  # size > 2.5 R_Jup with 95% upper limit on b < 0.9
 SNR_NORMAL, SNR_STRICT, SNR_FOLLOW = 11.6, 25.5, 10.0     # docs/v3_rules.md R2
-KEY = ("sec", "oe", "pix")  # the three key checks that must all run for a planet candidate
 
 # ---- (f) levels -----------------------------------------------------------------------------------
 HARM = (0.5, 1.0, 2.0)
@@ -75,33 +78,16 @@ def strong_failures(s):
 
 
 def followup_reasons(s):
+    """Reasons that block "planet candidate" (Julien, 2026-11-29, version 2 of (e)): the secondary or odd/even
+    check could not run; an old v2 check FAILs (grazing, neighbour depth); SNR / noise tier below the
+    candidate level (normal-tier 10.0–11.6 band or below, strict tier below 25.5, tier 3, tier not measured)."""
     out = []
-    names = dict(sec="secondary eclipse", oe="odd/even", pix="pixel check")
-    for k in KEY:
+    for k, nm in (("sec", "secondary eclipse"), ("oe", "odd/even")):
         if _st(s, f"{k}_status") == "CANNOT_RUN":
-            out.append(f"{names[k]} could not run")
-    oz = _num(s, "oe_z")
-    if _st(s, "oe_status") == "PASS" and abs(oz) >= V2_LEVEL:
-        out.append(f"odd/even {oz:+.1f}σ: between v2's 3σ and the 0.1% level")
-    if _st(s, "pix_status") == "WEAK":
-        out.append("pixel check WEAK (one off-target or unclear sector): needs follow-up, not evidence of a false positive")
-    if _st(s, "ruwe_status") == "WEAK":
-        out.append("RUWE > 1.4 (possible unresolved companion)")
-    if _st(s, "g2_status") == "WEAK":
-        out.append("Gaia orbit: " + (s.get("g2_label") or "possible companion"))
-    if _st(s, "g3_status") == "WEAK":
-        out.append("TIC and Gaia radii disagree")
-    d = _st(s, "dens_status")
-    if d == "WEAK":
-        out.append("transit density too uncertain")
-    elif d == "FAIL" and not any(x.startswith("density") for x in strong_failures(s)):
-        out.append(f"density mismatch {_num(s, 'dens_sigma'):.1f}σ below the strong level, or stellar values from GSP-Phot")
-    z = _st(s, "size_status")
-    if z == "WEAK" or (z == "FAIL" and not any(x.startswith("size") for x in strong_failures(s))):
-        out.append("size large but b poorly measured (or Rp/Rs at its cap)")
-    for k, nm in (("grazing", "grazing"), ("centroid", "v2 centroid"), ("neighbor", "neighbour depth")):
-        if s.get(k) in ("WEAK", "FAIL"):
-            out.append(f"{nm} {s.get(k)} (v2 check, not a strong failure in v3)")
+            out.append(f"{nm} could not run")
+    for k, nm in (("grazing", "grazing"), ("neighbor", "neighbour depth")):
+        if s.get(k) == "FAIL":
+            out.append(f"{nm} FAIL (v2 check, not a strong failure in v3)")
     tier, snr = s.get("tier"), _num(s, "snr")
     if tier == "tier3":
         out.append("tier 3 (too noisy): low confidence, never claimed")
@@ -114,8 +100,42 @@ def followup_reasons(s):
     return out
 
 
+def flags(s):
+    """Soft warnings: listed on the star's report, never block "planet candidate", never make a likely FP."""
+    out = []
+    strong = strong_failures(s)
+    if _st(s, "pix_status") == "WEAK":
+        out.append("pixel check WEAK (one off-target or unclear sector)")
+    if _st(s, "pix_status") == "CANNOT_RUN":
+        out.append("pixel check could not run")
+    oz = _num(s, "oe_z")
+    if _st(s, "oe_status") == "PASS" and abs(oz) >= V2_LEVEL:
+        out.append(f"odd/even {oz:+.1f}σ: between v2's 3σ and the 0.1% level")
+    if _st(s, "ruwe_status") == "WEAK":
+        out.append("RUWE > 1.4 (possible unresolved companion)")
+    if _st(s, "g2_status") == "WEAK":
+        out.append("Gaia orbit: " + (s.get("g2_label") or "possible companion"))
+    if _st(s, "g3_status") == "WEAK":
+        out.append("TIC and Gaia radii disagree")
+    d = _st(s, "dens_status")
+    if d == "WEAK":
+        out.append("transit density too uncertain")
+    elif d == "FAIL" and not any(x.startswith("density") for x in strong):
+        out.append(f"density mismatch {_num(s, 'dens_sigma'):.1f}σ below the strong level, or stellar values from GSP-Phot")
+    z = _st(s, "size_status")
+    if z == "WEAK" or (z == "FAIL" and not any(x.startswith("size") for x in strong)):
+        out.append("size large but b poorly measured (or Rp/Rs at its cap)")
+    for k, nm in (("grazing", "grazing"), ("neighbor", "neighbour depth")):
+        if s.get(k) == "WEAK":
+            out.append(f"{nm} WEAK (v2 check)")
+    if s.get("centroid") in ("WEAK", "FAIL"):
+        out.append(f"v2 centroid {s.get('centroid')} (replaced by the pixel check in v3)")
+    return out
+
+
 def verdict(s):
-    """→ (class, strong, followup). Likely FP needs ≥ 1 strong failure; candidate needs no reason at all."""
+    """→ (class, strong, followup). Likely FP needs ≥ 1 strong failure; candidate needs no follow-up reason.
+    Soft warnings: flags(s)."""
     strong, fu = strong_failures(s), followup_reasons(s)
     if strong:
         return "likely false positive", strong, fu
@@ -205,11 +225,36 @@ def _isnan(x):
 
 
 # ---- measured quantities ------------------------------------------------------------------------
-# Main-sequence radius vs temperature, abridged from Pecaut & Mamajek (2013), dwarf sequence (rounded).
-MS_TEFF = np.array([2700, 3060, 3210, 3410, 3550, 3690, 3850, 4050, 4440, 4830, 5270, 5660, 5770, 5920,
-                    6170, 6550, 7220, 8100, 9700])
-MS_R = np.array([0.12, 0.20, 0.27, 0.39, 0.44, 0.50, 0.59, 0.63, 0.70, 0.76, 0.86, 0.94, 1.00, 1.08,
-                 1.18, 1.36, 1.70, 1.80, 2.20])
+# Main-sequence radius vs temperature: Mamajek, "A Modern Mean Dwarf Stellar Color and Effective Temperature
+# Sequence", version 2022.04.16 (downloaded 2026-11-29 from the author's page, md5 afa3e0c8…; its header asks
+# that Pecaut & Mamajek 2013, ApJS 208, 9 be cited). Columns Teff and R_Rsun; rows without a radius are skipped.
+MS_TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "mamajek_2026-11-29",
+                        "EEM_dwarf_UBVIJHK_colors_Teff.txt")
+
+
+def _load_ms(path=MS_TABLE):
+    T, R, cols, seen = [], [], None, False
+    for line in open(path):
+        if line.startswith("#SpT"):
+            if seen:
+                break                          # second header line closes the table
+            cols, seen = line[1:].split(), True
+            continue
+        if not seen or line.startswith("#") or not line.strip():
+            continue
+        x = line.split()
+        if len(x) < len(cols) - 1:
+            continue
+        try:
+            t_, r_ = float(x[cols.index("Teff")]), float(x[cols.index("R_Rsun")])
+        except ValueError:
+            continue
+        T.append(t_); R.append(r_)
+    o = np.argsort(T)
+    return np.array(T)[o], np.array(R)[o]
+
+
+MS_TEFF, MS_R = _load_ms()
 
 
 def sb_ratio(t2, t1):
