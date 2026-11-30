@@ -1213,3 +1213,10 @@ a week during school, listing only the decisions Julien needs to make.
   10.5% (distance 0.186; before: 0.279). Closer, not matched. Likely reason: matching the MEDIAN measured beta per α
   leaves each star's measured scatter on top, which widens the simulated beta spread and pushes more stars over
   1.15. Not changed further (method was fixed before calibrating).
+- Ephemeris matching (Julien 2026-11-30), rules committed before any dev run: scripts/v3_ephem_match.py header.
+  Sources within 5′: TOIs (NASA Exoplanet Archive TAP, dated snapshot; the target's own TOIs and blind_v3 stars
+  excluded), VSX eclipsing types, Gaia DR3 EBs, TESS EB catalogue. Match = period ratio 1/2, 1 or 2 within 0.1%
+  AND epoch within 0.02 in phase (else "period-only"). FAIL needs a neighbour bright enough to cause the signal (or a
+  catalogued EB at the target's own position). Rules: EM1 chance FAIL rate ≤ 1% (epoch-shift and period-scale
+  scrambles), EM2 no named known planet and ≤ 1% of dev planets newly FAILed. Extra check only; baseline unchanged.
+  7 unit tests.
