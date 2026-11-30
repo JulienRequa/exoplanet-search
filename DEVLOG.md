@@ -1265,3 +1265,14 @@ a week during school, listing only the decisions Julien needs to make.
   Part P (pixel check v2 at N = 4, 8, 16 sectors; 1,000 planets + 1,000 NEBs each) started 11:01 with 2 workers;
   Part T (detection thresholds and tiers at N = 6, 10, 16; 10,000 noise stars each, ~40 CPU-h) queued to start with
   6 workers when the (e)/(f) simulation finishes. Smoke timing on seeds 999,000,000+ only.
+
+## 2026-11-30 13:50–14:50 — all-sectors downloads, 1-hour gentle trial on the SanDisk
+
+Gentle drive mode (3 files per write, sync, pause) with the USB reset watcher and automatic Mac fallback
+(commit 20a0923). Trial hour: **0 USB resets** (no kernel lines about the drive at all), drive never stopped.
+12 stars tried (the known planets come first in the list): 11 done, 133 pixel files + 24 light curves new,
+6.6 GB (drive free 793.6 → 786.2 GB); 1 error (WASP-126: MAST search timeout after 600 s; retried on the next
+pass). Speed ≈ 21 s per new pixel file including searches. Projection from the earlier sector census:
+≈ 1,900 new pixel files left → ≈ 13–15 h, ≈ 100 GB on the drive (with exFAT overhead), which is more than the
+86 GB left above the 700 GB stop line → the run would stop near the end unless the line is lowered (Julien's call).
+Downloads continue in drive mode. Nothing used in any check.
