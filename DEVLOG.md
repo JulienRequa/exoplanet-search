@@ -1104,3 +1104,8 @@ a week during school, listing only the decisions Julien needs to make.
   431 WEAK, 372 CANNOT_RUN (mostly S/N < 5). Nothing changed after the result. Dev re-check (rule 4, reported
   only) runs tonight.
 - (a) version 3 dev comparison (8a47b54): dev rule PASS. Simulation still running.
+- (a) odd/even version 3 simulation (seeds 160,000,000+, 7,000 stars, 0 errors): **rules 1–4 PASS**; with the dev
+  rule (8a47b54) **all 5 rules PASS → version 3 adopted for v3**. Planets falsely failed 2/5000 = 0.04% (≤ 0.2%);
+  worst subgroup resonance 0.1% (≤ 0.5%). Quiet EBs Δ ≥ 6σ caught 98.9% (≥ 90%); spotted EBs Δ ≥ 20% caught 66.0%
+  (≥ 50%); CANNOT_RUN 0.1%. Cost: overall EB catch rates are lower than v2's pipeline check (quiet 74% vs 89%,
+  spotted 43% vs 57%), but v2's own check falsely fails 4.5% of planets. Nothing changed after the result.
