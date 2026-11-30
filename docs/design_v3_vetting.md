@@ -230,6 +230,8 @@ PASS requires 1, 2 and 5.
 
 ## (e) Three-way verdict: planet candidate / needs follow-up / likely false positive
 
+*Built 2026-11-29 (not run): scripts/v3_verdict.py; pre-registered rules and implementation choices in sims/verdict_v3_rules.md.*
+
 **Why.** v2 calls any single FAIL a false positive. That merges strong evidence (a 10σ
 secondary) with marginal evidence (a 3σ odd/even difference on a noisy star). The marginal cases
 cost real planets: the 8 blind_v2 losses were mostly 3–5σ.

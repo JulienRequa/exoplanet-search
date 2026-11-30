@@ -1109,3 +1109,9 @@ a week during school, listing only the decisions Julien needs to make.
   worst subgroup resonance 0.1% (≤ 0.5%). Quiet EBs Δ ≥ 6σ caught 98.9% (≥ 90%); spotted EBs Δ ≥ 20% caught 66.0%
   (≥ 50%); CANNOT_RUN 0.1%. Cost: overall EB catch rates are lower than v2's pipeline check (quiet 74% vs 89%,
   spotted 43% vs 57%), but v2's own check falsely fails 4.5% of planets. Nothing changed after the result.
+- Julien (2026-11-29, 16:30): pixel dev run started now instead of 20:00 (same settings; 16:33, ~50 s per star,
+  done ≈ 23:00). (e) three-way verdict and (f) labels written, NOT run on dev stars: scripts/v3_verdict.py,
+  scripts/v3_eb_xmatch.py (catalogue snapshots), scripts/v3_dev_rerun.py (refuses without --approved),
+  scripts/v3_overnight_rerun.sh (starts the rerun when the pixel run ends; only after Julien's OK); rules in
+  sims/verdict_v3_rules.md, committed before any run; 10 unit tests, including an exhaustive check that a pixel
+  WEAK never makes a likely false positive. Not yet built: the (e) and (f) simulations (rules 1–3 of each).
