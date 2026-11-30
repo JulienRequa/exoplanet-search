@@ -24,7 +24,12 @@ One star model shared by every check, so the light curve and the pixel stamps de
     α from a random dev star's beta_2h (as all v3 simulations); a share SPOT_FRAC of planets / EBs / BEBs / NEBs
     spotted — SPOT_FRAC set before the run by `calibrate` (Julien 2026-11-30: "spot settings matched to the dev
     stars' tier mix"): grid 0.5, 0.4, 0.3, 0.2, 0.1, 0; closest simulated tier mix to the dev mix; result in
-    sims/verdict_v3_sim_spotcal_<DATE>.md and committed before the run; spotted
+    sims/verdict_v3_sim_spotcal_<DATE>.md and committed before the run. TIER-MIX FIX (Julien 2026-11-30, method
+    committed before calibrating): (1) `calibrate_alpha` builds THIS simulation's own α → median measured beta_2h
+    table (quiet hosts, seeds 997,000,000+, α grid 0–1.5, 150 per α), because the rednoise table came from a
+    different star model (white noise 3–5 ppt); (2) quiet hosts then get α = this table's inverse at a random dev
+    star's beta_2h; (3) `calibrate` re-picks SPOT_FRAC on the same grid and seeds 996,000,000+; the match to the
+    dev (baseline) tier mix is reported, not gated; spotted
     (rotation log-U 0.5–20 d, semi-amplitude log-U 0.1–3%, evolving spots as the (b) simulation). Spotted
     stars get no extra AR(1) noise (a dev star's beta_2h already contains its spot residual; using both
     double-counts variability — found in the smoke test, before any run).
@@ -89,6 +94,19 @@ SEED0, SEED_SMOKE, SEED_CAL = 180_000_000, 995_000_000, 996_000_000
 SPOT_FRAC = 0.0          # calibrated 2026-11-30 (closest to the dev tier mix; still not a match); share of planet / EB / BEB / NEB hosts that are spotted; set by `calibrate` (see header)
 SPOT_GRID = (0.5, 0.4, 0.3, 0.2, 0.1, 0.0)
 DEV_TIERS = dict(normal=288 / 448, strict=113 / 448, tier3=47 / 448)   # dev rerun 2026-11-30 (448 scored stars)
+SEED_ACAL = 997_000_000
+ALPHA_GRID = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5)
+ALPHA_CAL = "sims/verdict_v3_sim_alphacal_2026-11-30.csv"      # this simulation's own α → beta_2h table (calibrate_alpha)
+
+
+def alpha_for_beta(b):
+    """α giving median measured beta_2h = b in THIS simulation's star model (own table if built, else the
+    rednoise calibration table used by the earlier simulations)."""
+    if os.path.exists(ALPHA_CAL):
+        c = pd.read_csv(ALPHA_CAL).groupby("alpha").beta.median()
+        return float(np.interp(b, c.values, c.index.values, left=0.0, right=c.index.max()))
+    from secondary_v3_sim import beta_to_alpha
+    return beta_to_alpha(b)
 COUNTS = dict(planet=2000, EB=1000, BEB=1000, NEB=1000, variable=1000, systematic=1000)
 CLASSES = list(COUNTS)
 OUT = f"results/verdict_v3_sim_{DATE}.csv"
@@ -230,7 +248,7 @@ def light_curves(tr, rng, devb):
     # Red noise: quiet stars get AR(1) with α from a random dev star's beta_2h. Spotted stars get the spots
     # only: a dev star's beta_2h already includes its own spot residual after cleaning, so adding both
     # would count stellar variability twice (found in the smoke test, before any run).
-    alpha = 0.0 if tr["spotted"] else beta_to_alpha(devb[rng.integers(devb.size)])
+    alpha = 0.0 if tr["spotted"] else alpha_for_beta(devb[rng.integers(devb.size)])
     tr.update(sigma_w=sw, alpha=alpha)
     P, t0, k, a, b = tr["P"], tr["t0"], tr["k"], tr["a"], tr["b"]
     lcs = []
@@ -383,22 +401,27 @@ def R_sigma(detail):
 
 
 def tier_only(job):
-    """Calibration: noise tier of a simulated planet host (true ephemeris; no checks)."""
+    """Calibration: noise tier of a simulated planet host (true ephemeris; no checks). job[3] (optional): a fixed α
+    for a quiet host (α table); otherwise α from a random dev star's beta."""
     import pipeline as pl
     from two_tier_threshold_sim import beta2h, tier_of
-    seed, frac, devb = job
+    seed, frac, devb, *fix = job
     global SPOT_FRAC
     SPOT_FRAC = frac
     tr = draw(seed, "planet")
     rng = np.random.default_rng(seed + 7)
-    lcs = light_curves(tr, rng, devb)
+    if fix:
+        tr["spotted"] = False
+        lcs = light_curves_alpha(tr, np.random.default_rng(seed + 7), fix[0])
+    else:
+        lcs = light_curves(tr, rng, devb)
     with contextlib.redirect_stdout(io.StringIO()):
         cl = pl.clean_all(lcs, period=tr["P"], t0=tr["t0"], duration=tr["T14"])
     try:
         beta, M = beta2h(cl.time.value, cl.flux.value, tr["t0"], tr["P"], tr["T14"])
     except (IndexError, ValueError):
         beta, M = np.nan, 0
-    return frac, tier_of(beta, M)
+    return (fix[0] if fix else frac), tier_of(beta, M), beta
 
 
 def calibrate(workers, n=300):
@@ -410,7 +433,7 @@ def calibrate(workers, n=300):
     J = [(SEED_CAL + i, f, devb) for f in SPOT_GRID for i in range(n)]
     with Pool(workers) as p:
         res = p.map(tier_only, J, chunksize=8)
-    d = pd.DataFrame(res, columns=["frac", "tier"])
+    d = pd.DataFrame(res, columns=["frac", "tier", "beta"])
     tab = pd.crosstab(d.frac, d.tier, normalize="index").reindex(columns=list(DEV_TIERS), fill_value=0)
     tab["distance"] = sum((tab[k] - v).abs() for k, v in DEV_TIERS.items())
     best = float(tab.distance.idxmin())
@@ -420,6 +443,29 @@ def calibrate(workers, n=300):
                       tab.round(3).to_string(), "```", "", f"Closest: SPOT_FRAC = {best}"])
     open(f"sims/verdict_v3_sim_spotcal_{DATE}.md", "w").write(out + "\n")
     print(out)
+
+
+def light_curves_alpha(tr, rng, alpha):
+    """light_curves with a fixed red-noise α (α-table calibration only)."""
+    global alpha_for_beta
+    keep = alpha_for_beta
+    try:
+        alpha_for_beta = lambda b: alpha
+        return light_curves(tr, rng, np.array([1.0]))
+    finally:
+        alpha_for_beta = keep
+
+
+def calibrate_alpha(workers, n=150):
+    """Pre-declared (committed before running): quiet planet hosts on seeds 997,000,000+ (the same seeds at every
+    α), α on ALPHA_GRID, n per α; beta_2h measured as tier_only. Saves ALPHA_CAL."""
+    from multiprocessing import Pool
+    J = [(SEED_ACAL + i, 0.0, None, a) for a in ALPHA_GRID for i in range(n)]
+    with Pool(workers) as p:
+        res = p.map(tier_only, J, chunksize=8)
+    d = pd.DataFrame(res, columns=["alpha", "tier", "beta"])
+    d.to_csv(ALPHA_CAL, index=False)
+    print(d.groupby("alpha").beta.median().round(3).to_string())
 
 
 def jobs(seed0, counts):
@@ -512,5 +558,7 @@ if __name__ == "__main__":
         run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 4)
     elif cmd == "summary":
         summary()
+    elif cmd == "calibrate_alpha":
+        calibrate_alpha(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     elif cmd == "calibrate":
         calibrate(int(sys.argv[2]) if len(sys.argv) > 2 else 4)

@@ -1197,3 +1197,12 @@ a week during school, listing only the decisions Julien needs to make.
   already flattens most of it. Dev tiers with the fix (report only, results/noise_fix_dev_2026-11-30/): 14 stars
   change tier; of the 4 tier-3 hot Jupiters only WASP-18 leaves tier 3 (→ strict); WASP-19, KELT-9, WASP-33 stay.
   So phase curves are not the main cause of their high beta. The baseline verdict is unchanged.
+- 2026-11-30 00:25 — stall: the dev sector count (planning, MAST metadata only) was too slow with lightkurve's search
+  (~30 s per star) and was replaced by a direct MAST query (~1.4 s per star); that version saved only at the end and
+  was stopped before finishing, so nothing was kept. Fix: it now saves after every star and resumes where it stopped
+  (up to 3 automatic restarts). caffeinate started (it was not running) so the Mac stays awake overnight.
+- Simulation tier-mix fix (Julien 2026-11-30), method committed before calibrating (sims/verdict_v3_sim.py header):
+  the verdict simulation builds its own α → measured beta_2h table (calibrate_alpha, seeds 997,000,000+), quiet
+  hosts get α from it at a random dev star's beta, then SPOT_FRAC is re-picked on the same grid (calibrate, seeds
+  996,000,000+). Target: the baseline dev tier mix (64.3 / 25.2 / 10.5%); the noise-fixed tiers are not used because
+  the noise fix failed its rule A2. Match reported, not gated.
