@@ -1190,3 +1190,10 @@ a week during school, listing only the decisions Julien needs to make.
   0.402: median ratio ≥ 0.98, ≤ 2% moved to a less strict tier), B1 (removes an injected phase curve: median
   ratio ≤ 1.05); new seeds 190,000,000+ and 191,000,000+. Dev tiers re-measured as a report only
   (scripts/v3_noise_fix_dev.py); the baseline verdict is not changed. 2 unit tests.
+- Hot-Jupiter noise fix validation (sims/noise_fix_sim.py, 5,000 stars, 0 errors): **FAIL** — A1 PASS (median
+  beta ratio 0.998–0.999 at every level), **A2 FAIL** (3.0–3.1% of red-noise stars moved to a less strict tier,
+  limit 2%; about as many moved stricter, 2.3–3.3%: boundary jitter, not a bias), B1 PASS (1.001). Recorded as is.
+  Also found: without the fix an injected phase curve raises beta by only 0.5% (median), because pipeline.clean_all
+  already flattens most of it. Dev tiers with the fix (report only, results/noise_fix_dev_2026-11-30/): 14 stars
+  change tier; of the 4 tier-3 hot Jupiters only WASP-18 leaves tier 3 (→ strict); WASP-19, KELT-9, WASP-33 stay.
+  So phase curves are not the main cause of their high beta. The baseline verdict is unchanged.
