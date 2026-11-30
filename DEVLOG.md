@@ -1166,3 +1166,12 @@ a week during school, listing only the decisions Julien needs to make.
   verdicts.csv (nothing re-run): v2 dev catch rate 52.8% (not 87.2%), so (e) rule 5's bar is 47.8% (not 82.2%);
   rule 5 still FAILs (34.9%). The 2026-11-29 entry's numbers corrected in place (marked). The (f) label score is
   unaffected (it compares v3 labels with ExoFOP comments only; SUMMARY unchanged there: 34/64 = 53.1%).
+- (e) version 3 (Julien, 2026-11-30; called "version 2" of the redesign in his message; files use version 3 because
+  version 2 is the 2026-11-29 flags change). **This design used the dev diagnostics** (fallback scoring, b = 0 sizes,
+  flag counts), so the dev set is not an independent test of it. Likely FP = any v3 check FAILs except detection SNR;
+  needs follow-up = SNR/tier below the candidate level, secondary or odd/even could not run, Gaia brown-dwarf orbit,
+  or ≥ 2 flags; planet candidate = the rest. Dev rules 4–6 kept (rule 5 bar fixed at 47.8%), new rule 7: fewer
+  planets called likely FP AND fewer FPs passed as candidate than v2 on the same dev stars. My reading: "SNR in
+  the follow-up band" covers normal-tier SNR < 11.6 including below 10.0 (below R2's detection threshold, so not
+  a candidate). (f) labels kept as "suggested type". Code: scripts/v3_verdict.py (DEFAULT_VERSION = 3, version 2
+  kept for the 2026-11-29 results), scripts/v3_dev_rerun.py --version; rules: sims/verdict_v3_rules.md; 17 tests.

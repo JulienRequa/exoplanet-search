@@ -17,6 +17,13 @@ Version 2 of (e) (Julien, 2026-11-29, before any verdict run): only a strong fai
 below the candidate level. WEAK results from pixel, density, RUWE (and the other soft warnings) and a pixel
 "could not run" are flags(s) on the report: they never block a planet candidate and never make a likely FP.
 Pixel: only a FAIL (off target in ≥ 2 usable sectors that agree) is strong. Unit tests: tests/test_v3_verdict.py.
+
+Version 3 of (e) (Julien, 2026-11-30; designed using the dev diagnostics of 2026-11-30; DEFAULT):
+  likely FP     = any v3 check FAILs, except detection SNR: (b) secondary, (a) odd/even, (c) pixel, (d) Gaia
+                  orbit, density, size (any FAIL, no strong-level or b condition), v2 grazing, v2 neighbour depth;
+  needs follow-up = tier/SNR below the candidate level, secondary or odd/even could not run, a Gaia brown-dwarf
+                  orbit at the period, or ≥ 2 flags (flags_v3);
+  planet candidate = everything else. A pixel WEAK is a flag: never a likely FP by itself.
 """
 import os
 import numpy as np
@@ -28,6 +35,8 @@ DENS_STRONG = 3.29          # density: 0.1% two-sided Gaussian (D3); density's �
 DENS_STRONG_SOURCES = ("v2 (header/TIC)", "Gaia FLAME", "v2 radius; density from Gaia FLAME")
 SIZE_RJ, B_WELL = 2.5, 0.9  # size > 2.5 R_Jup with 95% upper limit on b < 0.9
 SNR_NORMAL, SNR_STRICT, SNR_FOLLOW = 11.6, 25.5, 10.0     # docs/v3_rules.md R2
+DEFAULT_VERSION = 3         # (e) version used when none is given (version 2: results of 2026-11-29)
+N_FLAGS_FOLLOW = 2          # version 3: this many flags or more → needs follow-up
 
 # ---- (f) levels -----------------------------------------------------------------------------------
 HARM = (0.5, 1.0, 2.0)
@@ -140,10 +149,62 @@ def flags(s):
     return out
 
 
-def verdict(s):
+def strong_v3(s):
+    """Version 3: any FAIL of a v3 check except detection SNR."""
+    out = []
+    for k, nm in (("sec_status", "secondary eclipse"), ("oe_status", "odd/even"), ("pix_status", "pixel check"),
+                  ("g2_status", "Gaia orbit at the period"), ("dens_status", "density"), ("size_status", "size")):
+        if _st(s, k) == "FAIL":
+            out.append(f"{nm} FAIL")
+    for k, nm in (("grazing", "grazing (v2)"), ("neighbor", "neighbour depth (v2)")):
+        if s.get(k) == "FAIL":
+            out.append(f"{nm} FAIL")
+    return out
+
+
+def flags_v3(s):
+    """Version 3 flags: the soft warnings that are not FAILs (FAILs are strong in version 3)."""
+    out = []
+    if _st(s, "pix_status") == "WEAK":
+        out.append("pixel check WEAK (one off-target or unclear sector)")
+    if _st(s, "pix_status") == "CANNOT_RUN":
+        out.append("pixel check could not run")
+    oz = _num(s, "oe_z")
+    if _st(s, "oe_status") == "PASS" and abs(oz) >= V2_LEVEL:
+        out.append(f"odd/even {oz:+.1f}σ: between v2's 3σ and the 0.1% level")
+    if _st(s, "ruwe_status") == "WEAK":
+        out.append("RUWE > 1.4 (possible unresolved companion)")
+    if _st(s, "g2_status") == "WEAK" and not gaia_brown_dwarf(s):
+        out.append("Gaia orbit: " + (s.get("g2_label") or "binary solution, period unrelated"))
+    if _st(s, "g3_status") == "WEAK":
+        out.append("TIC and Gaia radii disagree")
+    if _st(s, "dens_status") == "WEAK":
+        out.append("transit density too uncertain")
+    if _st(s, "size_status") == "WEAK":
+        out.append("size uncertain (Rp/Rs at its cap)")
+    for k, nm in (("grazing", "grazing"), ("neighbor", "neighbour depth")):
+        if s.get(k) == "WEAK":
+            out.append(f"{nm} WEAK (v2 check)")
+    if s.get("centroid") in ("WEAK", "FAIL"):
+        out.append(f"v2 centroid {s.get('centroid')} (replaced by the pixel check in v3)")
+    return out
+
+
+def followup_v3(s):
+    out = [x for x in followup_reasons(s) if not x.startswith(("grazing", "neighbour depth"))]   # those are strong in v3
+    fl = flags_v3(s)
+    if len(fl) >= N_FLAGS_FOLLOW:
+        out.append(f"{len(fl)} flags")
+    return out
+
+
+def verdict(s, version=None):
     """→ (class, strong, followup). Likely FP needs ≥ 1 strong failure; candidate needs no follow-up reason.
-    Soft warnings: flags(s)."""
-    strong, fu = strong_failures(s), followup_reasons(s)
+    Soft warnings: flags(s) (version 2) / flags_v3(s) (version 3)."""
+    if (version or DEFAULT_VERSION) == 3:
+        strong, fu = strong_v3(s), followup_v3(s)
+    else:
+        strong, fu = strong_failures(s), followup_reasons(s)
     if strong:
         return "likely false positive", strong, fu
     if fu:
@@ -173,9 +234,10 @@ def pixel_off(s):
     return _st(s, "pix_status") == "FAIL"
 
 
-def fp_label(s):
-    """First matching rule wins (design (f) 1–6). Only for needs-follow-up / likely-FP stars."""
-    cls, strong, _ = verdict(s)
+def fp_label(s, version=None):
+    """First matching rule wins (design (f) 1–6). Only for needs-follow-up / likely-FP stars. Suggested type,
+    not a validated claim ((f) dev rule 5 failed, 2026-11-29)."""
+    cls, strong, _ = verdict(s, version)
     if cls == "planet candidate":
         return None, "planet candidate: not labelled"
     # 1 neighbour EB

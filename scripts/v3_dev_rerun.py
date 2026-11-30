@@ -107,12 +107,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("prep"); ap.add_argument("--date", default="2026-11-30")
     ap.add_argument("--approved", action="store_true")
+    ap.add_argument("--version", type=int, default=3, help="(e) version (2: results of 2026-11-29)")
     a = ap.parse_args()
     if not a.approved:
         sys.exit("Refusing to run: the v3 dev rerun needs Julien's OK. Add --approved.")
     import v3_verdict as V
     from v3_eb_xmatch import rows_for
-    out = f"results/v3_dev_verdict_{a.date}"; snap = f"data/v3_eb_xmatch_{a.date}"
+    out = f"results/v3_dev_verdict_{a.date}" + ("" if a.version == 2 else f"_e{a.version}")
+    snap = f"data/v3_eb_xmatch_{a.date}"
     os.makedirs(out, exist_ok=True)
     v2, t = tables()
     known = set(v2[v2.kind == "known planet"].star)
@@ -129,15 +131,15 @@ def main():
         try:
             z = np.load(f, allow_pickle=False)
             s = assemble(v2row, *(_get(t[k], kind, star) for k in ("sec", "oe", "pix", "gaia")), z=z)
-            cls, strong, fu = V.verdict(s)
+            cls, strong, fu = V.verdict(s, a.version)
             if cls != "planet candidate":
                 s["cat_rows"], tg, errs = rows_for(star, s["depth"], snap)
                 rec["xmatch_errors"] = "; ".join(errs)
-            lab, why = V.fp_label(s)
+            lab, why = V.fp_label(s, a.version)
             rec.update({k: s.get(k) for k in ("sec_status", "oe_status", "oe_z", "pix_status", "ruwe_status", "g2_status",
                                               "dens_status", "dens_sigma", "size_status", "rp_jup", "tier", "beta_2h",
                                               "snr", "ls_ratio", "single_sector", "single_event")})
-            rec.update(v3_class=cls, strong="; ".join(strong), followup="; ".join(fu), flags="; ".join(V.flags(s)),
+            rec.update(v3_class=cls, strong="; ".join(strong), followup="; ".join(fu), flags="; ".join(V.flags_v3(s) if a.version == 3 else V.flags(s)),
                        label=lab, label_why=why,
                        eb_list=V.eb_list_status(lab, s["P"], s["cat_rows"]), comment_label=comment_label(v2row.get("Comments")),
                        **(V.measured(s) if lab else {}))
@@ -148,7 +150,7 @@ def main():
     d = pd.DataFrame(recs)
     d.to_csv(os.path.join(out, "verdicts.csv"), index=False)
     d[d.eb_list.notna()].to_csv(os.path.join(out, "eb_list.csv"), index=False) if "eb_list" in d else None
-    open(os.path.join(out, "SUMMARY.md"), "w").write(summary(d))
+    open(os.path.join(out, "SUMMARY.md"), "w").write(summary(d, a.version))
     print(open(os.path.join(out, "SUMMARY.md")).read())
 
 
@@ -160,8 +162,8 @@ def _rate(k, n):
     return f"{k}/{n} = {k / n:.1%} (95% {lo:.1%}–{hi:.1%})" if n else "0/0"
 
 
-def summary(d):
-    L = [f"# v3 dev rerun: three-way verdict (e) and labels (f)\n",
+def summary(d, version=2):
+    L = [f"# v3 dev rerun: three-way verdict (e) version {version} and labels (f)\n",
          "Rules: sims/verdict_v3_rules.md (committed before this run). Dev data only; blind_v3 untouched.\n"]
     ok = d[d.v3_class.isin(["planet candidate", "needs follow-up", "likely false positive"])]
     L.append(f"Stars: {len(d)}; scored {len(ok)}; not testable {int((d.v3_class == 'NOT_TESTABLE').sum())}; "
@@ -174,15 +176,24 @@ def summary(d):
     n4 = int((pl_.v3_class == "likely false positive").sum())
     r4 = n4 / len(pl_) <= 0.03 if len(pl_) else False
     n5 = int((fp.v3_class == "likely false positive").sum())
-    r5 = n5 / len(fp) >= v2_catch - 0.05 if len(fp) else False
+    bar5 = 0.478 if version == 3 else v2_catch - 0.05          # version 3: fixed bar 47.8% (Julien, 2026-11-30)
+    r5 = n5 / len(fp) >= bar5 if len(fp) else False
     n6 = int((ok.v3_class == "needs follow-up").sum())
     r6 = n6 / len(ok) <= 0.35 if len(ok) else False
     L.append("## (e) dev rules\n")
     L.append(f"4. Known planets → likely FP ≤ 3%: {_rate(n4, len(pl_))} → {'PASS' if r4 else 'FAIL'}")
-    L.append(f"5. Dev FPs → likely FP ≥ v2 catch rate − 5 pp (v2 {v2_catch:.1%} → bar {v2_catch - 0.05:.1%}): "
+    L.append(f"5. Dev FPs → likely FP ≥ v2 catch rate − 5 pp (v2 {v2_catch:.1%} → bar {bar5:.1%}): "
              f"{_rate(n5, len(fp))} → {'PASS' if r5 else 'FAIL'}")
     L.append(f"6. Needs follow-up ≤ 35% of all dev stars: {_rate(n6, len(ok))} → {'PASS' if r6 else 'FAIL'}")
-    L.append(f"(reported) planets → planet candidate: {_rate(int((pl_.v3_class == 'planet candidate').sum()), len(pl_))}\n")
+    L.append(f"(reported) planets → planet candidate: {_rate(int((pl_.v3_class == 'planet candidate').sum()), len(pl_))}")
+    if version == 3:
+        v2pl = int((v2t.is_planet & (v2t.v2_verdict == V2_FP)).sum()); v2fc = int((~v2t.is_planet & (v2t.v2_verdict != V2_FP)).sum())
+        n7a = int((pl_.v3_class == "likely false positive").sum()); n7b = int((fp.v3_class == "planet candidate").sum())
+        r7 = n7a < v2pl and n7b < v2fc
+        L.append(f"7. Upgrade over v2 (same stars): planets called likely FP {n7a} vs v2 {v2pl}, AND FPs passed as planet "
+                 f"candidate {n7b} vs v2 {v2fc} — both fewer → {'PASS' if r7 else 'FAIL'}")
+        L.append(f"(e) version 3 dev rules 4–7: {'PASS' if r4 and r5 and r6 and r7 else 'FAIL'}")
+    L.append("")
     lost = pl_[(pl_.v3_class == "likely false positive") & (pl_.v2_verdict != V2_FP)]
     L.append(f"Planets v2 passed but v3 calls likely FP: {len(lost)}" +
              (" — known planets: " + ", ".join(lost[lost.kind == "known planet"].star) if (lost.kind == "known planet").any() else "") + "\n")

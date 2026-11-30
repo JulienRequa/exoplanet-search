@@ -37,6 +37,25 @@ Gaia binary solution with an unrelated period; TIC/Gaia radius disagreement; siz
 measured; (a) PASS with 3.0 ≤ |z| < 4.47; v2 grazing / neighbour-depth WEAK; v2 centroid WEAK/FAIL
 (replaced by (c)). A pixel WEAK never gives "likely false positive" (unit-tested exhaustively).
 
+**(e) version 3 (Julien, 2026-11-30; DEFAULT from now). This design used the dev diagnostics of 2026-11-30
+(fallback scoring, b = 0 sizes, flag counts on dev planets vs dev FPs) — the dev set is no longer an independent
+check of it; the simulation and blind_v3 are.**
+- **Likely false positive** = any v3 check FAILs, except detection SNR: (b) secondary, (a) odd/even, (c) pixel,
+  (d) Gaia orbit, density, size (any FAIL), v2 grazing, v2 neighbour depth. (v2 centroid is replaced by (c).)
+- **Needs follow-up** = normal tier with SNR < 11.6 (the follow-up band and below: not detected under R2),
+  strict tier with SNR < 25.5, tier 3, tier not measurable; secondary or odd/even CANNOT_RUN; Gaia brown-dwarf
+  orbit at the period; or ≥ 2 flags.
+- **Flags** (version 3): pixel WEAK; pixel CANNOT_RUN; odd/even 3.0 ≤ |z| < 4.47; RUWE > 1.4; Gaia binary at an
+  unrelated period; TIC/Gaia radius disagreement; density WEAK; size WEAK; v2 grazing / neighbour-depth WEAK;
+  v2 centroid WEAK/FAIL. A pixel WEAK alone never gives "likely false positive" (unit-tested).
+- **Planet candidate** = everything else (0 or 1 flag).
+- **Dev rules for version 3:** 4. planets → likely FP ≤ 3%; 5. dev FPs → likely FP ≥ 47.8% (v2's corrected dev
+  catch rate 52.8% − 5 pp); 6. needs follow-up ≤ 35%; **7. upgrade over v2 on the same dev stars: fewer planets
+  called likely FP AND fewer FPs passed as planet candidate** (v2's candidates = every verdict except "LIKELY FALSE
+  POSITIVE"). Simulation rules 1–3 unchanged.
+- (f) labels do not affect the verdict; they are reported as "suggested type", not a validated claim ((f) dev
+  rule 5 failed).
+
 ## (e) Pass rules (design, unchanged)
 Simulation (combined population, new seeds; NOT YET BUILT, see below):
 1. planets → likely FP ≤ 2%; 2. planets → planet candidate ≥ 80%; 3. EBs with strong signatures → likely FP ≥ 85%.
