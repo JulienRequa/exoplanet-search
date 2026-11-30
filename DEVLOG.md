@@ -1262,6 +1262,6 @@ a week during school, listing only the decisions Julien needs to make.
   Space: ExoData uses 112 GB for 45.6 GB of data — exFAT 1 MB blocks for each file and folder, plus 44,754 '._'
   files macOS writes to hold the com.apple.provenance attribute it adds to every file created by a program.
 - More-sector re-validation (rules 632d980, committed before any run; simulated stars only, no extra-sector data):
-  Part P (pixel check v2 at N = 4, 8, 16 sectors; 1,000 planets + 1,000 NEBs each) started 11:2x with 2 workers;
+  Part P (pixel check v2 at N = 4, 8, 16 sectors; 1,000 planets + 1,000 NEBs each) started 11:01 with 2 workers;
   Part T (detection thresholds and tiers at N = 6, 10, 16; 10,000 noise stars each, ~40 CPU-h) queued to start with
   6 workers when the (e)/(f) simulation finishes. Smoke timing on seeds 999,000,000+ only.
