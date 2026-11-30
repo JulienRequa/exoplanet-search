@@ -34,3 +34,10 @@ Added 2026-11-27 (Julien):
   Julien: provisional multi-sector threshold at FAR 1% (SNR ≈ 9.1–9.2, typical level); target
   0.25% after a 10,000-star-per-setup run (sims/large_noise_threshold_sim.py); noisiest stars by a
   two-tier threshold on each star's measured beta (docs/design_two_tier_threshold.md, design only).
+
+Added 2026-11-30 (Julien), for a later version — NOT to be built now:
+- Pulsation filter for WASP-33 and KELT-9: after removing the phase curve, their leftover noise is dominated by
+  stellar pulsation/variability (WASP-33: cycles at 1.2 h and 2.4 h, ~600–800 ppm; KELT-9: 7.6 h, ~120 ppm;
+  look-only analysis 2026-11-30). Subtracting the strongest periodic signals before measuring beta_2h might move
+  them out of tier 3 (KELT-9 2.65 → 1.46 when 3 signals are removed). Would be a new check: needs its own
+  simulation (must not hide real red noise or transit-like signals) with rules committed first.
