@@ -7,3 +7,4 @@ cache/
 
 # Internal drafts, never pushed (evidence summaries before Julien approves posting)
 private/
+results/exodata_copy_*/manifest.csv*
