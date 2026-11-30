@@ -1238,3 +1238,14 @@ a week during school, listing only the decisions Julien needs to make.
 - Zero-sector stars (3 FPs in the sector count): no TESS products are filed under their own TIC IDs; the 2-min data
   at their positions is filed under a neighbouring/duplicate TIC (pixel run match_tic). The sector count undercounts
   them; the all-sectors download must look them up by position, not by TIC ID. Metadata only.
+- (e)/(f) simulation run started 2026-11-30 ~10:20 with the whole-spread tier mix (Julien: "Run the (e)/(f) simulation
+  now with the new tier mix"); 6 workers, caffeinate; resume-from-partial added first (infrastructure only, 5c66736).
+- Pulsation filter for WASP-33 and KELT-9 added to docs/v3_list.md as a later-version idea (not built).
+- **External drive incident, 2026-11-30 10:25 — copy to ExoData STOPPED.** The verified copy (scripts/exodata_copy.py)
+  started at 10:25; within seconds of the first file, the Mac logged "AppleUSBHostPort::terminateDevice … (Extreme SSD):
+  port is powering off", the drive vanished (I/O error, errno 5, while reading the first copied file back), then
+  re-enumerated and re-mounted ~5 s later. On unmount macOS logged "FSOPS_SetDeviceAsDirty: Failed to write boot
+  record, error: 5". The guard worked: the copy and verify steps stopped cleanly (exit 1 on the I/O error, exit 75 on
+  "drive missing"); nothing was deleted on the Mac. Connection: direct USB-C port (no hub), 10 Gb/s, 896 mA. All
+  drive work halted pending Julien's decision; all-sectors downloads NOT started. The simulation does not use the
+  drive and kept running.
