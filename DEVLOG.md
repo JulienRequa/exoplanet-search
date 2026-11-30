@@ -1206,3 +1206,10 @@ a week during school, listing only the decisions Julien needs to make.
   hosts get α from it at a random dev star's beta, then SPOT_FRAC is re-picked on the same grid (calibrate, seeds
   996,000,000+). Target: the baseline dev tier mix (64.3 / 25.2 / 10.5%); the noise-fixed tiers are not used because
   the noise fix failed its rule A2. Match reported, not gated.
+- Sector count (planning, metadata only): 2,879 SPOC 2-min sectors exist for the 448 scored dev stars; we use 810
+  (2 for 362 stars, 1 for 86). Plan: docs/plan_all_sectors_ephemeris.md (≈ 2 nights; chunks of ≤ 15 pixel files).
+- Simulation tier-mix fix, calibrated (sims/verdict_v3_sim_alphacal_2026-11-30.csv, spotcal md): with the simulation's
+  own α table and SPOT_FRAC 0.0 the simulated mix is normal 55.0%, strict 34.3%, tier 3 10.7% vs dev 64.3 / 25.2 /
+  10.5% (distance 0.186; before: 0.279). Closer, not matched. Likely reason: matching the MEDIAN measured beta per α
+  leaves each star's measured scatter on top, which widens the simulated beta spread and pushes more stars over
+  1.15. Not changed further (method was fixed before calibrating).
