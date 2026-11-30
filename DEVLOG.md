@@ -1137,3 +1137,13 @@ a week during school, listing only the decisions Julien needs to make.
   0 errors remain. Rule 4 (reported only): known planets FAIL 2/230 = 0.9% (≤ 3%, met); NEB controls caught
   8/21 = 38% under version 2 (≥ 80%, not met; version 1: 15/21 = 71%, not met). Recorded as is
   (results/v3_dev_pixel_2026-11-29/SUMMARY.md).
+- v3 dev rerun ((e) version 2 + (f), 2026-11-29 21:37, approved). Technical failure: 2 stars crashed in the noise-tier
+  step (no out-of-transit points left, so beta could not be measured). Fix (scripts/v3_dev_rerun.py): beta not
+  measurable → tier 3, which is the existing A1 rule. The whole rerun was repeated (catalogue snapshots reused);
+  0 errors, 448 stars scored, 45 not testable. Results recorded as is (results/v3_dev_verdict_2026-11-30/):
+  (e) rule 4 PASS (planets → likely FP 2/230 = 0.9%; both by pixel FAIL), rule 5 **FAIL** (dev FPs → likely FP
+  76/218 = 34.9% vs bar 82.2% = v2 87.2% − 5 pp), rule 6 PASS (follow-up 18.3%); planets → candidate 88.3%.
+  (f) rule 5 **FAIL** (label = ExoFOP comment type 34/64 = 53.1%, bar 60%). New-EB list: 26 known EB, 65 possibly
+  new EB. Of the 124 FPs v2 caught that v3 does not, 70 are now planet candidates (72 of all 85 FP candidates carry
+  flags); their v2 failures were mostly size (31), secondary (16), odd/even (12). WASP-18, WASP-19, KELT-9 and
+  WASP-33 are tier 3 (beta_2h 2.0–3.4) → needs follow-up. Nothing changed after seeing results.

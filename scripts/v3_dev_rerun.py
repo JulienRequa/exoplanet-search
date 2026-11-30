@@ -90,7 +90,10 @@ def assemble(v2row, sec, oe, pix, gaia, z=None):
         p = z["popt"]
         T14 = t14_of(p)
         depth = float(1 - pl.transit_model(np.array([p[0]]), *p)[0])
-        beta, M = beta2h(z["t"], z["f"], p[0], p[1], T14)
+        try:
+            beta, M = beta2h(z["t"], z["f"], p[0], p[1], T14)
+        except (IndexError, ValueError):           # no out-of-transit data left: beta not measurable → tier 3 (A1)
+            beta, M = np.nan, 0
         s.update(P=float(p[1]), k=float(p[2]), depth=depth, teff=float(z["teff"]), R_star=float(z["rad"]),
                  beta_2h=beta, n_bins=M, tier=tier_of(beta, M))
         s.update(lc_measures(z["t"], z["f"], z["sector"], z["raw_t"], z["raw_f"], p[0], p[1], T14, depth))
