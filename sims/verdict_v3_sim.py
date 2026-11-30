@@ -109,7 +109,7 @@ SEED_ACAL = 997_000_000
 ALPHA_GRID = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5)
 ALPHA_CAL = "sims/verdict_v3_sim_alphacal_2026-11-30.csv"      # this simulation's own α → beta_2h table (calibrate_alpha)
 ALPHA_W = "sims/verdict_v3_sim_alphaweights_2026-11-30.csv"     # α weights, "match the whole spread" (fit_alpha_weights)
-ADOPT_ALPHA_W = False     # set True only if the retry passes its adoption rule (header, step 6)
+ADOPT_ALPHA_W = True      # 2026-11-30: retry passed its adoption rule (distance 0.068 < 0.186; sims/verdict_v3_sim_spotcal_spread_2026-11-30.md)
 USE_ALPHA_W = ADOPT_ALPHA_W or os.environ.get("V3SIM_SPREAD") == "1"    # V3SIM_SPREAD=1: retry calibration only
 BETA_EDGES = (0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.30, 1.40, 1.60, 1.80, 2.00, 2.50, 3.00, 3.50, 4.00)
 

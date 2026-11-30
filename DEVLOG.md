@@ -1226,3 +1226,15 @@ a week during school, listing only the decisions Julien needs to make.
   (J/ApJS/258/16) listing the target itself at its ephemeris (21 planets, 17 FPs) — the catalogue includes transiting-
   planet hosts, so "catalogued as an EB at its own position" is not evidence of an EB. Neighbour matches alone: 11 FAILs
   (6 planets, 5 FPs; 4 FPs newly caught). Newly caught FPs overall: 11/218.
+- Simulation tier-mix retry, "match the whole spread" (Julien 2026-11-30), method and adoption rule committed before
+  fitting or running (a75c490): choose how often each red-noise α is used so the simulated measured beta_2h
+  distribution matches the dev stars' (non-negative least squares over 18 beta bins, using the existing α table on
+  calibration seeds 997M+), then re-pick SPOT_FRAC on seeds 996M+. Adopt only if the distance beats 0.186.
+  Bug fix before the result (logged as a bug, not a rule change): the fit first used all 493 verdict rows, including 45
+  NOT_TESTABLE rows with no tier; fixed to the 448 scored stars as the committed text says, then re-fitted.
+  Result: SPOT_FRAC 0.0 → tier mix 67.7 / 24.3 / 8.0% vs dev 64.3 / 25.2 / 10.5%, distance **0.068** (before 0.186)
+  → adoption rule PASS; ADOPT_ALPHA_W set True. Weights: α 0.05 (53%), 0.1 (26%), 0.2 (9%), 0 (5%), high α 1.5 (4%).
+  Remaining gap: slightly too few tier 3 (8.0% vs 10.5%). No simulation run started; the (e)/(f) run still needs OK.
+- Zero-sector stars (3 FPs in the sector count): no TESS products are filed under their own TIC IDs; the 2-min data
+  at their positions is filed under a neighbouring/duplicate TIC (pixel run match_tic). The sector count undercounts
+  them; the all-sectors download must look them up by position, not by TIC ID. Metadata only.
