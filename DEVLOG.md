@@ -1249,3 +1249,15 @@ a week during school, listing only the decisions Julien needs to make.
   "drive missing"); nothing was deleted on the Mac. Connection: direct USB-C port (no hub), 10 Gb/s, 896 mA. All
   drive work halted pending Julien's decision; all-sectors downloads NOT started. The simulation does not use the
   drive and kept running.
+- **ExoData copy retry (old cable, laptop on a flat desk, Julien 2026-11-30):** 20-folder test clean (10:35); full copy
+  10:35–10:52: 22,842 files (45.6 GB; 21,944 cache files + 898 prepared light curves), all copied and read back
+  identical; independent verification 10:52–10:58: **22,842/22,842 identical, 0 problems**
+  (results/exodata_copy_2026-11-30/VERIFY.md). Mac copy NOT deleted (needs Julien's second OK).
+  **But: 5 USB resets during the verification** (10:53:12, 10:53:17, 10:56:44, 10:56:54, 10:57:27): stalled transfers
+  aborted, then "AppleUSBHostPort::terminateDevice … (Extreme SSD): reset API call" and re-enumeration within ms; the
+  volume did not unmount (no diskarbitration unmount events) and no read failed (kernel log in
+  results/exodata_copy_2026-11-30/usb_resets.log). Julien's rule: downloads start only if "every file identical, no
+  dropouts"; second dropout → "stop all drive work completely, don't retry". The resets are the device dropping off
+  the USB bus, so they are counted as dropouts: **all-sectors downloads NOT started; all drive work stopped.**
+  Space: ExoData uses 112 GB for 45.6 GB of data — exFAT 1 MB blocks for each file and folder, plus 44,754 '._'
+  files macOS writes to hold the com.apple.provenance attribute it adds to every file created by a program.

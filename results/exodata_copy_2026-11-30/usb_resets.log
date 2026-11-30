@@ -1,0 +1,10 @@
+2026-11-30 10:53:12.763 Df kernel[0:29a632] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-11-30 10:53:12.767 Df kernel[0:29fe5d] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbp
+2026-11-30 10:53:17.693 Df kernel[0:29a632] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-11-30 10:53:17.697 Df kernel[0:29fe5d] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbp
+2026-11-30 10:56:44.461 Df kernel[0:29a632] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-11-30 10:56:44.464 Df kernel[0:2a08e0] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbp
+2026-11-30 10:56:54.508 Df kernel[0:29a632] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-11-30 10:56:54.512 Df kernel[0:2a08e0] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbp
+2026-11-30 10:57:27.179 Df kernel[0:29a632] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-11-30 10:57:27.184 Df kernel[0:2a08e0] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbp
