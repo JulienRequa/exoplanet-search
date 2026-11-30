@@ -3,6 +3,7 @@
 
     python scripts/exodata_copy.py copy PREPDIR     → copies in batches of 1,000 folders; resumable
     python scripts/exodata_copy.py verify PREPDIR   → re-reads every destination file, compares with the source
+    python scripts/exodata_copy.py copy PREPDIR --limit N   → test: only the first N folders (after the 2026-11-30 dropout)
 
 Copies file contents only (no macOS extended attributes, so no '._' files). Each file: MD5 of the source while
 copying, then MD5 of the destination read back; any mismatch is recorded and the file re-copied once.
@@ -68,11 +69,13 @@ def save_manifest(M):
     os.replace(tmp, MAN)
 
 
-def copy(prep):
+def copy(prep, limit=None):
     X.write_marker(); X.require()
     os.makedirs(OUTD, exist_ok=True)
     M = load_manifest()
     U = units(prep)
+    if limit:
+        U = U[:limit]
     print(time.strftime("%H:%M"), f"{len(U)} folders; {len(M)} files already in the manifest", flush=True)
     for bi in range(0, len(U), BATCH):
         X.require()
@@ -134,7 +137,7 @@ def verify(prep):
 if __name__ == "__main__":
     try:
         if sys.argv[1] == "copy":
-            copy(sys.argv[2])
+            copy(sys.argv[2], int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None)
         elif sys.argv[1] == "verify":
             sys.exit(1 if verify(sys.argv[2]) else 0)
     except X.DriveMissing as e:
