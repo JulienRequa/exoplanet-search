@@ -531,6 +531,11 @@ def run(workers, seed0=SEED0, counts=COUNTS, out=OUT):
     from multiprocessing import Pool
     J = jobs(seed0, counts)
     rows = []
+    if os.path.exists(out + ".partial"):          # resume after a crash or restart (same seeds, finished stars kept)
+        rows = pd.read_csv(out + ".partial").to_dict("records")
+        done = {int(r["seed"]) for r in rows}
+        J = [j for j in J if j[0] not in done]
+        print(f"resuming: {len(done)} stars already done, {len(J)} to go", flush=True)
     with Pool(workers) as p:
         for i, rec in enumerate(p.imap_unordered(run_one, J, chunksize=2)):
             rows.append(rec)
