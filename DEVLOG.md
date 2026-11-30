@@ -1147,3 +1147,12 @@ a week during school, listing only the decisions Julien needs to make.
   new EB. Of the 124 FPs v2 caught that v3 does not, 70 are now planet candidates (72 of all 85 FP candidates carry
   flags); their v2 failures were mostly size (31), secondary (16), odd/even (12). WASP-18, WASP-19, KELT-9 and
   WASP-33 are tier 3 (beta_2h 2.0–3.4) → needs follow-up. Nothing changed after seeing results.
+- (e)/(f) combined simulation built, NOT run (Julien: "build the (e) and (f) simulations and commit their rules,
+  but don't run them"): sims/verdict_v3_sim.py, rules in its header (design limits unchanged; "strong signature"
+  for (e) rule 3 and the (f) label denominators fixed there). One star model shared by the light-curve and
+  pixel checks; 7,000 stars (planet 2,000; EB, BEB, NEB, variable, systematic 1,000 each); new seeds
+  180,000,000+; real transit fit per star; Gaia, grazing, neighbour depth, centroid and catalogues not simulated
+  (stated). Smoke test (seeds 995,000,000+, not results): ~10 s per star → ~5 h with 4 workers. Found in the smoke
+  test and fixed before any run: spotted stars no longer also get dev-drawn red noise (double counting). Open
+  for Julien: smoke planets still land in tier 3 more often than dev stars (5/16 vs 10% on dev), driven by the
+  spot model (half the stars spotted, rotation 0.5–20 d, amplitude 0.1–3%). The run refuses without --approved.
