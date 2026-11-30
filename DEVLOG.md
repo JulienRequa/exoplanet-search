@@ -1175,3 +1175,12 @@ a week during school, listing only the decisions Julien needs to make.
   the follow-up band" covers normal-tier SNR < 11.6 including below 10.0 (below R2's detection threshold, so not
   a candidate). (f) labels kept as "suggested type". Code: scripts/v3_verdict.py (DEFAULT_VERSION = 3, version 2
   kept for the 2026-11-29 results), scripts/v3_dev_rerun.py --version; rules: sims/verdict_v3_rules.md; 17 tests.
+- (e) version 3 scored on dev stars (89f198c): rules 4–7 all PASS — planets → likely FP 6/230 = 2.6%, FPs → likely FP
+  124/218 = 56.9% (bar 47.8%), follow-up 23.0%, upgrade over v2 (planets called FP 6 vs 18; FPs passed as candidate
+  31 vs 103). Planets → candidate 80.0%. (f) dev rule 5 under version 3: 53/88 = 60.2% (labels stay "suggested type").
+- Spot calibration for the (e)/(f) simulation (pre-declared grid, calibration seeds 996,000,000+,
+  sims/verdict_v3_sim_spotcal_2026-11-30.md): closest spotted fraction 0.0, but even with no spots the simulated
+  tier mix (normal 50%, strict 39%, tier 3 11%) does not match dev (64%, 25%, 10%); the dev-drawn red noise alone
+  already gives more strict-tier stars. SPOT_FRAC = 0.0 committed. Simulation NOT started: Julien changed the plan
+  (2026-11-30): v3 not frozen this week; this verdict is the baseline; next the hot-Jupiter noise fix (estimate
+  first), then a combined evidence score, adopted only if it beats the baseline on simulation and dev stars.

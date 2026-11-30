@@ -6,8 +6,8 @@ simulations and commit their rules, but don't run them. I'll approve the run in 
     python sims/verdict_v3_sim.py run [WORKERS]      → results/verdict_v3_sim_<DATE>.csv   (needs Julien's OK)
     python sims/verdict_v3_sim.py summary            → sims/verdict_v3_sim_results_<DATE>.md
 
-Method under test (frozen, as committed): scripts/v3_verdict.py verdict / flags / fp_label / companion, (e)
-version 2 with the Gaia brown-dwarf change (9f178d9); checks (b) secondary_v3b, (a) oddeven_v3c (|z| ≥ 4.47),
+Method under test (frozen, as committed): scripts/v3_verdict.py verdict / flags_v3 / fp_label / companion, (e)
+version 3 (c4e1d5c; Julien 2026-11-30: run with (e) version 3 after its dev rules passed); checks (b) secondary_v3b, (a) oddeven_v3c (|z| ≥ 4.47),
 (c) pixel_v3 version 2, density and size as (d) (gaia_v3.density_status / size_status).
 
 === STARS (seeds 180,000,000 + 1,000,000·class + i; NEW) ===
@@ -21,7 +21,10 @@ One star model shared by every check, so the light curve and the pixel stamps de
   background U(100, 400) e⁻. Dilution: flux share in the SPOC-like aperture (≥ 1% of the target's light).
   Light curve: 2 sectors (2 × 12.5 d, 1 d gap, 700 d apart), 2-min cadence; white noise σ_w from the photon
     + background counts in the aperture (Tmag 8 → ~0.3 ppt, Tmag 14 → ~5 ppt); AR(1) red noise (τ 1 h) with
-    α from a random dev star's beta_2h (as all v3 simulations); half of planets / EBs / BEBs / NEBs spotted
+    α from a random dev star's beta_2h (as all v3 simulations); a share SPOT_FRAC of planets / EBs / BEBs / NEBs
+    spotted — SPOT_FRAC set before the run by `calibrate` (Julien 2026-11-30: "spot settings matched to the dev
+    stars' tier mix"): grid 0.5, 0.4, 0.3, 0.2, 0.1, 0; closest simulated tier mix to the dev mix; result in
+    sims/verdict_v3_sim_spotcal_<DATE>.md and committed before the run; spotted
     (rotation log-U 0.5–20 d, semi-amplitude log-U 0.1–3%, evolving spots as the (b) simulation). Spotted
     stars get no extra AR(1) noise (a dev star's beta_2h already contains its spot residual; using both
     double-counts variability — found in the smoke test, before any run).
@@ -82,7 +85,10 @@ import numpy as np
 import pandas as pd
 
 DATE = "2026-11-30"
-SEED0, SEED_SMOKE = 180_000_000, 995_000_000
+SEED0, SEED_SMOKE, SEED_CAL = 180_000_000, 995_000_000, 996_000_000
+SPOT_FRAC = 0.0          # calibrated 2026-11-30 (closest to the dev tier mix; still not a match); share of planet / EB / BEB / NEB hosts that are spotted; set by `calibrate` (see header)
+SPOT_GRID = (0.5, 0.4, 0.3, 0.2, 0.1, 0.0)
+DEV_TIERS = dict(normal=288 / 448, strict=113 / 448, tier3=47 / 448)   # dev rerun 2026-11-30 (448 scored stars)
 COUNTS = dict(planet=2000, EB=1000, BEB=1000, NEB=1000, variable=1000, systematic=1000)
 CLASSES = list(COUNTS)
 OUT = f"results/verdict_v3_sim_{DATE}.csv"
@@ -134,7 +140,7 @@ def draw(seed, cls):
                   delta=0.0, sec_frac=0.0, T2=np.nan, ecc=0.0, phsec=0.5, A_r=0.0, A_e=0.0, A_b=0.0, dil=1.0,
                   sep=np.nan, dT=np.nan, ecl_tic=1, spotted=False, prot=np.nan, spot_amp=0.0, sys_mode="")
         if cls in ("planet", "EB", "BEB", "NEB"):
-            tr["spotted"] = rng.uniform() < 0.5
+            tr["spotted"] = rng.uniform() < SPOT_FRAC
         if cls == "planet":
             d = float(np.exp(rng.uniform(np.log(5e-4), np.log(2e-2))))
             tr.update(k=np.sqrt(d))
@@ -362,7 +368,7 @@ def run_one(job):
                    sec_status=sb["status"], oe_status=ob["status"], oe_z=ob["z"], pix_status=px["status"],
                    pix_match=m.get("tic"), dens_status=dens, size_status=size, v2_sec=s["v2_sec"], v2_oe=s["v2_oe"],
                    ls_ratio=s["ls_ratio"], single_sector=s["single_sector"], single_event=s["single_event"],
-                   v3_class=cls_v, strong="; ".join(strong), followup="; ".join(fu), flags="; ".join(V.flags(s)),
+                   v3_class=cls_v, strong="; ".join(strong), followup="; ".join(fu), flags="; ".join(V.flags_v3(s)),
                    label=lab, label_why=why, T2_meas=comp["T2"])
     except Exception as e:
         rec.update(error=f"{type(e).__name__}: {e}"[:200])
@@ -374,6 +380,46 @@ def R_sigma(detail):
     import re
     m = re.search(r"\(([\d.]+)σ\)", str(detail))
     return float(m.group(1)) if m else np.nan
+
+
+def tier_only(job):
+    """Calibration: noise tier of a simulated planet host (true ephemeris; no checks)."""
+    import pipeline as pl
+    from two_tier_threshold_sim import beta2h, tier_of
+    seed, frac, devb = job
+    global SPOT_FRAC
+    SPOT_FRAC = frac
+    tr = draw(seed, "planet")
+    rng = np.random.default_rng(seed + 7)
+    lcs = light_curves(tr, rng, devb)
+    with contextlib.redirect_stdout(io.StringIO()):
+        cl = pl.clean_all(lcs, period=tr["P"], t0=tr["t0"], duration=tr["T14"])
+    try:
+        beta, M = beta2h(cl.time.value, cl.flux.value, tr["t0"], tr["P"], tr["T14"])
+    except (IndexError, ValueError):
+        beta, M = np.nan, 0
+    return frac, tier_of(beta, M)
+
+
+def calibrate(workers, n=300):
+    """Pre-declared: for each spotted fraction in SPOT_GRID, n planet hosts on calibration seeds (996,000,000+,
+    the same seeds for every fraction); pick the fraction whose tier mix is closest to the dev mix (sum of
+    |sim share − dev share| over normal / strict / tier 3)."""
+    from multiprocessing import Pool
+    devb = pd.read_csv("results/rednoise_dev_2026-11-27/dev_rednoise.csv").beta_2h.dropna().values
+    J = [(SEED_CAL + i, f, devb) for f in SPOT_GRID for i in range(n)]
+    with Pool(workers) as p:
+        res = p.map(tier_only, J, chunksize=8)
+    d = pd.DataFrame(res, columns=["frac", "tier"])
+    tab = pd.crosstab(d.frac, d.tier, normalize="index").reindex(columns=list(DEV_TIERS), fill_value=0)
+    tab["distance"] = sum((tab[k] - v).abs() for k, v in DEV_TIERS.items())
+    best = float(tab.distance.idxmin())
+    out = "\n".join([f"# Spot calibration for sims/verdict_v3_sim.py ({DATE})", "",
+                      f"Dev tier mix: " + ", ".join(f"{k} {v:.1%}" for k, v in DEV_TIERS.items()),
+                      f"{n} planet hosts per spotted fraction, calibration seeds {SEED_CAL:,}+.", "", "```",
+                      tab.round(3).to_string(), "```", "", f"Closest: SPOT_FRAC = {best}"])
+    open(f"sims/verdict_v3_sim_spotcal_{DATE}.md", "w").write(out + "\n")
+    print(out)
 
 
 def jobs(seed0, counts):
@@ -466,3 +512,5 @@ if __name__ == "__main__":
         run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 4)
     elif cmd == "summary":
         summary()
+    elif cmd == "calibrate":
+        calibrate(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
