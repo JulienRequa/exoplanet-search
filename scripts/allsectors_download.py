@@ -61,7 +61,7 @@ URL = "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/"
 RADIUS = 3.0              # arcsec, fallback search
 CHUNK = 3                 # files per drive write batch
 PAUSE = 2                 # s after each batch, inside the writer lock (gentle)
-STOP_FREE_GB = 600        # drive: stop below this (Julien 2026-11-30: lowered from 700)
+STOP_FREE_GB = 500        # drive: stop below this (Julien 2026-11-30: lowered from 700, then 600)
 MAC_FLOOR_GB, MAC_MARGIN_GB = 8.0, 0.6
 THREADS = int(os.environ.get("ALLSEC_THREADS", "2"))
 TIMEOUT = 600
