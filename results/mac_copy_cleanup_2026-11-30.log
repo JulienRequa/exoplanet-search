@@ -1,0 +1,18 @@
+2026-12-01 01:35:52 start (verify, then delete if all match)
+2026-12-01 01:36:12   mastDownload: 2,000 files checked, 0 bad
+2026-12-01 01:36:30   mastDownload: 4,000 files checked, 0 bad
+2026-12-01 01:36:47   mastDownload: 6,000 files checked, 0 bad
+2026-12-01 01:37:04   mastDownload: 8,000 files checked, 0 bad
+2026-12-01 01:37:21   mastDownload: 10,000 files checked, 0 bad
+2026-12-01 01:37:38   mastDownload: 12,000 files checked, 0 bad
+2026-12-01 01:37:55   mastDownload: 14,000 files checked, 0 bad
+2026-12-01 01:38:13   mastDownload: 16,000 files checked, 0 bad
+2026-12-01 01:38:30   mastDownload: 18,000 files checked, 0 bad
+2026-12-01 01:38:48   mastDownload: 20,000 files checked, 0 bad
+2026-12-01 01:39:04 /Users/julienrequa/.lightkurve/cache/mastDownload: 21,947 files, 45.18 GB, 0 mismatched or missing
+2026-12-01 01:39:06 /private/tmp/claude-501/-Users-julienrequa-code-exoplanet-hunting/f119d1ba-8552-4394-adc3-33c89a1278e1/scratchpad/v3dev_raw: 449 files, 0.31 GB, 0 mismatched or missing
+2026-12-01 01:39:08 /private/tmp/claude-501/-Users-julienrequa-code-exoplanet-hunting/f119d1ba-8552-4394-adc3-33c89a1278e1/scratchpad/v3dev: 449 files, 0.16 GB, 0 mismatched or missing
+2026-12-01 01:39:16 deleted Mac copy /Users/julienrequa/.lightkurve/cache/mastDownload (21,947 files, 45.18 GB)
+2026-12-01 01:39:16 deleted Mac copy /private/tmp/claude-501/-Users-julienrequa-code-exoplanet-hunting/f119d1ba-8552-4394-adc3-33c89a1278e1/scratchpad/v3dev_raw (449 files, 0.31 GB)
+2026-12-01 01:39:16 deleted Mac copy /private/tmp/claude-501/-Users-julienrequa-code-exoplanet-hunting/f119d1ba-8552-4394-adc3-33c89a1278e1/scratchpad/v3dev (449 files, 0.16 GB)
+2026-12-01 01:39:16 done; Mac free space now 57.1 GB
