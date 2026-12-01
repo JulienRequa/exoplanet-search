@@ -12,3 +12,8 @@ results/allsectors_download_*/_tpf_tmp/
 results/allsectors_download_*/phase*
 results/allsectors_download_*/downloader.pid
 results/allsectors_download_*/.mac_switch_logged
+results/PAUSE_SIMS
+results/sim_logs/
+results/*.tmp
+SAFE_TO_EJECT.txt
+results/allsectors_download_*/SAFE_TO_EJECT.txt

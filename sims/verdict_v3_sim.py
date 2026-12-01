@@ -528,7 +528,20 @@ def jobs(seed0, counts):
 
 
 def run(workers, seed0=SEED0, counts=COUNTS, out=OUT):
+    """Resumable from out + '.partial' (saved atomically every 50 stars; same seeds, finished stars kept).
+    Pauses at once at a clean checkpoint if results/PAUSE_SIMS exists (exit 3; Julien 2026-11-30)."""
     from multiprocessing import Pool
+    PAUSE_FILE, PAUSE_LOG = "results/PAUSE_SIMS", "results/sim_pause_status.csv"
+
+    def save(rows):
+        pd.DataFrame(rows).to_csv(out + ".partial.tmp", index=False)
+        os.replace(out + ".partial.tmp", out + ".partial")
+
+    def note_pause(done, total):
+        new = not os.path.exists(PAUSE_LOG)
+        with open(PAUSE_LOG, "a") as f:
+            f.write(("time,simulation,done,total\n" if new else "") + f"{time.strftime('%Y-%m-%d %H:%M:%S')},(e)/(f) simulation,{done},{total}\n")
+
     J = jobs(seed0, counts)
     rows = []
     if os.path.exists(out + ".partial"):          # resume after a crash or restart (same seeds, finished stars kept)
@@ -536,13 +549,22 @@ def run(workers, seed0=SEED0, counts=COUNTS, out=OUT):
         done = {int(r["seed"]) for r in rows}
         J = [j for j in J if j[0] not in done]
         print(f"resuming: {len(done)} stars already done, {len(J)} to go", flush=True)
+    total = len(rows) + len(J)
+    if os.path.exists(PAUSE_FILE):
+        note_pause(len(rows), total); print("pause requested — not starting", flush=True); sys.exit(3)
     with Pool(workers) as p:
         for i, rec in enumerate(p.imap_unordered(run_one, J, chunksize=2)):
             rows.append(rec)
-            if (i + 1) % 250 == 0:
-                print(time.strftime("%H:%M"), f"{i + 1}/{len(J)}", flush=True)
-                pd.DataFrame(rows).to_csv(out + ".partial", index=False)
-    pd.DataFrame(rows).to_csv(out, index=False)
+            if os.path.exists(PAUSE_FILE):
+                save(rows); note_pause(len(rows), total)
+                print(time.strftime("%H:%M"), f"PAUSED at a clean checkpoint: {len(rows)}/{total} saved", flush=True)
+                p.terminate(); sys.exit(3)
+            if (i + 1) % 50 == 0:
+                save(rows)
+                if (i + 1) % 250 == 0:
+                    print(time.strftime("%H:%M"), f"{i + 1}/{len(J)}", flush=True)
+    pd.DataFrame(rows).to_csv(out + ".tmp", index=False)
+    os.replace(out + ".tmp", out)
     print("saved", out)
 
 

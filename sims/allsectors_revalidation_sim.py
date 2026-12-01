@@ -154,7 +154,27 @@ def tier_rules(g):
 
 
 # ---------------------------------------------------------------- running
-def run(fn, jobs, out, workers, key):
+PAUSE_FILE = "results/PAUSE_SIMS"             # created at 3:15 am by scripts/pause_at.sh (Julien 2026-11-30)
+PAUSE_LOG = "results/sim_pause_status.csv"
+PAUSED_EXIT = 3
+
+
+def save(rows, out):
+    """Atomic checkpoint: a crash or restart can never leave a half-written file."""
+    pd.DataFrame(rows).to_csv(out + ".tmp", index=False)
+    os.replace(out + ".tmp", out)
+
+
+def note_pause(name, done, total):
+    new = not os.path.exists(PAUSE_LOG)
+    with open(PAUSE_LOG, "a") as f:
+        f.write(("time,simulation,done,total\n" if new else "") + f"{time.strftime('%Y-%m-%d %H:%M:%S')},{name},{done},{total}\n")
+
+
+def run(fn, jobs, out, workers, key, name, every=50):
+    """Resumable: finished stars are saved (atomically) every `every` stars and skipped on restart (same seeds,
+    so a resumed run gives the same results). If PAUSE_FILE exists: save at once and exit with PAUSED_EXIT.
+    When all jobs are done, out + '.complete' is written."""
     from multiprocessing import Pool
     rows = []
     if os.path.exists(out):
@@ -162,13 +182,22 @@ def run(fn, jobs, out, workers, key):
         done = {(int(r["n_sec"]), int(r["seed"])) for r in rows}
         jobs = [j for j in jobs if (key(j)) not in done]
         print(f"resuming: {len(done)} done, {len(jobs)} to go", flush=True)
+    total = len(rows) + len(jobs)
+    if os.path.exists(PAUSE_FILE):
+        note_pause(name, len(rows), total); print("pause requested — not starting", flush=True); sys.exit(PAUSED_EXIT)
     with Pool(workers) as p:
         for i, rec in enumerate(p.imap_unordered(fn, jobs, chunksize=2)):
             rows.append(rec)
-            if (i + 1) % 100 == 0:
-                pd.DataFrame(rows).to_csv(out, index=False)
-                print(time.strftime("%H:%M"), f"{i + 1}/{len(jobs)}", flush=True)
-    pd.DataFrame(rows).to_csv(out, index=False)
+            if os.path.exists(PAUSE_FILE):
+                save(rows, out); note_pause(name, len(rows), total)
+                print(time.strftime("%H:%M"), f"PAUSED at a clean checkpoint: {len(rows)}/{total} saved", flush=True)
+                p.terminate(); sys.exit(PAUSED_EXIT)
+            if (i + 1) % every == 0:
+                save(rows, out)
+                if (i + 1) % 100 == 0:
+                    print(time.strftime("%H:%M"), f"{i + 1}/{len(jobs)}", flush=True)
+    save(rows, out)
+    open(out + ".complete", "w").write(f"{len(rows)} rows {time.strftime('%Y-%m-%d %H:%M')}\n")
     print("saved", out, flush=True)
 
 
@@ -205,9 +234,9 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     w = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     if cmd == "pixel":
-        run(pixel_one, pixel_jobs(), OUT_P, w, key=lambda j: (j[2], j[0]))
+        run(pixel_one, pixel_jobs(), OUT_P, w, key=lambda j: (j[2], j[0]), name="pixel re-validation")
     elif cmd == "tier":
-        run(tier_one, tier_jobs(), OUT_T, w, key=lambda j: (j[1], j[3]))
+        run(tier_one, tier_jobs(), OUT_T, w, key=lambda j: (j[1], j[3]), name="tier re-validation")
     elif cmd == "summary":
         summary()
     elif cmd == "smoke":                       # timing only, seeds 999,000,000+ (not results)
