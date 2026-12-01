@@ -55,7 +55,11 @@ def stars():
     s = pd.read_csv(os.path.join(DL, "status.csv"))
     s = s.drop_duplicates("star", keep="last")
     inp = pd.read_csv(os.path.join(DL, "pixel_inputs.csv"))
-    return s[["kind", "star", "targets"]].merge(inp, on="star", how="left")
+    cen = pd.read_csv(os.path.join(DL, "sector_census.csv"))[["star", "tic"]].drop_duplicates("star")
+    s = s[["kind", "star", "targets"]].merge(cen, on="star", how="left")
+    # the star's own TIC: the census TIC (by TIC ID); stars found only by position search: first listed target
+    s["tic"] = [int(c) if c == c and c > 0 else int(str(t).split()[0]) for c, t in zip(s.tic, s.targets)]
+    return s.merge(inp, on="star", how="left")
 
 
 def p_hints():
@@ -209,7 +213,7 @@ def run(mode, nmax, workers):
             continue
         if os.environ.get("RERUN_ONLY") and r.star not in os.environ["RERUN_ONLY"].split(","):
             continue
-        tic = int(r.targets)
+        tic = int(r.tic)
         f = idx.get(tic, {})
         if mode == "detect":
             jobs.append((r.star, r.kind, tic, r.t0, r.P, r.T14, hints.get(r.star, r.P),
