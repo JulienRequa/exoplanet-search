@@ -14,7 +14,21 @@ mid-time; ties: lower sector number), from coverage only, never from results.
     python scripts/allsectors_dev_rerun.py detect N_DET [WORKERS]   → OUT/detect.csv   (light curves, SNR, noise tier)
     python scripts/allsectors_dev_rerun.py pixel  N_PIX [WORKERS]   → OUT/pixel.csv, OUT/pixel_sectors.csv (only if N_PIX > 2)
     python scripts/allsectors_dev_rerun.py verdict [--lc]           → OUT/verdicts.csv, OUT/SUMMARY.md (scorecard)
-OUT = results/allsectors_dev_rerun_2026-12-01/
+    python scripts/allsectors_dev_rerun.py lc 0 WORKERS --n-sec 4 --n-dens 16          → OUT2/lc.csv
+    python scripts/allsectors_dev_rerun.py verdict --n-det 16 --n-pix 2 --lc --n-sec 4 --n-dens 16
+                                                                    → OUT2/verdicts.csv, OUT2/SUMMARY.md
+OUT = results/allsectors_dev_rerun_2026-12-01/   OUT2 = results/allsectors_dev_rerun_2026-12-02/ (second re-run)
+
+Second re-run (Julien 2026-12-02, after the light-curve re-validation: secondary N_max 4, density N_max 16;
+odd/even stays at 2 until its own re-validation finishes): lc reads all of a star's light curves (read-only, one
+star at a time), chooses sectors by coverage as above, refits with the frozen v2 pipeline (unchanged), and runs
+  secondary: v3_lc_checks.secondary_v3b(t, f, popt, TEFF) on the N_SEC-sector cleaned light curve (as the baseline,
+             scripts/v3_dev_checks.run_check 'secondary2');
+  density:   the N_DENS-sector fit's transit density (rho, sigma_rho), status by gaia_v3.density_status (the v2 rule)
+             with the baseline's catalogue side: v2 header log g / radius for "v2 (header/TIC)" stars, the same Gaia
+             fallback (gaia_v3.gaia_star on the 2026-11-28 snapshot) for Gaia-source stars; stars with no stellar
+             values in the baseline keep the baseline density result.
+Odd/even, size, Gaia, v2 checks: baseline results. Detection/tier: the 2026-12-01 detect run (16). Pixel: baseline (2).
 
 detect: the frozen v2 pipeline (pipeline.analyze_star, unchanged, period hint as the baseline prep) on the chosen
   sectors, read from local files instead of MAST (pipeline.download is replaced in this process only; pipeline.py is
@@ -41,6 +55,7 @@ import pandas as pd
 import exodata as X
 
 OUT = os.environ.get("RERUN_OUT", "results/allsectors_dev_rerun_2026-12-01")   # RERUN_OUT / RERUN_ONLY: tests only
+OUT2 = os.environ.get("RERUN_OUT2", "results/allsectors_dev_rerun_2026-12-02")  # second re-run (--lc): lc.csv, verdicts, SUMMARY
 DL = "results/allsectors_download_2026-11-30"
 TESS_DRIVE = os.path.join(X.LK_CACHE, "mastDownload", "TESS")
 TESS_MAC = os.path.expanduser("~/.lightkurve/cache/mastDownload/TESS")   # the one star finished in Mac mode
@@ -203,10 +218,70 @@ def pixel_one(job):
     return rec, srows
 
 
+# ------------------------------------------------------------------------------------------------ lc (second re-run)
+def _fit(lcs, star, hint):
+    import pipeline as pl
+    orig = pl.download
+    pl.download = lambda name, n_sectors=1, **k: lcs
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return pl.analyze_star(star, n_sectors=len(lcs), verbose=False, vet=False, period_hint=hint)
+    finally:
+        pl.download = orig
+
+
+def lc_one(job):
+    """Second re-run (Julien 2026-12-02): secondary (b) on the N_SEC chosen sectors, density on the N_DENS chosen
+    sectors. Same functions as the 2-sector baseline: v3_lc_checks.secondary_v3b on the cleaned light curve and the
+    fit (as scripts/v3_dev_checks.run_check 'secondary2'); the transit density (rho, sigma_rho) from
+    pipeline.analyze_star (the value pipeline.density_check uses). Catalogue side and status rule: verdict --lc."""
+    import lightkurve as lk
+    import pipeline as pl
+    from v3_lc_checks import secondary_v3b
+    star, kind, tic, t0, P, T14, hint, files, (n_sec, n_dens) = job
+    rec = dict(star=star, kind=kind, n_available=len(files))
+    t1 = time.time()
+    try:
+        if not files:
+            raise ValueError("no light-curve files")
+        secs = sorted(files)
+        lcs_all = _read([files[s] for s in secs], lambda p: lk.read(p))
+        cov = {s: n_transits(np.asarray(l.time.value, float), t0, P, T14) for s, l in zip(secs, lcs_all)}
+        fits = {}
+        for nm, n in (("sec", n_sec), ("dens", n_dens)):
+            use = choose(cov, n)
+            key = tuple(use)
+            if key not in fits:
+                fits[key] = _fit([l for s, l in zip(secs, lcs_all) if s in use], star, hint)
+            rec[f"{nm}_sectors"] = " ".join(map(str, use)); rec[f"{nm}_n"] = len(use)
+            r = fits[key]
+            info = r.get("star_info", {}) or {}
+            if nm == "sec":
+                lc = r["lc"]
+                popt = np.array([r[x][0] for x in pl.PARAM_NAMES], float)
+                teff = info.get("TEFF")
+                s = secondary_v3b(np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float), popt,
+                                  float(teff) if teff is not None else np.nan)
+                rec.update(sec_v3=s["status"], sec_detail=s["detail"], sec_z=s["z"], sec_depth_ppm=s["depth_ppm"],
+                           sec_sigma_ppm=s["sigma_ppm"], sec_limit_ppm=s["limit_ppm"])
+            else:
+                rho, rho_err = r["density"]
+                rec.update(rho_fit=float(rho), rho_fit_err=float(rho_err), logg_hdr=info.get("LOGG"),
+                           rad_hdr=info.get("RADIUS"))
+        rec["status"] = "ok"
+    except X.DriveMissing as e:
+        rec.update(status="DRIVE_MISSING", error=str(e))
+    except Exception as e:
+        rec.update(status="ERROR", error=f"{type(e).__name__}: {e}"[:200])
+    rec["seconds"] = round(time.time() - t1, 1)
+    return rec
+
+
 def run(mode, nmax, workers):
     from multiprocessing import Pool, Manager
     os.makedirs(OUT, exist_ok=True)
-    out = os.path.join(OUT, f"{mode}.csv")
+    out = os.path.join(OUT2 if mode == "lc" else OUT, f"{mode}.csv")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     done = set(pd.read_csv(out).query("status == 'ok'").star) if os.path.exists(out) else set()
     S = stars()
     idx = index_files()
@@ -219,7 +294,7 @@ def run(mode, nmax, workers):
             continue
         tic = int(r.tic)
         f = idx.get(tic, {})
-        if mode == "detect":
+        if mode in ("detect", "lc"):
             jobs.append((r.star, r.kind, tic, r.t0, r.P, r.T14, hints.get(r.star, r.P),
                          {s: v["lc"] for s, v in f.items() if "lc" in v}, nmax))
         else:
@@ -230,8 +305,9 @@ def run(mode, nmax, workers):
     with Manager() as man:
         lock = man.Lock()
         with Pool(workers, initializer=_init, initargs=(lock,)) as p:
-            for res in p.imap_unordered(detect_one if mode == "detect" else pixel_one, jobs):
-                rec, srows = (res, []) if mode == "detect" else res
+            fn = {"detect": detect_one, "pixel": pixel_one, "lc": lc_one}[mode]
+            for res in p.imap_unordered(fn, jobs):
+                rec, srows = res if mode == "pixel" else (res, [])
                 if rec["status"] == "DRIVE_MISSING":
                     stop = True
                     print(time.strftime("%H:%M"), "DRIVE MISSING — stopping drive reads cleanly; progress kept", flush=True)
@@ -275,9 +351,53 @@ def scorecard(cls, is_planet, v2=False):
             "needs follow-up rate": pct(fu, n) if not v2 else "— (v2 has no follow-up class)"}
 
 
-def verdict(n_det, n_pix, lc=False):
-    if lc:
-        sys.exit("--lc: the second re-run is built only after the light-curve re-validation passes.")
+GAIA_SOURCES = ("Gaia FLAME", "v2 radius; density from Gaia FLAME", "Gaia GSP-Phot + MS mass")
+
+
+def gaia_RM():
+    """{(kind, star): (R, M, source)} for dev stars whose baseline density used the Gaia fallback, recomputed with
+    the same gaia_v3 helpers (gaia_match, gaia_star) on its local snapshot (no network). gaia_v3.check() is not
+    called: its blind_v3 assertion opens data/blind_v3.csv."""
+    import gaia_v3 as G
+    d = G.dev_rows()
+    d["tic"] = pd.read_csv(f"{G.SNAP}/dev_rows_tic.csv")["tic"].to_numpy()
+    base = pd.read_csv("results/gaia_v3_dev_2026-11-28_g2v2/checks.csv")
+    want = set(zip(base[base.stellar_source.isin(GAIA_SOURCES)].kind, base[base.stellar_source.isin(GAIA_SOURCES)].star))
+    tic, gaia, ap = pd.read_csv(f"{G.SNAP}/tic.csv"), G._load("I_355_gaiadr3"), G._load("I_355_paramp")
+    out = {}
+    for _, r in d.iterrows():
+        if (r.kind, r.star) not in want or not np.isfinite(r.tic):
+            continue
+        tr = tic[tic["ID"] == r.tic]
+        g = G.gaia_match(tr.iloc[0], gaia) if len(tr) else None
+        R, M, src, _ = G.gaia_star(g, ap)
+        if R is not None:
+            out[(r.kind, r.star)] = (R, M, src)
+    return out
+
+
+def lc_density(s, L, grm, key):
+    """Density status on the N_DENS-sector fit, catalogue side exactly as the baseline (gaia_v3.check): v2 header
+    log g / radius for 'v2 (header/TIC)' stars, the Gaia fallback (R, M → log g) for Gaia-source stars.
+    → (status, detail) or None (keep the baseline result: no stellar values in the baseline)."""
+    from gaia_v3 import density_status, G_CGS, MSUN, RSUN
+    src = s.get("stellar_source")
+    rho, err = float(L.rho_fit), float(L.rho_fit_err)
+    if src == "v2 (header/TIC)":
+        logg, R = pd.to_numeric(L.logg_hdr, errors="coerce"), pd.to_numeric(L.rad_hdr, errors="coerce")
+        if not (np.isfinite(logg) and np.isfinite(R)):
+            return None
+    elif src in GAIA_SOURCES and key in grm:
+        R, M, _ = grm[key]
+        logg = np.log10(G_CGS * M * MSUN / (R * RSUN) ** 2)
+    else:
+        return None
+    if not (np.isfinite(rho) and np.isfinite(err) and rho > 0):
+        return "CANNOT_RUN", "no transit density from the fit"
+    return density_status(rho, err, logg, R)
+
+
+def verdict(n_det, n_pix, lc=False, n_sec=2, n_dens=2):
     import v3_verdict as V
     from v3_dev_rerun import assemble, _get, comment_label, PLANETS, V2_FP, IN
     from v3_eb_xmatch import rows_for
@@ -286,6 +406,10 @@ def verdict(n_det, n_pix, lc=False):
     pix = None
     if n_pix > 2 and os.path.exists(os.path.join(OUT, "pixel.csv")):
         pix = pd.read_csv(os.path.join(OUT, "pixel.csv")).drop_duplicates("star", keep="last").set_index("star")
+    lcr, grm = None, {}
+    if lc:
+        lcr = pd.read_csv(os.path.join(OUT2, "lc.csv")).drop_duplicates("star", keep="last").set_index("star")
+        grm = gaia_RM()
     v2 = dev_v2_rows()
     t = {k: pd.read_csv(f, keep_default_na=False, na_values=[""]).drop_duplicates(["kind", "star"]) for k, f in IN.items()}
     snap_old, snap_new = "data/v3_eb_xmatch_2026-11-30", "data/v3_eb_xmatch_2026-12-01"
@@ -316,6 +440,21 @@ def verdict(n_det, n_pix, lc=False):
                 st = pr.status_v3 if "status_v3" in pr.index and isinstance(pr.status_v3, str) else pr.status_v2
                 s.update(pix_status=st, pix_match_tic=int(m.group(1)) if m else None)
                 rec.update(pix_sectors=int(pr.n_used))
+            rec.update(sec_2sec=s.get("sec_status"), dens_2sec=s.get("dens_status"))
+            if lcr is not None and star in lcr.index and lcr.loc[star, "status"] == "ok":
+                L = lcr.loc[star]
+                s.update(sec_status=L.sec_v3, sec_z=L.sec_z, sec_depth_ppm=L.sec_depth_ppm,
+                         sec_sigma_ppm=L.sec_sigma_ppm, sec_limit_ppm=L.sec_limit_ppm)
+                rec.update(sec_sectors=int(L.sec_n))
+                dd = lc_density(s, L, grm, (kind, star))
+                if dd is not None:
+                    from v3_dev_rerun import sigma_from
+                    s.update(dens_status=dd[0], dens_sigma=sigma_from(dd[1]))
+                    rec.update(dens_sectors=int(L.dens_n))
+                else:
+                    rec.update(dens_sectors="baseline (no stellar values)")
+            elif lcr is not None:
+                rec.update(sec_sectors="baseline (all-sectors lc failed)", dens_sectors="baseline (all-sectors lc failed)")
             cls, strong, fu = V.verdict(s, 3)
             if cls != "planet candidate":
                 snap = snap_old if os.path.exists(os.path.join(snap_old, star.replace(" ", "_") + ".json")) else snap_new
@@ -331,20 +470,27 @@ def verdict(n_det, n_pix, lc=False):
             rec.update(v3_class="ERROR", why=f"{type(e).__name__}: {e}"[:200])
         recs.append(rec)
     d = pd.DataFrame(recs)
-    d.to_csv(os.path.join(OUT, "verdicts.csv"), index=False)
+    od = OUT2 if lc else OUT
+    d.to_csv(os.path.join(od, "verdicts.csv"), index=False)
     base = pd.read_csv(BASE)
     ok = d[d.v3_class.isin(["planet candidate", "needs follow-up", "likely false positive"])]
     b = base[base.star.isin(ok.star) & base.v3_class.isin(["planet candidate", "needs follow-up", "likely false positive"])]
     v2s = ok[ok.v2_testable]
     v2c = v2s.v2_verdict.map(lambda v: "FP" if v == V2_FP else "candidate")
     cols = {"v2 (frozen)": scorecard(v2c, v2s.is_planet, v2=True),
-            "v3 baseline (2 sectors)": scorecard(b.v3_class, b.is_planet.astype(bool)),
-            "v3 all sectors (this run)": scorecard(ok.v3_class, ok.is_planet)}
+            "v3 baseline (2 sectors)": scorecard(b.v3_class, b.is_planet.astype(bool))}
+    if lc:
+        p1 = pd.read_csv(os.path.join(OUT, "verdicts.csv"))
+        p1 = p1[p1.star.isin(ok.star) & p1.v3_class.isin(["planet candidate", "needs follow-up", "likely false positive"])]
+        cols["v3 2026-12-01 (detection 16)"] = scorecard(p1.v3_class, p1.is_planet.astype(bool))
+    cols["v3 all sectors (this run)"] = scorecard(ok.v3_class, ok.is_planet)
     sc = pd.DataFrame(cols)
-    L = ["# All-sectors dev re-run — scorecard (2026-12-01)", "",
+    lim = (f"secondary up to {n_sec} sectors, density up to {n_dens} sectors (this run); odd/even at 2 (baseline)" if lc
+           else "odd/even, secondary, density at 2 sectors (baseline results)")
+    L = [f"# All-sectors dev re-run — scorecard ({'2026-12-02, second re-run' if lc else '2026-12-01'})", "",
          f"Approved limits: detection/noise tier up to {n_det} sectors; pixel check up to {n_pix} sectors"
-         f"{' (= its validated 2: baseline pixel results kept)' if n_pix <= 2 else ''}; odd/even, secondary, density at 2 "
-         "sectors (baseline results). Rules and thresholds unchanged (v3_verdict version 3).", "",
+         f"{' (= its validated 2: baseline pixel results kept)' if n_pix <= 2 else ''}; {lim}. "
+         "Rules and thresholds unchanged (v3_verdict version 3).", "",
          f"Stars scored: {len(ok)} (v2 testable {len(v2s)}); not testable {int((d.v3_class == 'NOT_TESTABLE').sum())}; "
          f"errors {int((d.v3_class == 'ERROR').sum())}.", "", "```", sc.to_string(), "```", "",
          "## Class changes, baseline → all sectors", "```",
@@ -352,20 +498,32 @@ def verdict(n_det, n_pix, lc=False):
                      ok.set_index('star').v3_class.rename("all sectors")).to_string(), "```", "",
          "## Tier changes, baseline → all sectors", "```",
          pd.crosstab(ok.tier_2sec.fillna("none").rename("baseline"), ok.tier.fillna("none").rename("all sectors")).to_string(), "```"]
+    if lc:
+        L += ["", "## Class changes, 2026-12-01 run → this run", "```",
+              pd.crosstab(p1.set_index('star').v3_class.rename("2026-12-01"),
+                          ok.set_index('star').v3_class.rename("this run")).to_string(), "```",
+              "", "## Secondary changes, 2 sectors → this run", "```",
+              pd.crosstab(ok.sec_2sec.fillna("none").rename("2 sectors"), ok.sec_status.fillna("none").rename("this run")).to_string(), "```",
+              "", "## Density changes, 2 sectors → this run", "```",
+              pd.crosstab(ok.dens_2sec.fillna("none").rename("2 sectors"), ok.dens_status.fillna("none").rename("this run")).to_string(), "```"]
     md = "\n".join(L) + "\n"
-    open(os.path.join(OUT, "SUMMARY.md"), "w").write(md)
+    open(os.path.join(od, "SUMMARY.md"), "w").write(md)
     print(md)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["detect", "pixel", "verdict"])
+    ap.add_argument("mode", choices=["detect", "pixel", "lc", "verdict"])
     ap.add_argument("n", nargs="?", type=int, default=None)
     ap.add_argument("workers", nargs="?", type=int, default=3)
     ap.add_argument("--n-det", type=int); ap.add_argument("--n-pix", type=int); ap.add_argument("--lc", action="store_true")
+    ap.add_argument("--n-sec", type=int, default=2); ap.add_argument("--n-dens", type=int, default=2)
     a = ap.parse_args()
     if a.mode in ("detect", "pixel"):
         X.require()
         run(a.mode, a.n, a.workers)
+    elif a.mode == "lc":
+        X.require()
+        run("lc", (a.n_sec, a.n_dens), a.workers)
     else:
-        verdict(a.n_det, a.n_pix, a.lc)
+        verdict(a.n_det, a.n_pix, a.lc, a.n_sec, a.n_dens)
