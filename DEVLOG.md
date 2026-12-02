@@ -1276,3 +1276,20 @@ pass). Speed ≈ 21 s per new pixel file including searches. Projection from the
 ≈ 1,900 new pixel files left → ≈ 13–15 h, ≈ 100 GB on the drive (with exFAT overhead), which is more than the
 86 GB left above the 700 GB stop line → the run would stop near the end unless the line is lowered (Julien's call).
 Downloads continue in drive mode. Nothing used in any check.
+
+## 2026-12-01 (evening) — more-sector re-validation results; pixel check: one multi-sector attempt (Julien)
+- Detection thresholds (Part T, rules 632d980): T1 and T2 PASS at N = 6, 10, 16 → detection N_max = 16.
+- Pixel check v2 (Part P): **P1 FAIL at every tested N** (planets wrongly FAIL, limit ≤ 1%): N = 4 2.40%, N = 8 8.60%,
+  N = 16 21.30% (1,000 planets each); P2 (98.9 / 98.6 / 99.4%) and P3 (98.1 / 98.2 / 96.1%) PASS. Recorded as is;
+  the pixel check stays at its validated 2 sectors. Cause: a real planet's usable sector is classed "off target"
+  10.7% of the time at every N (offset > 0.19 px floor — the floor is the dev 95th percentile — and > 3σ_stat, with
+  σ_stat from a few transits only), so "off in ≥ 2 sectors" grows like a binomial tail (predicted 1.2 / 5.9 / 20.5%
+  for the mean 2.0 / 4.1 / 8.1 usable sectors).
+- All-sectors dev re-run (a763ba4): detection at up to 16 sectors, pixel at 2, other checks at 2: 4 dev planets move
+  from needs follow-up to planet candidate; no other class change.
+- **Julien (2026-12-01): "Amending the 'no further attempts' rule for the pixel check: one attempt at a multi-sector
+  design, decided after the P1 failure and before any result. If it fails any rule at any sector count (2, 4, 8, 16),
+  the pixel check stays at the current 2-sector version."**
+  Design (approved): combine all usable sectors into one sky-frame offset with a per-sector systematic term from the
+  0.19 px floor; FAIL needs the combined offset beyond the floor, significant at a 0.1% false-fail level, and the
+  sectors consistent with one fixed source. Same limits P1–P3, new seeds; rules committed before any run.
