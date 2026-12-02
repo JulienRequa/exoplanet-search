@@ -22,7 +22,8 @@ detect: the frozen v2 pipeline (pipeline.analyze_star, unchanged, period hint as
   two_tier_threshold_sim.beta2h / tier_of on the cleaned all-sector light curve (docs/v3_rules.md R2 thresholds,
   unchanged). Thresholds: normal 11.6 (follow-up band 10.0–11.6), strict 25.5 — scripts/v3_verdict.py, unchanged.
 pixel: scripts/v3_pixel_check.pixel_v3 on the chosen pixel files; status = version 2 (combine, single_fail=False),
-  exactly as scripts/v3_pixel_dev.py.
+  exactly as scripts/v3_pixel_dev.py. With PIX_VERSION=3 (only after sims/pixel_v3c_sim.py passed every rule at every
+  N): status_v3 = version 3 (combined offset) is stored too and used by the verdict; status_v2 is kept for the record.
 verdict: scripts/v3_dev_rerun.assemble on the baseline inputs (2-sector prepared light curves on the drive,
   stored check results), then SNR / tier / beta replaced by detect, and the pixel status by pixel when N_PIX > 2;
   v3_verdict.verdict version 3, unchanged. --lc (second re-run, only after the light-curve re-validation passes):
@@ -188,10 +189,13 @@ def pixel_one(job):
         rec.update(sectors_used=" ".join(map(str, use)), n_used=len(use))
         tpfs = _read([files[s]["tp"] for s in use], lambda p: lk.read(p))
         nb = neighbours(tpfs[0]) if tpfs else []
-        r = pixel_v3(tpfs, tic, t0, P, T14, depth, nb)
+        ver = int(os.environ.get("PIX_VERSION", "2"))           # 3 only if sims/pixel_v3c_sim.py passed every rule
+        r = pixel_v3(tpfs, tic, t0, P, T14, depth, nb, version=3 if ver == 3 else 2)
         srows = [dict(star=star, kind=kind, **x) for x in sector_rows(r)]
         rec.update(status="ok", status_v2=combine(r["sectors"], single_fail=False)[0], detail=r["detail"],
                    match=f"TIC {r['match']['tic']} ({r['match']['dist_px']:.2f} px)" if r["match"] else "")
+        if ver == 3:
+            rec.update(status_v3=r["status"], pix_version=3)
     except X.DriveMissing as e:
         rec.update(status="DRIVE_MISSING", detail=str(e))
     except Exception as e:
@@ -309,7 +313,8 @@ def verdict(n_det, n_pix, lc=False):
             if pix is not None and star in pix.index and pix.loc[star, "status"] == "ok":
                 pr = pix.loc[star]
                 m = re.match(r"TIC (\d+)", str(pr.get("match", "")))
-                s.update(pix_status=pr.status_v2, pix_match_tic=int(m.group(1)) if m else None)
+                st = pr.status_v3 if "status_v3" in pr.index and isinstance(pr.status_v3, str) else pr.status_v2
+                s.update(pix_status=st, pix_match_tic=int(m.group(1)) if m else None)
                 rec.update(pix_sectors=int(pr.n_used))
             cls, strong, fu = V.verdict(s, 3)
             if cls != "planet candidate":
