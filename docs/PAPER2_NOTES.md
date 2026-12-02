@@ -53,3 +53,30 @@ noisiest stars are to be handled by a two-tier threshold (docs/design_two_tier_t
 transit-fitting literature is not sufficient to calibrate a search threshold, because a search
 statistic is a maximum over many trials. Evidence: scripts/rednoise_snr.py,
 sims/rednoise_snr_sim.py, results/rednoise_snr_validation_2026-11-27.csv.
+
+## Q1. OPEN QUESTION: why do the planets wrongly failed by pixel check version 3 show a steady ~0.5 px offset? (2026-12-02)
+**Status.** Open. Look-only; no code, rule or result is changed by this note. Pixel version 3 failed and is not used
+(DEVLOG 2026-12-02; the pixel check stays at version 2 with 2 sectors).
+
+**What was seen.** In the version 3 simulation (sims/pixel_v3c_sim.py, rules 48c236f;
+results/pixel_v3c_sim_2026-12-01.csv; sims/pixel_v3c_sim_results_2026-12-01.md), simulated planets *on the target*
+were wrongly failed 1.7 / 3.2 / 4.0 / 5.3% of the time at 2 / 4 / 8 / 16 sectors (limit 1%). The failed planets have:
+- a median combined offset of 0.44–0.55 px, well beyond the 0.19 px floor rather than just over it;
+- a median combined offset error of about 0.09–0.10 px;
+- only 2–3 sectors combined (median), even at 16 sectors;
+- offsets consistent across sectors (the consistency test passed, p ≥ 0.001).
+
+So the error is a large shift that repeats from sector to sector, not random per-sector scatter. Version 3 was built
+to average out random scatter, and it can't remove a shift that repeats in every sector.
+
+**Questions to answer (not yet looked at).**
+1. Is the shift part of the simulated star (for example a bright neighbour or a PSF-model error that is the same in
+   every sector), or does the measurement create it?
+2. Why are only 2–3 sectors combined when 16 are available? Are the other sectors "not usable", and does that pick
+   out the sectors where the shift is largest?
+3. Does the same shift appear in version 2 (per-sector) results for the same kind of star? Version 2 at 2 sectors
+   passed P1, while version 3 at 2 sectors failed (1.7%).
+4. Does it show up in real dev stars (M9, results/diffimage_2026-11-26/)?
+
+**For the paper.** Report as a negative methods result plus this open question: combining sectors does not help
+when the dominant error repeats in every sector. Diagnosing it would be new work and needs Julien's approval.
