@@ -1293,3 +1293,18 @@ Downloads continue in drive mode. Nothing used in any check.
   Design (approved): combine all usable sectors into one sky-frame offset with a per-sector systematic term from the
   0.19 px floor; FAIL needs the combined offset beyond the floor, significant at a 0.1% false-fail level, and the
   sectors consistent with one fixed source. Same limits P1–P3, new seeds; rules committed before any run.
+
+## 2026-12-02 (overnight) — pixel check version 3 FAILED (one attempt used); secondary/density re-validation
+- **Pixel check version 3** (combined multi-sector offset; rules 48c236f, committed before any run;
+  `sims/pixel_v3c_sim_results_2026-12-01.md`): **P1 FAIL at every N** (planets wrongly FAIL, limit ≤ 1%):
+  N = 2 1.70%, N = 4 3.20%, N = 8 4.00%, N = 16 5.30% (1,000 planets each). P2 (99.5 / 99.2 / 97.2 / 90.9%) and
+  P3 (99.3 / 98.3 / 98.6 / 99.4%) PASS. 8 of 8,000 stars errored (fit did not converge; counted as not FAIL).
+  Recorded as is. Per the amendment, version 3 is not used: **the pixel check stays at version 2 with 2 sectors.
+  No further attempt.** No dev pixel re-run was done; the scorecard (a763ba4) is unchanged.
+  Look-only note (no rule): the planets that FAIL have a large, consistent combined offset (median 0.44–0.55 px from
+  only 2–3 combined sectors), so the failure is not a small excess over the 0.19 px floor. Cause not diagnosed.
+- **Secondary/density re-validation** (rules 2ba68ed; `sims/allsectors_lc_revalidation_results_2026-12-01.md`;
+  21,000 stars, 0 errors): secondary N_max = 4 (S1 FAIL at N = 8: spotted P_rot 5–10 d subgroup 0.67%, short-orbit
+  subgroup 0.52%; FAIL at N = 16: short-orbit subgroup 1.10%; limit ≤ 0.5% per subgroup). Density N_max = 16
+  (D1, D2 PASS at 4, 8, 16). Recorded as is.
+- Odd/even re-validation started 06:23 with 7 workers (pixel fix failed, so no dev re-run alongside).
