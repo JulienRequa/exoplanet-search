@@ -341,7 +341,7 @@ def verdict(n_det, n_pix, lc=False):
          f"{' (= its validated 2: baseline pixel results kept)' if n_pix <= 2 else ''}; odd/even, secondary, density at 2 "
          "sectors (baseline results). Rules and thresholds unchanged (v3_verdict version 3).", "",
          f"Stars scored: {len(ok)} (v2 testable {len(v2s)}); not testable {int((d.v3_class == 'NOT_TESTABLE').sum())}; "
-         f"errors {int((d.v3_class == 'ERROR').sum())}.", "", sc.to_markdown(), "",
+         f"errors {int((d.v3_class == 'ERROR').sum())}.", "", "```", sc.to_string(), "```", "",
          "## Class changes, baseline → all sectors", "```",
          pd.crosstab(b.set_index('star').v3_class.rename("baseline"),
                      ok.set_index('star').v3_class.rename("all sectors")).to_string(), "```", "",
