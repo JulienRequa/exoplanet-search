@@ -18,6 +18,7 @@ simulation CSV and the dev re-run verdicts.csv.
 
     python scripts/evidence_score.py correlations   → pixel × density flag table by SNR bin (training sim, look only)
     python scripts/evidence_score.py fit            → results/evidence_score_fit_2026-12-02.json (+ training report)
+    python scripts/evidence_score.py fitB           → variant B (one SNR term added): results/evidence_score_fit_B_2026-12-02.json
 Test steps (rules in docs/design_evidence_score.md §6, PROPOSED — not run until Julien approves them):
     compare_sim(csv) / compare_dev(csv)             → T1–T3 / D1–D2 counts and PASS/FAIL
 """
@@ -27,7 +28,8 @@ import numpy as np
 import pandas as pd
 
 TRAIN = "results/verdict_v3_sim_2026-11-30.csv"          # seeds 180,000,000+; looked at 2026-12-01 (training only)
-FIT = "results/evidence_score_fit_2026-12-02.json"
+FIT = "results/evidence_score_fit_2026-12-02.json"            # variant A (design §3: flags only)
+FIT_B = "results/evidence_score_fit_B_2026-12-02.json"        # variant B (flags + one SNR term; design §8)
 SNR_EDGES = (25.0, 75.0, 250.0)                           # fixed before the fit (design §3)
 BINS = ("<25", "25-75", "75-250", ">=250")
 MIN_BIN = 30                                              # fewer stars in either group → no evidence from that bin
@@ -79,9 +81,13 @@ def eligible(rec):
 
 
 # ---------------------------------------------------------------------------------------------- fit
-def fit_table(records, is_planet):
-    """records: list of records (not likely FP); is_planet: matching bools. → {bin: {item: {state: ln LR}}}."""
+def fit_table(records, is_planet, snr_term=False):
+    """records: list of records (not likely FP); is_planet: matching bools. → {bin: {item: {state: ln LR}}}.
+    snr_term (variant B, added 2026-12-02 after the training fit, see design §8): also tab[bin]["_snr"] =
+    ln P(bin | planet) / P(bin | FP), so signal strength is counted exactly once."""
     tab = {}
+    nb_pl = {b: sum(1 for r, p in zip(records, is_planet) if p and r["bin"] == b) for b in BINS}
+    nb_fp = {b: sum(1 for r, p in zip(records, is_planet) if not p and r["bin"] == b) for b in BINS}
     for b in BINS:
         tab[b] = {}
         for item, states in ITEMS.items():
@@ -93,6 +99,10 @@ def fit_table(records, is_planet):
             K = len(states)
             tab[b][item] = {s: float(np.log((pl.count(s) + SMOOTH) / (len(pl) + SMOOTH * K))
                                      - np.log((fp.count(s) + SMOOTH) / (len(fp) + SMOOTH * K))) for s in states}
+        if snr_term:
+            Npl, Nfp = sum(nb_pl.values()), sum(nb_fp.values())
+            tab[b]["_snr"] = float(np.log((nb_pl[b] + SMOOTH) / (Npl + SMOOTH * len(BINS)))
+                                   - np.log((nb_fp[b] + SMOOTH) / (Nfp + SMOOTH * len(BINS))))
     return tab
 
 
@@ -100,7 +110,8 @@ def score(rec, tab):
     """S = Σ ln LR over the simulated items present (unseen state or missing bin → 0)."""
     if rec["bin"] is None:
         return 0.0
-    return float(sum(tab[rec["bin"]][it].get(rec[it], 0.0) for it in ITEMS if rec[it] is not None))
+    t = tab[rec["bin"]]
+    return float(t.get("_snr", 0.0) + sum(t[it].get(rec[it], 0.0) for it in ITEMS if rec[it] is not None))
 
 
 def decide(rec, tab, cut):
@@ -227,16 +238,17 @@ def correlations(path=TRAIN):
     return t
 
 
-def fit(path=TRAIN, out=FIT):
+def fit(path=TRAIN, out=FIT, snr_term=False):
     d = load_sim(path)
     recs = [record_from_row(r) for _, r in d.iterrows()]
     ip = (d.cls == "planet").to_numpy()
     keep = [i for i, r in enumerate(recs) if not r["strong"]]
     R, P = [recs[i] for i in keep], ip[keep]
-    tab = fit_table(R, P)
+    tab = fit_table(R, P, snr_term=snr_term)
     cut = choose_cut(R, P, tab)
     cmp = compare(recs, ip, tab, cut["cut"])
-    res = dict(design="docs/design_evidence_score.md", training=path, n_training=len(d), snr_edges=SNR_EDGES,
+    res = dict(design="docs/design_evidence_score.md", variant="B (flags + SNR term)" if snr_term else "A (flags only)",
+               training=path, n_training=len(d), snr_edges=SNR_EDGES,
                min_bin=MIN_BIN, smooth=SMOOTH, table=tab, cut=cut,
                training_comparison_NOT_A_TEST=cmp)
     json.dump(res, open(out, "w"), indent=1, default=float)
@@ -250,5 +262,7 @@ if __name__ == "__main__":
         correlations()
     elif what == "fit":
         fit()
+    elif what == "fitB":
+        fit(out=FIT_B, snr_term=True)
     else:
         print(__doc__)

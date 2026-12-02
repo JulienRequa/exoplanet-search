@@ -1,0 +1,99 @@
+{
+ "design": "docs/design_evidence_score.md",
+ "training": "results/verdict_v3_sim_2026-11-30.csv",
+ "n_training": 6984,
+ "snr_edges": [
+  25.0,
+  75.0,
+  250.0
+ ],
+ "min_bin": 30,
+ "smooth": 0.5,
+ "table": {
+  "<25": {
+   "pixel": {
+    "PASS": -3.3143015114586776,
+    "WEAK": -0.7309432830326008,
+    "CANNOT_RUN": 0.40471593473076534
+   },
+   "density": {
+    "PASS": -3.6597298901568793,
+    "WEAK": 0.06712775473957798
+   },
+   "oddeven": {
+    "below 3\u03c3": 0.00989131123202859,
+    "3\u03c3 to 4.47\u03c3": -0.7606972482265641
+   }
+  },
+  "25-75": {
+   "pixel": {
+    "PASS": -0.7785593125817858,
+    "WEAK": 0.7158766989449608,
+    "CANNOT_RUN": -0.18566048880512492
+   },
+   "density": {
+    "PASS": -0.0027955659182119508,
+    "WEAK": 0.000981350807013448
+   },
+   "oddeven": {
+    "below 3\u03c3": 0.029724636816537656,
+    "3\u03c3 to 4.47\u03c3": -2.2759689448477753
+   }
+  },
+  "75-250": {
+   "pixel": {
+    "PASS": 0.8484446495037101,
+    "WEAK": 1.029177643612527,
+    "CANNOT_RUN": -0.9733258981403843
+   },
+   "density": {
+    "PASS": 0.1605167882517013,
+    "WEAK": -1.217531856973519
+   },
+   "oddeven": {
+    "below 3\u03c3": 0.10070196523836086,
+    "3\u03c3 to 4.47\u03c3": -2.649400020389714
+   }
+  },
+  ">=250": {
+   "pixel": {
+    "PASS": 0.24013739694125025,
+    "WEAK": 1.0412879116605391,
+    "CANNOT_RUN": -2.8843883605438547
+   },
+   "density": {
+    "PASS": 0.013170248457410537,
+    "WEAK": -2.8348459974801017
+   },
+   "oddeven": {
+    "below 3\u03c3": 0.09491082561178862,
+    "3\u03c3 to 4.47\u03c3": -2.583531569199195
+   }
+  }
+ },
+ "cut": {
+  "cut": 0.7428057698,
+  "train_planets_cand": 825,
+  "train_fp_cand": 47,
+  "baseline_fp_cand": 187
+ },
+ "training_comparison_NOT_A_TEST": {
+  "score": {
+   "planets": 2000,
+   "fps": 4984,
+   "planets_cand": 825,
+   "fps_cand": 47,
+   "planets_fp": 28
+  },
+  "baseline": {
+   "planets": 2000,
+   "fps": 4984,
+   "planets_cand": 1210,
+   "fps_cand": 187,
+   "planets_fp": 28
+  },
+  "mcnemar_b": 94,
+  "mcnemar_c": 479,
+  "mcnemar_p": 1.0
+ }
+}

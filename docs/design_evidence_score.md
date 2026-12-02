@@ -97,3 +97,27 @@ keep a baseline-like count rule.
   baseline from records reproduces all 6,984 training-star classes (0 mismatches).
 - `tests/test_evidence_score.py`: synthetic tests.
 - The baseline code is not modified.
+
+## 8. Training fit results (2026-12-02 evening; training stars only — NOT a test)
+Fitted on results/verdict_v3_sim_2026-11-30.csv (6,984 stars without errors). These numbers are in-sample and
+optimistic. The test simulation (new seeds) and dev stars decide adoption.
+
+| | planets as candidate | FPs passed as candidate | planets → likely FP |
+|---|---|---|---|
+| baseline (version 3) | 1,210 / 2,000 | 187 / 4,984 | 28 |
+| **A** flags only (§3 as written) | 825 | 47 | 28 |
+| **B** flags + one SNR term | 1,249 | 160 | 28 |
+
+- **A fails on its own training data.** Its best cut, under the "no more FPs as candidate" limit, keeps fewer planets
+  than the baseline. The reason: at low SNR, false positives whose pixel check could not run and whose density is
+  uncertain look just like planets. Once faintness is removed from the flags, nothing separates them, so the cut has
+  to be strict for everyone. The baseline's "2 flags" rule was also acting as a faintness gate, and faintness is real
+  evidence in this population.
+- **B** adds ln P(SNR bin | planet) / P(SNR bin | FP) once (`fit_table(..., snr_term=True)`). This counts faintness
+  exactly once, which is what the lesson asks for, instead of zero times (A) or once per flag (baseline). Training
+  SNR terms: < 25: −1.49; 25–75: −0.02; 75–250: +1.19; ≥ 250: +2.76. Cut −0.018. On training: +39 planets as
+  candidate (McNemar 104 vs 65 discordant), 27 fewer FPs as candidate.
+- **Caveat for B:** the SNR term depends on the simulation's SNR mix of false positives, which is set by the
+  simulation's draws, not by the sky. The dev check (D1, D2) is where that would show.
+- Fits: results/evidence_score_fit_2026-12-02.json (A), results/evidence_score_fit_B_2026-12-02.json (B).
+- **Open for Julien:** test B (recommended), and approve the §6 rules. Nothing is tested until then.
