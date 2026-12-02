@@ -30,6 +30,18 @@ Within an SNR bin, P(both) ≈ P(pixel) · P(density). **So the two flags are co
 independent once SNR is fixed.** That is what Note 1 suspected. A second point: at low SNR, planets carry these
 flags as often as false positives, or more often. A flag there is weak evidence of anything.
 
+## 2b. Design principle: correlated flags must not double-count (Julien 2026-12-01; Note 1)
+"Transit density too uncertain" and "pixel check could not run / WEAK" mostly report one fact: the signal is faint.
+The baseline counts them as two flags, so one fact sends a planet to follow-up. The score avoids this in two ways.
+- **Each flag's weight is measured within an SNR bin.** A flag only counts as far as it separates planets from false
+  positives *at the same signal strength*. Faintness itself is counted once, by the baseline's tier/SNR rules, never
+  by the flags.
+- **Items are summed only where they are independent given SNR.** §2 shows this holds for pixel × density on training
+  stars. `python scripts/evidence_score.py correlations` reprints that table. If a future check is correlated with
+  another even at fixed SNR, the pair must be modelled jointly (one item with combined states), not summed.
+A test (tests/test_evidence_score.py) checks the case behind the lesson: if both flags are equally common among
+planets and false positives at that SNR, having both gives S = 0, and the star is not sent to follow-up by them.
+
 ## 3. The score
 For a star that has no strong failure:
 
@@ -80,6 +92,8 @@ keep a baseline-like count rule.
   method. The score itself is fitted on simulation only.
 
 ## 7. Code
-- `scripts/evidence_score.py`: states, fit, score, verdict, cut choice, and the T/D comparisons.
+- `scripts/evidence_score.py`: records (built from the stored result strings, so the same code reads the simulation
+  CSV and the dev verdicts.csv), fit, score, decision, cut choice, and the T/D comparisons. Check: rebuilding the
+  baseline from records reproduces all 6,984 training-star classes (0 mismatches).
 - `tests/test_evidence_score.py`: synthetic tests.
 - The baseline code is not modified.
