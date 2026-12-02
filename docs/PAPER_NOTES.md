@@ -165,13 +165,16 @@ md5 684506ef9e006f93f19e50b695e3986f (pushed before the run), results/hunt_v2_co
 ExoFOP snapshot data/toi_2026-11-26.csv; DEVLOG.
 **Section.** results.
 
-### R4. Estimated false-positive fraction among the hunt's planet candidates: ~22%
+### R4. Estimated false-positive fraction among the hunt's planet candidates: ~21% (f = 0.207)
 **Finding.** The fraction of rejected targets is a mix of real FPs caught and real planets lost.
 Correcting with the blind-test rates gives the underlying FP fraction f.
 **Formula.** Observed rejection rate r = f·c + (1 − f)·(1 − k), so
 f = (r − (1 − k)) / (c − (1 − k)), where c = blind FP catch rate, k = blind planet keep rate.
-**Numbers.** r = 414/2397 = 0.173, c = 43/85 = 0.506, k = 91/99 = 0.919 → **f = 0.216**.
-Uncertainty (binomial/Beta draws on r, c, k; 200,000 draws, seed 0): median 0.21, 68% range
+**Paper version (Julien 2026-12-01): blind-test rule.** Hunt stars are counted like the blind sample, so the
+23 stars where v2 found a different period are left out: r = 401/2374 = 0.169 → **f = 0.207**; median 0.20,
+68% range 0.13–0.25, 95% range 0.04–0.31. Reproduced by scripts/fp_fraction.py (prints both versions).
+**As first recorded (2026-11-26, kept for the record).** r = 414/2397 = 0.173, c = 43/85 = 0.506, k = 91/99 = 0.919 → f = 0.216.
+Uncertainty of that first version (Beta(k+1, n−k+1) draws on r, c, k; 200,000 draws, seed 0): median 0.21, 68% range
 0.14–0.26, 95% range 0.06–0.32 — dominated by the blind sample sizes (85 FPs, 99 planets).
 **Assumptions.** (1) c and k measured on blind_v2 apply to the hunt targets — i.e. the hunt's
 real FPs are like TFOPWG-dispositioned FPs (which may be the easier, already-resolved kinds) and
@@ -184,7 +187,7 @@ rough estimate, not a measurement.
 (L5) show many of those are false alarms on variable stars (9 of 13 in the first 21 flagged).
 If hunt stars are more variable than the blind sample, r is inflated by false alarms that the
 blind rates do not capture, so ~22% may overestimate the true FP fraction.
-**Evidence.** results/hunt_v2_2026-11-25.csv; results/blind_v2_results_2026-11-25.csv.
+**Evidence.** results/hunt_v2_2026-11-25.csv; results/blind_v2_results_2026-11-25.csv; scripts/fp_fraction.py.
 **Section.** results / discussion.
 
 ### R5. Flagged candidates: tiers after diagnostics (2026-11-26; diagnostic, frozen v2 unchanged)

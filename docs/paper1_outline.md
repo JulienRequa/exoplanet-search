@@ -13,7 +13,7 @@ Detailed findings live in docs/PAPER_NOTES.md (M = methods, R = results, L = lim
 - What is new here: (1) a pre-registered dev → freeze → blind design for a vetting tool;
   (2) a blind accuracy measurement; (3) a complete run on all open PCs in the tested range;
   (4) candidates with strong false-positive evidence that has not been reported publicly.
-- Key numbers: blind 92% planets kept, 51% FPs caught; 2,896 TOIs; FP fraction ~22%.
+- Key numbers: blind 92% planets kept, 51% FPs caught; 2,896 TOIs; FP fraction ~21% (f = 0.207, blind-test rule).
 
 ## 2. Related work
 - TESS vetting tools: SPOC DV reports, QLP, DAVE, TRICERATOPS (Giacalone et al.),
@@ -43,7 +43,7 @@ Detailed findings live in docs/PAPER_NOTES.md (M = methods, R = results, L = lim
 ## 5. Hunt results
 - 2,896 PC TOIs (P 0.5–10 d, depth > 2000 ppm), list pushed before the run (md5 684506ef…).
 - Tested 2,397; no 2-min data 499 (all rechecked); verdicts 998 / 984 / 414 / 1 (R3).
-- FP fraction ≈ 22% (68% 14–26%), formula + assumptions (R4).
+- FP fraction f = 0.207 (68% 0.13–0.25), blind-test rule: 401/2,374 testable (R4; scripts/fp_fraction.py).
 - 95 failed only odd/even (v3 recheck list).
 - Clean candidates 854 (96 flagged > 1.8 R_Jup).
 - Evidence: results/hunt_v2_2026-11-25.csv (md5 e4921968…), results/hunt_v2_compare_2026-11-26/.
