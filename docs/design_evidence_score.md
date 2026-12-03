@@ -77,13 +77,19 @@ keep a baseline-like count rule.
   distinct S values. Ties go to the higher (stricter) cut.
 - The fitted table and S_cut are saved to `results/evidence_score_fit_2026-12-02.json` and committed before any test.
 
-## 6. Test: PROPOSED rules (need Julien's OK before they are committed as final)
+## 6. Test: FINAL rules (approved by Julien 2026-12-03; committed before any test run)
+Julien 2026-12-03: "Approved, with two additions ... Commit §6 as final before any test run. Run the test once, after
+odd/even finishes. Nothing changes after seeing results."
+- **Variant under test: B** (flags + one SNR term, §8). Fit file `results/evidence_score_fit_B_2026-12-02.json`,
+  md5 `24f1a429e29ecc2369b413523d577279` (committed in 0cb53a4). Variant A is not tested.
+- **Run once**, after the odd/even re-validation finishes.
 - **Test simulation:** `sims/verdict_v3_sim.py`, same star model and counts (7,000 stars), with NEW seeds
   250,000,000+. Estimated about 6–7 h on 7 workers (training run: 45 CPU-hours). Run only after odd/even finishes.
   - **T1.** Planets as candidate: score > baseline on the same stars, McNemar exact one-sided p < 0.05.
   - **T2.** False positives passed as candidate: score count ≤ baseline count (same stars).
   - **T3.** Planets → likely FP: identical (true by construction; checked).
-- **Dev stars** (the latest dev re-run's verdicts, i.e. tonight's scorecard with the new limits):
+- **Dev stars:** `results/allsectors_dev_rerun_2026-12-02/verdicts.csv` (scorecard with the new limits; md5
+  `6e3bb87da6e314478f1658bd3c46a373`, committed in 33b8029):
   - **D1.** Planets as candidate: score > baseline (strictly more).
   - **D2.** False positives passed as candidate: score ≤ baseline.
 - **Adopt only if T1–T3 and D1–D2 all PASS.** Nothing is changed after seeing results; a failed rule is recorded as
@@ -120,4 +126,4 @@ optimistic. The test simulation (new seeds) and dev stars decide adoption.
 - **Caveat for B:** the SNR term depends on the simulation's SNR mix of false positives, which is set by the
   simulation's draws, not by the sky. The dev check (D1, D2) is where that would show.
 - Fits: results/evidence_score_fit_2026-12-02.json (A), results/evidence_score_fit_B_2026-12-02.json (B).
-- **Open for Julien:** test B (recommended), and approve the §6 rules. Nothing is tested until then.
+- **Decided 2026-12-03:** test B under the final §6 rules.
