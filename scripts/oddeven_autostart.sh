@@ -1,7 +1,8 @@
 #!/bin/zsh
 # Odd/even auto-start (Julien 2026-12-03): "start automatically after 6 pm whenever the laptop is open and the drive
 # is plugged in; never before 6 pm."
-# Run by launchd every 5 minutes (~/Library/LaunchAgents/local.exoplanet.oddeven-autostart.plist).
+# Run by launchd every 5 minutes (~/Library/LaunchAgents/local.exoplanet.oddeven-autostart.plist; it needs
+# AbandonProcessGroup = true, or launchd kills the started run when this script exits — found 2026-12-03 18:51).
 #   - START only if: 18:00–23:59, lid open, drive mounted, not already running, run not complete.
 #   - A run started in the evening keeps going overnight. On weekday mornings (Mon–Fri) at 06:40 it pauses at a clean
 #     checkpoint and SAFE_TO_CLOSE.txt is written. On Saturday/Sunday mornings it keeps running.
