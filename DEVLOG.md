@@ -1308,3 +1308,14 @@ Downloads continue in drive mode. Nothing used in any check.
   subgroup 0.52%; FAIL at N = 16: short-orbit subgroup 1.10%; limit ≤ 0.5% per subgroup). Density N_max = 16
   (D1, D2 PASS at 4, 8, 16). Recorded as is.
 - Odd/even re-validation started 06:23 with 7 workers (pixel fix failed, so no dev re-run alongside).
+
+## 2026-12-02 (evening) — dev scorecard with the new limits
+Limits: detection 16, pixel 2, secondary 4, density 16, odd/even 2. Read-only from the drive; 445/445 light-curve
+refits ok. Rules unchanged. results/allsectors_dev_rerun_2026-12-02/SUMMARY.md.
+- Planets called fake 8/230 (3.5%; baseline 6, last night 6). Both new ones are dev planets whose density went
+  PASS → FAIL with 16 sectors.
+- Fakes caught 123/218 (56.4%; baseline 124). Fakes passed as candidate 31/218 (unchanged).
+- Planets as candidate 190/230 (82.6%; baseline 184, last night 188). Reliability 86.0%. Follow-up 21.4%.
+- Secondary: 10 CANNOT_RUN → PASS, 4 PASS → FAIL. Density: 19 WEAK → PASS, 4 PASS → FAIL.
+- Note: the light-curve run finished at 16:47, but the scorecard and the odd/even switch to 7 workers waited until
+  20:27 (my miss). Odd/even ran on 3 workers in that gap.
