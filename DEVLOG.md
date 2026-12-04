@@ -1319,3 +1319,18 @@ refits ok. Rules unchanged. results/allsectors_dev_rerun_2026-12-02/SUMMARY.md.
 - Secondary: 10 CANNOT_RUN → PASS, 4 PASS → FAIL. Density: 19 WEAK → PASS, 4 PASS → FAIL.
 - Note: the light-curve run finished at 16:47, but the scorecard and the odd/even switch to 7 workers waited until
   20:27 (my miss). Odd/even ran on 3 workers in that gap.
+
+## 2026-12-03 (late evening) — order change: evidence-score test before odd/even's 16-sector stage (Julien)
+Julien 2026-12-03: "finish odd/even's 8-sector stage, then pause it and run the evidence-score test (rules as
+committed, once). Then report, and I'll decide whether to run the 16-sector stage. Record this order change in DEVLOG
+before the 8-sector stage ends."
+- Recorded at 22:40, when the 8-sector stage was at 1,867/7,000 stars (odd/even run 8,867/21,000).
+- Why: odd/even with more sectors can change the dev scorecard only a little (look-only bound: at most +2 planets as
+  candidate, 0 planets wrongly failed to recover). The 16-sector stage needs ~55–75 h, and the evidence-score test
+  (~7 h) was waiting behind it.
+- The rules are unchanged: odd/even's re-validation rules, and the evidence-score test rules (design §6, final in
+  40021e8; variant B, fit md5 24f1a429…).
+- Mechanism: scripts/oddeven_autostart.sh (launchd, every 5 min). When all 7,000 8-sector stars are saved, it pauses
+  odd/even at a clean checkpoint and writes results/ODDEVEN_HOLD (odd/even is not restarted while it exists). Then it
+  runs the test simulation in the same evening windows, and the comparison once.
+  - Any 16-sector stars started before the pause stay saved and count toward that stage if it runs.
