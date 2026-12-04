@@ -41,3 +41,15 @@ Added 2026-11-30 (Julien), for a later version — NOT to be built now:
   look-only analysis 2026-11-30). Subtracting the strongest periodic signals before measuring beta_2h might move
   them out of tier 3 (KELT-9 2.65 → 1.46 when 3 signals are removed). Would be a new check: needs its own
   simulation (must not hide real red noise or transit-like signals) with rules committed first.
+
+Added 2026-12-03 (Julien) — IN v3, time-boxed to one week (by 2026-12-10, or v3 freezes without them):
+- **Stellar density from Gaia / published values instead of TIC.** Replace the TIC (light-curve header) stellar
+  radius/density with Gaia DR3 FLAME, or published values where available, with honest errors. Why: in the dev
+  scorecard with 16 density sectors, TOI-4329 b's TIC density is 2.7× too low (published 0.177 vs TIC 0.066 g/cm³;
+  transit fit 0.161), and TOI-2416 b's 1.6× too low. Both planets are wrongly failed
+  (results/density_lookups_2026-12-03/NOTE.md).
+- **Density check allows for eccentric orbits.** A circular fit of an eccentric orbit over-estimates the density by
+  ((1 + e sin ω)/√(1 − e²))³ (TOI-2416 b: e = 0.32, ω = 30° → 1.84×).
+- **Process:** design first; rules committed before any run; re-validate the density and size checks on simulations;
+  then re-run the dev scorecard. **Stop rule:** adopted only if planets wrongly failed don't rise and the scorecard
+  improves. Design: docs/design_density_v3b.md.
