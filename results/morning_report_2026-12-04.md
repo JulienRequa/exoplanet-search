@@ -19,3 +19,8 @@
 ## Timing risk for density v3b (deadline 2026-12-10)
 Its simulation (~6–10 h) can only start after the evidence-score test, so Sunday at the earliest, and only if the
 rules are final by then. Approving Q2–Q3 this evening keeps that on track.
+
+## 07:07 check: weekday pause worked
+At 07:02 the auto-start saw the run window close and paused odd/even. The checkpoint was saved at 07:03 with
+10,324 / 21,000 stars done overall (4-sector stage complete; 8-sector stage at 3,324). SAFE_TO_CLOSE.txt was
+written. Nothing is running now. It restarts by itself after 18:00.
