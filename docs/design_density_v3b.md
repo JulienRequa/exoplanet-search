@@ -97,7 +97,7 @@ v3 freezes without v3b (Julien's rule).
 
 ## 7. Questions for Julien before the rules are final
 - **Q1.** Published values only for calibration (§2a), not inside the check? Recommended: yes (fair to false
-  positives and to the hunt).
+  positives and to the hunt). **Agreed by Julien 2026-12-03.**
 - **Q2.** Eccentricity prior: Kipping 2013 Beta(0.867, 3.03), with e = 0 below 3 days? (Alternative: Van Eylen et al.
   2019's transit-host distribution, which has lower e.)
 - **Q3.** Approve rules R1–R3, S1, A1–A3 as written.
