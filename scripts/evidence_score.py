@@ -22,7 +22,7 @@ simulation CSV and the dev re-run verdicts.csv.
 Test steps (rules in docs/design_evidence_score.md §6, PROPOSED — not run until Julien approves them):
     compare_sim(csv) / compare_dev(csv)             → T1–T3 / D1–D2 counts and PASS/FAIL
 """
-import os, sys, re, json
+import os, sys, re, json, time
 sys.path[:0] = [".", "scripts"]
 import numpy as np
 import pandas as pd
@@ -256,6 +256,48 @@ def fit(path=TRAIN, out=FIT, snr_term=False):
     return res
 
 
+TEST_SIM = "results/verdict_v3_sim_evtest_2026-12-03.csv"
+TEST_DEV = "results/allsectors_dev_rerun_2026-12-02/verdicts.csv"
+TEST_MD5 = {FIT_B: "24f1a429e29ecc2369b413523d577279", TEST_DEV: "6e3bb87da6e314478f1658bd3c46a373"}
+TEST_OUT = "results/evidence_score_test_2026-12-03"
+
+
+def test():
+    """The one test run (design §6, FINAL in 40021e8; Julien 2026-12-03: "Run the test once ... Nothing changes after
+    seeing results."). Refuses if a result already exists or if the fit / dev files differ from the committed md5s."""
+    import hashlib
+    if os.path.exists(TEST_OUT + ".md"):
+        sys.exit(f"Refusing: the test was already run ({TEST_OUT}.md).")
+    for f, m in TEST_MD5.items():
+        got = hashlib.md5(open(f, "rb").read()).hexdigest()
+        if got != m:
+            sys.exit(f"Refusing: {f} md5 {got} != committed {m}")
+    if not os.path.exists(TEST_SIM):
+        sys.exit(f"Refusing: test simulation not finished ({TEST_SIM} missing)")
+    cs, rs = compare_sim(TEST_SIM, FIT_B)
+    cd, rd = compare_dev(TEST_DEV, FIT_B)
+    rules = {**rs, **rd}
+    adopt = all(rules.values())
+    L = ["# Evidence score — TEST result (variant B; run once, " + time.strftime("%Y-%m-%d %H:%M") + ")", "",
+         "Rules: docs/design_evidence_score.md §6 (final, 40021e8). Fit " + FIT_B + " (md5 checked). Nothing is changed "
+         "after this result; a failed rule is recorded as is.", "",
+         f"Test simulation: {TEST_SIM}", f"Dev stars: {TEST_DEV}", "",
+         "| | stars | baseline: planets as candidate | score | baseline: FPs as candidate | score | baseline: planets → likely FP | score |",
+         "|---|---|---|---|---|---|---|---|"]
+    for name, c in (("simulation (new seeds)", cs), ("dev stars", cd)):
+        o, n = c["baseline"], c["score"]
+        L.append(f"| {name} | {o['planets']} planets / {o['fps']} FPs | {o['planets_cand']} | {n['planets_cand']} | "
+                 f"{o['fps_cand']} | {n['fps_cand']} | {o['planets_fp']} | {n['planets_fp']} |")
+    L += ["", f"McNemar (simulation, planets as candidate): {cs['mcnemar_b']} gained vs {cs['mcnemar_c']} lost, "
+          f"one-sided p = {cs['mcnemar_p']:.4g}", ""]
+    L += [f"- {'PASS' if ok else 'FAIL'} — {k}" for k, ok in rules.items()]
+    L += ["", f"**Verdict: {'ADOPT (all rules pass)' if adopt else 'NOT ADOPTED (a rule failed)'}**"]
+    os.makedirs(os.path.dirname(TEST_OUT), exist_ok=True)
+    json.dump(dict(sim=cs, dev=cd, rules=rules, adopt=adopt), open(TEST_OUT + ".json", "w"), indent=1, default=float)
+    open(TEST_OUT + ".md", "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else ""
     if what == "correlations":
@@ -264,5 +306,7 @@ if __name__ == "__main__":
         fit()
     elif what == "fitB":
         fit(out=FIT_B, snr_term=True)
+    elif what == "test":
+        test()
     else:
         print(__doc__)

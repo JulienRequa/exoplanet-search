@@ -106,6 +106,8 @@ SPOT_FRAC = 0.0          # calibrated 2026-11-30 (closest to the dev tier mix; s
 SPOT_GRID = (0.5, 0.4, 0.3, 0.2, 0.1, 0.0)
 DEV_TIERS = dict(normal=288 / 448, strict=113 / 448, tier3=47 / 448)   # dev rerun 2026-11-30 (448 scored stars)
 SEED_ACAL = 997_000_000
+SEED_EVTEST = 250_000_000                                         # evidence-score test (design §6)
+OUT_EVTEST = "results/verdict_v3_sim_evtest_2026-12-03.csv"
 ALPHA_GRID = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5)
 ALPHA_CAL = "sims/verdict_v3_sim_alphacal_2026-11-30.csv"      # this simulation's own α → beta_2h table (calibrate_alpha)
 ALPHA_W = "sims/verdict_v3_sim_alphaweights_2026-11-30.csv"     # α weights, "match the whole spread" (fit_alpha_weights)
@@ -637,6 +639,12 @@ if __name__ == "__main__":
         if "--approved" not in sys.argv:
             sys.exit("Refusing to run: the (e)/(f) simulation run needs Julien's OK. Add --approved.")
         run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 4)
+    elif cmd == "evtest":
+        # Evidence-score TEST simulation (docs/design_evidence_score.md §6, final in 40021e8): same star model and
+        # counts, NEW seeds 250,000,000+. Run once (Julien 2026-12-03).
+        if "--approved" not in sys.argv:
+            sys.exit("Refusing to run: add --approved (design §6, Julien 2026-12-03).")
+        run(int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 4, seed0=SEED_EVTEST, out=OUT_EVTEST)
     elif cmd == "summary":
         summary()
     elif cmd == "calibrate_alpha":
