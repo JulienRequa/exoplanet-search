@@ -9,9 +9,12 @@
 #     is paused at a clean checkpoint and not restarted while the hold exists. Night job = the evidence-score test
 #     simulation (sims/verdict_v3_sim.py evtest, seeds 250M+); when it is complete, the comparison runs once
 #     (scripts/evidence_score.py test) and nothing else starts.
-#   - START only if: 18:00–23:59, lid open, drive mounted, nothing running, job not complete.
-#   - A job started in the evening keeps going overnight. On weekday mornings (Mon–Fri) at 07:00 it pauses (Julien 2026-12-03; was 06:40) at a clean
-#     checkpoint and SAFE_TO_CLOSE.txt is written. On Saturday/Sunday mornings it keeps running.
+#   - Run window (Julien 2026-12-03, late): "only run between 6 pm and 7 am on weekdays (any time on weekends)";
+#     "if a stage ends overnight, start the next job straight away". Saturday and Sunday are open all day;
+#     Monday–Friday 07:00–18:00 is closed.
+#   - START only if: inside the window, lid open, drive mounted, nothing running, job not complete.
+#   - A running job is paused at a clean checkpoint when the window closes (weekdays 07:00), and SAFE_TO_CLOSE.txt
+#     is written.
 #   - Never deletes data; never writes to the drive (neither simulation reads it).
 #   - DRY_RUN=1: print what it would do, change nothing.
 cd ~/code/exoplanet-search || exit 1
@@ -36,6 +39,7 @@ pause_and_wait() {   # $1 = label; returns 1 if the job did not stop
 }
 
 hm=$(date +%H%M); dow=$(date +%u)   # dow 1 = Monday … 7 = Sunday
+in_window() { [ "$dow" -ge 6 ] || [ "$hm" -ge 1800 ] || [ "$hm" -lt 0700 ]; }
 
 # ---- 1. odd/even 8-sector stage finished? → hold odd/even (once)
 if [ ! -f "$HOLD" ] && [ -f "$OE" ]; then
@@ -74,12 +78,12 @@ fi
 
 # ---- 3. running: weekday-morning pause
 if any_running; then
-  if [ "$dow" -le 5 ] && [ "$hm" -ge 0700 ] && [ "$hm" -lt 1800 ]; then
-    [ -n "$DRY_RUN" ] && { echo "DRY: would pause $JOB (weekday morning)"; exit 0; }
-    say "weekday 07:00 — pausing $JOB"
+  if ! in_window; then
+    [ -n "$DRY_RUN" ] && { echo "DRY: would pause $JOB (outside the run window)"; exit 0; }
+    say "outside the run window (weekday 07:00–18:00) — pausing $JOB"
     pause_and_wait "$JOB" || exit 1
     last=$(tail -1 results/sim_pause_status.csv)
-    printf "SAFE TO CLOSE — %s: %s paused at a clean checkpoint (%s). Nothing else is running.\nIt restarts by itself after 6 pm when the lid is open and the drive is plugged in.\n" \
+    printf "SAFE TO CLOSE — %s: %s paused at a clean checkpoint (%s). Nothing else is running.\nIt restarts by itself after 6 pm (any time on weekends) when the lid is open and the drive is plugged in.\n" \
       "$(date '+%F %H:%M')" "$JOB" "$last" > SAFE_TO_CLOSE.txt
     say "paused; SAFE_TO_CLOSE.txt written ($last)"
     note "$JOB paused. Safe to close the laptop."
@@ -90,7 +94,7 @@ if any_running; then
 fi
 
 # ---- 4. not running: may we start?
-[ "$hm" -ge 1800 ] || { dry "before 18:00 — no start ($JOB)"; exit 0; }
+in_window || { dry "outside the run window (weekday 07:00–18:00) — no start ($JOB)"; exit 0; }
 /usr/sbin/ioreg -r -k AppleClamshellState -d 1 | grep -q '"AppleClamshellState" = No' || { dry "lid closed — no start"; exit 0; }
 [ -d "$DRIVE" ] || { dry "drive not plugged in — no start"; exit 0; }
 

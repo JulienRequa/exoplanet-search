@@ -1334,3 +1334,7 @@ before the 8-sector stage ends."
   odd/even at a clean checkpoint and writes results/ODDEVEN_HOLD (odd/even is not restarted while it exists). Then it
   runs the test simulation in the same evening windows, and the comparison once.
   - Any 16-sector stars started before the pause stay saved and count toward that stage if it runs.
+- 2026-12-03 (later), Julien: "if a stage ends overnight, start the next job straight away. The rule is: only run
+  between 6 pm and 7 am on weekdays (any time on weekends)." The night-job script now uses that window for starting and
+  pausing (e68091b's 18:00–23:59 start limit is removed). Also agreed: published stellar values are used only to
+  calibrate catalogue errors, never inside the density check (design_density_v3b.md §2a). Q2–Q3 still open.
