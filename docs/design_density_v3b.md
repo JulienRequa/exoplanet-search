@@ -1,5 +1,7 @@
 # Density check v3b: better stellar values and eccentric orbits (DESIGN; written 2026-12-03, before any run)
 
+**Rules FINAL — approved by Julien 2026-12-04, committed before any calibration or simulation run.**
+
 Julien 2026-12-03: "Add to v3, time-boxed to one week (or v3 freezes without them): (1) replace TIC stellar
 radius/density with Gaia DR3 (FLAME) or published values where available, with honest errors; (2) let the density
 check allow for eccentric orbits. Design first, rules committed before any run, re-validate the density and size
@@ -61,13 +63,14 @@ N = 2, 4, 8, 16 sectors, on new seeds 260,000,000 + N·1,000,000 + i. Planets 1,
 - **R2.** Density cannot be computed ≤ 5%.
 - **R3 (honesty check).** The same simulated stars scored with the **current** rule (±30%, no eccentricity) are
   reported. If the current rule also passes R1 here, v3b has no simulation case and is not adopted.
-- (reported) EB density FAIL share, current rule vs v3b.
+- **R4 (added by Julien 2026-12-04).** On simulated eclipsing binaries, v3b's density FAIL rate must be no more than
+  5 percentage points below the current rule's (same stars), at every N up to N_max.
 
 **Proposed rules (size):**
 - **S1.** Planets with size FAIL ≤ 0.2% overall and ≤ 0.5% for hosts with R > 1.5 R_sun.
 - (reported) EB size FAIL share.
 
-N_max for density = the largest N with R1 and R2 passing at it and every smaller N (the same convention as before).
+N_max for density = the largest N with R1, R2 and R4 passing at it and every smaller N (the same convention as before).
 
 ## 4. Dev scorecard re-run (cheap: no drive read)
 Re-score density and size on results/allsectors_dev_rerun_2026-12-02/ (lc.csv already has ρ_fit and its error; the
@@ -77,7 +80,7 @@ snapshot. Stars without FLAME in it fall back to TIC; no new download unless the
 
 ## 5. Adoption (Julien's stop rule, made exact)
 Adopt v3b only if **all** of these hold:
-- **A1.** Simulation rules R1, R2 and S1 pass (at the N_max used).
+- **A1.** Simulation rules R1, R2, R4 and S1 pass (at the N_max used).
 - **A2.** Dev planets wrongly failed (planets → likely false positive) do not rise: v3b ≤ 8/230.
 - **A3.** The dev scorecard improves: planets as candidate v3b ≥ 190 **and** fakes caught v3b ≥ 123, with at least
   one strictly better.
@@ -99,5 +102,8 @@ v3 freezes without v3b (Julien's rule).
 - **Q1.** Published values only for calibration (§2a), not inside the check? Recommended: yes (fair to false
   positives and to the hunt). **Agreed by Julien 2026-12-03.**
 - **Q2.** Eccentricity prior: Kipping 2013 Beta(0.867, 3.03), with e = 0 below 3 days? (Alternative: Van Eylen et al.
-  2019's transit-host distribution, which has lower e.)
-- **Q3.** Approve rules R1–R3, S1, A1–A3 as written.
+  2019's transit-host distribution, which has lower e.) **Approved by Julien 2026-12-04: Kipping 2013, circular below
+  3 days.**
+- **Q3.** Approve rules R1–R3, S1, A1–A3 as written. **Approved by Julien 2026-12-04, plus R4** (§3): "on simulated
+  eclipsing binaries, v3b's density FAIL rate must be no more than 5 percentage points below the current rule's.
+  Commit all rules before any run."
