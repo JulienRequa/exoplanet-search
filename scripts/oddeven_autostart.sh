@@ -9,6 +9,9 @@
 #     is paused at a clean checkpoint and not restarted while the hold exists. Night job = the evidence-score test
 #     simulation (sims/verdict_v3_sim.py evtest, seeds 250M+); when it is complete, the comparison runs once
 #     (scripts/evidence_score.py test) and nothing else starts.
+#   - Then (Julien 2026-12-04): the density v3b simulation (sims/density_v3b_sim.py run, rules FINAL in bdbe7a1)
+#     starts right after the evidence-score comparison; when complete its summary runs once and nothing else starts.
+#     Odd/even stays held (16-sector stage: Julien decides after the evidence-score result).
 #   - Run window (Julien 2026-12-03, late): "only run between 6 pm and 7 am on weekdays (any time on weekends)";
 #     "if a stage ends overnight, start the next job straight away". Saturday and Sunday are open all day;
 #     Monday–Friday 07:00–18:00 is closed.
@@ -24,13 +27,16 @@ OE=results/allsectors_oddeven_sim_2026-12-01.csv
 HOLD=results/ODDEVEN_HOLD
 EV=results/verdict_v3_sim_evtest_2026-12-03.csv
 EVRES=results/evidence_score_test_2026-12-03.md
+DV=results/density_v3b_sim_2026-12-04.csv
+DVRES=results/density_v3b_sim_results_2026-12-04.md
 DRIVE="/Volumes/Extreme SSD"
 say() { [ -n "$DRY_RUN" ] && echo "DRY: $*" || echo "$(date '+%F %H:%M') autostart: $*" >> $L/overnight.log; }
 dry() { [ -n "$DRY_RUN" ] && echo "DRY: $*"; }
 note() { /usr/bin/osascript -e "display notification \"$1\" with title \"Exoplanet\"" 2>/dev/null; }
 oe_running() { /usr/bin/pgrep -f "allsectors_lc_revalidation_sim.py oddeven" >/dev/null; }
 ev_running() { /usr/bin/pgrep -f "verdict_v3_sim.py evtest" >/dev/null; }
-any_running() { oe_running || ev_running; }
+dv_running() { /usr/bin/pgrep -f "density_v3b_sim.py run" >/dev/null; }
+any_running() { oe_running || ev_running || dv_running; }
 pause_and_wait() {   # $1 = label; returns 1 if the job did not stop
   touch results/PAUSE_SIMS
   for i in $(seq 1 90); do any_running || break; sleep 10; done
@@ -69,10 +75,19 @@ else
       $PY scripts/evidence_score.py test > $L/evidence_score_test.log 2>&1
       say "evidence-score comparison exit $? — $EVRES"
       note "Evidence-score test finished. Result in results/evidence_score_test_2026-12-03.md"
-    else
-      dry "evidence-score test done — waiting for Julien (16-sector stage is his call)"
     fi
-    exit 0
+    JOB=densv3b
+    if [ -f "$DV.complete" ] && ! dv_running; then
+      if [ ! -f "$DVRES" ]; then
+        [ -n "$DRY_RUN" ] && { echo "DRY: density v3b simulation complete — would write its summary once"; exit 0; }
+        $PY sims/density_v3b_sim.py summary > $L/density_v3b_summary.log 2>&1
+        say "density v3b summary exit $? — $DVRES"
+        note "Density v3b simulation finished. Result in $DVRES"
+      else
+        dry "evidence-score test and density v3b simulation done — waiting for Julien"
+      fi
+      exit 0
+    fi
   fi
 fi
 
@@ -103,8 +118,10 @@ rm -f results/PAUSE_SIMS SAFE_TO_CLOSE.txt
 say "starting $JOB with 7 workers"
 if [ "$JOB" = oddeven ]; then
   nohup /usr/bin/caffeinate -dimsu $PY sims/allsectors_lc_revalidation_sim.py oddeven 7 >> $L/lcreval_oddeven.log 2>&1 &
-else
+elif [ "$JOB" = evtest ]; then
   nohup /usr/bin/caffeinate -dimsu $PY sims/verdict_v3_sim.py evtest 7 --approved >> $L/evidence_score_testsim.log 2>&1 &
+else
+  nohup /usr/bin/caffeinate -dimsu $PY sims/density_v3b_sim.py run 7 >> $L/density_v3b_sim.log 2>&1 &
 fi
 note "$JOB started (7 workers)."
 exit 0

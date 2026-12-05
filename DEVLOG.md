@@ -1338,3 +1338,22 @@ before the 8-sector stage ends."
   between 6 pm and 7 am on weekdays (any time on weekends)." The night-job script now uses that window for starting and
   pausing (e68091b's 18:00–23:59 start limit is removed). Also agreed: published stellar values are used only to
   calibrate catalogue errors, never inside the density check (design_density_v3b.md §2a). Q2–Q3 still open.
+
+## 2026-12-04 (evening) — density v3b: rules final, calibration done, simulation queued
+Julien: "Approve Q2: Kipping 2013, circular below 3 days. Approve Q3 as written, plus R4: on simulated eclipsing
+binaries, v3b's density FAIL rate must be no more than 5 percentage points below the current rule's. Commit all rules
+before any run. Do the calibration step, then queue the density v3b simulation to start right after the
+evidence-score test ... Odd/even 16 sectors: hold."
+- Rules FINAL in docs/design_density_v3b.md (bdbe7a1), before any run.
+- Calibration (§2c; 0c760cf): on dev planets with a published host density, σ of ln(ρ_cat/ρ_pub) = 0.190 for TIC
+  (n = 216) and 0.193 for Gaia FLAME (n = 163). FLAME is not more accurate than TIC on these stars, and both are
+  smaller than the current rule's fixed 30%. A first run had a Gaia-id bug (only one reported number affected);
+  kept in results/density_v3b_superseded/.
+- Radius calibration for the size check (2941ae4), added before any simulation because the simulated stars all have
+  R = 1 and S1's "R > 1.5" subgroup needs host radii: σ_lnR TIC 0.060, FLAME 0.050.
+- sims/density_v3b_sim.py written; smoke-tested on smoke seeds only. ~0.3–0.9 s per star, so the whole run (8,000
+  stars) should take well under an hour, not 6–10 h.
+- Seen in the smoke test (not a result): with the Kipping prior's long tail of high eccentricities, v3b's allowed
+  window can be very wide when the fit error is large. R4 is the rule that tests whether this costs EB catches.
+- Queued in scripts/oddeven_autostart.sh: starts right after the evidence-score comparison; summary runs once when
+  complete; nothing else starts. Odd/even stays held after its 8-sector stage.
