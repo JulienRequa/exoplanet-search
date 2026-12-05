@@ -302,6 +302,8 @@ def summary():
           f"**Simulation verdict:** {'v3b may go to the dev re-score (A2, A3)' if (nmax and s1_all and r3_any_case) else 'v3b NOT adopted (A1 or R3)'}",
           "", "A2 and A3 (dev scorecard) are decided by the dev re-score, not here."]
     open(MD, "w").write("\n".join(L) + "\n")
+    json.dump({"complete": complete, "n_max": nmax, "S1_all": bool(s1_all), "R3_case": bool(r3_any_case),
+               "A1": bool(nmax and s1_all)}, open(MD.replace(".md", ".json"), "w"), indent=1)
     print("\n".join(L))
 
 

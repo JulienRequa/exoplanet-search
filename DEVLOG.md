@@ -1357,3 +1357,16 @@ evidence-score test ... Odd/even 16 sectors: hold."
   window can be very wide when the fit error is large. R4 is the rule that tests whether this costs EB catches.
 - Queued in scripts/oddeven_autostart.sh: starts right after the evidence-score comparison; summary runs once when
   complete; nothing else starts. Odd/even stays held after its 8-sector stage.
+
+## 2026-12-04 (late) — density v3b dev re-score made automatic
+Julien: "fix the dev re-scoring so it runs automatically after the density simulation, following the committed rules.
+Don't push. Keep running through the weekend until Monday 7 am."
+- scripts/density_v3b_dev.py: the 2026-12-02 dev verdict call (allsectors_dev_rerun.verdict(16, 2, lc, 4, 16)) with
+  only density and size swapped to v3b, using the same functions as the simulation. It writes
+  results/density_v3b_dev_2026-12-04/ (verdicts, SUMMARY, ADOPTION.md with A1, R3, A2, A3 and the decision). It runs
+  once and refuses without the simulation summary.
+- A1 is read as written: the dev density fits use up to 16 sectors, so A1 needs the simulation's N_max ≥ 16.
+- Input count (not a result): v3b stellar sources on the 448 dev stars are FLAME 313, TIC 96, none 39. The 39 get
+  density "can't run" under the committed source order (FLAME → TIC → CANNOT_RUN).
+- Tested blind on 6 stars (no errors; v3b hooks called on all 6), output deleted. Chained in
+  scripts/oddeven_autostart.sh after the simulation summary; every step dry-run on a test copy.

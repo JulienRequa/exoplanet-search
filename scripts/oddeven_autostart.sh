@@ -10,7 +10,8 @@
 #     simulation (sims/verdict_v3_sim.py evtest, seeds 250M+); when it is complete, the comparison runs once
 #     (scripts/evidence_score.py test) and nothing else starts.
 #   - Then (Julien 2026-12-04): the density v3b simulation (sims/density_v3b_sim.py run, rules FINAL in bdbe7a1)
-#     starts right after the evidence-score comparison; when complete its summary runs once and nothing else starts.
+#     starts right after the evidence-score comparison; when complete its summary runs once, then the dev re-score
+#     and adoption decision (scripts/density_v3b_dev.py run) once, and nothing else starts.
 #     Odd/even stays held (16-sector stage: Julien decides after the evidence-score result).
 #   - Run window (Julien 2026-12-03, late): "only run between 6 pm and 7 am on weekdays (any time on weekends)";
 #     "if a stage ends overnight, start the next job straight away". Saturday and Sunday are open all day;
@@ -29,6 +30,7 @@ EV=results/verdict_v3_sim_evtest_2026-12-03.csv
 EVRES=results/evidence_score_test_2026-12-03.md
 DV=results/density_v3b_sim_2026-12-04.csv
 DVRES=results/density_v3b_sim_results_2026-12-04.md
+DVDEV=results/density_v3b_dev_2026-12-04/ADOPTION.md
 DRIVE="/Volumes/Extreme SSD"
 say() { [ -n "$DRY_RUN" ] && echo "DRY: $*" || echo "$(date '+%F %H:%M') autostart: $*" >> $L/overnight.log; }
 dry() { [ -n "$DRY_RUN" ] && echo "DRY: $*"; }
@@ -83,8 +85,17 @@ else
         $PY sims/density_v3b_sim.py summary > $L/density_v3b_summary.log 2>&1
         say "density v3b summary exit $? — $DVRES"
         note "Density v3b simulation finished. Result in $DVRES"
+      fi
+      # dev re-score + adoption (A1–A3), once (Julien 2026-12-04); reads the drive read-only → needs it mounted
+      if [ -f "$DVRES" ] && [ ! -f "$DVDEV" ]; then
+        [ -d "$DRIVE" ] || { dry "dev re-score waiting for the drive"; exit 0; }
+        [ -n "$DRY_RUN" ] && { echo "DRY: would run the density v3b dev re-score once"; exit 0; }
+        say "density v3b dev re-score starting (once)"
+        $PY scripts/density_v3b_dev.py run > $L/density_v3b_dev.log 2>&1
+        say "density v3b dev re-score exit $? — $DVDEV"
+        note "Density v3b dev re-score finished. Decision in $DVDEV"
       else
-        dry "evidence-score test and density v3b simulation done — waiting for Julien"
+        dry "evidence-score test, density v3b simulation and dev re-score done — waiting for Julien"
       fi
       exit 0
     fi
