@@ -1381,3 +1381,7 @@ every rule passed. The 16-sector stage stays on hold; if it runs later, it can o
 - Also checked 2026-12-05 00:05 (no change made): the 39 dev stars with no v3b stellar values have no light-curve
   header log g either; under the current density check 36 of them are CANNOT_RUN and 3 are WEAK via Gaia
   GSP-Phot + MS mass (a source v3b does not use). v3b's source order is unchanged.
+- Result (computed after 5ad26c6, with oe_rules unchanged; 7,000 stars per N, 0 errors): every rule PASSES at both
+  N = 4 and N = 8. N = 4: O1 1/5000 (0.02%, no subgroup over 0.5%), O2 478/485 (98.6%), O3 406/556 (73.0%),
+  O4 6/7000 (0.09%; short 0/1049). N = 8: O1 0/5000, O2 559/566 (98.8%), O3 430/524 (82.1%), O4 0/7000 (short
+  0/1086). Under the rule above, odd/even is approved up to 8 sectors. Not yet applied to the dev scorecard.
