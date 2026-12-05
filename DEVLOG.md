@@ -1370,3 +1370,14 @@ Don't push. Keep running through the weekend until Monday 7 am."
   density "can't run" under the committed source order (FLAME → TIC → CANNOT_RUN).
 - Tested blind on 6 stars (no errors; v3b hooks called on all 6), output deleted. Chained in
   scripts/oddeven_autostart.sh after the simulation summary; every step dry-run on a test copy.
+
+## 2026-12-05 — odd/even approval rule for the held 16-sector stage (recorded before any 4/8-sector result is seen)
+Julien: "Since the 16-sector stage is on hold, odd/even is approved up to the largest sector count (4 or 8) at which
+every rule passed. The 16-sector stage stays on hold; if it runs later, it can only extend this, never undo it."
+- Recorded and committed before the odd/even 4- and 8-sector summary was computed or read. The 8-sector stage
+  finished 2026-12-05 14:48 (7,000/7,000); 27 stars of the 16-sector stage were saved before the hold took effect
+  and are not used by this rule.
+- Not applied to the dev scorecard yet: the evening chain (evidence-score test → density v3b) finishes first.
+- Also checked 2026-12-05 00:05 (no change made): the 39 dev stars with no v3b stellar values have no light-curve
+  header log g either; under the current density check 36 of them are CANNOT_RUN and 3 are WEAK via Gaia
+  GSP-Phot + MS mass (a source v3b does not use). v3b's source order is unchanged.
