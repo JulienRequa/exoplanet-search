@@ -171,5 +171,46 @@ def calib():
     print(json.dumps(out, indent=2))
 
 
+CALIB_R = f"results/density_v3b_calib_R_{DATE}.json"
+
+
+def calib_r():
+    """§2a size check ("same source order and errors for R"): σ of ln(R_cat/R_pub) on the same dev planets, TIC and
+    FLAME separately, same method as §2c (1.4826·MAD, floor 0.05 — a radius error is ~1/3 of a density error).
+    Also saves the dev catalogue radii (the simulation's host-radius distribution for the size part).
+    Added 2026-12-04 before any simulation: the simulated stars all have R = 1, so S1's R > 1.5 subgroup needs
+    host radii and their catalogue errors."""
+    assert not os.path.exists(CALIB_R), f"{CALIB_R} exists — calibration is done once"
+    d = dev_stars()
+    n = pd.read_csv(f"{SNAP}/nea_pscomppars.csv")
+    f = pd.read_csv(f"{SNAP}/flame_percentiles.csv")
+    pub = {}
+    for _, r in n.iterrows():
+        if np.isfinite(r.get("st_rad", np.nan)) and r["st_rad"] > 0:
+            pub.setdefault(int(str(r["tic_id"]).split()[-1]), float(r["st_rad"]))
+    sR = dict(zip(f["Source"].astype("int64"), 0.5 * (np.log(f["B_Rad-Flame"]) - np.log(f["b_Rad-Flame"]))))
+    d["R_tic"] = pd.to_numeric(d["rad_hdr"], errors="coerce")
+    d["R_pub"] = [pub.get(int(t), np.nan) for t in d["tic"]]
+    d["flame_stat_R"] = [np.nan if pd.isna(s) else sR.get(int(s), np.nan) for s in d["gaia_source"]]
+    P = d[d["is_planet"] & np.isfinite(d["R_pub"])]
+    t = np.log(P["R_tic"] / P["R_pub"]).dropna()
+    fl = np.log(P["R_flame"] / P["R_pub"]).dropna()
+    out = {"date": DATE, "design": "docs/design_density_v3b.md §2a (size: same source order and errors for R)",
+           "sample": "dev re-run planets with a published host radius (pscomppars st_rad); no FPs, no verdicts",
+           "TIC": {"n": int(len(t)), "median_ln": float(np.median(t)), "sigma_mad": robust_sigma(t),
+                   "sigma_used": max(robust_sigma(t), 0.05)},
+           "FLAME": {"n": int(len(fl)), "median_ln": float(np.median(fl)), "sigma_mad": robust_sigma(fl),
+                     "sigma_used": max(robust_sigma(fl), 0.05),
+                     "median_stat_sigma": float(np.nanmedian(d["flame_stat_R"]))},
+           "how_used": "FLAME stars: σ_lnR = sqrt(stat_R² + FLAME.sigma_used²); TIC stars: TIC.sigma_used.",
+           "R_cat_dev_all": [float(x) for x in d["R_tic"].dropna()],
+           "flame_stat_rho_dev": [float(x) for x in pd.Series(list(flame_stat_sigma(f).values())).dropna()],
+           "flame_stat_R_dev": [float(x) for x in d["flame_stat_R"].dropna()]}
+    with open(CALIB_R, "w") as fh:
+        json.dump(out, fh, indent=1)
+    print(json.dumps({k: v for k, v in out.items() if not k.endswith("_dev") and k != "R_cat_dev_all"}, indent=2))
+    print("dev radii:", len(out["R_cat_dev_all"]), "FLAME stat lists:", len(out["flame_stat_rho_dev"]), len(out["flame_stat_R_dev"]))
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "calib": calib}[sys.argv[1]]()
+    {"fetch": fetch, "calib": calib, "calib_r": calib_r}[sys.argv[1]]()
