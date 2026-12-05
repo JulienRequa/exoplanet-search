@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "design": "docs/design_density_v3b.md \u00a72c",
+  "sample": "dev re-run planets (2026-12-02) with a published host density (NASA Exoplanet Archive pscomppars); no false positives, no verdicts used",
+  "published_density": "st_dens when given, else st_mass / st_rad^3",
+  "TIC": {
+    "n": 216,
+    "median_ln": -0.07347663857275452,
+    "sigma_mad": 0.19029066098263014,
+    "sigma_used": 0.19029066098263014
+  },
+  "FLAME": {
+    "n": 163,
+    "median_ln": -0.11671146675796644,
+    "sigma_mad": 0.19302610829192138,
+    "sigma_used": 0.19302610829192138,
+    "median_stat_sigma": 0.076592852523029
+  },
+  "how_used": "FLAME stars: \u03c3_ln(\u03c1_cat) = sqrt(stat\u00b2 + FLAME.sigma_used\u00b2), stat = per-star FLAME percentile \u03c3 (design \u00a72a: systematic floor in quadrature). TIC stars: \u03c3_ln(\u03c1_cat) = TIC.sigma_used.",
+  "flame_share": {
+    "all_dev": 0.6986607142857143,
+    "planets": 0.7521739130434782,
+    "false_positives": 0.6422018348623854
+  },
+  "n_pub_by_source": {
+    "st_dens": 219
+  }
+}
