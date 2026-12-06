@@ -1398,3 +1398,14 @@ every rule passed. The 16-sector stage stays on hold; if it runs later, it can o
   caught 89 < 123). Decision: NOT adopted; v3 keeps the current density and size checks.
 - Nothing else started. Odd/even 16 sectors stays on hold (Julien's decision). Dev scorecard not yet re-run with
   odd/even at 8 sectors.
+
+## 2026-12-06 — odd/even 16-sector stage skipped (Julien's decision)
+Julien: "Re-run the dev scorecard now with odd/even at 8 sectors and all other approved limits ... Skip odd/even's
+16-sector stage (log the decision)."
+- The 16-sector stage of sims/allsectors_lc_revalidation_sim.py is not run. Odd/even's approved limit is 8 sectors
+  (rule 5ad26c6; all of O1–O4 pass at 4 and 8, b70ca20). The 27 16-sector stars saved before the hold are not used.
+- Third dev re-run (results/allsectors_dev_rerun_2026-12-06/): odd/even on up to 8 sectors, chosen by coverage
+  only as for the other checks; same odd/even function as the 2-sector baseline (v3_lc_checks.oddeven_v3c, version
+  3, |z| ≥ 4.47) on the same inputs the baseline prep captured (uncleaned per-sector light curves and the frozen v2
+  cleaning parameters of the fit on those sectors). Everything else as the 2026-12-02 scorecard (detection 16,
+  pixel 2, secondary 4, density 16, current density/size rules). Rules and thresholds unchanged.
