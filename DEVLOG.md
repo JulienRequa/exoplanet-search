@@ -1409,3 +1409,12 @@ Julien: "Re-run the dev scorecard now with odd/even at 8 sectors and all other a
   3, |z| ≥ 4.47) on the same inputs the baseline prep captured (uncleaned per-sector light curves and the frozen v2
   cleaning parameters of the fit on those sectors). Everything else as the 2026-12-02 scorecard (detection 16,
   pixel 2, secondary 4, density 16, current density/size rules). Rules and thresholds unchanged.
+
+## 2026-12-06 — density → follow-up: rules FINAL (before any run, before the step-1 baseline was read)
+Julien: "One last try: 'density → follow-up.' A density FAIL sends a star to 'needs follow-up' instead of 'likely
+false positive.' Nothing else changes. Before any run, commit these rules ... Adopt only if all 5 pass. Run once,
+change nothing after seeing results, and record the result as it is." Deadline: v3 freezes by 2026-12-10.
+- Rules D1–D3 (dev, vs the step-1 baseline with odd/even at 8) and S1–S2 (the evtest simulation's stored results)
+  in docs/design_density_followup.md; script scripts/density_followup_test.py (runs once; stored results only).
+- Noted before any run: D2 and S1 cannot fail by construction; D1, D3 and S2 are the informative rules.
+- Transform checked on made-up rows only (no real result seen).
