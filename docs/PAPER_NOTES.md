@@ -296,3 +296,25 @@ as a white-noise SNR, and its pass rate not read as a false-alarm rate.
 **Evidence.** pipeline.py vet_star (SNR line); sims/multisector_threshold_sim.py; results/multisector_threshold_sim_2026-11-27.csv;
 results/rednoise_dev_2026-11-27/; sims/rednoise_threshold_measured_levels_2026-11-27.md.
 **Section.** limitations (→ v3: threshold calibrated at the measured level, two-tier for noisy stars; docs/v3_list.md).
+
+### L7. v2's density check wrongly fails eccentric planets under realistic catalogue errors
+**Finding.** The density check (v2 rule, also used unchanged by v3) compares the transit-derived stellar density,
+which assumes a circular orbit, with the catalogue density using a fixed 30% catalogue error. With realistic
+catalogue errors and realistic planet eccentricities it wrongly fails far more planets than the 0.2% limit every
+other light-curve check meets.
+**Numbers.** Density v3b simulation (results/density_v3b_sim_results_2026-12-04.md, rule R3; 1,000 simulated planets
+per sector count; catalogue errors from the dev calibration, σ_lnρ 0.19; eccentricities from Kipping 2013, circular
+below 3 d): the current rule FAILs 6.8% (2 sectors), 7.9% (4), 7.6% (8) and 8.6% (16) of planets; for planets with
+e > 0.2, 19.7–25.2%. On blind_v2 (results/blind_v2_results_2026-11-25.csv), v2 lost 8 of 99 period-matched planets
+(9 of 100; one period mismatch excluded, as in the blind rates); 2 of the 8 failed the density check and nothing
+else. This is consistent with the simulated rate (≈ 7–9% of planets × the share whose other checks pass), though
+2 events is too few to confirm it.
+**What was tried.** Density v3b (catalogue-error-aware window with an eccentricity prior; docs/design_density_v3b.md)
+was NOT adopted (2026-12-06): it almost never fails an eclipsing binary (EB density FAIL 0.1–0.4% vs 8.6–12.0%,
+rule R4) and dev fakes caught fell 123 → 89. Density → follow-up (docs/design_density_followup.md): see its result.
+**Implication for paper 1.** v2 numbers are unchanged (frozen). The density check should be described as a check
+that assumes circular orbits and catches EBs at the cost of ~7–9% of planets under realistic catalogue errors;
+2 of the 8 blind-test planet losses are attributable to it.
+**Evidence.** sims/density_v3b_sim.py; results/density_v3b_sim_results_2026-12-04.md; results/blind_v2_results_2026-11-25.csv;
+results/density_v3b_dev_2026-12-04/ADOPTION.md; DEVLOG 2026-12-06.
+**Section.** limitations (density check, eccentricity); results (blind-test planet losses by check).
