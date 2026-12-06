@@ -1,8 +1,7 @@
 # v3 freeze checklist — DRAFT for Julien's review (2026-12-06)
 
 v3 freezes by **2026-12-10**, whatever the open tests show. Status 2026-12-06: decisions settled, v3_rules.md built
-and checked against the code, blind runner written and dev-tested. **Not done: hashes, tag, push, blind run — they wait
-for Julien's freeze approval.** The order matters: settings → rules document → tests → hashes → tag →
+and checked against the code, blind runner written and dev-tested. **Julien approved the freeze 2026-12-06: hashes, tag, push done; blind run started (v3, then v2).** The order matters: settings → rules document → tests → hashes → tag →
 blind_v3. blind_v3 is opened only after the tag exists.
 
 ## 1. Final settings — DONE: docs/v3_rules.md R3–R6 (settings block generated from and checked against the code by
@@ -47,13 +46,13 @@ Final dev scorecard to reproduce: results/allsectors_dev_rerun_2026-12-06/ (abb1
 
 - [x] tests/ pass (pytest: 81 passed 2026-12-06, including test_v3_verdict.py and test_v3_rules.py). Re-run on the freeze commit.
 - [x] docs/v3_rules.md settings block = the code (scripts/v3_rules_check.py check: 36 settings, 34 behaviour checks).
-- [ ] Final dev scorecard reproduces from a clean checkout of the freeze commit (same verdicts.csv, byte for byte).
+- [x] Final dev scorecard reproduces from a clean checkout (9141d5c, same code as the freeze commit): verdicts.csv byte for byte (2026-12-06).
 - [x] grep: data/blind_v3* is opened only by the blind runner (real mode) and by the existing dev-side overlap
   assertions (gaia_v3, v3_dev_prep, v3_dev_checks, v3_ephem_match, prefetch_sibling_pool, sampling), which read the TIC
   column only to prove no dev star is in it, print nothing and never run on blind stars. The runner's dev test is
   guarded by an audit hook that raises on any blind_v3 open.
-- [ ] No private data in the repo (ADS token, private/, personal info); .gitignore covers results/sim_logs.
-- [ ] DEVLOG entry "v3 frozen" listing every setting above with its commit.
+- [x] No private data in the repo (ADS token, private/, personal info); .gitignore covers results/sim_logs.
+- [x] DEVLOG entry "v3 frozen" listing every setting above with its commit.
 
 ## 4. Hashes and tag
 

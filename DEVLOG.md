@@ -1456,3 +1456,30 @@ note only, no change."
   now comes from the light-curve header for named stars (blind stars are all "TIC n", unaffected).
 - Disk for blind_v3 (from measured dev file sizes): ≈ 22 GB on the Mac (~/exoplanet-data/v3_blind/), worst ≈ 25 GB.
 - Stopped before hashes/tag/push: Julien approves the freeze.
+
+## 2026-12-06 — blind_v3 plan (Julien, recorded before the run)
+Julien: "On blind_v3, both frozen v2 (tag v2-freeze) and frozen v3 are run once each, on the same stars. Scoring uses
+the same definitions as the dev scorecard: planets called likely false positive, fakes caught, fakes passed as
+candidate, planets as candidate, reliability, follow-up rate, with 95% Wilson intervals. Results are recorded as they
+come out; nothing changes afterward."
+- v3: scripts/v3_blind_run.py (real mode) on the tag's commit. v2: the v2-freeze code itself (pipeline.py,
+  regression.row_for, dev_set.run) from a git worktree of tag v2-freeze, driven by scripts/v2_on_blind_v3.py, which
+  only supplies the blind_v3 star list (md5-checked) and notes the current star; v2 is not changed.
+- Order: v3 first, then v2. scripts/blind_v3_driver.py runs both in Julien's hours (weekends; weeknights 18:00–07:00),
+  stops at 07:00 on a weekday and resumes at 18:00 (progress kept), and restarts a v2 star that hangs for 45 min
+  (twice → recorded as an error row). Detached with caffeinate so it keeps going if the app closes.
+- Scoring: allsectors_dev_rerun.scorecard (the dev scorecard's function) for both, plus the dev numbers next to them.
+
+## 2026-12-06 — v3 frozen (Julien approved: "Approved: freeze v3.")
+- Settings: scripts/v3_frozen.py and docs/v3_rules.md R4 (36 settings, checked against the code by
+  scripts/v3_rules_check.py; 34 behaviour checks): detection 16 sectors (normal tier SNR 11.6, 10.0–11.6 → needs
+  follow-up), pixel v2 on 2 pixel files, secondary 4, density 16, odd/even 8, v2 fit on 2 sectors; v3_verdict
+  version 3; labels version 3. Decisions 9123e77; rules and runner 9141d5c; this commit adds the blind_v3 plan, the
+  v2-on-blind_v3 wrapper and the driver.
+- Checks before the tag: pytest passes on this commit; final dev scorecard (results/allsectors_dev_rerun_2026-12-06,
+  abb1217) reproduced byte for byte from a clean checkout of 9141d5c (no blind_v3 open, audit hook on); no ADS token
+  or personal email in tracked files. The EB cross-match snapshot data/v3_eb_xmatch_2026-12-01 (6 public catalogue
+  JSONs, dev stars only) was not committed; a clean checkout re-fetched 3 of them, identical to the local copies. It
+  is committed now so the dev scorecard reproduces without the network.
+- Hashes: results/v3_freeze/MANIFEST.md5; environment: results/v3_freeze/env.txt (conda list --explicit).
+- Tag v3-freeze on this commit. blind_v3 opened only after the tag, by the runner and the v2 wrapper.
