@@ -1438,3 +1438,21 @@ note only, no change."
   GSP-Phot + MS mass (3), as in the final dev baseline; recorded as a note in docs/v3_rules.md.
 - Next (Julien): build docs/v3_rules.md with every v3 setting, checked against the code; estimate blind_v3 disk
   space; write and dev-test the blind_v3 runner; stop before tagging (Julien approves the freeze).
+
+## 2026-12-06 — v3_rules.md built and checked against the code; blind_v3 runner written and dev-tested
+- docs/v3_rules.md R3–R6: freeze decisions, every setting (36, a block generated from the live code by
+  scripts/v3_rules_check.py; tests/test_v3_rules.py fails if doc and code differ), the verdict logic as 34
+  behaviour checks on made-up inputs, the runner's known differences from the dev scorecard, note N1 (39 stars).
+  While writing the checks, one of my test expectations was wrong (sector tie → lower sector: [2, 9], not [5, 9]);
+  the code was right, the test was fixed.
+- scripts/v3_frozen.py: the one settings file the runner reads. scripts/v3_blind_run.py: per star fetch (MAST,
+  timeouts, 3 attempts) → frozen v2 on the first 2 sectors → the dev re-run's detect/lc/oe functions at 16 / 4+16 / 8
+  sectors → pixel v2 on 2 pixel files → per-star Gaia snapshot + gaia_v3 steps → assemble + v3_verdict version 3 →
+  labels. Each star in its own process (killed after 45 min, retried once). Real mode refuses unless HEAD = tag
+  v3-freeze, clean tree, blind_v3 md5 = lock, no earlier run (checked: refuses now, without opening blind_v3).
+- Dev tests (dev stars only; an audit hook raises on any blind_v3 open): 8 blind_v2 stars 8/8, and 24 stars covering
+  every failure type plus known planets up to 16 sectors 24/24 — same class and same individual check results as
+  the final dev scorecard. One bug found and fixed: named stars (known planets) took the TIC from the name; the TIC
+  now comes from the light-curve header for named stars (blind stars are all "TIC n", unaffected).
+- Disk for blind_v3 (from measured dev file sizes): ≈ 22 GB on the Mac (~/exoplanet-data/v3_blind/), worst ≈ 25 GB.
+- Stopped before hashes/tag/push: Julien approves the freeze.

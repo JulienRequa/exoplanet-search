@@ -1,10 +1,12 @@
 # v3 freeze checklist — DRAFT for Julien's review (2026-12-06)
 
-v3 freezes by **2026-12-10**, whatever the open tests show. Nothing on this list is done yet: each line is ticked
-only after Julien approves the list. The order matters: settings → rules document → tests → hashes → tag →
+v3 freezes by **2026-12-10**, whatever the open tests show. Status 2026-12-06: decisions settled, v3_rules.md built
+and checked against the code, blind runner written and dev-tested. **Not done: hashes, tag, push, blind run — they wait
+for Julien's freeze approval.** The order matters: settings → rules document → tests → hashes → tag →
 blind_v3. blind_v3 is opened only after the tag exists.
 
-## 1. Final settings (to be written into docs/v3_rules.md as the frozen rule set)
+## 1. Final settings — DONE: docs/v3_rules.md R3–R6 (settings block generated from and checked against the code by
+scripts/v3_rules_check.py; tests/test_v3_rules.py)
 
 v3_rules.md today records only R1–R2 (detection thresholds). Every other adopted decision is in DEVLOG and the
 design docs. Freezing means copying each one into v3_rules.md with: rule, number, who decided, when, evidence commit.
@@ -43,9 +45,13 @@ Final dev scorecard to reproduce: results/allsectors_dev_rerun_2026-12-06/ (abb1
 
 ## 3. Checks before the tag
 
-- [ ] tests/ pass (pytest, including tests/test_v3_verdict.py).
+- [x] tests/ pass (pytest: 81 passed 2026-12-06, including test_v3_verdict.py and test_v3_rules.py). Re-run on the freeze commit.
+- [x] docs/v3_rules.md settings block = the code (scripts/v3_rules_check.py check: 36 settings, 34 behaviour checks).
 - [ ] Final dev scorecard reproduces from a clean checkout of the freeze commit (same verdicts.csv, byte for byte).
-- [ ] grep: no code path opens data/blind_v3* except the blind runner (section 5).
+- [x] grep: data/blind_v3* is opened only by the blind runner (real mode) and by the existing dev-side overlap
+  assertions (gaia_v3, v3_dev_prep, v3_dev_checks, v3_ephem_match, prefetch_sibling_pool, sampling), which read the TIC
+  column only to prove no dev star is in it, print nothing and never run on blind stars. The runner's dev test is
+  guarded by an audit hook that raises on any blind_v3 open.
 - [ ] No private data in the repo (ADS token, private/, personal info); .gitignore covers results/sim_logs.
 - [ ] DEVLOG entry "v3 frozen" listing every setting above with its commit.
 
@@ -59,7 +65,11 @@ Final dev scorecard to reproduce: results/allsectors_dev_rerun_2026-12-06/ (abb1
 
 ## 5. blind_v3 run plan (after the tag; run once)
 
-- **One runner, written and committed BEFORE the tag** (scripts/v3_blind_run.py): reads data/blind_v3.csv,
+- **DONE (dev-tested): one runner, written and committed BEFORE the tag** (scripts/v3_blind_run.py; settings in
+  scripts/v3_frozen.py). Real mode refuses unless HEAD is the v3-freeze tag with a clean tree, the blind_v3 md5 matches,
+  and no earlier blind run exists. Dev tests (dev stars only): results/v3_blind_devtest/ 8/8 and results/v3_blind_devtest_wide/ 24/24 (every
+  failure type, known planets up to 16 sectors) give the same class AND the same individual check results as the
+  final dev scorecard; no errors after one fix (named stars took the TIC from the name; blind stars are all "TIC n").: reads data/blind_v3.csv,
   checks its md5, downloads/reads light curves and pixel files (read-only from the drive where present, else MAST
   with timeouts and a watchdog — the hunt v2 freeze lesson), runs exactly the frozen v3 at the frozen sector limits,
   writes results/v3_blind_<date>/ (verdicts.csv, SUMMARY.md).
@@ -68,8 +78,10 @@ Final dev scorecard to reproduce: results/allsectors_dev_rerun_2026-12-06/ (abb1
   with binomial 95% intervals; plus v2 on the same stars for the comparison. No other metric decides anything.
 - **Run once** on the tag's commit. If it crashes, fix only the crash (logged), never a rule; re-run from the start.
 - Blind stars are never named in any output that leaves the Mac.
-- **Timing:** start the evening of the freeze; expected a few hours (200 stars, ≤ 16 sectors each, dominated by
-  downloads). Weeknight window 18:00–07:00, autostart as for the simulations.
+- **Timing:** dev test ran ~30 s–2 min per star with 3–4 workers → 200 stars ≈ 1–3 h, dominated by downloads.
+  Weekend hours (until Mon 07:00) or weeknight 18:00–07:00.
+- **Disk (Mac, ~/exoplanet-data/v3_blind/):** ≈ 22 GB (light curves ≈ 2.5 GB, 2 pixel files per star ≈ 19.4 GB;
+  worst case ≈ 25 GB), from the measured dev file sizes. 50 GB free on 2026-12-06; the runner stops below 9 GB.
 - Report to Julien: the scorecard next to v2's blind_v2 numbers. Nothing posted until Julien approves.
 
 ## 6. After the freeze
