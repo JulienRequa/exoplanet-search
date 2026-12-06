@@ -1429,3 +1429,12 @@ change nothing after seeing results, and record the result as it is." Deadline: 
 - Density → follow-up (run once, rules df9000f): D1 PASS (planets → likely FP 8 → 4), D2 PASS (31 → 31), D3 FAIL
   (fakes caught 125 → 113, drop 5.5 points > 3), S1 PASS (26 → 26), S2 PASS (obvious EBs 98.8% → 98.8%).
   NOT adopted; v3 keeps v3_verdict version 3. Result recorded as is: results/density_followup_test_2026-12-06.md.
+
+## 2026-12-06 — freeze decisions (Julien)
+Julien: "Freeze decisions: (1) confirm 11.6 as the normal-tier threshold; (2) the 39 stars with no stellar values:
+note only, no change."
+- R1's open point is closed: the normal-tier detection threshold is SNR 11.6 (R2); 10.0–11.6 → needs follow-up.
+- The 39 dev stars with no stellar values: no rule change. Their density check stays CANNOT_RUN (36) or WEAK via
+  GSP-Phot + MS mass (3), as in the final dev baseline; recorded as a note in docs/v3_rules.md.
+- Next (Julien): build docs/v3_rules.md with every v3 setting, checked against the code; estimate blind_v3 disk
+  space; write and dev-test the blind_v3 runner; stop before tagging (Julien approves the freeze).
