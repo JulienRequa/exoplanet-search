@@ -1,0 +1,10 @@
+{
+ "A1": false,
+ "R3": true,
+ "A2": true,
+ "A3": false,
+ "adopt": false,
+ "planets_fp": 4,
+ "planets_cand": 192,
+ "fakes_caught": 89
+}

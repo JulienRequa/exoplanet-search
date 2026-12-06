@@ -1,0 +1,48 @@
+{
+ "sim": {
+  "score": {
+   "planets": 2000,
+   "fps": 4984,
+   "planets_cand": 1282,
+   "fps_cand": 138,
+   "planets_fp": 26
+  },
+  "baseline": {
+   "planets": 2000,
+   "fps": 4984,
+   "planets_cand": 1253,
+   "fps_cand": 185,
+   "planets_fp": 26
+  },
+  "mcnemar_b": 105,
+  "mcnemar_c": 76,
+  "mcnemar_p": 0.018560137725198617
+ },
+ "dev": {
+  "score": {
+   "planets": 230,
+   "fps": 218,
+   "planets_cand": 160,
+   "fps_cand": 33,
+   "planets_fp": 8
+  },
+  "baseline": {
+   "planets": 230,
+   "fps": 218,
+   "planets_cand": 190,
+   "fps_cand": 31,
+   "planets_fp": 8
+  },
+  "mcnemar_b": 4,
+  "mcnemar_c": 34,
+  "mcnemar_p": 0.9999999666106305
+ },
+ "rules": {
+  "T1 planets as candidate: score > baseline, McNemar one-sided p < 0.05": true,
+  "T2 FPs passed as candidate: score \u2264 baseline": true,
+  "T3 planets \u2192 likely FP identical": true,
+  "D1 planets as candidate: score > baseline": false,
+  "D2 FPs passed as candidate: score \u2264 baseline": false
+ },
+ "adopt": false
+}

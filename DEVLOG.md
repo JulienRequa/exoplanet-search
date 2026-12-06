@@ -1385,3 +1385,16 @@ every rule passed. The 16-sector stage stays on hold; if it runs later, it can o
   N = 4 and N = 8. N = 4: O1 1/5000 (0.02%, no subgroup over 0.5%), O2 478/485 (98.6%), O3 406/556 (73.0%),
   O4 6/7000 (0.09%; short 0/1049). N = 8: O1 0/5000, O2 559/566 (98.8%), O3 430/524 (82.1%), O4 0/7000 (short
   0/1086). Under the rule above, odd/even is approved up to 8 sectors. Not yet applied to the dev scorecard.
+
+## 2026-12-06 — weekend chain results (all ran automatically, once, rules as committed)
+- Evidence score (variant B, 00:04): simulation rules T1–T3 PASS (planets as candidate 1253 → 1282, McNemar
+  p = 0.019; FPs passed 185 → 138; planets → likely FP 26 = 26); dev rules D1, D2 FAIL (planets as candidate
+  190 → 160; FPs passed 31 → 33). NOT ADOPTED.
+- Density v3b simulation (00:39): R2 and S1 pass at every N; R1 passes only at N = 8; R4 fails at every N (EB
+  density FAIL current 8.6–12.0% vs v3b 0.1–0.4%: v3b's eccentricity-widened window almost never fails an EB).
+  N_max = None, A1 FAIL. R3: the current rule fails R1 at every N (6.8–8.6% of simulated planets; 20–25% of
+  planets with e > 0.2).
+- Density v3b dev re-score (01:31): A2 PASS (planets → likely FP 4/230), A3 FAIL (planets as candidate 192, fakes
+  caught 89 < 123). Decision: NOT adopted; v3 keeps the current density and size checks.
+- Nothing else started. Odd/even 16 sectors stays on hold (Julien's decision). Dev scorecard not yet re-run with
+  odd/even at 8 sectors.
