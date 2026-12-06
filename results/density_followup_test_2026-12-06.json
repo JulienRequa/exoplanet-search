@@ -1,0 +1,33 @@
+{
+ "D1": true,
+ "D2": true,
+ "D3": false,
+ "S1": true,
+ "S2": true,
+ "adopt": false,
+ "dev_planets_lfp": [
+  8,
+  4
+ ],
+ "dev_fp_cand": [
+  31,
+  31
+ ],
+ "dev_fp_lfp": [
+  125,
+  113
+ ],
+ "dev_n": [
+  230,
+  218
+ ],
+ "sim_planets_lfp": [
+  26,
+  26
+ ],
+ "sim_obvious_eb_lfp": [
+  973,
+  973,
+  985
+ ]
+}

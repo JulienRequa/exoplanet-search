@@ -1418,3 +1418,14 @@ change nothing after seeing results, and record the result as it is." Deadline: 
   in docs/design_density_followup.md; script scripts/density_followup_test.py (runs once; stored results only).
 - Noted before any run: D2 and S1 cannot fail by construction; D1, D3 and S2 are the informative rules.
 - Transform checked on made-up rows only (no real result seen).
+
+## 2026-12-06 — final dev baseline (odd/even 8) and density → follow-up result
+- Final baseline (abb1217; results/allsectors_dev_rerun_2026-12-06/): detection 16, pixel 2, secondary 4, density
+  16, odd/even 8 sectors, v3_verdict version 3. Odd/even stage: 445/448 ok; 3 stars with no downloaded light
+  curves keep their 2-sector odd/even. Scorecard vs v2 (frozen): planets called fake 8/230 (v2 18/230); fakes
+  caught 125/218 (v2 115/218); fakes passed as candidate 31/218 (v2 103/218); planets as candidate 191/230
+  (v2 212/230); needs follow-up 93/448. vs 2026-12-02: fakes caught 123 → 125, planets as candidate 190 → 191,
+  planets called fake unchanged (8).
+- Density → follow-up (run once, rules df9000f): D1 PASS (planets → likely FP 8 → 4), D2 PASS (31 → 31), D3 FAIL
+  (fakes caught 125 → 113, drop 5.5 points > 3), S1 PASS (26 → 26), S2 PASS (obvious EBs 98.8% → 98.8%).
+  NOT adopted; v3 keeps v3_verdict version 3. Result recorded as is: results/density_followup_test_2026-12-06.md.

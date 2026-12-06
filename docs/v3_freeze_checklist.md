@@ -15,19 +15,21 @@ design docs. Freezing means copying each one into v3_rules.md with: rule, number
 | Detection sectors | up to 16 (coverage-chosen) | allsectors re-validation, 2026-12-01 |
 | Pixel check | version 2 (combine, single_fail=False), **2 sectors** | pixel re-validation; N_max 2 |
 | Secondary (b) | secondary_v3b, up to **4 sectors** | lc re-validation 2026-12-02, N_max 4 |
-| Odd/even (a) | oddeven_v3c, \|z\| ≥ 4.47, up to **8 sectors**; 16 skipped | 5ad26c6, b70ca20, DEVLOG 2026-12-06 |
+| Odd/even (a) | oddeven_v3c, \|z\| ≥ 4.47, up to **8 sectors**; 16 skipped | 5ad26c6, b70ca20, 98941b0 |
 | Density | current rule (gaia_v3.density_status, v2 rule), up to **16 sectors**, catalogue side as the baseline (header/TIC, Gaia fallback) | lc re-validation; v3b NOT adopted (647ac0d) |
 | Size | current rule (gaia_v3.size_status) | v3b NOT adopted |
 | Gaia checks | RUWE, Gaia orbit (g2), radius agreement (g3) as in gaia_v3 | design (d) |
-| Verdict (e) | **version 3**, or **version 4** (density → follow-up) only if that test passes all 5 rules | c4e1d5c; docs/design_density_followup.md |
+| Verdict (e) | **version 3** (density → follow-up NOT adopted: D3 failed, 2026-12-06) | c4e1d5c; results/density_followup_test_2026-12-06.md |
 | Labels (f) | fp_label version 3; suggested type only ((f) dev rule 5 failed) | design (f) |
 | Evidence score | NOT adopted (D1, D2 failed) | 647ac0d |
 | Sector choice | most transits covered, ties lower sector; never by results | allsectors_dev_rerun.py header |
 
 **Decisions for Julien before freezing:**
-1. Verdict version 3 or 4: decided by the density → follow-up test result (no judgement call; the rule decides).
+1. Verdict version: settled by the rule — version 3 (density → follow-up failed D3).
 2. Detection normal-tier number: R1's open point (10.0 vs the edge-calibrated 11.6). R2 says 11.6 applies; confirm.
 3. Density catalogue side: 39 dev stars have no stellar values (density can't run). Frozen as is, or note only.
+
+Final dev scorecard to reproduce: results/allsectors_dev_rerun_2026-12-06/ (abb1217).
 
 ## 2. Files to freeze (code that produces a v3 verdict)
 

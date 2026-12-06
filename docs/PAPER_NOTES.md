@@ -311,7 +311,10 @@ else. This is consistent with the simulated rate (≈ 7–9% of planets × the s
 2 events is too few to confirm it.
 **What was tried.** Density v3b (catalogue-error-aware window with an eccentricity prior; docs/design_density_v3b.md)
 was NOT adopted (2026-12-06): it almost never fails an eclipsing binary (EB density FAIL 0.1–0.4% vs 8.6–12.0%,
-rule R4) and dev fakes caught fell 123 → 89. Density → follow-up (docs/design_density_followup.md): see its result.
+rule R4) and dev fakes caught fell 123 → 89. Density → follow-up (a density FAIL sends a star to needs follow-up;
+docs/design_density_followup.md) was NOT adopted either: planets called fake on dev fell 8 → 4 of 230, but fakes
+caught fell 125 → 113 of 218 (5.5 points, limit 3). So the density check, with its planet losses, catches about
+12 of 218 dev fakes that nothing else catches (results/density_followup_test_2026-12-06.md).
 **Implication for paper 1.** v2 numbers are unchanged (frozen). The density check should be described as a check
 that assumes circular orbits and catches EBs at the cost of ~7–9% of planets under realistic catalogue errors;
 2 of the 8 blind-test planet losses are attributable to it.
