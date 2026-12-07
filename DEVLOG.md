@@ -1510,3 +1510,7 @@ Same 177 stars scored by both (98 planets, 79 FPs; 23 had no 2-minute data, the 
 - Fakes passed as candidate: v2 40/79 = 50.6%, v3 12/79 = 15.2% (dev: 47.2% → 14.2%).
 - Planets as candidate: v2 84/98 = 85.7%, v3 72/98 = 73.5% (dev: 92.2% → 83.0%).
 - Reliability: v2 84/124 = 67.7%, v3 72/84 = 85.7% (dev: 67.3% → 86.0%). Follow-up rate v3 41/177 = 23.2% (dev 20.8%).
+
+## 2026-12-06 — blind_v3 retired (Julien)
+Julien: "blind_v3 is retired as a test set as of today. Any v4 work that looks at which blind_v3 stars v3 got wrong
+makes them development data. v4 will need a new, separately locked blind sample for its honest test."
