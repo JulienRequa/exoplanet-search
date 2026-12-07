@@ -1501,3 +1501,12 @@ come out; nothing changes afterward."
   results/blind_v3_scorecard_written.txt: it was saved 2 min after the first v3 star finished, and before saving it the
   launch check had shown the v3 class of 2 blind stars. Its definitions are the dev scorecard's; recorded as is.
 - Raw results committed first (this commit); the scorecard is run and committed after.
+
+## 2026-12-06 19:15 — blind_v3 scorecard (recorded as it came out)
+scripts/blind_v3_scorecard.py (md5 834a757b…) on the raw results of ca4c8f6 → results/blind_v3_scorecard.md.
+Same 177 stars scored by both (98 planets, 79 FPs; 23 had no 2-minute data, the same 23 for v2 and v3).
+- Planets called likely FP: v2 14/98 = 14.3%, v3 9/98 = 9.2% (dev: 7.8% → 3.5%).
+- Fakes caught: v2 39/79 = 49.4%, v3 43/79 = 54.4% (dev: 52.8% → 57.3%).
+- Fakes passed as candidate: v2 40/79 = 50.6%, v3 12/79 = 15.2% (dev: 47.2% → 14.2%).
+- Planets as candidate: v2 84/98 = 85.7%, v3 72/98 = 73.5% (dev: 92.2% → 83.0%).
+- Reliability: v2 84/124 = 67.7%, v3 72/84 = 85.7% (dev: 67.3% → 86.0%). Follow-up rate v3 41/177 = 23.2% (dev 20.8%).
