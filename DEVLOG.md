@@ -1527,3 +1527,11 @@ allowed again; gentle mode, USB reset watcher, Mac fallback; stop line 350 GB; M
 - Dev test, list T (8 dev stars, data/hunt_v3_devtest.csv): 8/8 same class and checks as the final dev scorecard;
   73 files written to ExoData/hunt_v3/T.
 - Plan with the List A comparison and the FP-fraction method: docs/v3_hunt_plan.md.
+
+## 2026-12-06 — v3 hunt: go (Julien)
+- List B redefined (Julien): built after List A finishes from a fresh ExoFOP download — TOIs added since the
+  2026-11-24 snapshot, same cuts, TFOPWG PC or no disposition yet, every dev / blind_v2 / blind_v3 star excluded;
+  locked with its md5 and committed before it runs (scripts/hunt_v3_lists.py build_b; the runner reads B's lock
+  line, so the runner is not edited mid-hunt). Dry run on today's snapshot gave 4 TOIs (undone; not locked).
+- Scoring script scripts/v3_hunt_compare.py (plan §4–5) written and committed before the start; tested on list T.
+- Started: lists A then C, 2 workers, ExoData gentle writes, weeknights 18:00–07:00 and weekends.

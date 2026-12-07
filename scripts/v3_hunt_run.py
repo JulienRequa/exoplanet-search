@@ -34,6 +34,11 @@ LISTS = {   # list → (file, md5, kind label); from data/hunt_v3_lists.lock (B 
     "C": ("data/hunt_v3C_apc_2026-12-06.csv", "4319bd2e39aa2b4bf246b48d2dd9f35b", "hunt C"),
     "T": ("data/hunt_v3_devtest.csv", None, "hunt T"),          # dev-test list (dev stars only), never a hunt
 }
+LOCKFILE = os.path.join(ROOT, "data/hunt_v3_lists.lock")
+for _line in (open(LOCKFILE).read().splitlines() if os.path.exists(LOCKFILE) else []):
+    if _line.startswith("B data/"):          # List B is built and locked after A finishes (Julien 2026-12-06)
+        _w = _line.split()
+        LISTS["B"] = (_w[1], _w[3], "hunt B")
 MANIFEST = os.path.join(ROOT, "results/v3_freeze/MANIFEST.md5")
 STAGE = os.path.expanduser("~/exoplanet-data/v3_hunt_stage")
 MAC_FLOOR_GB = 9.0          # Julien: keep the Mac above 9 GB free

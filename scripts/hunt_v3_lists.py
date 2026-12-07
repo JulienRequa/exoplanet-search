@@ -7,9 +7,11 @@
 Cuts (validated, as sampling.py): period 0.5–10 d, depth > 2000 ppm. Every list excludes every star (by TIC) of the
 v1 FP sample, the 13 known-planet hosts, dev_v2, dev_v3, blind_v2 and blind_v3 (retired 2026-12-06).
   A (main)        data/hunt_v2_targets_2026-11-25.csv, unchanged (the v2 hunt list; md5 684506ef…).
-  B (new)         open TOIs (TFOPWG = PC) added to ExoFOP since the 2026-11-24 snapshot — EMPTY in the 2026-12-06
-                  snapshot (the 8 new TOIs, alerted 2026-12-04, have no TFOPWG disposition yet). Not built until
-                  Julien decides what B should be.
+  B (new)         Julien 2026-12-06 (after the first definition gave 0 TOIs): built AFTER List A finishes, from a
+                  fresh ExoFOP download (data/toi_<date>.csv): TOIs added since the 2026-11-24 snapshot (TOI number
+                  not in it), same cuts, TFOPWG disposition PC or none yet, every dev / blind_v2 / blind_v3 star
+                  excluded, every TOI kept. `python scripts/hunt_v3_lists.py build_b data/toi_<date>.csv`
+                  → data/hunt_v3B_new_<date>.csv, its line appended to the lock; committed before it runs.
   C (ambiguous)   TFOPWG = APC in data/toi_2026-12-06.csv, every TOI kept (one per star in practice).
 """
 import hashlib
@@ -70,6 +72,26 @@ def build():
     print("\n".join(lines))
 
 
+def build_b(snap):
+    lock = open(LOCK).read()
+    assert "\nB data/" not in lock, "List B already locked; never rebuild"
+    date = os.path.basename(snap)[4:14]
+    out = f"data/hunt_v3B_new_{date}.csv"
+    ex = excluded()
+    toi = pd.read_csv(snap)
+    old = pd.read_csv(SNAP_OLD)
+    disp = toi["TFOPWG Disposition"]
+    b = toi[~toi.TOI.isin(old.TOI) & cuts(toi) & (disp.isna() | (disp == "PC"))
+            & ~toi["TIC ID"].isin(ex)].sort_values("TOI")[COLS]
+    b.to_csv(out, index=False)
+    a, c = pd.read_csv(LIST_A), pd.read_csv(LIST_C)
+    line = (f"B {out} md5 {md5(out)} rows {len(b)} stars {b['TIC ID'].nunique()} (snapshot {snap} md5 {md5(snap)}; "
+            f"TFOPWG PC {int((b['TFOPWG Disposition'] == 'PC').sum())}, none {int(b['TFOPWG Disposition'].isna().sum())}; "
+            f"stars shared with A {len(set(b['TIC ID']) & set(a['TIC ID']))}, with C {len(set(b['TIC ID']) & set(c['TIC ID']))})")
+    open(LOCK, "a").write(line + "\n")
+    print(line)
+
+
 def report():
     a = pd.read_csv(LIST_A)
     toi = pd.read_csv(SNAP)
@@ -84,4 +106,7 @@ def report():
 
 
 if __name__ == "__main__":
-    {"build": build, "report": report}[sys.argv[1]]()
+    if sys.argv[1] == "build_b":
+        build_b(sys.argv[2])
+    else:
+        {"build": build, "report": report}[sys.argv[1]]()

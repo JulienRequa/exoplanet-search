@@ -13,14 +13,17 @@ data/toi_2026-12-06.csv (ExoFOP, downloaded 2026-12-06, md5 9e4624db…).
 | list | what | file | md5 | TOIs (stars) |
 |---|---|---|---|---|
 | A (main) | the v2 hunt list, unchanged | data/hunt_v2_targets_2026-11-25.csv | 684506ef… | 2,896 (2,891) |
-| B (new) | open TOIs (TFOPWG = PC) added since the 2026-11-24 snapshot | — | — | **0 — waits for Julien** |
+| B (new) | TOIs added since the 2026-11-24 snapshot, TFOPWG PC or none yet (Julien 2026-12-06) | built after A finishes | locked then | — |
 | C (ambiguous) | TFOPWG = APC, every TOI | data/hunt_v3C_apc_2026-12-06.csv | 4319bd2e… | 306 (306) |
 
 - **List A disposition changes since 2026-11-24:** none. In the 2026-12-06 snapshot all 2,896 are still PC and every
   public comment is unchanged (ExoFOP's TFOPWG dispositions did not change for any TOI between the two snapshots).
   The list stays as is. The check is repeated with a fresh snapshot when A finishes (reported, list unchanged).
-- **List B is empty as defined.** Only 8 TOIs were added since 2026-11-24 (all alerted 2026-12-04); none has a TFOPWG
-  disposition yet (TESS disposition PC 6, CP 2); 4 are inside the cuts. Not built or locked until Julien decides.
+- **List B.** The first definition (TFOPWG = PC, added since 2026-11-24) gave 0 TOIs: the 8 TOIs added by 2026-12-06 have
+  no TFOPWG disposition yet. Julien 2026-12-06: build B after List A finishes, from a fresh ExoFOP download — TOIs added
+  since the 2026-11-24 snapshot, same cuts, TFOPWG PC or no disposition yet, every dev / blind_v2 / blind_v3 star
+  excluded (scripts/hunt_v3_lists.py build_b). Locked with its md5 (a line in data/hunt_v3_lists.lock, which the runner
+  reads) and committed before it runs. Order: A, C (started together), then B once locked.
 - List C does not share any star with A, and no star of A or C is in a dev or blind sample.
 
 ## 2. Runner and guards
@@ -90,8 +93,7 @@ and among needs follow-up (q = 24/79, p = 17/98).
 ## 6. Reporting and privacy
 
 - Each list is reported on its own when it finishes: raw results committed first, then the comparison / FP-fraction
-  numbers (scripts/v3_hunt_compare.py, written to exactly sections 4–5 and committed before any List A result is
-  read).
+  numbers (scripts/v3_hunt_compare.py, written to sections 4–5 and committed before the hunt started; tested on list T).
 - New flags (targets v3 calls likely FP, and new needs-follow-up targets) stay private: no ExoFOP posting until the
   expert check. Per-target lists go to private/ (gitignored); summaries show counts only. Pushing anything needs
   Julien's OK.
