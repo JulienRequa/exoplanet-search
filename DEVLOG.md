@@ -1514,3 +1514,16 @@ Same 177 stars scored by both (98 planets, 79 FPs; 23 had no 2-minute data, the 
 ## 2026-12-06 — blind_v3 retired (Julien)
 Julien: "blind_v3 is retired as a test set as of today. Any v4 work that looks at which blind_v3 stars v3 got wrong
 makes them development data. v4 will need a new, separately locked blind sample for its honest test."
+
+## 2026-12-06 — v3 hunt planned and lists locked (not run; waits for Julien's go)
+Julien: three target lists (A = v2 hunt list as is, B = new open PC TOIs since 2026-11-24, C = APC), validated cuts,
+every dev / blind_v2 / blind_v3 star excluded, frozen v3 once per list A → B → C, data on the SSD (ExoData writes
+allowed again; gentle mode, USB reset watcher, Mac fallback; stop line 350 GB; Mac above 9 GB), plan written first.
+- Snapshot data/toi_2026-12-06.csv. Lists locked in 92bef87: A 684506ef (2,896 TOIs; 0 disposition or comment
+  changes since 2026-11-24), C 4319bd2e (306 APC TOIs). **B is empty as defined** (8 new TOIs since 2026-11-24, none
+  with a TFOPWG disposition yet) — waits for Julien.
+- scripts/v3_hunt_run.py (guards: frozen .py md5s = MANIFEST, list md5 = lock, not finished; refusals tested),
+  v3_hunt_mover.py (one gentle writer; write-time reset and near-stop-line rules tested), v3_hunt_driver.py.
+- Dev test, list T (8 dev stars, data/hunt_v3_devtest.csv): 8/8 same class and checks as the final dev scorecard;
+  73 files written to ExoData/hunt_v3/T.
+- Plan with the List A comparison and the FP-fraction method: docs/v3_hunt_plan.md.

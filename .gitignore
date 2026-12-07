@@ -17,3 +17,9 @@ results/sim_logs/
 results/*.tmp
 SAFE_TO_EJECT.txt
 results/allsectors_download_*/SAFE_TO_EJECT.txt
+# v3 hunt: per-target snapshots stay on the Mac (copied to ExoData only with Julien's OK); child stdout; drive phase
+results/v3_hunt_*/gaia_snap/
+results/v3_hunt_*/eb_xmatch/
+results/v3_hunt_*/children.log
+results/v3_hunt_*/phase
+results/v3_hunt_*/downloader.pid

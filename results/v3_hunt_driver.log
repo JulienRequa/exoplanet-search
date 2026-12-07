@@ -1,0 +1,5 @@
+2026-12-06 19:23 driver start, lists ['T'], pid 2305
+2026-12-06 19:23 list T: runner start (2 workers)
+2026-12-06 19:29 list T: runner exit 0
+2026-12-06 19:29 list T: finished; drive backlog empty
+2026-12-06 19:29 driver finished
