@@ -1,0 +1,693 @@
+16:05 pass 1: 200 stars, 3 workers, timeout 2700 s, 45.6 GB free
+16:07 row 001: ok blind3 FP → planet candidate
+16:07 row 002: ok blind3 FP → needs follow-up
+16:07 row 000: ok blind3 FP → planet candidate
+16:07 row 003: ok blind3 FP → NOT_TESTABLE
+16:07 row 004: ok blind3 FP → likely false positive
+16:08 row 007: ok blind3 FP → likely false positive
+16:08 row 008: ok blind3 FP → NOT_TESTABLE
+16:08 row 005: ok blind3 FP → planet candidate
+16:08 row 006: ok blind3 FP → likely false positive
+16:08 row 009: ok blind3 FP → NOT_TESTABLE
+16:09 row 011: ok blind3 FP → likely false positive
+16:09 row 012: ok blind3 FP → needs follow-up
+16:09 row 013: ok blind3 FP → NOT_TESTABLE
+16:10 row 010: ok blind3 FP → likely false positive
+16:10 row 014: ok blind3 FP → needs follow-up
+16:10 row 015: ok blind3 FP → likely false positive
+16:11 row 017: ok blind3 FP → likely false positive
+16:11 row 019: ok blind3 FP → NOT_TESTABLE
+16:11 row 016: ok blind3 FP → needs follow-up
+16:12 row 018: ok blind3 FP → likely false positive
+16:13 row 020: ok blind3 FP → likely false positive
+16:13 row 021: ok blind3 FP → likely false positive
+16:13 row 023: ok blind3 FP → NOT_TESTABLE
+16:13 row 022: ok blind3 FP → needs follow-up
+16:13 row 026: ok blind3 FP → NOT_TESTABLE
+16:14 row 025: ok blind3 FP → planet candidate
+16:14 row 024: ok blind3 FP → likely false positive
+16:15 row 027: ok blind3 FP → likely false positive
+16:15 row 028: ok blind3 FP → likely false positive
+16:15 row 029: ok blind3 FP → likely false positive
+16:16 row 030: ok blind3 FP → likely false positive
+16:16 row 031: ok blind3 FP → needs follow-up
+16:16 row 032: ok blind3 FP → likely false positive
+16:17 row 035: ok blind3 FP → needs follow-up
+16:17 row 033: ok blind3 FP → likely false positive
+16:18 row 034: ok blind3 FP → needs follow-up
+16:18 row 038: ok blind3 FP → NOT_TESTABLE
+16:18 row 036: ok blind3 FP → needs follow-up
+16:19 row 037: ok blind3 FP → needs follow-up
+16:19 row 039: ok blind3 FP → likely false positive
+16:19 row 040: ok blind3 FP → likely false positive
+16:20 row 042: ok blind3 FP → needs follow-up
+16:20 row 041: ok blind3 FP → planet candidate
+16:20 row 045: ok blind3 FP → NOT_TESTABLE
+16:20 row 043: ok blind3 FP → planet candidate
+16:21 row 046: ok blind3 FP → NOT_TESTABLE
+16:21 row 044: ok blind3 FP → likely false positive
+16:21 row 047: ok blind3 FP → needs follow-up
+16:22 row 048: ok blind3 FP → needs follow-up
+16:22 row 049: ok blind3 FP → needs follow-up
+16:22 row 050: ok blind3 FP → needs follow-up
+16:23 row 052: ok blind3 FP → likely false positive
+16:23 row 051: ok blind3 FP → needs follow-up
+16:23 row 053: ok blind3 FP → needs follow-up
+16:24 row 054: ok blind3 FP → planet candidate
+16:24 row 056: ok blind3 FP → likely false positive
+16:24 row 055: ok blind3 FP → likely false positive
+16:25 row 057: ok blind3 FP → likely false positive
+16:25 row 059: ok blind3 FP → likely false positive
+16:25 row 058: ok blind3 FP → likely false positive
+16:26 row 060: ok blind3 FP → planet candidate
+16:27 row 062: ok blind3 FP → likely false positive
+16:27 row 061: ok blind3 FP → likely false positive
+16:28 row 064: ok blind3 FP → needs follow-up
+16:28 row 065: ok blind3 FP → likely false positive
+16:28 row 066: ok blind3 FP → NOT_TESTABLE
+16:28 row 063: ok blind3 FP → needs follow-up
+16:29 row 069: ok blind3 FP → needs follow-up
+16:29 row 068: ok blind3 FP → likely false positive
+16:29 row 067: ok blind3 FP → likely false positive
+16:30 row 070: ok blind3 FP → planet candidate
+16:30 row 072: ok blind3 FP → NOT_TESTABLE
+16:30 row 071: ok blind3 FP → likely false positive
+16:31 row 075: ok blind3 FP → NOT_TESTABLE
+16:31 row 073: ok blind3 FP → likely false positive
+16:31 row 074: ok blind3 FP → likely false positive
+16:31 row 076: ok blind3 FP → NOT_TESTABLE
+16:31 row 077: ok blind3 FP → NOT_TESTABLE
+16:31 row 078: ok blind3 FP → NOT_TESTABLE
+16:32 row 079: ok blind3 FP → needs follow-up
+16:32 row 080: ok blind3 FP → likely false positive
+16:33 row 081: ok blind3 FP → needs follow-up
+16:33 row 082: ok blind3 FP → likely false positive
+16:34 row 083: ok blind3 FP → likely false positive
+16:34 row 085: ok blind3 FP → likely false positive
+16:34 row 087: ok blind3 FP → NOT_TESTABLE
+16:34 row 084: ok blind3 FP → likely false positive
+16:35 row 088: ok blind3 FP → likely false positive
+16:35 row 090: ok blind3 FP → NOT_TESTABLE
+16:35 row 091: ok blind3 FP → NOT_TESTABLE
+16:35 row 086: ok blind3 FP → likely false positive
+16:35 row 093: ok blind3 FP → NOT_TESTABLE
+16:35 row 089: ok blind3 FP → planet candidate
+16:36 row 092: ok blind3 FP → needs follow-up
+16:36 row 094: ok blind3 FP → planet candidate
+16:36 row 095: ok blind3 FP → likely false positive
+16:36 row 096: ok blind3 FP → NOT_TESTABLE
+16:37 row 097: ok blind3 FP → likely false positive
+16:38 row 098: ok blind3 FP → planet candidate
+16:38 row 100: ok blind3 planet → planet candidate
+16:38 row 099: ok blind3 FP → needs follow-up
+16:39 row 101: ok blind3 planet → planet candidate
+16:40 row 104: ok blind3 planet → planet candidate
+16:40 row 102: ok blind3 planet → needs follow-up
+16:40 row 105: ok blind3 planet → NOT_TESTABLE
+16:40 row 103: ok blind3 planet → needs follow-up
+16:41 row 106: ok blind3 planet → likely false positive
+16:42 row 107: ok blind3 planet → needs follow-up
+16:42 row 108: ok blind3 planet → planet candidate
+16:42 row 109: ok blind3 planet → needs follow-up
+16:43 row 112: ok blind3 planet → planet candidate
+16:43 row 110: ok blind3 planet → needs follow-up
+16:44 row 111: ok blind3 planet → planet candidate
+16:44 row 114: ok blind3 planet → planet candidate
+16:44 row 113: ok blind3 planet → planet candidate
+16:45 row 116: ok blind3 planet → needs follow-up
+16:45 row 115: ok blind3 planet → planet candidate
+16:45 row 118: ok blind3 planet → planet candidate
+16:46 row 117: ok blind3 planet → planet candidate
+16:46 row 120: ok blind3 planet → likely false positive
+16:46 row 119: ok blind3 planet → needs follow-up
+16:47 row 121: ok blind3 planet → needs follow-up
+16:47 row 122: ok blind3 planet → planet candidate
+16:47 row 123: ok blind3 planet → planet candidate
+16:48 row 124: ok blind3 planet → likely false positive
+16:48 row 125: ok blind3 planet → planet candidate
+16:48 row 126: ok blind3 planet → planet candidate
+16:49 row 127: ok blind3 planet → planet candidate
+16:49 row 129: ok blind3 planet → likely false positive
+16:50 row 128: ok blind3 planet → planet candidate
+16:50 row 130: ok blind3 planet → needs follow-up
+16:50 row 131: ok blind3 planet → needs follow-up
+16:51 row 132: ok blind3 planet → planet candidate
+16:51 row 133: ok blind3 planet → planet candidate
+16:51 row 134: ok blind3 planet → planet candidate
+16:52 row 135: ok blind3 planet → planet candidate
+16:52 row 136: ok blind3 planet → needs follow-up
+16:52 row 137: ok blind3 planet → planet candidate
+16:53 row 138: ok blind3 planet → planet candidate
+16:53 row 139: ok blind3 planet → planet candidate
+16:53 row 140: ok blind3 planet → planet candidate
+16:54 row 143: ok blind3 planet → planet candidate
+16:54 row 142: ok blind3 planet → likely false positive
+16:54 row 141: ok blind3 planet → planet candidate
+16:55 row 146: ok blind3 planet → planet candidate
+16:55 row 144: ok blind3 planet → planet candidate
+16:55 row 145: ok blind3 planet → planet candidate
+16:56 row 147: ok blind3 planet → planet candidate
+16:57 row 149: ok blind3 planet → planet candidate
+16:57 row 148: ok blind3 planet → planet candidate
+16:57 row 150: ok blind3 planet → needs follow-up
+16:58 row 152: ok blind3 planet → planet candidate
+16:58 row 151: ok blind3 planet → planet candidate
+16:58 row 153: ok blind3 planet → planet candidate
+16:59 row 154: ok blind3 planet → likely false positive
+16:59 row 155: ok blind3 planet → planet candidate
+17:00 row 157: ok blind3 planet → planet candidate
+17:00 row 156: ok blind3 planet → likely false positive
+17:00 row 158: ok blind3 planet → planet candidate
+17:01 row 159: ok blind3 planet → planet candidate
+17:01 row 160: ok blind3 planet → needs follow-up
+17:02 row 161: ok blind3 planet → planet candidate
+17:03 row 162: ok blind3 planet → planet candidate
+17:03 row 163: ok blind3 planet → planet candidate
+17:03 row 164: ok blind3 planet → planet candidate
+17:03 row 165: ok blind3 planet → needs follow-up
+17:04 row 167: ok blind3 planet → needs follow-up
+17:04 row 166: ok blind3 planet → planet candidate
+17:04 row 170: ok blind3 planet → NOT_TESTABLE
+17:04 row 169: ok blind3 planet → planet candidate
+17:04 row 168: ok blind3 planet → planet candidate
+17:05 row 171: ERROR blind3 planet → ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed c
+17:06 row 174: ok blind3 planet → planet candidate
+17:06 row 172: ok blind3 planet → planet candidate
+17:06 row 175: ok blind3 planet → planet candidate
+17:08 row 176: ok blind3 planet → planet candidate
+17:08 row 177: ok blind3 planet → likely false positive
+17:09 row 179: ok blind3 planet → planet candidate
+17:09 row 178: ok blind3 planet → planet candidate
+17:09 row 180: ok blind3 planet → planet candidate
+17:10 row 181: ok blind3 planet → planet candidate
+17:10 row 182: ok blind3 planet → likely false positive
+17:10 row 183: ok blind3 planet → planet candidate
+17:12 row 185: ok blind3 planet → needs follow-up
+17:12 row 184: ok blind3 planet → planet candidate
+17:13 row 187: ok blind3 planet → planet candidate
+17:13 row 186: ok blind3 planet → planet candidate
+17:14 row 188: ok blind3 planet → planet candidate
+17:14 row 189: ok blind3 planet → planet candidate
+17:15 row 191: ok blind3 planet → planet candidate
+17:15 row 190: ok blind3 planet → planet candidate
+17:16 row 192: ok blind3 planet → planet candidate
+17:16 row 193: ok blind3 planet → planet candidate
+17:17 row 194: ok blind3 planet → planet candidate
+17:18 row 195: ok blind3 planet → planet candidate
+17:18 row 196: ok blind3 planet → planet candidate
+17:19 row 198: ok blind3 planet → planet candidate
+17:19 row 197: ok blind3 planet → planet candidate
+17:21 row 199: ok blind3 planet → planet candidate
+17:49 row 173: TIMEOUT after 2700 s
+17:49 pass 2: 2 stars, 3 workers, timeout 5400 s, 27.8 GB free
+17:50 row 171: ok blind3 planet → needs follow-up
+17:50 row 173: ok blind3 planet → planet candidate
+# v3 blind_v3 run — 2026-12-06 17:50
+
+Settings: scripts/v3_frozen.py (detection 16, pixel 2 v2, secondary 4, density 16, odd/even 8 sectors; v3_verdict version 3).
+
+Stars 200: scored 177; not testable 23; errors/timeouts 0.
+
+## Pre-registered metrics: share of planets and of FPs in each class (95% Wilson intervals)
+
+| class | planets | false positives |
+|---|---|---|
+| planet candidate | 72/98 = 73.5% (95% 64.0%–81.2%) | 12/79 = 15.2% (95% 8.9%–24.7%) |
+| needs follow-up | 17/98 = 17.3% (95% 11.1%–26.0%) | 24/79 = 30.4% (95% 21.3%–41.2%) |
+| likely false positive | 9/98 = 9.2% (95% 4.9%–16.5%) | 43/79 = 54.4% (95% 43.5%–65.0%) |
+
+## Scorecard next to v2 (same stars; for comparison only)
+```
+                                                 v2 (frozen), same stars              v3
+planets called fake (likely FP)                            14/98 = 14.3%     9/98 = 9.2%
+fakes caught (likely FP)                                   39/79 = 49.4%   43/79 = 54.4%
+fakes passed as candidate                                  40/79 = 50.6%   12/79 = 15.2%
+planets as candidate                                       84/98 = 85.7%   72/98 = 73.5%
+reliability (candidates that are planets)                 84/124 = 67.7%   72/84 = 85.7%
+needs follow-up rate                       — (v2 has no follow-up class)  41/177 = 23.2%
+```
+
+v2 period mismatches among scored stars: 4 (counted as run; listed for the reader).
+
+
+# v3 blind_v3 run — 2026-12-06 17:51
+
+Settings: scripts/v3_frozen.py (detection 16, pixel 2 v2, secondary 4, density 16, odd/even 8 sectors; v3_verdict version 3).
+
+Stars 200: scored 177; not testable 23; errors/timeouts 0.
+
+## Pre-registered metrics: share of planets and of FPs in each class (95% Wilson intervals)
+
+| class | planets | false positives |
+|---|---|---|
+| planet candidate | 72/98 = 73.5% (95% 64.0%–81.2%) | 12/79 = 15.2% (95% 8.9%–24.7%) |
+| needs follow-up | 17/98 = 17.3% (95% 11.1%–26.0%) | 24/79 = 30.4% (95% 21.3%–41.2%) |
+| likely false positive | 9/98 = 9.2% (95% 4.9%–16.5%) | 43/79 = 54.4% (95% 43.5%–65.0%) |
+
+## Scorecard next to v2 (same stars; for comparison only)
+```
+                                                 v2 (frozen), same stars              v3
+planets called fake (likely FP)                            14/98 = 14.3%     9/98 = 9.2%
+fakes caught (likely FP)                                   39/79 = 49.4%   43/79 = 54.4%
+fakes passed as candidate                                  40/79 = 50.6%   12/79 = 15.2%
+planets as candidate                                       84/98 = 85.7%   72/98 = 73.5%
+reliability (candidates that are planets)                 84/124 = 67.7%   72/84 = 85.7%
+needs follow-up rate                       — (v2 has no follow-up class)  41/177 = 23.2%
+```
+
+v2 period mismatches among scored stars: 4 (counted as run; listed for the reader).
+
+
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 233497719  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 116608612  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 76420654   PLANET CANDIDATE (some checks weak or not run)
+No data found for target "TIC 41875043".
+blind FP     TIC 41875043   ValueError: No TESS 2-minute data found for TIC 41875043
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 298049015  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 457743020  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 80275202   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 156115721  LIKELY FALSE POSITIVE
+No data found for target "TIC 206763148".
+blind FP     TIC 206763148  ValueError: No TESS 2-minute data found for TIC 206763148
+No data found for target "TIC 44451202".
+blind FP     TIC 44451202   ValueError: No TESS 2-minute data found for TIC 44451202
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=175).
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 349790953  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 148659924  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 31697707   PLANET CANDIDATE (some checks weak or not run)
+No data found for target "TIC 400466395".
+blind FP     TIC 400466395  ValueError: No TESS 2-minute data found for TIC 400466395
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 54044474   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 119081096  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 137543637  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 363761216  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 86451883   LIKELY FALSE POSITIVE
+No data found for target "TIC 319282294".
+blind FP     TIC 319282294  ValueError: No TESS 2-minute data found for TIC 319282294
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 29374525   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 34505005   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 437156845  PLANET CANDIDATE (some checks weak or not run)
+No data found for target "TIC 36574157".
+blind FP     TIC 36574157   ValueError: No TESS 2-minute data found for TIC 36574157
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 9033144    LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 353586703  PLANET CANDIDATE
+No data found for target "TIC 10552342".
+blind FP     TIC 10552342   ValueError: No TESS 2-minute data found for TIC 10552342
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 385624852  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 232679662  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 219205407  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 292321872  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 365781372  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 129881395  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 118308828  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 149126400  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 117068362  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 400515645  PLANET CANDIDATE (some checks weak or not run)
+/opt/anaconda3/envs/exoplanet/lib/python3.11/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/anaconda3/envs/exoplanet/lib/python3.11/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/opt/anaconda3/envs/exoplanet/lib/python3.11/site-packages/numpy/core/fromnumeric.py:3787: RuntimeWarning: Degrees of freedom <= 0 for slice
+  return _methods._var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/opt/anaconda3/envs/exoplanet/lib/python3.11/site-packages/numpy/core/_methods.py:163: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+/opt/anaconda3/envs/exoplanet/lib/python3.11/site-packages/numpy/core/_methods.py:198: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/julienrequa/exoplanet-data/v2-freeze-worktree/pipeline.py:941: RuntimeWarning: divide by zero encountered in scalar divide
+  snr = depth / (np.std(f[~in_tr]) / np.sqrt(in_tr.sum()))
+blind FP     TIC 372913430  LIKELY FALSE POSITIVE
+No data found for target "TIC 172376068".
+blind FP     TIC 172376068  ValueError: No TESS 2-minute data found for TIC 172376068
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 156816238  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 279999655  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 1976308113 PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 407146538  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 161687209  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 137157546  LIKELY FALSE POSITIVE
+No data found for target "TIC 274002141".
+blind FP     TIC 274002141  ValueError: No TESS 2-minute data found for TIC 274002141
+No data found for target "TIC 449197624".
+blind FP     TIC 449197624  ValueError: No TESS 2-minute data found for TIC 449197624
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 422653398  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 267867517  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 358072664  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 82302240   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 153896150  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 61980227   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 366602797  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 469184909  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 15682927   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 394509844  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 287190564  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 302895996  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 141227133  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 283015592  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 233735068  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 438490744  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 284528889  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 364408162  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 167031605  LIKELY FALSE POSITIVE
+No data found for target "TIC 291732201".
+blind FP     TIC 291732201  ValueError: No TESS 2-minute data found for TIC 291732201
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 290302097  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 464067218  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 319735319  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 423903685  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 350044062  LIKELY FALSE POSITIVE
+No data found for target "TIC 329145325".
+blind FP     TIC 329145325  ValueError: No TESS 2-minute data found for TIC 329145325
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 189620016  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 291013124  LIKELY FALSE POSITIVE
+No data found for target "TIC 264460005".
+blind FP     TIC 264460005  ValueError: No TESS 2-minute data found for TIC 264460005
+No data found for target "TIC 406443564".
+blind FP     TIC 406443564  ValueError: No TESS 2-minute data found for TIC 406443564
+No data found for target "TIC 69838258".
+blind FP     TIC 69838258   ValueError: No TESS 2-minute data found for TIC 69838258
+No data found for target "TIC 139285736".
+blind FP     TIC 139285736  ValueError: No TESS 2-minute data found for TIC 139285736
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 9804616    LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 123627908  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 307956396  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 17005768   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 183979262  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 9727392    PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 253030300  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 95129101   PLANET CANDIDATE
+No data found for target "TIC 112037203".
+blind FP     TIC 112037203  ValueError: No TESS 2-minute data found for TIC 112037203
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 284050395  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 463754499  PLANET CANDIDATE
+No data found for target "TIC 37242226".
+blind FP     TIC 37242226   ValueError: No TESS 2-minute data found for TIC 37242226
+No data found for target "TIC 29959761".
+blind FP     TIC 29959761   ValueError: No TESS 2-minute data found for TIC 29959761
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 87044036   LIKELY FALSE POSITIVE
+No data found for target "TIC 60520371".
+blind FP     TIC 60520371   ValueError: No TESS 2-minute data found for TIC 60520371
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 241102583  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 155995204  LIKELY FALSE POSITIVE
+No data found for target "TIC 432422552".
+blind FP     TIC 432422552  ValueError: No TESS 2-minute data found for TIC 432422552
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 295807723  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 172871230  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind FP     TIC 233831759  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 138294130  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 287145649  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 408310006  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 159725995  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 268532343  PLANET CANDIDATE
+No data found for target "TIC 119585136".
+blind planet TIC 119585136  ValueError: No TESS 2-minute data found for TIC 119585136
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 26584326   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 142748283  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 178709444  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 317520667  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 55092869   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 48217457   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 13533330   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 233948455  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 153078576  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 75262942   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 459762279  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 142394656  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 169504920  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 443616612  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 119262291  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 201604954  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 268301217  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 149918151  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 68007716   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 291751373  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 20182780   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 335630746  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 63452790   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 399794420  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 466840711  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 71841620   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 38087018   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 19342878   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 396133015  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 7088246    PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 9828416    LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 391958006  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 100566492  PLANET CANDIDATE
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=175).
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 439456714  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 14770122   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 232967440  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 172598832  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 288144647  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 304130406  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 21113347   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 135100529  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 404340025  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 158561566  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 458478250  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 15445551   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 470171739  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 144700903  PLANET CANDIDATE (some checks weak or not run)
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=175).
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 120916706  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 417948359  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 70899085   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 53189332   LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 404456775  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 358070912  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 166833457  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 417679385  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 427761355  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 261867566  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 219852584  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 85593751   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 58825110   PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 77031414   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 145750719  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 366622912  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 126325985  PLANET CANDIDATE
+No data found for target "TIC 18885659".
+blind planet TIC 18885659   ValueError: No TESS 2-minute data found for TIC 18885659
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 240823272  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 257567854  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 165297570  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 9155187    PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 209752908  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 236887394  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 278348461  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 369455629  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 193634953  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 325670253  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 372264750  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 207077681  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 305506996  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 17746821   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 9443323    PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 1333933    PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 203214081  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 306648160  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 126606859  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 367366318  PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 211438925  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 11755687   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 57984377   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 151920165  PLANET CANDIDATE
+resuming: 195 stars already in /Users/julienrequa/code/exoplanet-search/results/v2_on_blind_v3/v2_verdicts.csv
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 43647325   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 31858843   PLANET CANDIDATE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 122441491  PLANET CANDIDATE (some checks weak or not run)
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 232038798  LIKELY FALSE POSITIVE
+WARNING: InputWarning: Coordinate string is being interpreted as an ICRS coordinate provided in degrees. [astroquery.utils.commons]
+blind planet TIC 365733349  PLANET CANDIDATE (some checks weak or not run)
+saved /Users/julienrequa/code/exoplanet-search/results/v2_on_blind_v3/v2_verdicts.csv
+PLANETS (100): no data 2, other errors 0, period mismatch 3, testable 95 → kept 84 (88%)
+   verdicts: {'PLANET CANDIDATE': 53, 'PLANET CANDIDATE (some checks weak or not run)': 31, 'LIKELY FALSE POSITIVE': 11}
+   LOST TIC 408310006 (blind planet): FAIL in ['Centroid']
+   LOST TIC 26584326 (blind planet): FAIL in ['Planet size']
+   LOST TIC 55092869 (blind planet): FAIL in ['Odd/even depths']
+   LOST TIC 119262291 (blind planet): FAIL in ['Neighbor depth']
+   LOST TIC 68007716 (blind planet): FAIL in ['Density']
+   LOST TIC 399794420 (blind planet): FAIL in ['Planet size']
+   LOST TIC 232967440 (blind planet): FAIL in ['Odd/even depths']
+   LOST TIC 53189332 (blind planet): FAIL in ['Density']
+   LOST TIC 278348461 (blind planet): FAIL in ['Density']
+   LOST TIC 207077681 (blind planet): FAIL in ['Density']
+   LOST TIC 232038798 (blind planet): FAIL in ['Odd/even depths']
+FPs (100): no data 21, other errors 0, period mismatch 1, testable 78 → caught 38 (49%)
+   FAILs per check (testable FPs): {'Detection SNR': 1, 'Odd/even depths': 10, 'Secondary eclipse': 7, 'Density': 7, 'Planet size': 19, 'Grazing': 0, 'Centroid': 6, 'Neighbor depth': 6}
+   caught by ONLY that check: {'Detection SNR': 1, 'Odd/even depths': 5, 'Secondary eclipse': 4, 'Density': 2, 'Planet size': 8, 'Grazing': 0, 'Centroid': 0, 'Neighbor depth': 1}
+   WARN (any row): 5 | errors other than no-data: []

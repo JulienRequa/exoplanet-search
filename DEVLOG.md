@@ -1483,3 +1483,21 @@ come out; nothing changes afterward."
   is committed now so the dev scorecard reproduces without the network.
 - Hashes: results/v3_freeze/MANIFEST.md5; environment: results/v3_freeze/env.txt (conda list --explicit).
 - Tag v3-freeze on this commit. blind_v3 opened only after the tag, by the runner and the v2 wrapper.
+
+## 2026-12-06 19:00 — Mac froze during the blind run; resumed (same single run)
+- The Mac stopped responding at about 18:57 and was force-restarted with the power button at 18:58 (macOS reset
+  report: "btn_rst"). The system log stops at 18:57:34 with no memory-pressure, jetsam-kill or thermal messages in
+  the hour before; the cause is not known. Only one blind process was running (frozen v2, one star at a time).
+- State at the crash (counts only; no verdict looked at): freeze complete (MANIFEST.md5, tag v3-freeze 4396f61,
+  branch and tag pushed). v3: finished before the crash (200/200 star files, report written 17:51). v2: 195/200 stars
+  saved (each row is written atomically, so no half-written row); the star being worked on had no row yet.
+- Resume = the same single run: frozen v2's own resume (dev_set.run skips stars already in the CSV), so only the 5
+  unfinished stars run and the 195 saved rows are not re-run or changed. v3 is not restarted (nothing left; its
+  run-once guard is untouched). Workers unchanged: v2 already runs one star at a time.
+
+## 2026-12-06 19:10 — blind_v3 finished; raw results committed before scoring
+- v3: 200/200 stars (17:51). v2 (tag v2-freeze): 200/200 rows (19:05, after the crash resume above).
+- Scoring script scripts/blind_v3_scorecard.py: md5 834a757b… unchanged since it was saved at 16:08:04. Correction to
+  results/blind_v3_scorecard_written.txt: it was saved 2 min after the first v3 star finished, and before saving it the
+  launch check had shown the v3 class of 2 blind stars. Its definitions are the dev scorecard's; recorded as is.
+- Raw results committed first (this commit); the scorecard is run and committed after.

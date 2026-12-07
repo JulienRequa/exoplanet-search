@@ -1,0 +1,21 @@
+{
+"row": 19,
+"kind": "blind3 FP",
+"star": "TIC 319282294",
+"TOI": 4229.01,
+"disposition": "FP",
+"is_planet": false,
+"stage": "done",
+"n_lc_sectors": 0,
+"n_tp_files": 0,
+"lc_sectors_mast_order": "",
+"v2:star": "TIC 319282294",
+"v2:error": "ValueError: No TESS 2-minute data found for TIC 319282294",
+"v2_verdict": null,
+"v2_testable": false,
+"v2_P_match": null,
+"v2_v2fp": false,
+"v3_class": "NOT_TESTABLE",
+"why": "no 2-sector v2 fit: ValueError: No TESS 2-minute data found for TIC 319282294",
+"status": "ok"
+}

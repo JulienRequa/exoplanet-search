@@ -1,0 +1,11 @@
+2026-12-06 16:05 driver start, pid 30327
+2026-12-06 16:05 v3: run 3 workers
+2026-12-06 17:51 exit code 0: scripts/v3_blind_run.py run 3
+2026-12-06 17:51 exit code 0: scripts/v3_blind_run.py report
+2026-12-06 17:51 v3: report done
+2026-12-06 17:51 v2: run (v2-freeze worktree)
+2026-12-06 19:02 resume after Mac freeze (18:58 forced restart): v2 only; v3 already finished
+2026-12-06 19:02 v2: run (v2-freeze worktree)
+2026-12-06 19:05 exit code 0: scripts/v2_on_blind_v3.py /Users/julienrequa/exoplanet-data/v2-freeze-worktree /Users/julienrequa/code/exoplanet-search/results/v2_on_blind_v3/v2_verdicts.csv
+2026-12-06 19:05 exit code 0: /Users/julienrequa/exoplanet-data/v2-freeze-worktree/dev_set.py summary /Users/julienrequa/code/exoplanet-search/results/v2_on_blind_v3/v2_verdicts.csv
+2026-12-06 19:05 driver finished

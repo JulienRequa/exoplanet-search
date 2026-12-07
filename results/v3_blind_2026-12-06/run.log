@@ -1,0 +1,204 @@
+16:05 pass 1: 200 stars, 3 workers, timeout 2700 s, 45.6 GB free
+16:07 row 001: ok blind3 FP → planet candidate
+16:07 row 002: ok blind3 FP → needs follow-up
+16:07 row 000: ok blind3 FP → planet candidate
+16:07 row 003: ok blind3 FP → NOT_TESTABLE
+16:07 row 004: ok blind3 FP → likely false positive
+16:08 row 007: ok blind3 FP → likely false positive
+16:08 row 008: ok blind3 FP → NOT_TESTABLE
+16:08 row 005: ok blind3 FP → planet candidate
+16:08 row 006: ok blind3 FP → likely false positive
+16:08 row 009: ok blind3 FP → NOT_TESTABLE
+16:09 row 011: ok blind3 FP → likely false positive
+16:09 row 012: ok blind3 FP → needs follow-up
+16:09 row 013: ok blind3 FP → NOT_TESTABLE
+16:10 row 010: ok blind3 FP → likely false positive
+16:10 row 014: ok blind3 FP → needs follow-up
+16:10 row 015: ok blind3 FP → likely false positive
+16:11 row 017: ok blind3 FP → likely false positive
+16:11 row 019: ok blind3 FP → NOT_TESTABLE
+16:11 row 016: ok blind3 FP → needs follow-up
+16:12 row 018: ok blind3 FP → likely false positive
+16:13 row 020: ok blind3 FP → likely false positive
+16:13 row 021: ok blind3 FP → likely false positive
+16:13 row 023: ok blind3 FP → NOT_TESTABLE
+16:13 row 022: ok blind3 FP → needs follow-up
+16:13 row 026: ok blind3 FP → NOT_TESTABLE
+16:14 row 025: ok blind3 FP → planet candidate
+16:14 row 024: ok blind3 FP → likely false positive
+16:15 row 027: ok blind3 FP → likely false positive
+16:15 row 028: ok blind3 FP → likely false positive
+16:15 row 029: ok blind3 FP → likely false positive
+16:16 row 030: ok blind3 FP → likely false positive
+16:16 row 031: ok blind3 FP → needs follow-up
+16:16 row 032: ok blind3 FP → likely false positive
+16:17 row 035: ok blind3 FP → needs follow-up
+16:17 row 033: ok blind3 FP → likely false positive
+16:18 row 034: ok blind3 FP → needs follow-up
+16:18 row 038: ok blind3 FP → NOT_TESTABLE
+16:18 row 036: ok blind3 FP → needs follow-up
+16:19 row 037: ok blind3 FP → needs follow-up
+16:19 row 039: ok blind3 FP → likely false positive
+16:19 row 040: ok blind3 FP → likely false positive
+16:20 row 042: ok blind3 FP → needs follow-up
+16:20 row 041: ok blind3 FP → planet candidate
+16:20 row 045: ok blind3 FP → NOT_TESTABLE
+16:20 row 043: ok blind3 FP → planet candidate
+16:21 row 046: ok blind3 FP → NOT_TESTABLE
+16:21 row 044: ok blind3 FP → likely false positive
+16:21 row 047: ok blind3 FP → needs follow-up
+16:22 row 048: ok blind3 FP → needs follow-up
+16:22 row 049: ok blind3 FP → needs follow-up
+16:22 row 050: ok blind3 FP → needs follow-up
+16:23 row 052: ok blind3 FP → likely false positive
+16:23 row 051: ok blind3 FP → needs follow-up
+16:23 row 053: ok blind3 FP → needs follow-up
+16:24 row 054: ok blind3 FP → planet candidate
+16:24 row 056: ok blind3 FP → likely false positive
+16:24 row 055: ok blind3 FP → likely false positive
+16:25 row 057: ok blind3 FP → likely false positive
+16:25 row 059: ok blind3 FP → likely false positive
+16:25 row 058: ok blind3 FP → likely false positive
+16:26 row 060: ok blind3 FP → planet candidate
+16:27 row 062: ok blind3 FP → likely false positive
+16:27 row 061: ok blind3 FP → likely false positive
+16:28 row 064: ok blind3 FP → needs follow-up
+16:28 row 065: ok blind3 FP → likely false positive
+16:28 row 066: ok blind3 FP → NOT_TESTABLE
+16:28 row 063: ok blind3 FP → needs follow-up
+16:29 row 069: ok blind3 FP → needs follow-up
+16:29 row 068: ok blind3 FP → likely false positive
+16:29 row 067: ok blind3 FP → likely false positive
+16:30 row 070: ok blind3 FP → planet candidate
+16:30 row 072: ok blind3 FP → NOT_TESTABLE
+16:30 row 071: ok blind3 FP → likely false positive
+16:31 row 075: ok blind3 FP → NOT_TESTABLE
+16:31 row 073: ok blind3 FP → likely false positive
+16:31 row 074: ok blind3 FP → likely false positive
+16:31 row 076: ok blind3 FP → NOT_TESTABLE
+16:31 row 077: ok blind3 FP → NOT_TESTABLE
+16:31 row 078: ok blind3 FP → NOT_TESTABLE
+16:32 row 079: ok blind3 FP → needs follow-up
+16:32 row 080: ok blind3 FP → likely false positive
+16:33 row 081: ok blind3 FP → needs follow-up
+16:33 row 082: ok blind3 FP → likely false positive
+16:34 row 083: ok blind3 FP → likely false positive
+16:34 row 085: ok blind3 FP → likely false positive
+16:34 row 087: ok blind3 FP → NOT_TESTABLE
+16:34 row 084: ok blind3 FP → likely false positive
+16:35 row 088: ok blind3 FP → likely false positive
+16:35 row 090: ok blind3 FP → NOT_TESTABLE
+16:35 row 091: ok blind3 FP → NOT_TESTABLE
+16:35 row 086: ok blind3 FP → likely false positive
+16:35 row 093: ok blind3 FP → NOT_TESTABLE
+16:35 row 089: ok blind3 FP → planet candidate
+16:36 row 092: ok blind3 FP → needs follow-up
+16:36 row 094: ok blind3 FP → planet candidate
+16:36 row 095: ok blind3 FP → likely false positive
+16:36 row 096: ok blind3 FP → NOT_TESTABLE
+16:37 row 097: ok blind3 FP → likely false positive
+16:38 row 098: ok blind3 FP → planet candidate
+16:38 row 100: ok blind3 planet → planet candidate
+16:38 row 099: ok blind3 FP → needs follow-up
+16:39 row 101: ok blind3 planet → planet candidate
+16:40 row 104: ok blind3 planet → planet candidate
+16:40 row 102: ok blind3 planet → needs follow-up
+16:40 row 105: ok blind3 planet → NOT_TESTABLE
+16:40 row 103: ok blind3 planet → needs follow-up
+16:41 row 106: ok blind3 planet → likely false positive
+16:42 row 107: ok blind3 planet → needs follow-up
+16:42 row 108: ok blind3 planet → planet candidate
+16:42 row 109: ok blind3 planet → needs follow-up
+16:43 row 112: ok blind3 planet → planet candidate
+16:43 row 110: ok blind3 planet → needs follow-up
+16:44 row 111: ok blind3 planet → planet candidate
+16:44 row 114: ok blind3 planet → planet candidate
+16:44 row 113: ok blind3 planet → planet candidate
+16:45 row 116: ok blind3 planet → needs follow-up
+16:45 row 115: ok blind3 planet → planet candidate
+16:45 row 118: ok blind3 planet → planet candidate
+16:46 row 117: ok blind3 planet → planet candidate
+16:46 row 120: ok blind3 planet → likely false positive
+16:46 row 119: ok blind3 planet → needs follow-up
+16:47 row 121: ok blind3 planet → needs follow-up
+16:47 row 122: ok blind3 planet → planet candidate
+16:47 row 123: ok blind3 planet → planet candidate
+16:48 row 124: ok blind3 planet → likely false positive
+16:48 row 125: ok blind3 planet → planet candidate
+16:48 row 126: ok blind3 planet → planet candidate
+16:49 row 127: ok blind3 planet → planet candidate
+16:49 row 129: ok blind3 planet → likely false positive
+16:50 row 128: ok blind3 planet → planet candidate
+16:50 row 130: ok blind3 planet → needs follow-up
+16:50 row 131: ok blind3 planet → needs follow-up
+16:51 row 132: ok blind3 planet → planet candidate
+16:51 row 133: ok blind3 planet → planet candidate
+16:51 row 134: ok blind3 planet → planet candidate
+16:52 row 135: ok blind3 planet → planet candidate
+16:52 row 136: ok blind3 planet → needs follow-up
+16:52 row 137: ok blind3 planet → planet candidate
+16:53 row 138: ok blind3 planet → planet candidate
+16:53 row 139: ok blind3 planet → planet candidate
+16:53 row 140: ok blind3 planet → planet candidate
+16:54 row 143: ok blind3 planet → planet candidate
+16:54 row 142: ok blind3 planet → likely false positive
+16:54 row 141: ok blind3 planet → planet candidate
+16:55 row 146: ok blind3 planet → planet candidate
+16:55 row 144: ok blind3 planet → planet candidate
+16:55 row 145: ok blind3 planet → planet candidate
+16:56 row 147: ok blind3 planet → planet candidate
+16:57 row 149: ok blind3 planet → planet candidate
+16:57 row 148: ok blind3 planet → planet candidate
+16:57 row 150: ok blind3 planet → needs follow-up
+16:58 row 152: ok blind3 planet → planet candidate
+16:58 row 151: ok blind3 planet → planet candidate
+16:58 row 153: ok blind3 planet → planet candidate
+16:59 row 154: ok blind3 planet → likely false positive
+16:59 row 155: ok blind3 planet → planet candidate
+17:00 row 157: ok blind3 planet → planet candidate
+17:00 row 156: ok blind3 planet → likely false positive
+17:00 row 158: ok blind3 planet → planet candidate
+17:01 row 159: ok blind3 planet → planet candidate
+17:01 row 160: ok blind3 planet → needs follow-up
+17:02 row 161: ok blind3 planet → planet candidate
+17:03 row 162: ok blind3 planet → planet candidate
+17:03 row 163: ok blind3 planet → planet candidate
+17:03 row 164: ok blind3 planet → planet candidate
+17:03 row 165: ok blind3 planet → needs follow-up
+17:04 row 167: ok blind3 planet → needs follow-up
+17:04 row 166: ok blind3 planet → planet candidate
+17:04 row 170: ok blind3 planet → NOT_TESTABLE
+17:04 row 169: ok blind3 planet → planet candidate
+17:04 row 168: ok blind3 planet → planet candidate
+17:05 row 171: ERROR blind3 planet → ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed c
+17:06 row 174: ok blind3 planet → planet candidate
+17:06 row 172: ok blind3 planet → planet candidate
+17:06 row 175: ok blind3 planet → planet candidate
+17:08 row 176: ok blind3 planet → planet candidate
+17:08 row 177: ok blind3 planet → likely false positive
+17:09 row 179: ok blind3 planet → planet candidate
+17:09 row 178: ok blind3 planet → planet candidate
+17:09 row 180: ok blind3 planet → planet candidate
+17:10 row 181: ok blind3 planet → planet candidate
+17:10 row 182: ok blind3 planet → likely false positive
+17:10 row 183: ok blind3 planet → planet candidate
+17:12 row 185: ok blind3 planet → needs follow-up
+17:12 row 184: ok blind3 planet → planet candidate
+17:13 row 187: ok blind3 planet → planet candidate
+17:13 row 186: ok blind3 planet → planet candidate
+17:14 row 188: ok blind3 planet → planet candidate
+17:14 row 189: ok blind3 planet → planet candidate
+17:15 row 191: ok blind3 planet → planet candidate
+17:15 row 190: ok blind3 planet → planet candidate
+17:16 row 192: ok blind3 planet → planet candidate
+17:16 row 193: ok blind3 planet → planet candidate
+17:17 row 194: ok blind3 planet → planet candidate
+17:18 row 195: ok blind3 planet → planet candidate
+17:18 row 196: ok blind3 planet → planet candidate
+17:19 row 198: ok blind3 planet → planet candidate
+17:19 row 197: ok blind3 planet → planet candidate
+17:21 row 199: ok blind3 planet → planet candidate
+17:49 row 173: TIMEOUT after 2700 s
+17:49 pass 2: 2 stars, 3 workers, timeout 5400 s, 27.8 GB free
+17:50 row 171: ok blind3 planet → needs follow-up
+17:50 row 173: ok blind3 planet → planet candidate

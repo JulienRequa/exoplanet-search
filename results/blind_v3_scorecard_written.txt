@@ -1,0 +1,8 @@
+scripts/blind_v3_scorecard.py written 2026-12-06 16:08 before any blind_v3 result was read; md5 834a757b65be728b981c07918f867c35. Tested on dev-test data only; dev columns match results/allsectors_dev_rerun_2026-12-06/SUMMARY.md exactly. Committed with the raw results (not before, so HEAD stays on the tag while the runner may resume).
+
+CORRECTION (2026-12-06 19:10, added before the scorecard was run): the line above says "before any blind_v3 result was
+read". That is not exactly true. The v3 blind run started at 16:05:53; the first v3 star file is from 16:07:06; this
+script was saved at 16:08:04. Before saving it, Claude's launch check printed the last lines of the v3 run log, which
+showed the v3 class of 2 blind stars (both from the FP group). No other result was seen before the script was saved.
+The script's definitions are the dev scorecard's (allsectors_dev_rerun.scorecard) and Julien's DEVLOG wording, with
+nothing chosen by Claude; md5 at 19:06 is still 834a757b65be728b981c07918f867c35 (unchanged since 16:08:04).
