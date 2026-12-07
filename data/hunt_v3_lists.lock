@@ -1,0 +1,6 @@
+snapshot data/toi_2026-12-06.csv md5 9e4624dba8d892fd49541a17e7ba31df (downloaded 2026-12-06 from ExoFOP)
+excluded stars 693
+A data/hunt_v2_targets_2026-11-25.csv md5 684506ef9e006f93f19e50b695e3986f rows 2896 stars 2891
+B not built: 0 TOIs match 'TFOPWG = PC, added since data/toi_2026-11-24.csv' (8 new TOIs, 4 in the cuts, TFOPWG disposition not yet assigned); waits for Julien
+C data/hunt_v3C_apc_2026-12-06.csv md5 4319bd2e39aa2b4bf246b48d2dd9f35b rows 306 stars 306
+overlap A-C stars 0

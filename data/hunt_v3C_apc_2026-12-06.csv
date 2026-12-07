@@ -1,0 +1,307 @@
+TOI,TIC ID,TFOPWG Disposition,Period (days),Depth (ppm),TESS Mag,Comments
+131.01,235037761,APC,6.2407826,6114.0,9.8567,V shaped; TFOP APC; previously retired as BEB due to chromaticity
+138.01,277683130,APC,6.1982648516705705,3780.601867039333,9.5739,TFOP SB2/APC
+153.01,231081369,APC,7.6316384,4580.0,11.7349,
+162.01,99493790,APC,7.764691,24530.0,11.6834,previously retired as EB; now APC
+180.01,51912829,APC,0.835389856074935,2265.36566185635,9.5183,TFOP APC; retired as BEB; clear secondary
+182.01,76989773,APC,1.7691703026302423,8744.237703170093,9.683,v-shaped; TFOP BEB/APC
+211.01,300293197,APC,6.563865142331111,2147.961854947901,9.4906,TFOPWG APC/BEB
+243.01,149010208,APC,3.43730925605269,15017.9801246727,11.681,Gaia radius is 1.8 Rsun. Planet radius is big.
+252.01,237924601,APC,1.00218525235705,2319.99723240392,11.7497,TFOP APC; synchronized to variability
+275.01,373844472,APC,0.9195617,9180.0,11.0611,TFOP APC/BEB; v-shaped
+293.01,355637190,APC,0.8054361,2980.0,11.024,V-shaped; TFOP APC: previously retired as BEB due to chromaticity; some odd-even
+298.01,206686292,APC,1.32871823316226,9179.50741865823,12.7602,large; V-shaped; RAVE RV error ~8 km/s
+308.01,281710229,APC,8.3092965,17010.0,11.7628,v-shaped; TFOP; previously retired as BEB due to chromaticity
+311.01,434105231,APC,0.7963207412645589,20952.543373376688,12.9517,V-shaped; some odd-even; TFOP APC/BEB
+312.01,180145006,APC,3.54123103711607,5029.73687145404,12.2607,
+319.01,389753172,APC,0.7135373,18540.0,12.7464,There is a potential odd even; TFOP APC: previously retired as BEB due to chromaticity
+350.01,199731190,APC,2.5130547,5050.0,12.3856,TFOP APC: previously retired as BEB to chromaticity; odd-even
+354.01,100097716,APC,3.0002084,8545.0,11.3534,Two stars in the same pixel; possible synchronized spot rotation; Large radius; V shaped
+361.01,144276942,APC,1.53516515472807,2977.63064947235,11.9699,TFOP APC; formerly retired as BEB
+363.01,262530780,APC,8.22388,16190.0,12.9465,
+372.01,441075486,APC,1.1202752,17470.0,12.0312,likely EB; V-shaped; TFOP APC; previously BEB due to chromaticity
+392.01,328350926,APC,0.849067358326307,4907.24755314562,8.300901,same pixel as 328350925 and 328350924
+395.01,38541473,APC,6.06134411974424,15346.1553013579,10.7706,large; CORALIE spectra indicate EBLM
+407.01,349518800,APC,2.1654694,4990.0,12.7862,TFOP SB1/APC
+427.01,70914192,APC,0.6090253,6100.0,10.361,V-shaped; depth is actually 5ppt; there is a dmag 4 neighbor at 2.5
+446.01,1449640,APC,3.50180229367037,16196.1912060109,11.921,TFOP APC; retired as SB1
+447.01,14091633,APC,5.52927430958881,17914.457667339,8.8695,big;
+472.01,52280468,APC,0.5682596,42540.0,12.3123,no GAIA radius with Teff 3869K; large planet around an M star if real
+496.01,88977253,APC,2.767691,22690.263354,12.33,TFOP APC; previously retired as EBLM per Coal and SWASP team (dRV=65 km/s; 14 RVs)	
+502.01,172193428,APC,2.94126939125399,2421.36967534003,10.3773,odd-even; V-shaped; possible EB
+516.01,318937509,APC,1.04855,34644.953978,14.114,v-shaped; TFOP APC/retired as SB2
+541.01,143271144,APC,1.35340841811146,18071.082170373,14.7117,low SNR
+565.01,1103432,APC,3.72716413173295,17476.7084817377,12.8283,possible synchronization; TFOP SB1/APC; very large
+572.01,289535142,APC,2.3382708901841,14693.7520628063,12.54,TFOP APC; retired as SB1
+577.01,410094645,APC,3.329754,21380.0,12.4167,large possible hot Jupiter; GAIA Rstar=1.54 so the planet may be potentially smaller than 29 REarth
+585.01,190990336,APC,5.547255,11569.0,8.9544,~500 ppm secondary; TFOP SB1/APC
+608.01,186547153,APC,1.1908287,2040.0,10.1978,TFOP APC/SB2
+609.01,134404603,APC,4.9699991,12601.0,9.836,TFOP APC/SB2
+621.01,30828562,APC,3.1123343,6080.0,8.1327,TFOP APC; possible hot Jupiter
+630.01,123898871,APC,4.9091704,13100.0,9.84786,
+668.01,102195674,APC,4.37873023118368,30199.2684096967,11.3425,TFOP APC/SB1; retired as EB
+749.01,5868998,APC,0.63554,51164.635251,13.9372,Likely EB
+753.01,61988212,APC,0.555255,23416.400387,14.3042,Likely EB; Gaia Rstar = 0.66Rsun
+759.01,152147232,APC,4.2135662,6400.0,11.6713,TFOP APC/SB1
+764.01,181159386,APC,5.63166625878689,13883.4017678224,11.1689,TFOP APC; too large (Rp > 30Re)
+827.01,270507305,APC,1.22827060851192,7013.53982781647,11.5746,v shaped; large; TFOP ambiguous planet candidate; possible synchronization; likely EB
+831.01,307610438,APC,1.56173569422379,4445.08573562617,8.8098,TFOP APC; almost synchronized at 2x period; no odd-even or secondary; 2 stars in pixel
+877.01,255704097,APC,6.01580197427529,5341.67963519806,10.6237,TFOP APC
+890.01,333607525,APC,3.2022978,41820.0,10.936,TFOPWG APC; retired as SB2
+911.01,389070884,APC,8.584180570106597,9234.777803715597,7.9771,TFOP APC/SB1; V-shaped
+947.01,262330063,APC,7.31523,8225.0,10.642,needs follow-up to determine which star is source. TFOP APC; previously retired as  SB2
+1039.01,461867584,APC,4.420125,2466.0,8.5483,Transitting object might be too big as star is hot and distant (potential B4IV from Simbad which would imply radius > 30 Re); TFOP EB/APC
+1085.01,381979901,APC,3.2541181,13620.0,11.6577,TFOP APC/SB2; 1000pm secondary; phased
+1114.01,409934330,APC,2.488771655318735,4840.679624332092,8.1129,Gaia DR2 Rstar=3.577 Rsun; companion possibly too large to be planetary; TFOP APC/BEB
+1115.01,379286801,APC,4.45199,8483.38,10.526,V-shaped and possibly EB
+1123.01,469782185,APC,1.20928,11883.8,10.2398,Large candidate
+1124.01,128790976,APC,3.5187707,5634.0,7.2235,TFOP BEB/APC; v-shaped
+1149.01,117789567,APC,2.32014869290073,4816.840242832021,7.9172,TFOP APC/BEB/RR variable hot star; V-shaped; likely too large (B8 host star with no stellar radius); possibly synchronized
+1179.01,148914726,APC,1.2615323,2841.0,10.1313,TFOPWG BEB/APC; small secondary
+1190.01,287196418,APC,3.694982022576505,7178.687342973061,9.80529,variable host star; TFOP APC/BEB due to TRES DT
+1251.01,233120979,APC,5.963050676413798,9819.84716544309,10.6479,TFOP APC/SB1; Gaia SB1 at this period
+1254.01,236714379,APC,1.018024251660829,2608.7856262761293,10.794,V-shaped; possible odd-even; 2 stars in pixel; possible large-amplitude phase modulation at 2x orbital period
+1307.01,236815160,APC,2.534623169981408,5119.247324691692,10.7967,Teff = 5000 + plx = 1.5 indicate subgiant or giant; no stellar parameters; 650 ppm secondary likely too deep to be consistent with planetary companion
+1311.01,378159598,APC,6.140714555925152,9589.55435863098,10.5819,Very large for period; likely EB; ~600 ppm secondary in SPOC s14 s86 multisector;  v-shaped; TFOPWG SB1/APC
+1322.01,240450679,APC,3.37644,5791.2,10.0819,TFOP FP
+1351.01,1718201850,APC,5.9294089,14536.0,10.3267,variable star; no stellar parameters; visual binary; ~400 ppm secondary; TFOP APC/SB1
+1352.01,336740528,APC,5.2958813,5100.0,10.4209,TFOP APC/SB2
+1371.01,162130054,APC,5.009523532246167,9323.741084317578,9.948,TFOP APC/SB1; SuperWASP FP; V-shaped; possible 400 ppm secondary
+1409.01,115771549,APC,4.718286622397837,2789.0710017978563,8.3764,TFOP APC/SM; potential 150 ppm secondary; host is part of a visual binary
+1412.01,116483734,APC,4.731977,3470.0,11.0997,
+1414.01,125442121,APC,3.019625426596553,11317.71060671417,11.029,KELT-5; TFOP APC/SB1; rapidly rotating host; possible brown dwarf
+1425.01,350132371,APC,1.0318262987269038,5232.586663431535,9.25755,TFOP APC/BEB/RVD; significant odd-even
+1455.01,387259626,APC,3.6231364,17749.0,10.1543,4.8 sigma odd/even; secondary eclipse consistent with ultrahot Jupiter; TFOP SB1/APC
+1457.01,176860064,APC,6.3768174,2760.0,7.1145,v-shaped; no stellar parameters; host may be a giant star
+1461.01,44631965,APC,3.5685944915848897,20260.874380459183,11.3805,match to KELT/SuperWASP FP
+1528.01,285543785,APC,9.9385371,8146.539464793035,9.716,No stellar information; V-shaped; likely too large; variable host; TFOP APC/VPC-/RR
+1553.01,327341626,APC,5.9382163,6171.0,10.3478,TFOP APC/SB1; V-shaped; in Gaia NSS list as SB1 at this period
+1564.01,250724252,APC,0.5596691,4538.0,10.2845,V-shaped; TFOP BEB/APC; phase modulations
+1787.01,372730331,APC,8.7046669,9660.0,10.3774,large for insolation; v-shaped; likely EB
+1822.01,9392421,APC,9.6136615,7000.0,10.7184,TFOP APC/VPC+/SB1/SB2
+1834.01,71612483,APC,1.2164402,15450.0,11.4951,V-shaped; slight odd-even
+1849.01,23740089,APC,9.862756,4278.0,10.4985,actual period is ~9.8 days; potential secondary; TFOP APC/BEB
+1850.01,149577217,APC,7.39143,5880.0,10.626,Large odd-even; but only 3 transits available. Need SG1 confirmation.
+1851.01,378976682,APC,6.0179742,13910.0,13.1369,V-shaped; consistent with a grazing HJ
+1857.01,180652891,APC,0.7759895,2450.0,9.2427,V-shaped; grazing; TFOP SB2/APC
+1889.01,139771134,APC,0.913449513075635,4262.07486887452,12.5093,difference image reasonably consistent with target despite small nominal shift; V-shaped; some depth-aperture correlation; CTOI from Adina Feinstein
+1940.01,7413227,APC,3.41586675557478,2841.7825532302595,9.46381,possible EB; V-shaped; ~400 ppm secondary in SPOC s1-s65 multisector
+1968.01,210445631,APC,3.97195,7670.0,10.52,crowded field
+1974.01,295562522,APC,5.438218,7830.0,10.5833,V-shaped; difference image result inconsistent between orbits; spectral disposition SB1
+1976.01,329888006,APC,7.6943096,7400.0,8.8681,no information of the star on TIC 8; see observing notes re: potential chromaticity; may not be main sequence star
+1986.01,468997317,APC,7.50438291556428,12479.717683201,8.135,"no stellar radius; variable star; Host type is B9III. Too large with that radius, assuming solar radius in SPOC report; TFOP APC/EB"
+1987.01,349088467,APC,2.5861562074344797,2218.2234098599884,9.62418,TFOP SB2/APC; v-shaped
+1999.01,447206604,APC,7.2133579,8814.0,10.4109,V-shaped. Large for insolation. Likely EB. See observing notes regarding BEB.
+2030.01,422656370,APC,1.3254452290799286,3413.195505871451,10.8489,TFOP SM/APC; V-shaped and probably synchronized; possible odd-even
+2038.01,235937532,APC,3.732128579952163,3435.54956801814,10.5352,TFOP APC/SB1; Gaia SB1 at this period; significant phase modulations
+2055.01,322062001,APC,4.6981739,7417.0,10.6526,V-shaped; TFOP BEB/APC/ST3
+2108.01,347538174,APC,6.802646185857878,16385.47666010851,10.223,very large PC; v-shaped; TFOP APC/SB1
+2121.01,88996391,APC,2.319565383747797,19508.69535763733,11.9441,transits get shallower over time and no longer transiting as of S80; TFOP APC/BEB/RVD; Gaia DR3 NSS SB1 at 246.31 d
+2165.01,73560357,APC,0.9499984703183288,3859.751933048005,10.8207,TFOP APC/SB2 ~600 ppm secondary; ellipsoidal variations
+2203.01,355600246,APC,3.05630996854852,17308.3639677753,12.3775,Two peaks in the Coralie spectra. Retired as APC/PC/SM
+2233.01,421455387,APC,2.50876,5830.060232484735,10.9896,V-shaped; two stars in the TESS pixel
+2234.01,271491157,APC,2.91615,2280.0,10.7837,
+2243.01,1990842033,APC,5.41418,7850.0,10.8068,Rp/R* is 0.08; two stars in pixel; no stellar radius
+2302.01,144000801,APC,1.31038317126745,3904.28247407562,11.0075,V-shaped; there may be some phase offset in odd/even transits
+2305.01,232079930,APC,0.918902041812105,6718.84929087396,12.8483,v-shaped; grazing incidence; likely EB; also observed in S01
+2311.01,25139786,APC,1.59337716445375,7842.02214410692,12.0892,Possible secondary consistent with planetary origin; possibly EB; also observed in S01
+2315.01,302333151,APC,1.440707017712051,4514.403992462804,11.0675,v-shaped; also observed in S01
+2325.01,152800085,APC,4.26991,2240.0,9.5103,two stars in pixel; possible slight secondary at 0.5 phase; artifact TIC 152800082 close by
+2351.01,290036495,APC,5.252480850559924,22612.29439432564,12.1103,v-shaped; likely EB; see observing notes; CTOI from Marco Montalto; TFOP APC/SM
+2377.01,146165619,APC,1.6766685626912416,33350.887734947435,14.1858,V-shaped; faint host; TFOP BEB/APC
+2383.01,20897611,APC,3.1353643361628465,8607.413644032387,10.459,TFOP APC/SB1; possible odd-even in QLP but not clear in single sector SPOC
+2387.01,237885040,APC,5.66010975408214,8427.67788781973,11.8933,v-shaped; secondary
+2396.01,333734769,APC,1.5099302,2230.0,11.4944,minor depth-aperture correlation; CTOI from Marco Montalto; TFOP APC/BEB; likely FP
+2440.01,129839175,APC,0.646157091483488,6290.62113888373,11.0529,V-shaped; possibly EB
+2444.01,29959760,APC,1.64738872642782,32325.7685305953,13.6732,V-shaped; marginal odd-even (2 sigma) Brighter neighbor; SG1 should check neighbor
+2489.01,279327604,APC,1.42695100862602,2881.7106387159,11.2451,Potential odd-even
+2491.01,80567842,APC,5.92777000494769,12984.5364661418,11.0233,large; pre-eclipse bump potentially due to ellipsoidal variation
+2516.01,295947393,APC,5.4927168,5290.0,9.9552,excess flux in last two transits due to detrending issues
+2521.01,72556406,APC,5.563087,2520.0,10.8218,RV error ~4.3 km/s
+2546.01,388089437,APC,2.1811989,2300.0,11.8215,TFOP APC/PC/SB2; Gaia DR2 RV error ~9.7 km/s; see observing notes regarding composite spectrum
+2556.01,468981993,APC,8.01493233360304,4426.46891177938,10.7003,strong TTVs
+2602.01,191928543,APC,7.23406401676843,10621.8735536158,11.83,Y1 data confirms 7.234 d period; Gaia DR2 RV error 3.93 km/s
+2644.01,385332171,APC,9.74397439850972,6711.05905664892,10.9206,slightly v-shaped
+2663.01,423666115,APC,0.58228,3170.0,12.7147,V-shaped; found in faint-star QLP search
+2674.01,434496663,APC,7.2972359,3780.0,10.185,slight depth-aperture and centroid offset to N; Gaia DR2 RV error ~5.5 km/s
+2677.01,398736713,APC,6.4967452,4930.0,10.8489,found in faint-star QLP search
+2694.01,146467673,APC,1.6375324,11120.0,12.575,no radius; found in faint-star QLP search; parent of TIC8 SPLIT into two fainter stars and target may be on brighter of the two; possible SG1 NEB or NPC
+2695.01,140284353,APC,0.5566811,3250.0,13.0494,V-shaped; found in faint-star QLP search
+2740.01,301281965,APC,0.5348968,6240.0,13.2633,V-shapd; found in faint-star QLP search
+2745.01,237770757,APC,1.7932884,16170.0,11.9685,found in faint-star QLP search
+2747.01,237632488,APC,0.5209929,8570.0,12.8494,V-shaped; found in faint-star QLP search
+2756.01,147437399,APC,1.5622382,3230.0,12.2592,V-shaped; found in faint-star QLP search
+2762.01,79431527,APC,3.9072351,14650.0,12.4325,found in faint-star QLP search
+2766.01,284288093,APC,7.2748135,15010.0,11.7351,found in faint-star QLP search
+2773.01,420962989,APC,0.5993364,2180.0,12.993,found in faint-star QLP search
+2819.01,387275908,APC,4.3905982803126795,8720.930410479257,11.6805,found in faint-star QLP search; ~1300 ppm secondary in spoc-s1-s72; possibly synchronized
+2830.01,307456716,APC,4.2555436,2410.0,11.8365,found in faint-star QLP search
+2837.01,238020894,APC,0.860246683373966,14559.4590958634,13.5012,no stellar parameters; V-shaped; found in faint-star QLP search; TFOP BEB/APC
+2857.01,419148828,APC,0.621603115386493,2344.62497578753,12.4644,found in faint-star QLP search; possible secondary; period updated to 2x alerted period (0.3 days) with spoc-s61-b0A
+2941.01,4729001,APC,0.7127815,26500.0,12.6858,found in faint-star QLP search; possible odd-even; v-shaped; Gaia DR2 Rstar ~0.9775 Rsun
+2984.01,168405330,APC,9.162268,20340.0,11.9316,found in faint-star QLP search
+3033.01,398725538,APC,3.9982381,53030.0,13.5836,V-shaped; found in faint-star QLP search
+3057.01,67622702,APC,0.58007,16320.0,13.4444,V-shaped; found in faint-star QLP search
+3067.01,459157691,APC,7.4365725,5020.0,11.686,V-shaped; found in faint-star QLP search
+3123.01,60768923,APC,1.8703411,9570.0,11.099,V-shaped; found in faint-star QLP search
+3127.01,17361,APC,3.606557,9930.0,11.342,found in faint-star QLP search; CTOI from Montalto et al. (2020)
+3155.01,457272901,APC,4.6492201,7880.0,11.6104,found in faint-star QLP search
+3156.01,457110913,APC,0.7463239,24240.0,13.2294,found in faint-star QLP search
+3213.01,314013231,APC,2.5395579,24200.0,13.0427,found in faint-star QLP search
+3233.01,265633507,APC,0.9787891,6770.0,12.8299,found in faint-star QLP search
+3282.01,219924802,APC,2.9478339,5030.0,11.7212,V-shaped; found in faint-star QLP search
+3302.01,383299778,APC,1.5570251,4220.0,12.909,found in faint-star QLP search
+3308.01,365554300,APC,0.7614693,5980.0,13.3095,found in faint-star QLP search; no stellar radius
+3322.01,306357884,APC,1.0571733,2140.0,11.5624,found in faint-star QLP search
+3349.01,50909831,APC,2.0272642,4320.0,11.3546,V-shaped; found in faint-star QLP search
+3390.01,96055535,APC,5.4033373,14900.0,13.2958,found in faint-star QLP search
+3430.01,118329434,APC,5.0949767,4150.0,11.8807,found in faint-star QLP search
+3511.01,416368336,APC,1.0847915019022742,16723.329834284526,13.4539,found in faint-star QLP search; V-shaped; TFOP APC/BEB; ~6000 ppm secondary in spoc s14-s86
+3531.01,316038054,APC,3.80998576239559,13073.8770598144,10.711,found in faint-star QLP search; large; multiple stars in pixel
+3552.01,247283054,APC,0.9277787,3020.0,12.2196,V-shaped; found in faint-star QLP search
+3556.01,230840853,APC,4.118453833566168,15901.3728231607,12.7054,TFOP APC/BEB; 2800 ppm secondary; found in faint-star QLP search
+3590.01,236638487,APC,4.4064273,5280.0,12.3705,slightly V-shaped; found in faint-star QLP search; TFOP APC/SB1
+3654.01,396556650,APC,2.277182,5220.0,12.7096,found in faint-star QLP search
+3655.01,94609570,APC,3.3325651,12600.0,12.1904,V-shaped; found in faint-star QLP search
+3670.01,331854794,APC,2.19477674210859,7174.20961803488,12.8464,found in faint-star QLP search; v-shaped
+3680.01,311703724,APC,1.7054246,3781.0,11.3584,V-shaped; found in faint-star QLP search; TFOP ST3/APC
+3695.01,203096531,APC,0.6041576,4997.0,13.3968,found in faint-star QLP search; possible shallow secondary may be consistent with USP hot Jupiter
+3697.01,470783598,APC,9.9441709,15252.0,11.7635,found in faint-star QLP search; TFOP ST3/APC; V-shaped and large; possible secondary
+3731.01,115457180,APC,5.6619072,4350.0,11.0131,found in faint-star QLP search; TFOP SM/APC following observation of a double or triple lined spectrum; possibly synchronized
+3756.01,67300566,APC,4.42367318911426,10682.1531771965,11.5552,found in faint-star QLP search; multiple stars in pixel
+3760.01,440186528,APC,0.5318566,15890.0,13.0123,V-shaped; found in faint-star QLP search
+3770.01,8621049,APC,0.9183768,6480.0,13.4706,V-shaped; found in faint-star QLP search
+3776.01,68388114,APC,1.3312309,7150.0,12.9076,V-shaped; found in faint-star QLP search
+3786.01,321250206,APC,2.1040634,3200.0,12.3433,found in faint-star QLP search
+3792.01,453348525,APC,0.7729066,2850.0,12.7859,found in faint-star QLP search
+3806.01,16076354,APC,2.9859012,4150.0,11.9181,found in faint-star QLP search
+3826.01,9346507,APC,4.9807125,26850.0,12.6865,found in faint-star QLP search
+3838.01,307915084,APC,0.8275646,3670.0,12.7477,V-shaped; found in faint-star QLP search; possible odd-even; TFOP APC/BEB
+3839.01,298074043,APC,3.0193545,2360.0,12.8957,found in faint-star QLP search
+3844.01,165885558,APC,0.896271,12490.0,12.9959,found in faint-star QLP search; TFOP APC previously retired as BEB; ~6 sigma offset in spoc-s47
+3859.01,1122079,APC,1.8460997,3740.0,12.7134,V-shaped; found in faint-star QLP search
+3906.01,180607846,APC,0.6451059,3430.0,12.773,V-shaped; found in faint-star QLP search; TFOP BEB/APC
+3908.01,165412561,APC,1.46809916961557,18506.4662143583,11.4582,V-shaped; found in faint-star QLP search; large
+3932.01,408094424,APC,2.4892754,2750.0,11.3258,found in faint-star QLP search
+3966.01,262880826,APC,3.9967263,12060.0,12.0753,found in faint-star QLP search
+3968.01,252071095,APC,2.2171904,3010.0,11.7345,found in faint-star QLP search; no stellar radius; v-shaped
+3995.01,347210614,APC,6.4219775,22004.0,12.1602,found in faint-star QLP search; TFOP APC/SB1; no stellar radius; host is likely evolved F star
+4063.01,219499488,APC,1.63230615770005,12429.1862217426,13.0444,V-shaped; found in faint-star QLP search
+4146.01,23124038,APC,0.7011578,5890.0,11.5765,V-shaped; found in faint-star QLP search
+4176.01,58533991,APC,3.2089372,6310.0,9.5399,large planet candidate; additional variability in LC
+4177.01,130981260,APC,3.6928289,5223.0,10.1793,variable host
+4194.01,299176311,APC,1.0432995,3260.0,12.5496,found in faint-star QLP search
+4210.01,409315469,APC,1.0754208,4950.0,12.9715,V-shaped; found in faint-star QLP search
+4212.01,126864892,APC,2.3485025,3070.0,11.974,found in faint-star QLP search
+4266.01,442050698,APC,0.8118585,6450.0,13.453,found in faint-star QLP search
+4267.01,80783538,APC,1.2125595,5110.0,13.079,found in faint-star QLP search
+4285.01,310105752,APC,1.1703152,5380.0,12.9526,found in faint-star QLP search
+4338.01,253434221,APC,7.499715830957324,3023.5215223494956,10.0865,V-shaped; TFOP APC
+4398.01,214243287,APC,5.752521048570042,8852.0,9.933,Secondary eclipse depth may be consistent with a planet; visual binary; no stellar parameters but  color and parallax are consistent with a G dwarf
+4415.01,1234810324,APC,1.8301062993747927,3225.6010195205868,10.0209,TFOP APC/BEB
+4432.01,198610218,APC,3.041380682424785,26601.99900287661,12.5386,V-shaped; not synchronized with underlying short period variability
+4613.01,436652523,APC,4.5461685,5251.0,12.0336,TFOP APC/PC/SB1 as velocity of offset is consistent with an M dwarf companion from observing notes; v-shaped
+4622.01,94727308,APC,1.2962320082635823,36097.72389190153,16.1779,TFOP APC/FA?; likely faint M dwarf host; low SNR; likely SV
+4693.01,117843365,APC,1.9113216,7400.0,11.8326,V-shaped; found in faint-star QLP search
+4700.01,468911753,APC,2.2964514,3430.0,13.8159,found in faint-star QLP search; no stellar radius or parallax
+4704.01,455030519,APC,2.6875966,2480.0,12.4562,found in faint-star QLP search
+4709.01,317328621,APC,6.2397532,11490.0,12.8771,found in faint-star QLP search
+4713.01,102542376,APC,2.9532479,6210.0,11.8362,found in faint-star QLP search
+4739.01,281716779,APC,8.1703609,9410.0,10.5293,found in faint-star QLP search; likely inflated hot Jupiter
+4771.01,266441563,APC,6.0049484,8932.0,11.9135,found in faint-star QLP search
+4782.01,423128096,APC,3.7244324,6600.0,12.2563,star marker in diffimage does not look accurate; found in faint-star QLP search; no stellar radius; Rp may be too large depending on Rstar
+4783.01,218988652,APC,6.7519508,11050.0,12.6847,found in faint-star QLP search
+4790.01,452903647,APC,1.61024354745396,5442.47859340163,13.1561,found in faint-star QLP search; TFOP BEB/APC; v-shaped
+4792.01,265350422,APC,8.4481666,7405.0,11.0783,found in faint-star QLP search
+4865.01,143059017,APC,1.2655205,6380.0,13.4804,found in faint-star QLP search
+5048.01,323022088,APC,1.3583233,6790.0,13.115,found in faint-star QLP search
+5092.01,90853136,APC,2.36269008111204,4744.08002847923,11.6786,v-shaped
+5132.01,114516994,APC,1.5985577,2590.0,10.1485,possible odd-even or 200 ppm secondary; v-shaped
+5248.01,256154857,APC,0.701239,13700.0,13.4319,found in faint-star QLP search
+5253.01,284660935,APC,1.1110609,4060.0,13.286,TFOP APC/BEB; found in faint-star QLP search
+5276.01,282935857,APC,2.3612205,2410.0,11.7163,found in faint-star QLP search
+5287.01,909930,APC,4.1976789,6960.0,10.7217,found in faint-star QLP search
+5295.01,4619242,APC,4.3023572,30080.0,13.0176,found in faint-star QLP search
+5307.01,369477998,APC,5.2976347,3920.0,12.1314,found in faint-star QLP search
+5323.01,272146465,APC,5.8049376,7130.0,12.2431,found in faint-star QLP search
+5360.01,427578289,APC,4.0107869,8290.0,13.3701,found in faint-star QLP search; TFOP APC
+5376.01,219113246,APC,2.985970400678371,2670.4050668420896,10.8175,TFOP APC/SM; contact TFOP to retire based on significant odd-even
+5409.01,115628210,APC,0.594385,2280.0,13.0709,found in faint-star QLP search
+5428.01,76545118,APC,3.0343155,3200.0,11.9736,found in faint-star QLP search; v-shaped
+5445.01,255735567,APC,6.3780197,7050.0,11.8888,found in faint-star QLP search
+5465.01,87827371,APC,4.39834920403595,10124.908118605,12.8749,found in faint-star QLP search; multiple stars in pixel
+5470.01,367267217,APC,1.450491,3870.0,12.5627,found in faint-star QLP search
+5478.01,95122849,APC,8.3026667,6940.0,12.0515,found in faint-star QLP search
+5484.01,443961200,APC,1.1282471,2920.0,11.394,found in faint-star QLP search
+5518.01,386620582,APC,4.469996,9280.0,10.927,found in faint-star QLP search
+5644.01,441658213,APC,6.640285,5700.0,11.9816,found in faint-star QLP search
+5659.01,207491214,APC,6.2230846,12370.0,13.0445,found in faint-star QLP search
+5677.01,287959034,APC,3.8480524247354935,2571.11632773841,9.50835,V-shaped; Gaia DR3 NSS SB1 at same period; TFOP APC/SB1
+5681.01,207439380,APC,1.1041295,12540.0,12.8086,found in faint-star QLP search
+5687.01,281100535,APC,2.924439,11110.0,11.536,found in faint-star QLP search
+5694.01,23638678,APC,1.1544795,51180.0,14.4753,found in faint-star QLP search
+5756.01,72889156,APC,7.6408565,23050.0,14.0287,found in faint-star QLP search
+5766.01,353225230,APC,0.5721596,6530.0,13.0009,found in faint-star QLP search
+5790.01,187333348,APC,2.1981511,3880.0,8.73331,possibly too large; evolved host
+5792.01,95423778,APC,0.7036041,3360.0,10.492,V-shaped
+5860.01,462372373,APC,5.2498931,9200.0,12.0019,found in faint-star QLP search
+5883.01,283759999,APC,0.5223032,4390.0,12.5701,found in faint-star QLP search
+5895.01,243464977,APC,3.6491012,5880.0,12.0995,found in faint-star QLP search
+5907.01,387318486,APC,0.6583175,3740.0,12.4411,found in faint-star QLP search
+5948.01,419878932,APC,7.9058861,2370.0,10.1223,V-shaped; low SNR; evolved host
+6036.01,129756316,APC,6.5234669,7191.0,9.74061,likely too large; somewhat evolved host
+6053.01,66091052,APC,2.211798074067934,3069.291954585213,9.89943,TFOP APC/SB2
+6106.01,258234731,APC,6.42409440351428,19637.6137844304,11.646,
+6111.01,189322727,APC,5.8340292,11944.0,11.6894,found in faint-star QLP search
+6142.01,129108133,APC,4.9564809,8884.0,13.2516,found in faint-star QLP search
+6209.01,200606486,APC,0.747693,3434.0,12.9672,found in faint-star QLP search
+6210.01,326116570,APC,7.8580085,4378.0,11.707,found in faint-star QLP search
+6225.01,352147273,APC,8.555965,12373.0,13.104,found in faint-star QLP search
+6235.01,150902766,APC,7.8209807,15145.0,12.8967,found in faint-star QLP search
+6236.01,405532603,APC,3.3045926,8637.0,11.4715,found in faint-star QLP search
+6244.01,431216437,APC,2.5553078,12879.0,10.5508,found in faint-star QLP search
+6272.01,33303538,APC,2.51414058793831,3574.88503134313,10.7852,V-shaped
+6338.01,186715217,APC,1.4491171,23384.0,14.2955,found in faint-star QLP search
+6342.01,184739529,APC,9.3568116,28673.0,12.7058,found in faint-star QLP search
+6352.01,459102737,APC,7.4562671,3106.0,11.0529,found in faint-star QLP search
+6439.01,122981686,APC,2.9896663,13951.0,12.2879,found in faint-star QLP search
+6456.01,270456887,APC,2.2685932038762,8092.85235334418,11.8895,V-shaped; likely too large
+6493.01,445522339,APC,3.0667073,3497.0,12.4802,found in faint-star QLP search
+6597.01,131195882,APC,0.9097915,3698.0,12.9505,found in faint-star QLP search
+6637.01,256124756,APC,2.231293,16216.0,13.4658,found in faint-star QLP search
+6714.01,261264800,APC,4.76744210907332,4898.62186060553,14.5913,low SNR; fainter star <1
+6744.01,345056639,APC,0.8674623,5547.0,13.2719,found in faint-star QLP search
+6775.01,100263315,APC,0.5940157,4094.0,13.4902,found in faint-star QLP search
+6797.01,164249928,APC,0.9898852,4914.0,13.1505,found in faint-star QLP search
+6802.01,262470965,APC,1.1079142,36019.0,14.8107,found in faint-star QLP search
+6805.01,112989868,APC,1.040425,9568.0,13.2735,found in faint-star QLP search
+6854.01,55363630,APC,2.7663479,2476.0,13.1113,found in faint-star QLP search
+6919.01,69054388,APC,0.7603078,5657.0,12.3552,found in faint-star QLP search
+6948.01,438329568,APC,5.4911822,4727.0,12.4004,found in faint-star QLP search
+6953.01,70435923,APC,0.8204734,2903.0,12.9312,found in faint-star QLP search
+6960.01,204496071,APC,1.30594943758272,8517.93333347765,12.6862,V-shaped; double star in Gaia
+6975.01,158381418,APC,2.1449013,6115.0,11.9453,TIC 941996822 0.55'' away; this is the brighter component of a visual binary; no stellar radius
+6991.01,440562226,APC,0.9902419,16490.0,13.4136,found in faint-star QLP search
+7005.01,99834321,APC,8.1420107,5380.0,12.8725,found in faint-star QLP search and a CTOI submitted by Kendra Nguyen
+7014.01,158657991,APC,0.7406805,2428.0,12.5233,found in faint-star QLP search
+7037.01,269343479,APC,4.1279985,3450.0,12.0302,V-shaped; possible P_rot ~5 d; Gaia DR2 RV error ~1.47 km/s; CTOI from Marco Montalto
+7085.01,364571121,APC,2.202258,48647.0,14.7751,found in faint-star QLP search
+7093.01,62867537,APC,2.8371938,15303.0,11.9812,found in faint-star QLP search
+7115.01,361944563,APC,0.8738186,5487.0,13.0031,found in faint-star QLP search
+7117.01,199676274,APC,8.8691255,10597.0,12.7978,found in faint-star QLP search
+7254.01,260767135,APC,5.0769983,3683.0,11.8653,found in faint-star QLP search
+7273.01,63550960,APC,2.2473177,6242.0,12.1475,found in faint-star QLP search
+7284.01,96885837,APC,0.8760587,2336.0,12.5965,found in faint-star QLP search
+7295.01,99796664,APC,0.7729056,2749.0,13.0363,found in faint-star QLP search
+7300.01,125744840,APC,0.6439909,7794.0,13.0055,found in faint-star QLP search
+7311.01,387416841,APC,1.5525382,7123.0,12.9141,found in faint-star QLP search
+7362.01,430666395,APC,1.1930966,3691.0,12.9095,found in faint-star QLP search
+7444.01,470898625,APC,5.885604,4046.0,11.8286,found in faint-star QLP search
+7450.01,73729607,APC,0.7938732,29672.0,14.997,found in faint-star QLP search
+7549.01,72212948,APC,2.1610101359722567,11790.00561209024,12.8058,found in faint-star QLP search
+7557.01,284613259,APC,6.354899483996254,3362.840564682835,11.5995,found in faint-star QLP search; asymmetric transit shape
+7573.01,153696322,APC,0.701461347041796,5409.8371025498545,12.8907,found in faint-star QLP search
+7578.01,125260728,APC,5.36035356282676,7919.779969003646,12.6424,found in faint-star QLP search
+7599.01,142757891,APC,2.3428516083106072,3030.8533884222793,11.8384,found in faint-star QLP search
+7613.01,409796937,APC,6.316256141061471,4216.269968986776,12.8819,found in faint-star QLP search
+7616.01,285212983,APC,1.9622504415925024,6198.15465255386,12.8442,found in faint-star QLP search
