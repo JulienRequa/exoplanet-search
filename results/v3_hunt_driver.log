@@ -3,3 +3,6 @@
 2026-12-06 19:29 list T: runner exit 0
 2026-12-06 19:29 list T: finished; drive backlog empty
 2026-12-06 19:29 driver finished
+2026-12-06 19:37 driver start, lists ['A', 'C'], pid 2949
+2026-12-06 19:37 list A: runner start (2 workers)
+2026-12-06 23:19 list A: writer stopped (exit -15); restarted

@@ -1536,7 +1536,7 @@ allowed again; gentle mode, USB reset watcher, Mac fallback; stop line 350 GB; M
 - Scoring script scripts/v3_hunt_compare.py (plan §4–5) written and committed before the start; tested on list T.
 - Started: lists A then C, 2 workers, ExoData gentle writes, weeknights 18:00–07:00 and weekends.
 
-## 2026-12-06 23:30 — v3 hunt: drive stop lines lowered (Julien; storage only)
+## 2026-12-06 23:19 — v3 hunt: drive stop lines lowered (Julien; storage only)
 Julien: "pixel files switch to process-and-delete below 315 GB free, and copying stops below 300 GB free (instead of
 365 and 351). This is a storage setting only; nothing about the analysis changes."
 - Reason: the first 261 List A targets used ~145 MB each on the drive (estimate was 85–115 MB), so the old line
