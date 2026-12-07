@@ -10,8 +10,9 @@ reset (→ OUT/DRIVE_STOPPED and this process is killed at once; it is never res
 ever written (exodata.subdir refuses anything else); nothing on the drive is read except exodata's marker check
 and the free-space number.
 
-Drive space (Julien: stop line 350 GB free): below STOP_GB + PIX_MARGIN_GB free, pixel files are not copied
-(process-and-delete: the results are already saved, the file is deleted); below STOP_GB + 1 nothing is copied.
+Drive space (Julien 2026-12-06, lowered the same night from 365 / 351): below STOP_GB + PIX_MARGIN_GB = 315 GB free,
+pixel files are not copied (process-and-delete: the results are already saved, the file is deleted); below
+STOP_GB = 300 GB free nothing is copied. Storage only; the analysis is unchanged.
 Drive missing or DRIVE_STOPPED: every waiting folder is deleted (Mac process-and-delete mode). Each target gets one
 line in OUT/storage.csv: time, row, mode, files copied, files deleted.
 """
@@ -21,7 +22,7 @@ ROOT = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, HERE]
 import exodata as X
 
-STOP_GB, PIX_MARGIN_GB = 350.0, 15.0
+STOP_GB, PIX_MARGIN_GB = 300.0, 15.0
 CHUNK, PAUSE = 3, 2
 STAGE = os.path.expanduser("~/exoplanet-data/v3_hunt_stage")
 
@@ -49,7 +50,7 @@ def main(L):
             log(row, "mac-deleted (drive stopped)", 0, len(files))
             continue
         free = shutil.disk_usage(X.EXODATA).free / 1e9
-        if free < STOP_GB + 1:
+        if free < STOP_GB:
             keep, mode = [], "drive at stop line: all deleted"
         elif free < STOP_GB + PIX_MARGIN_GB:
             keep, mode = [f for f in files if not f.endswith("_tp.fits")], "near stop line: pixel files deleted"

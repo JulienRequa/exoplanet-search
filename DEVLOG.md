@@ -1535,3 +1535,13 @@ allowed again; gentle mode, USB reset watcher, Mac fallback; stop line 350 GB; M
   line, so the runner is not edited mid-hunt). Dry run on today's snapshot gave 4 TOIs (undone; not locked).
 - Scoring script scripts/v3_hunt_compare.py (plan §4–5) written and committed before the start; tested on list T.
 - Started: lists A then C, 2 workers, ExoData gentle writes, weeknights 18:00–07:00 and weekends.
+
+## 2026-12-06 23:30 — v3 hunt: drive stop lines lowered (Julien; storage only)
+Julien: "pixel files switch to process-and-delete below 315 GB free, and copying stops below 300 GB free (instead of
+365 and 351). This is a storage setting only; nothing about the analysis changes."
+- Reason: the first 261 List A targets used ~145 MB each on the drive (estimate was 85–115 MB), so the old line
+  would have been reached after ~2,000 targets.
+- scripts/v3_hunt_mover.py: STOP_GB 350 → 300 (copying stops below 300 GB), pixel rule below 315 GB. The runner and
+  the analysis are unchanged. The writer was restarted between two batches (phase idle) so it uses the new lines; the
+  runner kept running (266 List A targets had results at the change; none re-run). The new mover md5 is recorded in
+  RUN_STARTED at the runner's next start (07:00 pause / 18:00 resume).
