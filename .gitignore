@@ -23,3 +23,6 @@ results/v3_hunt_*/eb_xmatch/
 results/v3_hunt_*/children.log
 results/v3_hunt_*/phase
 results/v3_hunt_*/downloader.pid
+# v3 hunt: per-target verdicts stay private until the expert check (released with paper 2 or on Zenodo)
+results/v3_hunt_[ABC]/verdicts.csv
+results/v3_hunt_[ABC]/stars/

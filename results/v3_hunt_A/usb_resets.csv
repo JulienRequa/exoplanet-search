@@ -1,0 +1,12 @@
+time,phase,seconds_since_phase,action
+2026-12-06 23:57:12,idle,89.2,logged (not writing)
+2026-12-07 02:33:59,idle,87.6,logged (not writing)
+2026-12-07 02:38:59,idle,87.8,logged (not writing)
+2026-12-07 04:05:52,idle,89.4,logged (not writing)
+2026-12-07 04:24:22,idle,88.1,logged (not writing)
+2026-12-07 05:14:10,idle,88.6,logged (not writing)
+2026-12-07 07:59:53,idle,4190.6,logged (not writing)
+2026-12-07 08:00:15,idle,4212.6,logged (not writing)
+2026-12-07 08:00:39,idle,4236.1,logged (not writing)
+2026-12-07 08:05:11,idle,4508.7,logged (not writing)
+2026-12-08 07:57:23,idle,3438.4,logged (not writing)

@@ -1,0 +1,84 @@
+Filtering the log data using "process == "kernel" AND composedMessage CONTAINS "Extreme SSD""
+2026-12-06 23:57:11.935 E  kernel[0:3d8a1] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 6: aborting 1 requests
+2026-12-06 23:57:11.935 Df kernel[0:3d844] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-06 23:57:12.241 Df kernel[0:3d8a1] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-06 23:57:12.246 Df kernel[0:3d89e] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-06 23:57:12.248 Df kernel[0:3d79c] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbps
+2026-12-06 23:57:12.251 Df kernel[0:3d79c] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 02:33:59.179 E  kernel[0:4f0e6] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 2 (Extreme SSD@01200000) endpoint 0x83 stream 21: aborting 1 requests
+2026-12-07 02:33:59.179 Df kernel[0:46f74] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-07 02:33:59.484 Df kernel[0:4f0e6] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-07 02:33:59.489 Df kernel[0:473e0] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-07 02:33:59.491 Df kernel[0:5203d] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 02:33:59.495 Df kernel[0:5203d] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 02:38:58.756 E  kernel[0:4f0e6] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 16: aborting 1 requests
+2026-12-07 02:38:58.756 Df kernel[0:46f74] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-07 02:38:59.061 Df kernel[0:4f0e6] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-07 02:38:59.065 Df kernel[0:53ecd] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-07 02:38:59.067 Df kernel[0:53d8e] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbps
+2026-12-07 02:38:59.069 Df kernel[0:53d8e] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 04:05:52.077 E  kernel[0:5d31c] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 2 (Extreme SSD@01200000) endpoint 0x83 stream 22: aborting 1 requests
+2026-12-07 04:05:52.077 Df kernel[0:5d34a] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-07 04:05:52.382 Df kernel[0:5d31c] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-07 04:05:52.388 Df kernel[0:5d318] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-07 04:05:52.389 Df kernel[0:5f10a] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 04:05:52.393 Df kernel[0:5f10a] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 04:24:22.221 E  kernel[0:5d31c] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 16: aborting 1 requests
+2026-12-07 04:24:22.221 Df kernel[0:5d34a] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-07 04:24:22.526 Df kernel[0:5d31c] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-07 04:24:22.530 Df kernel[0:5d318] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-07 04:24:22.532 Df kernel[0:61660] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 2) at 10 Gbps
+2026-12-07 04:24:22.534 Df kernel[0:61660] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 05:14:10.288 E  kernel[0:6781a] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 2 (Extreme SSD@01200000) endpoint 0x83 stream 22: aborting 1 requests
+2026-12-07 05:14:10.288 Df kernel[0:6781b] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-07 05:14:10.594 Df kernel[0:6781a] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-07 05:14:10.600 Df kernel[0:5d318] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-07 05:14:10.601 Df kernel[0:67e66] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 05:14:10.605 Df kernel[0:67e66] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 07:59:53.823 Df kernel[0:686] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): hardware connection lost
+2026-12-07 07:59:53.827 Df kernel[0:74d8e] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageInterfaceNub
+2026-12-07 07:59:57.358 Df kernel[0:7c251] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 07:59:57.363 Df kernel[0:7c251] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 07:59:59.394 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 07:59:59.394 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 07:59:59.394 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 08:00:15.668 E  kernel[0:686] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 1 (Extreme SSD@01200000) endpoint 0x81: status 0xe00002ed (transaction error): 524288 bytes transferred
+2026-12-07 08:00:15.668 E  kernel[0:74d8e] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 31: aborting 1 requests
+2026-12-07 08:00:15.669 E  kernel[0:74d8e] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 31: aborting 1 requests
+2026-12-07 08:00:15.797 Df kernel[0:686] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): hardware connection lost
+2026-12-07 08:00:15.801 Df kernel[0:7c854] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageInterfaceNub
+2026-12-07 08:00:15.803 Df kernel[0:74d8e] (IOSCSIArchitectureModelFamily) [Extreme SSD] I/O error! Opcode 0x28, Service response 0x01, Task status 0x04
+2026-12-07 08:00:17.490 Df kernel[0:7cbb7] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 08:00:17.494 Df kernel[0:7cbb7] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 08:00:22.521 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 08:00:22.522 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 08:00:22.522 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 08:00:39.281 Df kernel[0:686] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): hardware connection lost
+2026-12-07 08:00:39.284 E  kernel[0:7c856] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-07 08:00:39.285 E  kernel[0:7c854] (IOUSBHostFamily) AppleUSBIORequest: AppleUSBIORequest::complete: device 1 (Extreme SSD@01200000) endpoint 0x81: status 0xe00002ed (transaction error): 196608 bytes transferred
+2026-12-07 08:00:39.285 E  kernel[0:7c854] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 31: aborting 1 requests
+2026-12-07 08:00:39.285 E  kernel[0:7c854] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 31: aborting 1 requests
+2026-12-07 08:00:39.285 E  kernel[0:7c856] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 31: aborting 1 requests
+2026-12-07 08:00:39.285 Df kernel[0:7c856] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageInterfaceNub
+2026-12-07 08:00:39.287 Df kernel[0:7c854] (IOSCSIArchitectureModelFamily) [Extreme SSD] I/O error! Opcode 0x28, Service response 0x01, Task status 0x04
+2026-12-07 08:00:45.374 Df kernel[0:7cbb7] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 08:00:45.379 Df kernel[0:7cbb7] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 08:00:47.511 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-07 08:00:47.512 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-07 08:00:47.512 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-07 08:05:11.843 Df kernel[0:686] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): hardware connection lost
+2026-12-07 08:05:11.849 E  kernel[0:7c857] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x83 stream 18: aborting 1 requests
+2026-12-07 08:05:11.850 Df kernel[0:7c857] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageInterfaceNub
+2026-12-07 08:05:11.853 Df kernel[0:7c854] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x1 taskStatus 0x4 START_STOP_UNIT [0] error!
+2026-12-07 20:23:26.577 Df kernel[0:bc0fa] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-07 20:23:26.581 Df kernel[0:bc0fa] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-07 20:23:28.564 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-07 20:23:28.564 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-07 20:23:28.564 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 30: aborting 1 requests
+2026-12-08 07:57:23.366 Df kernel[0:686] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): hardware connection lost
+2026-12-08 07:57:23.369 Df kernel[0:131418] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageInterfaceNub
+2026-12-08 17:58:37.648 Df kernel[0:15ef18] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-08 17:58:37.650 Df kernel[0:15ef18] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1
+2026-12-08 17:58:39.633 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-08 17:58:39.634 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
+2026-12-08 17:58:39.634 E  kernel[0:686] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 1 (Extreme SSD@01200000) endpoint 0x81 stream 31: aborting 1 requests
