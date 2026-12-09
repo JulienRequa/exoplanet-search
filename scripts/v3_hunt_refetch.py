@@ -14,6 +14,10 @@ below 315 GB free, nothing below 300). A write-time reset (DRIVE_STOPPED) or a m
 is no Mac fallback, since a re-download that is deleted again is pointless. At most 2 targets wait for the writer.
 Stops at 07:00 on weekdays (run hours) and when the Mac is below 9 GB free; restart resumes (done rows are skipped).
 
+MAST: each target's download runs in its own child process, killed after FETCH_TIMEOUT s (a hung MAST request
+otherwise stalls the job; seen 2026-12-08 23:36). After 2 failures in a row the job rests MAST_REST s. Failed rows
+are tried again in later passes until 07:00.
+
 Log: results/v3_hunt_A_refetch/refetch.csv — time, row, status, light-curve files, pixel files, and whether the
 light-curve sectors equal those the hunt used (MAST's list may have changed since; reported, never acted on).
 """
@@ -25,6 +29,7 @@ import v3_hunt_run as R
 import exodata as X
 
 TAG, MAX_WAITING = "refetch", 2
+FETCH_TIMEOUT, MAST_REST = 900, 600
 PY = sys.executable
 
 
@@ -46,6 +51,28 @@ def stop(p):
             p.wait(30)
         except subprocess.TimeoutExpired:
             os.killpg(p.pid, signal.SIGKILL)
+
+
+def _fetch_child(star, d, q):
+    import v3_blind_run as B
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            man = B.fetch(star, d)
+        q.put(("ok", [s for s, _ in man["lc"]], len(man["tp"])))
+    except Exception as e:
+        q.put((f"ERROR {type(e).__name__}", [], 0))
+
+
+def fetch_timed(star, d):
+    import multiprocessing as mp
+    q = mp.Queue()
+    p = mp.Process(target=_fetch_child, args=(star, d, q))
+    p.start()
+    p.join(FETCH_TIMEOUT)
+    if p.is_alive():
+        p.kill(); p.join()
+        return "TIMEOUT", [], 0
+    return q.get() if not q.empty() else ("ERROR no result", [], 0)
 
 
 def main(L):
@@ -74,11 +101,17 @@ def main(L):
         if not d.endswith(".ready"):
             shutil.rmtree(os.path.join(stage, d), ignore_errors=True)
     stop_f = os.path.join(out, "DRIVE_STOPPED")
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(143))     # kill → the writer and watcher are stopped too
     watch = start(["scripts/usb_reset_watch.py", out], out)
     mover = start(["scripts/v3_hunt_mover.py", L, TAG], out)
     code = 0
-    import v3_blind_run as B
+    fails = 0
     try:
+      for pas in range(1, 100):
+        todo = [i for i in rows if i not in done]
+        if not todo:
+            break
+        say(out, f"pass {pas}: {len(todo)} rows")
         for i in todo:
             if not R.in_window():
                 say(out, "07:00: stopping for run hours"); code = 3; break
@@ -93,17 +126,23 @@ def main(L):
             d = os.path.join(stage, f"{i:04d}")
             shutil.rmtree(d, ignore_errors=True)
             os.makedirs(d)
-            try:
-                with contextlib.redirect_stdout(io.StringIO()):
-                    man = B.fetch(tg[i]["star"], d)
-                secs = " ".join(str(s) for s, _ in man["lc"])
-                same = "" if used[i] is None else str(secs == used[i])
+            st, secs, nt = fetch_timed(tg[i]["star"], d)
+            if st == "ok":
+                fails = 0
+                same = "" if used[i] is None else str(" ".join(map(str, secs)) == used[i])
                 os.rename(d, d + ".ready")
-                st, nl, nt = "ok", len(man["lc"]), len(man["tp"])
-            except Exception as e:
+                done.add(i)
+            else:
+                fails += 1
+                same = ""
                 shutil.rmtree(d, ignore_errors=True)
-                st, nl, nt, same = f"ERROR {type(e).__name__}".replace(",", ";"), 0, 0, ""
-            open(logf, "a").write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{i},{st},{nl},{nt},{same}\n")
+            open(logf, "a").write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{i},{st},{len(secs)},{nt},{same}\n")
+            if fails >= 2:
+                say(out, f"MAST: {fails} failures in a row; resting {MAST_REST} s")
+                time.sleep(MAST_REST)
+                fails = 0
+        if code:
+            break
         # let the writer finish what is waiting (it stops by itself if the drive goes)
         while [d for d in os.listdir(stage) if d.endswith(".ready")]:
             if os.path.exists(stop_f) or not X.available():
