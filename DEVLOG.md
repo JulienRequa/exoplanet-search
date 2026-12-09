@@ -1545,3 +1545,36 @@ Julien: "pixel files switch to process-and-delete below 315 GB free, and copying
   the analysis are unchanged. The writer was restarted between two batches (phase idle) so it uses the new lines; the
   runner kept running (266 List A targets had results at the change; none re-run). The new mover md5 is recorded in
   RUN_STARTED at the runner's next start (07:00 pause / 18:00 resume).
+
+## 2026-12-08 21:34 — v3 hunt: List A finished; List B built and locked
+- List A finished 18:54: 2,896/2,896 ok (the 9 timeouts/MAST errors all succeeded on the retry). Raw results
+  committed first (21:33, e72897f), then COMPARISON.md (21:33, 5a8e21c; counts only, per-target tables in private/).
+  Those two commits were later rebuilt without the per-target files (see the 22:40 entry).
+- The drive was unplugged 2026-12-07 08:05 until ~20:20; 152 targets (rows 1134–1285) ran in Mac
+  process-and-delete mode: results kept, light curves / pixel files not saved. Recorded as is.
+- Fresh ExoFOP download data/toi_2026-12-08.csv (md5 81b1f1ed…). Since 2026-12-06: no new TOIs; List A
+  dispositions unchanged.
+- List B built from it with Julien's definition (TOIs added since the 2026-11-24 snapshot, same cuts, TFOPWG PC or
+  none, every dev/blind_v2/blind_v3 star excluded): data/hunt_v3B_new_2026-12-08.csv, 4 TOIs / 4 stars (PC 0, no
+  disposition 4), md5 49839132…, appended to data/hunt_v3_lists.lock. The earlier "B not built" lock line is kept as
+  history; the runner reads only the "B data/" line. Runs after C.
+
+## 2026-12-08 22:40 — v3 hunt: per-target results kept private; unpushed commits rebuilt (Julien)
+Julien: "move the per-target verdict files (List A raw results and any per-target comparison tables) into private/
+(git-ignored), and push only the code, the locked target lists, and summary counts. Rewrite the three held commits if
+needed so no per-target verdict ever appears in the public history."
+- Why: the repo is public, and results/v3_hunt_A/verdicts.csv + stars/ hold every target's v3 verdict, i.e. the new
+  flags that stay private until the expert check (plan §6).
+- **Per-target hunt results (verdicts.csv, stars/, the comparison's per-target tables) will be released with paper 2
+  or on Zenodo after the expert check.**
+- Moved to private/v3_hunt_<L>/raw/ (gitignored) for A, B and C; .gitignore now also ignores
+  results/v3_hunt_[ABC]/verdicts.csv and stars/. Each list's PRIVATE_RESULTS.md5 records the md5 of verdicts.csv and
+  of its per-target files, so the private results can be shown unchanged later. A's verdicts.csv md5 (eec427a8…)
+  equals the file in the original commit e72897f.
+- The three unpushed commits e72897f (A raw results), 5a8e21c (A comparison), b681fe3 (List B lock) were rebuilt
+  with the same content minus the per-target files and with their original author times; A's results and comparison
+  are now one commit. The originals stay on this Mac only, under the local tag local-before-privacy-split (never
+  pushed). List B's RUN_STARTED names b681fe3: that is the original of the List B lock commit; the lock line and
+  B's md5 are unchanged.
+- Lists C and B finished before this (C 22:11, 306/306 ok; B 22:14, 4/4 ok). Their run records, md5s and
+  count-only comparisons are committed after this entry; their per-target files went straight to private/.

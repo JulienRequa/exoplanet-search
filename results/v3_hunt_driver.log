@@ -6,3 +6,21 @@
 2026-12-06 19:37 driver start, lists ['A', 'C'], pid 2949
 2026-12-06 19:37 list A: runner start (2 workers)
 2026-12-06 23:19 list A: writer stopped (exit -15); restarted
+2026-12-07 07:00 list A: runner exit 3
+2026-12-07 07:00 list A: outside run hours; waiting for 18:00
+2026-12-07 18:02 list A: runner start (2 workers)
+2026-12-08 07:00 list A: runner exit 3
+2026-12-08 07:00 list A: outside run hours; waiting for 18:00
+2026-12-08 18:00 list A: runner start (2 workers)
+2026-12-08 18:54 list A: runner exit 0
+2026-12-08 18:54 list A: finished; drive backlog empty
+2026-12-08 18:54 list C: runner start (2 workers)
+2026-12-08 22:11 list C: runner exit 0
+2026-12-08 22:11 list C: finished; drive backlog empty
+2026-12-08 22:11 driver finished
+2026-12-08 22:11 queue: C finished; starting list B
+2026-12-08 22:11 driver start, lists ['B'], pid 63179
+2026-12-08 22:11 list B: runner start (2 workers)
+2026-12-08 22:14 list B: runner exit 0
+2026-12-08 22:14 list B: finished; drive backlog empty
+2026-12-08 22:14 driver finished
