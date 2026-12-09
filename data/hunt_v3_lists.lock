@@ -4,3 +4,4 @@ A data/hunt_v2_targets_2026-11-25.csv md5 684506ef9e006f93f19e50b695e3986f rows 
 B not built: 0 TOIs match 'TFOPWG = PC, added since data/toi_2026-11-24.csv' (8 new TOIs, 4 in the cuts, TFOPWG disposition not yet assigned); waits for Julien
 C data/hunt_v3C_apc_2026-12-06.csv md5 4319bd2e39aa2b4bf246b48d2dd9f35b rows 306 stars 306
 overlap A-C stars 0
+B data/hunt_v3B_new_2026-12-08.csv md5 4983913209c7a5dbd7fde7cd471f5025 rows 4 stars 4 (snapshot data/toi_2026-12-08.csv md5 81b1f1edfa21217328cd2ff8276aaca9; TFOPWG PC 0, none 4; stars shared with A 0, with C 0)
