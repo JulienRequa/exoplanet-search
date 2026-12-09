@@ -1588,3 +1588,9 @@ and MAST rests after the first start hung on a failing MAST request at 23:36).
   ones the hunt used.
 - One USB reset at 00:35 while the writer was idle (logged only). Drive 339 GB free after.
 - Files only: no analysis ran; no List A result, verdict or run record changed. Log: results/v3_hunt_A_refetch/.
+
+## 2026-12-09 15:30 — sibling injection test: Julien's decisions; build starts
+Julien: "150 calibration stars; false-alarm target 0.1%; pass-rule limits as proposed; search 0.5–10 days first,
+with 10–50 days as a separate later phase marked "vetting incomplete." Run a short timing pilot tonight (calibration
+stars only), then lock the rules and show me the final version before any full run." Later: "ok start early today"
+(pilot may run before 18:00 today). Recorded in docs/design_sibling_injection_test.md §0.

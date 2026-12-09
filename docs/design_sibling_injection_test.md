@@ -5,6 +5,16 @@ Companion to docs/design_sibling_search.md (the search itself, 2026-11-24). That
 stars it uses, and the pass/fail rules, so they can be committed **before** any sibling search runs. Everything
 marked **[decide]** is a choice for Julien; the rest is a proposal he can change.
 
+## 0. Julien's decisions (2026-12-09)
+
+"150 calibration stars; false-alarm target 0.1%; pass-rule limits as proposed; search 0.5–10 days first, with
+10–50 days as a separate later phase marked "vetting incomplete." Run a short timing pilot tonight (calibration stars
+only), then lock the rules and show me the final version before any full run."
+
+So: section 2 → 150 stars; section 3 → 0.1% per tier; section 5 → limits as in the table; section 6 → phase 1 is
+0.5–10 d only (injections and the search), phase 2 (10–50 d) is a separate, later test whose signals are reported as
+"new signal, vetting incomplete". The final, locked version of this document is written after the pilot.
+
 ## 1. Why the search needs its own test (it cannot reuse v3's numbers)
 
 - **v3's detection thresholds don't transfer.** v3's SNR 11.6 / 25.5 (false-alarm rate 0.25%) were calibrated for a
