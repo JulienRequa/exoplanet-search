@@ -4,3 +4,6 @@ scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
 data/sibling_calibration_2026-12-09.csv 5b4e584bddc4be730d46ba4073a236bf
 data/sibling_search_set_2026-12-09.csv a1d66c22aa0f125fc5c705dded1d7097
 S1 change approved by Julien 2026-12-09: "Approve the S1 change (measured false-alarm rate ≤ 0.2%, as in v3's threshold validation)."
+built after the lock (code that runs the locked rules; changes no rule):
+scripts/sibling_vet.py 985c55583e110f3f685a65768da3b59d
+scripts/sibling_injtest.py 5f0bb8ed1f8720534d8bdfe93ba3d154

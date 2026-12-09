@@ -1616,3 +1616,17 @@ Julien: "Approve the S1 change (measured false-alarm rate ≤ 0.2%, as in v3's t
 commits. Build the remaining pieces (v3 light-curve checks on found injections, overnight driver), test them on dev
 stars, then start the full injection test in normal hours (weeknights 6 pm–7 am, weekends any time). Report each
 morning. If any pass rule fails, stop and tell me; the search doesn't run."
+
+## 2026-12-09 ~16:45 — sibling injection test: vetting step and driver built, dev-tested; full run queued
+- scripts/sibling_vet.py: the frozen v3 per-star chain (v3_blind_run.star_one) run unchanged on copies of the light
+  curves with the injection in PDCSAP_FLUX; pixel check gets no files (CANNOT_RUN), centroid / neighbour / RUWE /
+  G2 / G3 held at PASS in-process (they can't be tested by light-curve injections). Dev check: 2 normal injections →
+  planet candidate; an oversized one (k 0.28) → likely false positive (size FAIL). ~40–50 s per found injection.
+- scripts/sibling_injtest.py: stages tier → plan → thr → rule T → val → rule S1 (STOP if FAIL) → inject (with tests
+  L, M) → rules S2, S3, M, L (STOP if any FAIL). Child process per star and stage, items saved one by one, resume,
+  2 workers, run hours, waits if ExoData is missing, Mac floor 9 GB; refuses to start if frozen or locked files
+  changed. Dev test (2 dev stars, tiny counts, scratch folders): every stage ran; with 6 validation runs S1 failed
+  and the driver stopped as designed; the inject stage run separately: 6/6 found, vetted, L and M ran.
+- Cost update: the vetting step was not in the pilot; it adds ≈ 70 CPU h → total ≈ 250 CPU h ≈ 125 h with 2
+  workers ≈ 1.5–2 weeks of run hours.
+- Full test started; it waits for 18:00 (normal run hours).
