@@ -1,0 +1,8 @@
+Filtering the log data using "process == "kernel" AND composedMessage CONTAINS "Extreme SSD""
+Filtering the log data using "process == "kernel" AND composedMessage CONTAINS "Extreme SSD""
+2026-12-09 00:35:30.239 E  kernel[0:19f20b] (IOUSBHostFamily) AppleUSBXHCIStream: IOUSBHostStream::abortGated: device 2 (Extreme SSD@01200000) endpoint 0x83 stream 30: aborting 1 requests
+2026-12-09 00:35:30.239 Df kernel[0:1a7471] (IOSCSIBlockCommandsDevice) [IOSCSIPeripheralDeviceType00:HandlePowerChange] [Extreme SSD]: serviceResponse 0x2 taskStatus 0x5 START_STOP_UNIT [1] error!
+2026-12-09 00:35:30.544 Df kernel[0:19f20b] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::terminateDevice: destroying 0x0781/55a8/0111 (Extreme SSD): reset API call
+2026-12-09 00:35:30.551 Df kernel[0:1a7473] (IOUSBMassStorageDriver) USB device 078155A801200000 - SanDisk, Extreme SSD - detected termination of interfaceNub, currentPowerState 1, provider is IOUSBMassStorageResource
+2026-12-09 00:35:30.553 Df kernel[0:1ad78d] (IOUSBHostFamily) usb-drd1-port-ss@01200000: AppleUSBHostPort::enumerateDeviceComplete_block_invoke: enumerated 0x0781/55a8/0111 (Extreme SSD / 1) at 10 Gbps
+2026-12-09 00:35:30.556 Df kernel[0:1ad78d] (IOUSBHostFamily) Extreme SSD@01200000: IOUSBHostDevice::setConfigurationGated: AppleUSBHostCompositeDevice selected configuration 1

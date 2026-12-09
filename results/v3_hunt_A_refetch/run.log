@@ -1,0 +1,5 @@
+2026-12-08 23:36 refetch A: 152 mac-deleted rows, 0 done, 152 to do; Mac 29.4 GB free
+2026-12-08 23:48 refetch A: 152 mac-deleted rows, 0 done, 152 to do; Mac 29.4 GB free
+2026-12-08 23:48 pass 1: 152 rows
+2026-12-09 01:29 pass 2: 1 rows
+2026-12-09 01:29 refetch A: stopped (code 0); waiting for the writer: 0

@@ -1578,3 +1578,13 @@ needed so no per-target verdict ever appears in the public history."
   B's md5 are unchanged.
 - Lists C and B finished before this (C 22:11, 306/306 ok; B 22:14, 4/4 ok). Their run records, md5s and
   count-only comparisons are committed after this entry; their per-target files went straight to private/.
+
+## 2026-12-09 01:29 — List A re-download of the 152 process-and-delete targets: done
+Julien (2026-12-08): "re-download the data files for the 152 targets that ran in Mac-only mode, to ExoData in
+gentle mode (results unchanged)". scripts/v3_hunt_refetch.py (052bed4; 0a40a87 added a 15-min per-target limit
+and MAST rests after the first start hung on a failing MAST request at 23:36).
+- 152/152 downloaded (1 MAST error, fine on the retry pass) and copied by the gentle writer to
+  ExoData/hunt_v3/A/: 1,014 light-curve files and 287 pixel files. For all 152, the light-curve sectors equal the
+  ones the hunt used.
+- One USB reset at 00:35 while the writer was idle (logged only). Drive 339 GB free after.
+- Files only: no analysis ran; no List A result, verdict or run record changed. Log: results/v3_hunt_A_refetch/.
