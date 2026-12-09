@@ -1610,3 +1610,9 @@ stars only), then lock the rules and show me the final version before any full r
   because the drafted bound fails a correct threshold most of the time — **needs Julien's OK**.
 - Not built yet: the v3 light-curve vetting adapter for recovered injections and the run driver. Nothing runs
   without Julien's go.
+
+## 2026-12-09 — S1 change approved; build and full injection test approved (Julien)
+Julien: "Approve the S1 change (measured false-alarm rate ≤ 0.2%, as in v3's threshold validation). Push the 4
+commits. Build the remaining pieces (v3 light-curve checks on found injections, overnight driver), test them on dev
+stars, then start the full injection test in normal hours (weeknights 6 pm–7 am, weekends any time). Report each
+morning. If any pass rule fails, stop and tell me; the search doesn't run."

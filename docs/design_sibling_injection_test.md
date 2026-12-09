@@ -88,13 +88,13 @@ on dev stars before the full run; it changes no frozen code and no rule here.
 | rule | test | limit |
 |---|---|---|
 | **T threshold** | threshold runs, per tier (normal, strict) | the lowest SNR at which ≤ **0.1%** of runs have S\* ≥ SNR, rounded up to 0.1 |
-| **S1 false alarms** ⚠ changed, needs Julien's OK | validation runs (≥ 2,500 per tier), at T's threshold | measured false-alarm rate ≤ 0.2% (2 × target) per tier; 95% Wilson interval reported |
+| **S1 false alarms** (changed from the draft; approved by Julien 2026-12-09) | validation runs (≥ 2,500 per tier), at T's threshold | measured false-alarm rate ≤ 0.2% (2 × target) per tier; 95% Wilson interval reported |
 | **S2 strong signals found** | injections with expected SNR ≥ 1.5 × the star's tier threshold and ≥ 3 transits outside the masks | recovered ≥ 90% |
 | **S3 vetting loss** | recovered injections (light-curve checks, §4) | "likely false positive" ≤ 10% overall and ≤ 15% in every depth bin below 2,000 ppm |
 | **M masking** | other known planets with expected SNR ≥ 1.5 × threshold | detected in ≥ 80% |
 | **L leakage** | calibration stars | a masked TOI re-detected in ≤ 1% of stars |
 
-**Why S1 changed from the draft (needs Julien's OK before the full run).** The draft asked for the 95% *upper bound*
+**Why S1 changed from the draft (approved by Julien 2026-12-09).** The draft asked for the 95% *upper bound*
 of the false-alarm rate to be ≤ 0.2%. That cannot be met by a correct threshold: if the true rate is exactly the 0.1%
 target, 2,500 validation runs give about 2–3 false alarms, and the upper bound is then ≈ 0.25–0.3%, so a right
 threshold would fail most of the time (with 0 false alarms the bound needs ≥ 1,900 runs just to reach 0.2%). The

@@ -1,6 +1,6 @@
 # sibling injection test phase 1 — locked 2026-12-09 (after the timing pilot)
-docs/design_sibling_injection_test.md ea7dc6a7c1367702a6427f7ea7651ce4
+docs/design_sibling_injection_test.md 8c80b336a84a3dbdfe6ccbedce50bfba  (after the S1 approval wording; locked rules unchanged)
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
 data/sibling_calibration_2026-12-09.csv 5b4e584bddc4be730d46ba4073a236bf
 data/sibling_search_set_2026-12-09.csv a1d66c22aa0f125fc5c705dded1d7097
-pending Julien's OK: S1 wording changed from the draft (see the doc, section 5)
+S1 change approved by Julien 2026-12-09: "Approve the S1 change (measured false-alarm rate ≤ 0.2%, as in v3's threshold validation)."
