@@ -1,0 +1,123 @@
+"""Re-download the data files of the List A targets that ran in Mac process-and-delete mode, onto ExoData.
+
+    nohup caffeinate -i python scripts/v3_hunt_refetch.py A &        (Julien 2026-12-08)
+
+Julien: "re-download the data files for the 152 targets that ran in Mac-only mode, to ExoData in gentle mode
+(results unchanged)". The 152 are the rows logged "mac-deleted" in results/v3_hunt_A/storage.csv (2026-12-07,
+drive unplugged). Downloads only: v3_blind_run.fetch (the hunt's own fetch: SPOC 120 s light curves, every sector,
+plus pixel files for the first 2 distinct sectors, MAST order) into a staging folder; nothing is analysed and no
+result, verdict or run record of List A is touched.
+
+Writing: the hunt's one gentle writer (scripts/v3_hunt_mover.py A refetch → ExoData/hunt_v3/A/, same paths as the
+hunt) with the USB reset watcher on results/v3_hunt_A_refetch/. Same drive lines as the hunt (pixel files skipped
+below 315 GB free, nothing below 300). A write-time reset (DRIVE_STOPPED) or a missing drive stops this job — there
+is no Mac fallback, since a re-download that is deleted again is pointless. At most 2 targets wait for the writer.
+Stops at 07:00 on weekdays (run hours) and when the Mac is below 9 GB free; restart resumes (done rows are skipped).
+
+Log: results/v3_hunt_A_refetch/refetch.csv — time, row, status, light-curve files, pixel files, and whether the
+light-curve sectors equal those the hunt used (MAST's list may have changed since; reported, never acted on).
+"""
+import os, sys, io, csv, json, time, shutil, signal, subprocess, contextlib
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [ROOT, HERE]
+import v3_hunt_run as R
+import exodata as X
+
+TAG, MAX_WAITING = "refetch", 2
+PY = sys.executable
+
+
+def say(out, m):
+    line = f"{time.strftime('%Y-%m-%d %H:%M')} {m}"
+    print(line, flush=True)
+    open(os.path.join(out, "run.log"), "a").write(line + "\n")
+
+
+def start(args, out):
+    return subprocess.Popen([PY] + args, cwd=ROOT, start_new_session=True, stderr=subprocess.STDOUT,
+                            stdout=open(os.path.join(out, "children.log"), "a"))
+
+
+def stop(p):
+    if p and p.poll() is None:
+        os.killpg(p.pid, signal.SIGTERM)
+        try:
+            p.wait(30)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+
+
+def main(L):
+    src_out = R.out_dir(L)
+    out = os.path.join(ROOT, f"results/v3_hunt_{L}_{TAG}")
+    stage = os.path.join(R.STAGE, f"{L}_{TAG}")
+    os.makedirs(out, exist_ok=True)
+    os.makedirs(stage, exist_ok=True)
+    rows = [int(r[1]) for r in csv.reader(open(os.path.join(src_out, "storage.csv"))) if r[2] == "mac-deleted"]
+    tg = R.targets(L)                                     # md5-checked against the lock
+    used = {}                                             # light-curve sectors the hunt used (private record)
+    vf = os.path.join(ROOT, f"private/v3_hunt_{L}/raw/stars")
+    for i in rows:
+        try:
+            used[i] = str(json.load(open(os.path.join(vf, f"{i:04d}.json"))).get("lc_sectors_mast_order", ""))
+        except Exception:
+            used[i] = None
+    logf = os.path.join(out, "refetch.csv")
+    if not os.path.exists(logf):
+        open(logf, "w").write("time,row,status,lc_files,tp_files,same_lc_sectors_as_hunt\n")
+    done = {int(r["row"]) for r in csv.DictReader(open(logf)) if r["status"] == "ok"}
+    todo = [i for i in rows if i not in done]
+    say(out, f"refetch {L}: {len(rows)} mac-deleted rows, {len(done)} done, {len(todo)} to do; "
+             f"Mac {R.free_gb(R.STAGE):.1f} GB free")
+    for d in os.listdir(stage):                           # leftovers of an interrupted target (not .ready)
+        if not d.endswith(".ready"):
+            shutil.rmtree(os.path.join(stage, d), ignore_errors=True)
+    stop_f = os.path.join(out, "DRIVE_STOPPED")
+    watch = start(["scripts/usb_reset_watch.py", out], out)
+    mover = start(["scripts/v3_hunt_mover.py", L, TAG], out)
+    code = 0
+    import v3_blind_run as B
+    try:
+        for i in todo:
+            if not R.in_window():
+                say(out, "07:00: stopping for run hours"); code = 3; break
+            if R.free_gb(R.STAGE) < R.MAC_FLOOR_GB + 1:
+                say(out, "Mac below 10 GB free: stopping"); code = 76; break
+            if os.path.exists(stop_f) or not X.available():
+                say(out, "drive stopped or missing: stopping (no Mac fallback for a re-download)"); code = 4; break
+            while len([d for d in os.listdir(stage) if d.endswith(".ready")]) >= MAX_WAITING:
+                if mover.poll() is not None:
+                    mover = start(["scripts/v3_hunt_mover.py", L, TAG], out)
+                time.sleep(5)
+            d = os.path.join(stage, f"{i:04d}")
+            shutil.rmtree(d, ignore_errors=True)
+            os.makedirs(d)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    man = B.fetch(tg[i]["star"], d)
+                secs = " ".join(str(s) for s, _ in man["lc"])
+                same = "" if used[i] is None else str(secs == used[i])
+                os.rename(d, d + ".ready")
+                st, nl, nt = "ok", len(man["lc"]), len(man["tp"])
+            except Exception as e:
+                shutil.rmtree(d, ignore_errors=True)
+                st, nl, nt, same = f"ERROR {type(e).__name__}".replace(",", ";"), 0, 0, ""
+            open(logf, "a").write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{i},{st},{nl},{nt},{same}\n")
+        # let the writer finish what is waiting (it stops by itself if the drive goes)
+        while [d for d in os.listdir(stage) if d.endswith(".ready")]:
+            if os.path.exists(stop_f) or not X.available():
+                break
+            if mover.poll() is not None:
+                mover = start(["scripts/v3_hunt_mover.py", L, TAG], out)
+            time.sleep(5)
+    finally:
+        stop(mover)
+        stop(watch)
+    left = [d for d in os.listdir(stage) if d.endswith(".ready")]
+    say(out, f"refetch {L}: stopped (code {code}); waiting for the writer: {len(left)}")
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "A")

@@ -1,6 +1,9 @@
 """The one writer to the drive for the v3 hunt (gentle mode, as the all-sectors download).
 
     python scripts/v3_hunt_mover.py LIST        (started by scripts/v3_hunt_driver.py with scripts/usb_reset_watch.py)
+    python scripts/v3_hunt_mover.py LIST TAG    (2026-12-08: staging ~/exoplanet-data/v3_hunt_stage/<LIST>_<TAG>/, logs in
+                                                 results/v3_hunt_<LIST>_<TAG>/, files still go to ExoData/hunt_v3/<LIST>/;
+                                                 used by scripts/v3_hunt_refetch.py)
 
 Takes each finished target's staging folder (~/exoplanet-data/v3_hunt_stage/<LIST>/NNNN.ready, made by the runner)
 and copies its files into ExoData/hunt_v3/<LIST>/ — light curves and pixel files keep their mastDownload paths.
@@ -27,8 +30,9 @@ CHUNK, PAUSE = 3, 2
 STAGE = os.path.expanduser("~/exoplanet-data/v3_hunt_stage")
 
 
-def main(L):
-    out = os.path.join(ROOT, f"results/v3_hunt_{L}")
+def main(L, tag=None):
+    name = f"{L}_{tag}" if tag else L
+    out = os.path.join(ROOT, f"results/v3_hunt_{name}")
     phase_f, stop_f = os.path.join(out, "phase"), os.path.join(out, "DRIVE_STOPPED")
     open(os.path.join(out, "downloader.pid"), "w").write(str(os.getpid()))
     phase = lambda p: open(phase_f, "w").write(f"{p} {time.time():.1f}\n")
@@ -36,11 +40,11 @@ def main(L):
         f"{time.strftime('%Y-%m-%d %H:%M:%S')},{row},{mode},{c},{d}\n")
     phase("idle")
     while True:
-        ready = sorted(e for e in os.listdir(os.path.join(STAGE, L)) if e.endswith(".ready"))
+        ready = sorted(e for e in os.listdir(os.path.join(STAGE, name)) if e.endswith(".ready"))
         if not ready:
             time.sleep(5)
             continue
-        src = os.path.join(STAGE, L, ready[0])
+        src = os.path.join(STAGE, name, ready[0])
         row = ready[0].split(".")[0]
         files = [os.path.relpath(os.path.join(dp, f), src) for dp, _, fs in os.walk(src) for f in fs]
         if not os.path.exists(stop_f) and not X.available():
@@ -83,4 +87,4 @@ def main(L):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
