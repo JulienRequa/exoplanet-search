@@ -1,0 +1,3 @@
+# sibling-search split, 2026-12-09, seed 20261209; written before any sibling light curve was searched
+calibration data/sibling_calibration_2026-12-09.csv md5 5b4e584bddc4be730d46ba4073a236bf rows 150
+search data/sibling_search_set_2026-12-09.csv md5 a1d66c22aa0f125fc5c705dded1d7097 rows 731

@@ -1,0 +1,151 @@
+TIC ID,n_sectors,host_type,multi,sec_bin,drawn_as
+4605846,6,PC-only,False,6-9,stratified
+19025965,7,PC-only,False,6-9,stratified
+21101556,11,PC-only,False,10-19,stratified
+29781292,44,CP/KP,True,>=20,multi-planet host
+30853990,27,PC-only,False,>=20,stratified
+31852980,27,PC-only,True,>=20,multi-planet host
+32090583,41,PC-only,True,>=20,multi-planet host
+33716474,32,PC-only,False,>=20,stratified
+38584799,8,PC-only,False,6-9,stratified
+48353358,12,CP/KP,False,10-19,stratified
+50379036,10,PC-only,False,10-19,stratified
+52307802,10,PC-only,False,10-19,stratified
+55525572,39,CP/KP,False,>=20,stratified
+88992642,6,CP/KP,False,6-9,stratified
+103633434,8,CP/KP,False,6-9,stratified
+120826158,7,CP/KP,True,6-9,multi-planet host
+138588540,6,PC-only,False,6-9,stratified
+141186075,42,CP/KP,True,>=20,multi-planet host
+141527965,43,PC-only,False,>=20,stratified
+141768070,36,PC-only,False,>=20,stratified
+142381532,9,CP/KP,False,6-9,stratified
+145879095,6,PC-only,False,6-9,stratified
+149990841,25,PC-only,False,>=20,stratified
+150098860,38,CP/KP,False,>=20,stratified
+150151262,30,CP/KP,True,>=20,multi-planet host
+150428703,35,PC-only,True,>=20,stratified
+159418353,17,CP/KP,False,10-19,stratified
+160045097,11,CP/KP,True,10-19,multi-planet host
+160223936,15,PC-only,False,10-19,stratified
+160491359,32,PC-only,True,>=20,multi-planet host
+164458714,11,CP/KP,False,10-19,stratified
+165554103,41,PC-only,False,>=20,stratified
+167092385,6,PC-only,False,6-9,stratified
+167415965,40,PC-only,True,>=20,multi-planet host
+176956893,29,CP/KP,False,>=20,stratified
+177162886,34,PC-only,False,>=20,stratified
+177308364,44,PC-only,False,>=20,stratified
+179317684,34,CP/KP,False,>=20,stratified
+179580045,19,PC-only,False,10-19,stratified
+198241702,42,CP/KP,True,>=20,multi-planet host
+198360694,42,PC-only,False,>=20,stratified
+198390247,39,CP/KP,True,>=20,multi-planet host
+199572211,16,PC-only,False,10-19,stratified
+199712572,39,PC-only,False,>=20,stratified
+207141131,6,CP/KP,False,6-9,stratified
+219195044,26,PC-only,True,>=20,stratified
+219762508,30,PC-only,False,>=20,stratified
+219852882,41,CP/KP,True,>=20,multi-planet host
+220414682,42,PC-only,False,>=20,stratified
+229605578,16,PC-only,False,10-19,stratified
+229618478,35,PC-only,False,>=20,stratified
+229650439,38,CP/KP,True,>=20,multi-planet host
+230017324,42,PC-only,False,>=20,stratified
+230087585,32,PC-only,False,>=20,stratified
+230087765,37,PC-only,False,>=20,stratified
+230127302,40,CP/KP,True,>=20,stratified
+230375747,32,PC-only,False,>=20,stratified
+230387153,41,PC-only,True,>=20,stratified
+232540264,18,CP/KP,False,10-19,stratified
+232971294,9,CP/KP,False,6-9,stratified
+232976128,9,CP/KP,False,6-9,stratified
+233066156,31,PC-only,False,>=20,stratified
+233070717,17,PC-only,False,10-19,stratified
+233182695,11,PC-only,False,10-19,stratified
+233500935,40,PC-only,False,>=20,stratified
+234345288,10,CP/KP,True,10-19,stratified
+235901733,15,PC-only,False,10-19,stratified
+237204346,18,PC-only,True,10-19,stratified
+237914496,27,PC-only,False,>=20,stratified
+239816546,6,CP/KP,False,6-9,stratified
+255560319,29,PC-only,False,>=20,stratified
+255930614,6,CP/KP,False,6-9,stratified
+256326844,13,PC-only,False,10-19,stratified
+256561562,12,PC-only,False,10-19,stratified
+257241363,8,PC-only,False,6-9,stratified
+258776466,36,CP/KP,False,>=20,stratified
+259592689,15,PC-only,False,10-19,stratified
+260417932,23,PC-only,True,>=20,stratified
+260537454,19,PC-only,False,10-19,stratified
+264223828,10,PC-only,False,10-19,stratified
+268334473,13,CP/KP,False,10-19,stratified
+270355392,6,PC-only,True,6-9,multi-planet host
+270677031,12,PC-only,False,10-19,stratified
+272782368,26,PC-only,False,>=20,stratified
+273690178,6,CP/KP,True,6-9,multi-planet host
+275722992,6,PC-only,False,6-9,stratified
+278683844,44,PC-only,True,>=20,multi-planet host
+279425357,30,PC-only,False,>=20,stratified
+279947414,6,CP/KP,False,6-9,stratified
+281575427,12,PC-only,False,10-19,stratified
+282940781,9,PC-only,False,6-9,stratified
+287139872,42,CP/KP,True,>=20,multi-planet host
+288671122,9,PC-only,False,6-9,stratified
+289590465,39,PC-only,True,>=20,multi-planet host
+294781547,43,PC-only,False,>=20,stratified
+298264260,6,PC-only,False,6-9,stratified
+298663873,40,CP/KP,False,>=20,stratified
+299798795,10,CP/KP,True,10-19,stratified
+300710077,42,CP/KP,True,>=20,multi-planet host
+306263608,6,CP/KP,True,6-9,multi-planet host
+306472057,40,CP/KP,True,>=20,multi-planet host
+307849973,14,CP/KP,True,10-19,stratified
+307956397,31,PC-only,False,>=20,stratified
+310002617,12,CP/KP,False,10-19,stratified
+321669174,26,CP/KP,True,>=20,multi-planet host
+323132914,13,PC-only,False,10-19,stratified
+339961200,29,PC-only,False,>=20,stratified
+340559155,11,PC-only,False,10-19,stratified
+341420329,9,PC-only,False,6-9,stratified
+342449055,11,PC-only,True,10-19,multi-planet host
+343330330,10,PC-only,False,10-19,stratified
+349576261,32,CP/KP,False,>=20,stratified
+350931281,32,PC-only,False,>=20,stratified
+350934357,12,PC-only,False,10-19,stratified
+352239069,28,PC-only,True,>=20,multi-planet host
+355509914,11,PC-only,False,10-19,stratified
+356158613,9,PC-only,True,6-9,stratified
+358460246,40,PC-only,False,>=20,stratified
+364393429,42,PC-only,False,>=20,stratified
+367630162,9,PC-only,True,6-9,stratified
+372759746,6,PC-only,False,6-9,stratified
+372818426,9,PC-only,False,6-9,stratified
+374908396,6,PC-only,False,6-9,stratified
+375223080,9,PC-only,False,6-9,stratified
+377293776,39,CP/KP,False,>=20,stratified
+377780790,11,CP/KP,True,10-19,multi-planet host
+382625239,31,PC-only,False,>=20,stratified
+382626661,40,CP/KP,False,>=20,stratified
+387330895,11,PC-only,False,10-19,stratified
+388104525,28,CP/KP,False,>=20,stratified
+391903064,43,CP/KP,True,>=20,multi-planet host
+393965778,6,PC-only,False,6-9,stratified
+395393265,7,CP/KP,False,6-9,stratified
+399954349,12,CP/KP,True,10-19,multi-planet host
+401980624,6,PC-only,False,6-9,stratified
+405717754,9,CP/KP,False,6-9,stratified
+405897415,8,PC-only,False,6-9,stratified
+424391516,39,PC-only,False,>=20,stratified
+426032475,7,CP/KP,True,6-9,multi-planet host
+428963229,7,PC-only,False,6-9,stratified
+436873727,8,CP/KP,False,6-9,stratified
+440777904,8,CP/KP,False,6-9,stratified
+441614965,7,PC-only,False,6-9,stratified
+441739020,40,CP/KP,True,>=20,stratified
+441798995,43,PC-only,True,>=20,multi-planet host
+459982699,14,PC-only,False,10-19,stratified
+462553953,12,PC-only,True,10-19,multi-planet host
+467179528,9,CP/KP,True,6-9,stratified
+467211520,6,PC-only,False,6-9,stratified
+1980725947,7,PC-only,False,6-9,stratified
