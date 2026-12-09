@@ -1594,3 +1594,19 @@ Julien: "150 calibration stars; false-alarm target 0.1%; pass-rule limits as pro
 with 10–50 days as a separate later phase marked "vetting incomplete." Run a short timing pilot tonight (calibration
 stars only), then lock the rules and show me the final version before any full run." Later: "ok start early today"
 (pilot may run before 18:00 today). Recorded in docs/design_sibling_injection_test.md §0.
+
+## 2026-12-09 ~17:00 — sibling injection test: split locked, search built, timing pilot, rules locked
+- Split (before any search): data/sibling_split.lock (ff6375a) — 150 calibration stars (30 multi-planet hosts +
+  120 stratified by sectors × host type, seed 20261209), 731 search stars.
+- scripts/sibling_search.py built and tested on dev stars (v3_blind_devtest data). Two fixes from those tests: the
+  peak is also tried at m·P (all phases) and P/n (BLS ranked P/6 and 4·P above the true period), and the two-halves
+  agreement has a 25% floor (a 2,586 ppm injection at SNR 886 failed on a 2% depth difference between halves).
+  After both: 4/4 injections recovered at the right period on a 6-sector dev star.
+- Timing pilot (Julien's exception: before 18:00 today), 5 calibration stars, timings only: 4–150 s per run.
+  Full test ≈ 180–210 CPU h ≈ 90–105 h with 2 workers ≈ 1–1.5 weeks of run hours.
+- Rules locked: docs/design_sibling_injection_test.md + docs/sibling_injection_test.lock. Two changes at the lock,
+  both explained in the doc: (1) minimum runs per tier (≥ 2,000 threshold, ≥ 2,500 validation) — needed for a 0.1%
+  threshold to be measurable; (2) S1 now tests the measured false-alarm rate ≤ 0.2% instead of its 95% upper bound,
+  because the drafted bound fails a correct threshold most of the time — **needs Julien's OK**.
+- Not built yet: the v3 light-curve vetting adapter for recovered injections and the run driver. Nothing runs
+  without Julien's go.
