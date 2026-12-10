@@ -1630,3 +1630,9 @@ morning. If any pass rule fails, stop and tell me; the search doesn't run."
 - Cost update: the vetting step was not in the pilot; it adds ≈ 70 CPU h → total ≈ 250 CPU h ≈ 125 h with 2
   workers ≈ 1.5–2 weeks of run hours.
 - Full test started; it waits for 18:00 (normal run hours).
+
+## 2026-12-10 — injection test: one-day run-hours exception
+Julien: "ok start running now, dont need to start at 6 today". The driver now reads private/sibling_injtest/EXTRA_DAYS
+(one date per line); a listed date counts as run hours all day. Added 2026-12-10 only. Normal hours apply from
+2026-12-11. Lock md5 for sibling_injtest.py updated (no rule changed). Driver restarted 16:17; 68 finished
+threshold stars kept, 78 to go. Night 1: 0 errors.

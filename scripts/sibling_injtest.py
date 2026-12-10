@@ -68,6 +68,14 @@ def in_window(t=None):
     if TEST:
         return True
     t = t or dt.datetime.now()
+    # one-day exceptions Julien grants in chat: a line "YYYY-MM-DD" in private/sibling_injtest/EXTRA_DAYS
+    # makes that whole calendar day run hours (until the normal 07:00 stop does not apply that day).
+    try:
+        extra = {l.strip() for l in open(os.path.join(ROOT, "private/sibling_injtest/EXTRA_DAYS")) if l.strip()}
+    except OSError:
+        extra = set()
+    if t.strftime("%Y-%m-%d") in extra:
+        return True
     return t.weekday() >= 5 or t.hour >= 18 or t.hour < 7
 
 
