@@ -1636,3 +1636,11 @@ Julien: "ok start running now, dont need to start at 6 today". The driver now re
 (one date per line); a listed date counts as run hours all day. Added 2026-12-10 only. Normal hours apply from
 2026-12-11. Lock md5 for sibling_injtest.py updated (no rule changed). Driver restarted 16:17; 68 finished
 threshold stars kept, 78 to go. Night 1: 0 errors.
+
+## 2026-12-11/12 — injection test: S1 passed; 3 workers
+- 2026-12-11 Julien: "ok start now, dont stop till monday 7 am" → 2026-12-11 added to private/sibling_injtest/EXTRA_DAYS
+  (weekend + Monday before 07:00 are normal run hours).
+- 2026-12-12 09:43 rule S1 PASS: normal 0 false alarms / 2,600 validation runs, strict 0 / 2,512 (limit ≤ 0.2%).
+  Thresholds (rule T, 12-11): normal 13.2, strict 30.1.
+- Injection stage started 09:43; ~0.9 h per star with 2 workers. Julien 2026-12-12: "ok switch to 3" → WORKERS 3
+  (same per-item seeds, results unchanged); lock md5 updated; driver restarted 17:49 with 10 stars done, 136 to go.

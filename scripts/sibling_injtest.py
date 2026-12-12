@@ -19,7 +19,7 @@ Stages, in order (each needs the previous one finished for every star):
 Results per star go to private/sibling_injtest/<stage>/<TIC>.jsonl (one line per item, saved as it finishes);
 counts and rule results to results/sibling_injtest/. Each stage/star runs in a child process (unit time limit
 UNIT_LIMIT s; each item ITEM_LIMIT s); a killed unit resumes from its saved items; an item that was started twice
-without finishing is recorded as TIMEOUT. 2 workers. Light curves are read from ExoData (read only); if the drive is
+without finishing is recorded as TIMEOUT. 3 workers (2 until 2026-12-12). Light curves are read from ExoData (read only); if the drive is
 missing, the driver waits. Weekdays it stops at 07:00 (running units are stopped and resume at 18:00).
 Refuses to start if frozen v3 code ≠ results/v3_freeze/MANIFEST.md5 or a locked file ≠ its md5 in the lock.
 """
@@ -37,7 +37,7 @@ TOI = "data/toi_2026-11-26.csv"
 LOCK = os.path.join(ROOT, "docs/sibling_injection_test.lock")
 MANIFEST = os.path.join(ROOT, "results/v3_freeze/MANIFEST.md5")
 STAGES = ["tier", "thr", "val", "inject"]
-WORKERS, UNIT_LIMIT, ITEM_LIMIT = 2, 6 * 3600, 1800
+WORKERS, UNIT_LIMIT, ITEM_LIMIT = 3, 6 * 3600, 1800
 MAC_FLOOR_GB = 9.0
 FA_TARGET, S1_MAX = 0.001, 0.002
 MIN_THR, MIN_VAL, BASE_THR, BASE_VAL = 2000, 2500, 21, 20
