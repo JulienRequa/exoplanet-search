@@ -1644,3 +1644,37 @@ threshold stars kept, 78 to go. Night 1: 0 errors.
   Thresholds (rule T, 12-11): normal 13.2, strict 30.1.
 - Injection stage started 09:43; ~0.9 h per star with 2 workers. Julien 2026-12-12: "ok switch to 3" → WORKERS 3
   (same per-item seeds, results unchanged); lock md5 updated; driver restarted 17:49 with 10 stars done, 136 to go.
+
+## 2026-12-12 — injection test: new run-hours rule
+Julien: "New hours rule: instead of 6 pm–7 am, run whenever the laptop is open, on power, and the SSD is connected,
+any time of day. Pause cleanly at a checkpoint as soon as either the SSD or power is disconnected, and never leave a
+half-written file. Keep the 7 am Thursday rule: pause and confirm safe to eject before I travel."
+- scripts/sibling_injtest.py: runs when on AC power (pmset) and ExoData is present; the 6 pm–7 am window and EXTRA_DAYS
+  are gone. Checked every 5 s. On a pause the driver sends SIGTERM; each unit stops at a checkpoint, marks its item
+  "paused" (redone later; does not count toward TIMEOUT), removes its temporary FITS copies and any snapshot file the
+  item had started, and exits. Results lines are written whole (fsync; a pause waits for a line to finish); summary
+  and rule files are written to a temporary file and renamed. A unit that does not pause in 120 s is stopped and its
+  file repaired. An SSD removed mid-item counts as a pause, not an ERROR. Time limits count awake time only, so a
+  sleeping Mac (lid closed) causes no TIMEOUT.
+- Travel hold: private/sibling_injtest/HOLD_AT = "2026-12-17 07:00" (Thursday). The run pauses then and stays paused
+  until the file is removed; the log says when nothing is reading the SSD.
+- Dev-star test of power, SSD and hold pauses before the restart. No rule, threshold or seed changed; lock md5 updated.
+
+## 2026-12-13 — 29-hour idle gap in the real injection run (Claude's mistake)
+What happened: on 2026-12-12 at 17:52 Claude stopped the real run to install the new hours rule and ran a dev-star test
+of the pauses first. The dev test (6 noise runs per tier) failed S1 by design and stopped before the injection stage.
+The script watching the test waited for injection-stage files with no time limit, so it waited forever, and the real
+run was only to be restarted after the test. The real run sat idle from 2026-12-12 17:52 to 2026-12-13 22:40 (~29 h)
+while it was allowed to run. Nothing was lost or changed: thresholds, the S1 result (normal 0/2,600, strict 0/2,512)
+and the 10 finished injection stars are untouched; the 3 items open at the stop were marked "paused" and redone.
+Why: (1) the real run was gated on a test; (2) the test watcher had no time cap; (3) nothing alarmed on no progress.
+Fixes (Julien 2026-12-13: "make sure this never happens again"):
+- Tests never block or pause the real run. They run in their own scratch folder alongside it.
+- Every wait Claude sets has a time cap and reports when the cap is hit.
+- Idle alarm, scripts/sibling_watch.sh: exits (so Claude tells Julien at once) if the real run saves no new result for
+  more than 1 hour of allowed time (on power, SSD in, before the hold), if its driver is not running while allowed,
+  at the travel hold, or at FINISHED/STOPPED.
+- Real run restarted 2026-12-13 22:40 from its checkpoint (new hours rule, 3 workers, hold at 2026-12-17 07:00).
+- Dev test of the new pauses (scratch folder; its validation S values were set to 0 there only so it reaches the
+  injection stage): power, SSD and hold pauses each left 0 units running, 0 temp files, only whole lines, one
+  "paused" mark per interrupted item, and no ERROR or TIMEOUT; the hold stayed paused until HOLD_AT was removed.

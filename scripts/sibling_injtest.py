@@ -19,11 +19,16 @@ Stages, in order (each needs the previous one finished for every star):
 Results per star go to private/sibling_injtest/<stage>/<TIC>.jsonl (one line per item, saved as it finishes);
 counts and rule results to results/sibling_injtest/. Each stage/star runs in a child process (unit time limit
 UNIT_LIMIT s; each item ITEM_LIMIT s); a killed unit resumes from its saved items; an item that was started twice
-without finishing is recorded as TIMEOUT. 3 workers (2 until 2026-12-12). Light curves are read from ExoData (read only); if the drive is
-missing, the driver waits. Weekdays it stops at 07:00 (running units are stopped and resume at 18:00).
+without finishing is recorded as TIMEOUT (time limits count awake time only, so a sleeping Mac never causes one).
+3 workers (2 until 2026-12-12). Light curves are read from ExoData (read only).
+Run hours (Julien 2026-12-12): run whenever the Mac is awake, on power, and the SSD is connected, any time of day. As
+soon as power or the SSD is gone, or a travel hold time (private/sibling_injtest/HOLD_AT, "YYYY-MM-DD HH:MM") is
+reached, running units pause at a checkpoint: the item in progress is marked "paused" (it is redone later and does not
+count toward TIMEOUT), its temporary files and any snapshot file it had started are removed, and results files only
+ever get whole lines. Then the log says it is safe to eject. A hold lasts until HOLD_AT is removed.
 Refuses to start if frozen v3 code ≠ results/v3_freeze/MANIFEST.md5 or a locked file ≠ its md5 in the lock.
 """
-import os, sys, json, time, math, signal, hashlib, subprocess, datetime as dt
+import os, sys, json, time, math, signal, shutil, hashlib, subprocess, datetime as dt
 import numpy as np
 import pandas as pd
 
@@ -64,19 +69,52 @@ def say(m):
     open(os.path.join(PUB, "run.log"), "a").write(line + "\n")
 
 
-def in_window(t=None):
+def dump(obj, path, text=False, **kw):
+    """Write a file whole or not at all (temporary file, then rename)."""
+    tmp = path + ".part"
+    with open(tmp, "w") as fh:
+        fh.write(obj) if text else json.dump(obj, fh, **kw)
+        fh.flush(); os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
+def power_ok():
     if TEST:
-        return True
-    t = t or dt.datetime.now()
-    # one-day exceptions Julien grants in chat: a line "YYYY-MM-DD" in private/sibling_injtest/EXTRA_DAYS
-    # makes that whole calendar day run hours (until the normal 07:00 stop does not apply that day).
+        return not os.path.exists(os.path.join(PUB, "FAKE_NO_POWER"))
     try:
-        extra = {l.strip() for l in open(os.path.join(ROOT, "private/sibling_injtest/EXTRA_DAYS")) if l.strip()}
-    except OSError:
-        extra = set()
-    if t.strftime("%Y-%m-%d") in extra:
-        return True
-    return t.weekday() >= 5 or t.hour >= 18 or t.hour < 7
+        return "AC Power" in subprocess.run(["pmset", "-g", "ps"], capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return False
+
+
+def hold_at():
+    try:
+        return dt.datetime.strptime(open(os.path.join(PRIV, "HOLD_AT")).read().strip(), "%Y-%m-%d %H:%M")
+    except (OSError, ValueError):
+        return None
+
+
+def why_paused():
+    """[] when the run may go; otherwise the reasons it must pause."""
+    r = []
+    if not power_ok():
+        r.append("power unplugged")
+    if not drive_ok():
+        r.append("SSD missing")
+    h = hold_at()
+    if h and dt.datetime.now() >= h:
+        r.append(f"travel hold from {h:%Y-%m-%d %H:%M} (remove HOLD_AT to resume)")
+    return r
+
+
+def repair(f):
+    """Drop a half-written last line (no newline) from a results file."""
+    if not os.path.exists(f) or os.path.getsize(f) == 0:
+        return
+    with open(f, "rb+") as fh:
+        b = fh.read()
+        if not b.endswith(b"\n"):
+            fh.truncate(b.rfind(b"\n") + 1)
 
 
 def guards():
@@ -110,6 +148,8 @@ def items_done(stage, tic):
                 continue
             if r.get("status") == "started":
                 started[r["item"]] = started.get(r["item"], 0) + 1
+            elif r.get("status") == "paused":
+                started[r["item"]] = started.get(r["item"], 0) - 1
             else:
                 done[r["item"]] = r
     return done, started
@@ -124,8 +164,32 @@ class _Alarm(Exception):
     pass
 
 
+class _Pause(BaseException):          # not an Exception, so no `except Exception` swallows it
+    pass
+
+
+_st = dict(crit=False, pending=False, m1=None)
+
+
 def _alarm(*a):
+    m1 = _st["m1"]
+    if m1 is not None:                # count awake time only (time.monotonic stops while the Mac sleeps)
+        left = ITEM_LIMIT - (time.monotonic() - m1)
+        if left > 1:
+            signal.alarm(int(math.ceil(left)))
+            return
     raise _Alarm()
+
+
+def _term(*a):
+    if _st["crit"]:
+        _st["pending"] = True
+    else:
+        raise _Pause()
+
+
+def _files_under(d):
+    return {os.path.join(a, f) for a, _, fs in os.walk(d) for f in fs} if os.path.isdir(d) else set()
 
 
 def star_setup(tic, toi):
@@ -154,19 +218,56 @@ def unit(stage, tic):
     import sibling_search as S
     import pipeline as pl
     tic = int(tic)
+    signal.signal(signal.SIGTERM, _term)
     if not drive_ok():
         sys.exit(3)                  # nothing written; the driver retries when the drive is back
     toi = pd.read_csv(os.path.join(ROOT, TOI))
     cal = cal_list()
     idx = int(cal.index[cal["TIC ID"] == tic][0])
     os.makedirs(os.path.join(PRIV, stage), exist_ok=True)
-    fout = open(os.path.join(PRIV, stage, f"{tic}.jsonl"), "a")
+    fpath = os.path.join(PRIV, stage, f"{tic}.jsonl")
+    repair(fpath)
+    fout = open(fpath, "a")
     done, started = items_done(stage, tic)
-    files, raw, kn, star = star_setup(tic, toi)
+    snap = os.path.join(PRIV, "vet_snap")
+    tmp = os.path.expanduser(f"~/exoplanet-data/sibling_tmp/{os.getpid()}")
     signal.signal(signal.SIGALRM, _alarm)
 
-    def put(r):
-        fout.write(json.dumps(r, default=float) + "\n"); fout.flush()
+    def put(r):                       # one whole line, never cut by a pause
+        _st["crit"] = True
+        try:
+            fout.write(json.dumps(r, default=float) + "\n"); fout.flush(); os.fsync(fout.fileno())
+        finally:
+            _st["crit"] = False
+        if _st["pending"]:
+            raise _Pause()
+
+    try:
+        files, raw, kn, star = star_setup(tic, toi)
+        _items_loop(stage, tic, idx, cal, toi, files, raw, kn, star, done, started, put, snap, tmp,
+                    lambda it: _set_cur(it))
+    except _Pause:
+        _st["crit"] = True            # finish the bookkeeping without another interruption
+        signal.alarm(0)
+        it = _st.get("cur")
+        if it is not None:
+            fout.write(json.dumps(dict(item=it, status="paused")) + "\n"); fout.flush(); os.fsync(fout.fileno())
+        shutil.rmtree(tmp, ignore_errors=True)
+        for f in _files_under(snap) - _st.get("snap_before", set()):
+            try:
+                os.remove(f)          # a snapshot this item had started: fetched again when it is redone
+            except OSError:
+                pass
+        sys.exit(3 if not drive_ok() else 4)
+
+
+def _set_cur(it):
+    _st["cur"] = it
+
+
+def _items_loop(stage, tic, idx, cal, toi, files, raw, kn, star, done, started, put, snap, tmp, set_cur):
+    import sibling_search as S
+    import pipeline as pl
 
     def items():
         if stage == "tier":
@@ -185,8 +286,11 @@ def unit(stage, tic):
     for it in todo:
         if started.get(it, 0) >= 2:
             put(dict(item=it, status="TIMEOUT")); continue
+        _st["snap_before"] = _files_under(snap)
+        set_cur(it)
         put(dict(item=it, status="started"))
-        t1 = time.time()
+        t1 = time.monotonic()
+        _st["m1"] = t1
         signal.alarm(ITEM_LIMIT)
         try:
             if stage == "tier":
@@ -244,20 +348,28 @@ def unit(stage, tic):
                     if rec == "yes":
                         import sibling_vet as SV
                         d = [d for d in o["detections"] if abs(d["P"] / inj["P"] - 1) < 0.01][0]
-                        tmp = os.path.expanduser(f"~/exoplanet-data/sibling_tmp/{os.getpid()}")
                         try:
-                            r["vet"] = SV.vet(tic, files, inj, d, os.path.join(PRIV, "vet_snap"), tmp)
+                            r["vet"] = SV.vet(tic, files, inj, d, snap, tmp)
                         except _Alarm:
                             raise
                         except Exception as e:
+                            if not drive_ok():
+                                raise _Pause()      # the SSD went away: redo later, not an ERROR
                             r["vet"] = dict(v3_class="ERROR", why=f"{type(e).__name__}: {e}"[:200])
-            r.update(item=it, status="ok", seconds=round(time.time() - t1, 1))
+            r.update(item=it, status="ok", seconds=round(time.monotonic() - t1, 1))
         except _Alarm:
-            r = dict(item=it, status="TIMEOUT", seconds=round(time.time() - t1, 1))
+            r = dict(item=it, status="TIMEOUT", seconds=round(time.monotonic() - t1, 1))
         except Exception as e:
-            r = dict(item=it, status="ERROR", error=f"{type(e).__name__}: {e}"[:300], seconds=round(time.time() - t1, 1))
+            if not drive_ok():
+                raise _Pause()              # the SSD went away mid-item: redo later, not an ERROR
+            r = dict(item=it, status="ERROR", error=f"{type(e).__name__}: {e}"[:300],
+                     seconds=round(time.monotonic() - t1, 1))
         finally:
             signal.alarm(0)
+            _st["m1"] = None
+        _st["crit"] = True
+        set_cur(None)
+        _st["crit"] = False
         put(r)
 
 
@@ -288,12 +400,12 @@ def make_tiers_and_plan():
     res = collect("tier")
     tj = {str(t): v["tier"] for t, v in res.items() if "tier" in v and v["tier"].get("status") == "ok"}
     full = {str(t): res[t]["tier"] for t in res if str(t) in tj}
-    json.dump(full, open(os.path.join(PRIV, "tier", "tiers.json"), "w"), indent=0, default=float)
+    dump(full, os.path.join(PRIV, "tier", "tiers.json"), indent=0, default=float)
     n = pd.Series([v["tier"] for v in full.values()]).value_counts().to_dict()
     plan = dict(n_stars=n, n_failed=len(res) - len(full),
                 thr_runs={t: max(BASE_THR, math.ceil(MIN_THR / n[t])) for t in ("normal", "strict") if n.get(t)},
                 val_runs={t: max(BASE_VAL, math.ceil(MIN_VAL / n[t])) for t in ("normal", "strict") if n.get(t)})
-    json.dump(plan, open(os.path.join(PUB, "plan.json"), "w"), indent=1)
+    dump(plan, os.path.join(PUB, "plan.json"), indent=1)
     say(f"plan: stars per tier {n}; failed {plan['n_failed']}; threshold runs/star {plan['thr_runs']}; "
         f"validation runs/star {plan['val_runs']}")
     return plan
@@ -327,7 +439,7 @@ def rule_T():
         thr[t] = v
         rep[t] = dict(runs=int(s.size), allowed=k, threshold=v, runs_at_or_above=int((s >= v).sum()),
                       failed_runs=len(sv.get(t + "_failed", [])))
-    json.dump(thr, open(os.path.join(PUB, "thresholds.json"), "w"), indent=1)
+    dump(thr, os.path.join(PUB, "thresholds.json"), indent=1)
     say(f"rule T: thresholds {thr}; {rep}")
     return thr, rep
 
@@ -401,7 +513,7 @@ def free_gb(p):
 
 def drive_ok():
     if TEST:
-        return True
+        return not os.path.exists(os.path.join(PUB, "FAKE_NO_DRIVE"))
     return os.path.isdir("/Volumes/Extreme SSD/ExoData/lightkurve_cache")
 
 
@@ -443,29 +555,30 @@ def run_stage(stage):
         for tic, (p, t0) in list(running.items()):
             if p.poll() is not None:
                 del running[tic]
+                if p.returncode != 0:
+                    repair(os.path.join(PRIV, stage, f"{tic}.jsonl"))
+                if p.returncode in (3, 4) and not unit_finished(stage, tic):
+                    todo.insert(0, tic)       # paused (power / SSD / hold): not a failed attempt
+                    continue
                 if not unit_finished(stage, tic):
                     attempts[tic] = attempts.get(tic, 0) + 1
                     if attempts[tic] < 4:
                         todo.append(tic)
                     else:
                         say(f"stage {stage}: a star stopped finishing after 4 attempts; left incomplete")
-            elif time.time() - t0 > UNIT_LIMIT:
+            elif time.monotonic() - t0 > UNIT_LIMIT:
                 os.killpg(p.pid, signal.SIGKILL)
-        if not in_window():
-            for tic, (p, _) in running.items():
-                os.killpg(p.pid, signal.SIGKILL)
-                todo.insert(0, tic)
+        why = why_paused()
+        if why:
+            pause_units(stage, running)
+            todo = list(running) + todo
             running.clear()
-            say(f"stage {stage}: 07:00, paused for run hours ({len(todo)} stars left)")
-            while not in_window():
-                time.sleep(60)
+            say(f"stage {stage}: paused ({', '.join(why)}); {len(todo)} stars left; no unit running, "
+                f"nothing reading the SSD: safe to eject")
+            while why_paused():
+                time.sleep(10)
             say(f"stage {stage}: resumed")
             continue
-        if not drive_ok():
-            say("ExoData missing: waiting");
-            while not drive_ok():
-                time.sleep(300)
-            say("ExoData back")
         if free_gb(ROOT) < MAC_FLOOR_GB:
             say(f"Mac below {MAC_FLOOR_GB} GB free: stopping"); sys.exit(76)
         while todo and len(running) < WORKERS:
@@ -473,14 +586,40 @@ def run_stage(stage):
             log = open(os.path.join(PRIV, "children.log"), "a")
             p = subprocess.Popen([PY, os.path.abspath(__file__), "unit", stage, str(tic)], cwd=ROOT,
                                  start_new_session=True, stdout=log, stderr=subprocess.STDOUT)
-            running[tic] = (p, time.time())
+            running[tic] = (p, time.monotonic())
         time.sleep(5)
     left = [t for t in stage_units(stage) if not unit_finished(stage, t)]
     say(f"stage {stage}: finished ({len(left)} stars incomplete)")
 
 
+def pause_units(stage, running):
+    """Ask each unit to pause at a checkpoint (SIGTERM); a unit stuck for 120 s is killed and its file repaired, with
+    its unfinished item marked paused so it does not count toward TIMEOUT."""
+    for tic, (p, _) in running.items():
+        if p.poll() is None:
+            try:
+                os.killpg(p.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+    t = time.monotonic()
+    while any(p.poll() is None for p, _ in running.values()) and time.monotonic() - t < 120:
+        time.sleep(1)
+    for tic, (p, _) in running.items():
+        if p.poll() is None:
+            os.killpg(p.pid, signal.SIGKILL); p.wait()
+            f = os.path.join(PRIV, stage, f"{tic}.jsonl")
+            repair(f)
+            done, started = items_done(stage, tic)
+            open_items = [it for it, n in started.items() if n > 0 and it not in done]
+            with open(f, "a") as fh:
+                for it in open_items:
+                    fh.write(json.dumps(dict(item=it, status="paused")) + "\n")
+            say(f"stage {stage}: a unit did not pause in 120 s; stopped, its item marked paused")
+            shutil.rmtree(os.path.expanduser(f"~/exoplanet-data/sibling_tmp/{p.pid}"), ignore_errors=True)
+
+
 def stop(msg):
-    open(os.path.join(PUB, "STOPPED"), "w").write(f"{time.strftime('%Y-%m-%d %H:%M')} {msg}\n")
+    dump(f"{time.strftime('%Y-%m-%d %H:%M')} {msg}\n", os.path.join(PUB, "STOPPED"), text=True)
     say("STOPPED: " + msg)
     write_summary()
     sys.exit(2)
@@ -494,8 +633,11 @@ def run():
     me = {f: md5(os.path.join(ROOT, f)) for f in ("scripts/sibling_injtest.py", "scripts/sibling_vet.py",
                                                   "scripts/sibling_search.py")}
     open(os.path.join(PUB, "RUN_STARTED"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} {me}\n")
-    while not in_window():
-        time.sleep(60)
+    shutil.rmtree(os.path.expanduser("~/exoplanet-data/sibling_tmp"), ignore_errors=True)   # leftovers of old units
+    if why_paused():
+        say(f"waiting to start: {', '.join(why_paused())}")
+    while why_paused():
+        time.sleep(10)
     run_stage("tier")
     make_tiers_and_plan()
     run_stage("thr")
@@ -507,12 +649,12 @@ def run():
         stop("rule S1 failed (false alarms above 0.2% in a tier)")
     run_stage("inject")
     res = rules_final()
-    json.dump(res, open(os.path.join(PUB, "rules_final.json"), "w"), indent=1, default=float)
+    dump(res, os.path.join(PUB, "rules_final.json"), indent=1, default=float)
     say(f"final rules: { {k: res[k]['PASS'] for k in ('S2', 'S3', 'M', 'L')} }")
     write_summary()
     if not all(res[k]["PASS"] for k in ("S2", "S3", "L")) or res["M"]["PASS"] is False:
         stop("a final rule failed: " + ", ".join(k for k in ("S2", "S3", "M", "L") if res[k]["PASS"] is False))
-    open(os.path.join(PUB, "FINISHED"), "w").write(time.strftime("%Y-%m-%d %H:%M") + " all rules passed\n")
+    dump(time.strftime("%Y-%m-%d %H:%M") + " all rules passed\n", os.path.join(PUB, "FINISHED"), text=True)
     say("FINISHED: all rules passed. The search set is NOT searched until Julien says so.")
 
 
@@ -534,7 +676,7 @@ def write_summary():
             L.append(f"- {f}: {json.dumps(v, default=float)}")
     if os.path.exists(os.path.join(PUB, "STOPPED")):
         L.append("- **STOPPED**: " + open(os.path.join(PUB, "STOPPED")).read().strip())
-    open(os.path.join(PUB, "SUMMARY.md"), "w").write("\n".join(L) + "\n")
+    dump("\n".join(L) + "\n", os.path.join(PUB, "SUMMARY.md"), text=True)
     print("\n".join(L))
 
 
