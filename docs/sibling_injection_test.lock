@@ -6,4 +6,4 @@ data/sibling_search_set_2026-12-09.csv a1d66c22aa0f125fc5c705dded1d7097
 S1 change approved by Julien 2026-12-09: "Approve the S1 change (measured false-alarm rate ≤ 0.2%, as in v3's threshold validation)."
 built after the lock (code that runs the locked rules; changes no rule):
 scripts/sibling_vet.py 985c55583e110f3f685a65768da3b59d
-scripts/sibling_injtest.py 378244e685f3c8f1c61d5e310d5349a0  (2026-12-10: one-day run-hours exceptions via private/sibling_injtest/EXTRA_DAYS; changes no rule; 2026-12-12: 3 workers instead of 2, same seeds, results unchanged; 2026-12-12: runs whenever on power + SSD connected, clean checkpoint pauses, travel hold; no rule change)
+scripts/sibling_injtest.py 777c92c3fe89739384c99d01ae8db714  (2026-12-10: one-day run-hours exceptions via private/sibling_injtest/EXTRA_DAYS; changes no rule; 2026-12-12: 3 workers instead of 2, same seeds, results unchanged; 2026-12-12: runs whenever on power + SSD connected, clean checkpoint pauses, travel hold; no rule change; 2026-12-13: tests use their own temp folder, start-up removes only dead units' temp files; test refuses any folder inside private/, results/ or ~/exoplanet-data)

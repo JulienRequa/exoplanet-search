@@ -1678,3 +1678,12 @@ Fixes (Julien 2026-12-13: "make sure this never happens again"):
 - Dev test of the new pauses (scratch folder; its validation S values were set to 0 there only so it reaches the
   injection stage): power, SSD and hold pauses each left 0 units running, 0 temp files, only whole lines, one
   "paused" mark per interrupted item, and no ERROR or TIMEOUT; the hold stayed paused until HOLD_AT was removed.
+- 2026-12-13 23:00 follow-up (Julien: "make sure the dev test can never share a folder with the real run again"):
+  the dev test and the real run had shared ~/exoplanet-data/sibling_tmp, and each driver cleared that whole folder at
+  start-up. Checked: the dev test never cleared the real run's files (the dev driver started at 22:36, before the real
+  run restarted at 22:40; the real driver's 22:40 start-up cleared only dev-test files). Real results checked intact:
+  14 files, 1,485 lines, all whole and readable; 737 items ok, 0 ERROR, 0 TIMEOUT, 0 vetting ERROR; the 3 open items
+  are the 3 running units; validation and threshold files untouched. Nothing needed redoing.
+  Fixes: tests keep temporary files in their own folder (<test folder>/tmp); start-up removes only the temp folders
+  of units that are no longer running; a test refuses to run with its folder inside private/, results/ or
+  ~/exoplanet-data. The real run keeps its running code; the new code is used from its next restart.

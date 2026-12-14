@@ -49,6 +49,7 @@ MIN_THR, MIN_VAL, BASE_THR, BASE_VAL = 2000, 2500, 21, 20
 N_INJ, S2_MIN, S3_MAX, S3_BIN_MAX, M_MIN, L_MAX = 60, 0.90, 0.10, 0.15, 0.80, 0.01
 DEPTH_BINS = [150, 250, 400, 600, 1000, 1500, 2000, 3000]
 PY = sys.executable
+TMPROOT = os.path.expanduser("~/exoplanet-data/sibling_tmp")
 TEST = bool(os.environ.get("SIBLING_TEST"))      # dev-star test: dev list, scratch folders, tiny counts, any hour
 if TEST:
     import sibling_search as _S
@@ -56,6 +57,12 @@ if TEST:
     CAL = os.environ["SIBLING_TEST"]
     PRIV = PUB = os.environ["SIBLING_TEST_OUT"]
     MIN_THR, MIN_VAL, BASE_THR, BASE_VAL, N_INJ = 6, 6, 3, 3, 3
+    TMPROOT = os.path.join(PUB, "tmp")          # a test never shares temporary files with the real run
+    _real = [os.path.realpath(x) for x in (os.path.join(ROOT, "private"), os.path.join(ROOT, "results"),
+                                           os.path.expanduser("~/exoplanet-data"))]
+    _out = os.path.realpath(PUB)
+    if any(_out == r or _out.startswith(r + os.sep) for r in _real):
+        sys.exit(f"Refusing: test folder {PUB} is inside a real-run folder; use a scratch folder")
 
 
 def md5(p):
@@ -230,7 +237,7 @@ def unit(stage, tic):
     fout = open(fpath, "a")
     done, started = items_done(stage, tic)
     snap = os.path.join(PRIV, "vet_snap")
-    tmp = os.path.expanduser(f"~/exoplanet-data/sibling_tmp/{os.getpid()}")
+    tmp = os.path.join(TMPROOT, str(os.getpid()))
     signal.signal(signal.SIGALRM, _alarm)
 
     def put(r):                       # one whole line, never cut by a pause
@@ -615,7 +622,7 @@ def pause_units(stage, running):
                 for it in open_items:
                     fh.write(json.dumps(dict(item=it, status="paused")) + "\n")
             say(f"stage {stage}: a unit did not pause in 120 s; stopped, its item marked paused")
-            shutil.rmtree(os.path.expanduser(f"~/exoplanet-data/sibling_tmp/{p.pid}"), ignore_errors=True)
+            shutil.rmtree(os.path.join(TMPROOT, str(p.pid)), ignore_errors=True)
 
 
 def stop(msg):
@@ -633,7 +640,13 @@ def run():
     me = {f: md5(os.path.join(ROOT, f)) for f in ("scripts/sibling_injtest.py", "scripts/sibling_vet.py",
                                                   "scripts/sibling_search.py")}
     open(os.path.join(PUB, "RUN_STARTED"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} {me}\n")
-    shutil.rmtree(os.path.expanduser("~/exoplanet-data/sibling_tmp"), ignore_errors=True)   # leftovers of old units
+    for d in (os.listdir(TMPROOT) if os.path.isdir(TMPROOT) else []):   # leftovers of units no longer running
+        try:
+            os.kill(int(d), 0)
+        except (ValueError, ProcessLookupError):
+            shutil.rmtree(os.path.join(TMPROOT, d), ignore_errors=True)
+        except PermissionError:
+            pass
     if why_paused():
         say(f"waiting to start: {', '.join(why_paused())}")
     while why_paused():
