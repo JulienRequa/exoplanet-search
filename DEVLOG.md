@@ -1687,3 +1687,15 @@ Fixes (Julien 2026-12-13: "make sure this never happens again"):
   Fixes: tests keep temporary files in their own folder (<test folder>/tmp); start-up removes only the temp folders
   of units that are no longer running; a test refuses to run with its folder inside private/, results/ or
   ~/exoplanet-data. The real run keeps its running code; the new code is used from its next restart.
+
+## 2026-12-18 — injection test resumed after break
+- 2026-12-14 to 12-16: manual daytime pauses at Julien's request (checkpoint pause, then eject); 12-16 23:00 a one-minute
+  SSD dropout was handled as a pause. 12-17 07:00 travel hold paused cleanly with 93/146 injection stars done.
+- Vetting errors at the hold: 15 of 3,716 vetted injections, all VizieR "504 Gateway Time-out" (network), on 6 stars.
+  Per the locked rules they are reported as vetting errors and left out of the S3 rate. No item ERROR or TIMEOUT.
+- 2026-12-18 02:22 (Julien: "resume real injection test ... run 24 hours a day whenever mac is power on with ssd. no
+  more thursday hold pause. keep idle alarm"): plug-in check OK (SSD, AC power, 45 GB free); HOLD_AT removed (no hold
+  now); run resumed. Checked after resume: the 93 finished stars' result files are byte-identical to before, no
+  finished star was restarted, and the validation runs behind S1 (0/2,600 normal, 0/2,512 strict), the threshold runs
+  and thresholds.json are unchanged. Idle alarm (scripts/sibling_watch.sh) running. When the test ends, every rule's
+  pass/fail is reported to Julien; the sibling search does not start until Julien approves.
