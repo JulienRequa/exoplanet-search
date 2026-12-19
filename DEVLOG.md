@@ -1716,3 +1716,13 @@ Final rules (locked in docs/design_sibling_injection_test.md):
 - L: 0.0% (n = 146; need ≤ 1%): PASS
 The driver stopped itself as the rules require. Nothing was tuned or re-run. The sibling search is not started;
 next step is Julien's decision.
+
+## 2026-12-19 — S3 diagnostic and options (diagnostic only; nothing changed, nothing started)
+Julien: push bec9d67 and 8ae18f0 (done); break down the false-positive calls by check; list honest options.
+- scripts/sibling_s3_diagnostic.py → results/sibling_injtest/S3_DIAGNOSTIC.md (counts only; per-star table in private/).
+- Density check causes 442 of 557 false-positive calls (425 density alone). Without density-only calls the rate is
+  ~2.3% in every depth bin. Density FAIL follows the vetting SNR (23% below SNR 15, 2–4% above 20), not impact
+  parameter, and is spread over 105 of 143 stars. Eccentric vs circular can't be split: all injections were circular.
+- Options with pros and cons in docs/sibling_s3_fail_options_2026-12-19.md. Locked rule: search set not searched; S3
+  is never fixed by changing a frozen v3 check; Julien decides whether a check is advisory for shallow signals; any
+  change is a new dated version, locked, and re-tested on new stars.
