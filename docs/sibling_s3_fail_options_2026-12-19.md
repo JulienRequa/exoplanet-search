@@ -27,6 +27,8 @@ Julien's added rule for any fix: a physics reason, new locked rules, and a fresh
   (125). That may come from how the vetting fit measures SNR, so the right cut should come from physics, not
   this table.
 
+**Correction (later 2026-12-19, docs/design_sibling_density_profile_2026-12-19.md):** most density FAILs (341 of 442) come from vetting fits that lost the transit (depth 0, period drift), not from ordinary low-SNR scatter; the SNR < 15 group above is mostly these.
+
 **Physics reason (to check, not yet adopted):** the density test turns the transit's duration and ingress shape into
 a stellar density. At low SNR the ingress is barely resolved, so the fitted a/R★ (and density) scatters widely and real
 planets land outside the allowed window. The expected scatter grows roughly as 1/SNR (Seager & Mallén-Ornelas 2003;

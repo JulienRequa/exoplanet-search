@@ -63,3 +63,14 @@ Pixel, centroid, neighbour-depth, RUWE and Gaia checks are held neutral in this 
 Stars with found injections: 143; stars with ≥ 1 density FAIL: 105.
 Share of all 442 density FAILs from the worst 5 stars: 14%; worst 10: 26%; worst 20: 42%.
 Stars where ≥ 50% of found injections fail density: 0.
+
+## Correction (2026-12-19): vetting fits that lost the transit
+
+The 'vet SNR 0–15' row above is dominated by fits with SNR exactly 0: v3's 16-sector vetting fit has depth 0 (no transit in the model). The density check uses that same fit.
+
+| vetting fit | found | density FAIL | likely FP | median drift, vetting period (T14 units) | median drift, search period | median expected SNR |
+|---|---|---|---|---|---|---|
+| depth 0 (SNR 0.0) | 488 | 341 | 344 | 7.47 | 0.01 | 31.5 |
+| transit present | 5057 | 101 | 213 | 0.21 | 0.01 | 66.8 |
+
+Drift = |P − P_injected| × transits with data / T14 (a lower bound on how far the transits slide across the data). The search's period is right; the vetting refit's period is not, so its fold smears the transit.

@@ -83,6 +83,22 @@ out += ["", "## Is density FAIL concentrated on a few stars?", "",
         f"worst 20: {cum[19]/tot:.0%}.",
         f"Stars where ≥ 50% of found injections fail density: "
         f"{sum(v[1] >= .5*v[0] for v in per.values())}."]
+# correction (2026-12-19, design_sibling_density_profile): vetting fits with depth 0 ("SNR 0.0")
+z = [r for r in rows if r["vet"]["snr"] == 0]; nz = [r for r in rows if r["vet"]["snr"] != 0]
+def drift(r, P): return abs(P - r["inj"]["P"]) * r["n_transits"] / r["inj"]["T14"]
+out += ["", "## Correction (2026-12-19): vetting fits that lost the transit", "",
+        "The 'vet SNR 0–15' row above is dominated by fits with SNR exactly 0: v3's 16-sector vetting fit has depth 0 "
+        "(no transit in the model). The density check uses that same fit.", "",
+        "| vetting fit | found | density FAIL | likely FP | median drift, vetting period (T14 units) | "
+        "median drift, search period | median expected SNR |", "|---|---|---|---|---|---|---|"]
+for nm, R in (("depth 0 (SNR 0.0)", z), ("transit present", nz)):
+    out.append(f"| {nm} | {len(R)} | {sum(r['vet']['dens_status']=='FAIL' for r in R)} | "
+               f"{sum(r['vet']['v3_class']=='likely false positive' for r in R)} | "
+               f"{np.median([drift(r, r['vet']['P']) for r in R]):.2f} | "
+               f"{np.median([drift(r, r['detections'][0]['P']) for r in R if r['detections']]):.2f} | "
+               f"{np.median([r['snr_exp'] for r in R]):.1f} |")
+out += ["", "Drift = |P − P_injected| × transits with data / T14 (a lower bound on how far the transits slide across the "
+        "data). The search's period is right; the vetting refit's period is not, so its fold smears the transit."]
 open(os.path.join(ROOT, "results/sibling_injtest/S3_DIAGNOSTIC.md"), "w").write("\n".join(out) + "\n")
 with open(os.path.join(ROOT, "private/sibling_injtest/diagnostic/per_star.tsv"), "w") as g:
     g.write("star\tfound\tdensity_fail\tfp\n")

@@ -1726,3 +1726,15 @@ Julien: push bec9d67 and 8ae18f0 (done); break down the false-positive calls by 
 - Options with pros and cons in docs/sibling_s3_fail_options_2026-12-19.md. Locked rule: search set not searched; S3
   is never fixed by changing a frozen v3 check; Julien decides whether a check is advisory for shallow signals; any
   change is a new dated version, locked, and re-tested on new stars.
+
+## 2026-12-19 — option B design draft (density profile rule), nothing run
+Julien: push bb8dd2b (done); design option B with error bars; re-test plan; star choice; timing; v2 vs v3 density.
+- docs/design_sibling_density_profile_2026-12-19.md (DRAFT, not locked). Rule: for likely-FP signals whose only strong
+  failure is density, a profile-likelihood test (Kepler-law density grid, refit, Δχ²/β² + frozen 30% catalogue
+  term); √T < 3 → needs follow-up. Sibling search only; v2/v3 frozen; no SNR cut-off.
+- Found while designing (stored records only): v3 already applies a 3σ error-bar rule with the covariance error;
+  488 found injections have a 16-sector vetting fit with depth 0 (vetting period drifts ~7.5 transit durations
+  while the search period is right). They give 341 of 442 density FAILs and 344 of 557 FP calls. Correction added
+  to S3_DIAGNOSTIC.md and the options doc (the earlier "low SNR" reading was mostly these fits).
+- Proposed rules B-S2, B-S3, B-E1 (EB sim, R4 bar), B-E2 (dev fakes, D3 bar), B-H; T, S1, M, L carried over.
+  Fresh stars: 100 of the 731 search stars kept blind (recommended). Re-test ≈ 2.5 days 24/7; search ≈ 1–1.5 days.
