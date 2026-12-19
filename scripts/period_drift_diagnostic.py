@@ -15,13 +15,13 @@ Sources (stored records only):
   dev (448 stars; dev_set.py lists: dev_v2, fp_sample_v1, dev_v3, blind_v2 — not blind_v3):
       v3 16-sector fit P, sectors, SNR   results/allsectors_dev_rerun_2026-12-01/detect.csv
       v2 2-sector fit P                  results/allsectors_download_2026-11-30/pixel_inputs.csv
-      sectors available (v2 = the first 2; MAST order is ascending)  sector_census.csv
+      sectors available (v2 = the first n_sectors, 1 or 2, from the v2 dev results; MAST order is ascending)
       v3 class                           results/allsectors_dev_rerun_2026-12-06/verdicts.csv (final baseline)
   v3 hunt (lists A, B, C): private/v3_hunt_*/raw/stars/*.json — the 16-sector fit's period is NOT stored, only its
       SNR (exactly 0 = the fit's model has no transit); the v2 2-sector fit period and v2's sectors (first 2 in MAST
       order) are stored.
-  frozen v2 hunt (paper 1): results/hunt_v2_2026-11-25.csv (v2 period; v2's two sectors taken from the v3 hunt
-      record of the same TOI).
+  frozen v2 hunt (paper 1): results/hunt_v2_2026-11-25.csv (v2 period and n_sectors; v2's sectors = the first
+      n_sectors in the v3 hunt record's MAST order for the same TOI).
   Catalogue: data/toi_2026-12-08.csv (period, period error, duration). Dev stars without a TOI row use the
       dev_set period and the v2 fit's T14.
 Writes counts only to results/period_drift_diagnostic_2026-12-19.md; per-target table to private/period_drift/.
@@ -105,6 +105,11 @@ det = pd.read_csv("results/allsectors_dev_rerun_2026-12-01/detect.csv").drop_dup
 pix = pd.read_csv("results/allsectors_download_2026-11-30/pixel_inputs.csv").drop_duplicates("star", keep="last")
 cen = pd.read_csv("results/allsectors_download_2026-11-30/sector_census.csv").drop_duplicates("star", keep="last")
 ver = pd.read_csv("results/allsectors_dev_rerun_2026-12-06/verdicts.csv").drop_duplicates("star", keep="last")
+nsec2 = {}                                  # sectors frozen v2 actually fitted (1 or 2), from the v2 dev results
+for f in ("results/devfull93_multistart_2026-11-25.csv", "results/devfull200_multistart_2026-11-25.csv",
+          "results/blind_v2_results_2026-11-25.csv"):
+    for _, x in pd.read_csv(f).iterrows():
+        if x.n_sectors == x.n_sectors: nsec2[x.star] = int(x.n_sectors)
 d = det.merge(pix[["star", "t0", "P", "T14"]].rename(columns={"t0": "t0_2", "P": "P2", "T14": "T14_2"}), on="star", how="left") \
        .merge(cen[["star", "tic", "sectors"]], on="star", how="left") \
        .merge(ver[["star", "is_planet", "v2_verdict", "v3_class", "strong", "dens_status", "snr"]]
@@ -117,7 +122,7 @@ for _, r in d.iterrows():
     else:
         E, Pc, Ee, Pe = c.E, c.Pcat, c.E_err, c.Pcat_err
         T14 = c.dur_h / 24 if c.dur_h == c.dur_h and c.dur_h > 0 else r.T14_2
-    s16 = secs(r.sectors_used); s2 = sorted(secs(r.sectors))[:2]
+    s16 = secs(r.sectors_used); s2 = sorted(secs(r.sectors))[:nsec2.get(r.star, 2)]
     ok16 = r.status == "ok" and np.isfinite(r.P)
     sm16, of16, b16 = smear(r.t0, r.P, E, Pc, s16, T14, Ee, Pe) if ok16 else (np.nan, np.nan, False)
     sm2, of2, b2 = smear(r.t0_2, r.P2, E, Pc, s2, T14, Ee, Pe)
@@ -135,7 +140,8 @@ for (L, T), j in hunt3.items():
     c = c.iloc[0] if not c.empty else None
     if c is None or not (c.dur_h > 0): continue
     T14 = c.dur_h / 24
-    s2 = secs(j.get("lc_sectors_mast_order"))[:2]
+    n2 = j.get("v2:n_sectors")
+    s2 = secs(j.get("lc_sectors_mast_order"))[:int(n2) if isinstance(n2, (int, float)) and n2 == n2 else 2]
     f = lambda k: float(j[k]) if j.get(k) not in (None, "") and j.get(k) == j.get(k) else np.nan
     P2, t02 = f("v2:period"), f("v2:t0")
     sm2, of2, b2 = smear(t02, P2, c.E, c.Pcat, s2, T14, c.E_err, c.Pcat_err)
@@ -150,12 +156,13 @@ for (L, T), j in hunt3.items():
                      pix_status=j.get("pix_status")))
 # ---------------- frozen v2 hunt (paper 1) ----------------
 h2 = pd.read_csv("results/hunt_v2_2026-11-25.csv")
-mast = {T: secs(j.get("lc_sectors_mast_order"))[:2] for (L, T), j in hunt3.items() if L == "A"}
+mast = {T: secs(j.get("lc_sectors_mast_order")) for (L, T), j in hunt3.items() if L == "A"}
 for _, r in h2.iterrows():
     c = toi[toi.TOI == r.TOI]
     if c.empty or not (c.iloc[0].dur_h > 0): continue
     c = c.iloc[0]; T14 = c.dur_h / 24
-    sm2, of2, b2 = smear(r.t0, r.period, c.E, c.Pcat, mast.get(r.TOI, []), T14, c.E_err, c.Pcat_err)
+    n2 = int(r.n_sectors) if r.n_sectors == r.n_sectors else 2
+    sm2, of2, b2 = smear(r.t0, r.period, c.E, c.Pcat, mast.get(r.TOI, [])[:n2], T14, c.E_err, c.Pcat_err)
     rows.append(dict(set="v2 hunt (paper 1)", star=r.star, TOI=r.TOI, v2_verdict=r.verdict,
                      v2_density=r["check: Density"], snr2=r.snr, sm2=sm2, off2=of2, bad2=b2))
 

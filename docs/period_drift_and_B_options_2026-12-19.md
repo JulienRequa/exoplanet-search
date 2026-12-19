@@ -40,8 +40,9 @@ then times the transits sector by sector. For shallow or noisy transits that tim
 off. Over its own 2 sectors (which can be years apart):
 - **Dev stars:** smeared 16 of 448 (3.6%). **blind_v2** (paper 1's blind test): 7 of 187 (planets 2, false
   positives 5).
-- **Frozen v2 hunt (paper 1):** **smeared 75 of 2,892 (2.6%;** about 3% of the 2,397 fits that ran). Their v2
-  verdicts: 38 likely false positive, 37 planet candidate.
+- **Frozen v2 hunt (paper 1):** **smeared 66 of 2,892 (2.3%;** about 3% of the 2,397 fits that ran). Their v2
+  verdicts: 31 likely false positive, 35 planet candidate. *(Corrected 2026-12-19 from 75 / 38 / 37: the first count
+  assumed v2 always fitted 2 sectors; some v2 fits used 1.)*
 - **blind_v2 planet losses (paper 1, L7):** of the 9 planets v2 called likely false positive, 2 sit on smeared
   fits. One is the period-mismatch case already excluded from the blind rates (SNR 1.8). The other is borderline
   (smear 1.06) and failed odd/even. **The 2 density-only losses that L7 counts are on well-aligned fits** (smear
@@ -50,7 +51,7 @@ off. Over its own 2 sectors (which can be years apart):
 **Effect on paper 1:** **Limitations only.** v2 is frozen and its numbers were recorded as is. The blind-test rates
 don't move: at most 1 counted planet loss (the borderline odd/even case) is touched. Suggested new limitation,
 **L8** (not yet edited into PAPER_NOTES; your call):
-> *v2 refits the period from a one-sector search. For about 3% of hunt targets (75 of 2,892) the fitted period does
+> *v2 refits the period from a one-sector search. For about 3% of hunt targets (66 of 2,892) the fitted period does
 > not line up the catalogue transits across v2's two sectors, so the shape checks on those fits (odd/even,
 > density, secondary) are less reliable. In the blind test this touches at most 1 of the 8 counted planet losses.*
 

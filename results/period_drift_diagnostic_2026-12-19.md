@@ -163,14 +163,14 @@ v2's own fit over its own 2 sectors (sectors from the v3 hunt record of the same
 
 | fine (≤0.5) | partly (0.5–1) | smeared (>1) | other period (×k or ÷k) | catalogue too uncertain | no fit / no data | total |
 |---|---|---|---|---|---|---|
-| 2150 | 25 | 75 | 1 | 146 | 495 | 2892 |
+| 2165 | 20 | 66 | 1 | 145 | 495 | 2892 |
 
 | v2v | fine (≤0.5) | partly (0.5–1) | smeared (>1) | other period (×k or ÷k) | catalogue too uncertain | no fit / no data |
 |---|---|---|---|---|---|---|
 | (none) | 0 | 0 | 0 | 0 | 0 | 495 |
 | CANDIDATE WITH WARNINGS | 1 | 0 | 0 | 0 | 0 | 0 |
-| LIKELY FALSE POSITIVE | 329 | 10 | 38 | 0 | 37 | 0 |
-| PLANET CANDIDATE | 1820 | 15 | 37 | 1 | 109 | 0 |
+| LIKELY FALSE POSITIVE | 336 | 10 | 31 | 0 | 37 | 0 |
+| PLANET CANDIDATE | 1828 | 10 | 35 | 1 | 108 | 0 |
 
 v2 fits with SNR exactly 0: 0.
 

@@ -318,6 +318,29 @@ caught fell 125 → 113 of 218 (5.5 points, limit 3). So the density check, with
 **Implication for paper 1.** v2 numbers are unchanged (frozen). The density check should be described as a check
 that assumes circular orbits and catches EBs at the cost of ~7–9% of planets under realistic catalogue errors;
 2 of the 8 blind-test planet losses are attributable to it.
+**Related (v3 chain, not v2; added 2026-12-19).** In the sibling injection test (phase 1; circular orbits,
+150–3,000 ppm), the same density formula, run inside v3's 16-sector vetting, was the only strong failure for 425 of
+5,545 recovered injections (7.7%), rising to about 16% below 400 ppm. 341 of the 442 density failures came from
+multi-sector fits that had lost the transit (period drift; see L8), not from the check itself
+(results/sibling_injtest/S3_DIAGNOSTIC.md). These are v3-chain numbers and must not be quoted as v2's loss rate.
 **Evidence.** sims/density_v3b_sim.py; results/density_v3b_sim_results_2026-12-04.md; results/blind_v2_results_2026-11-25.csv;
 results/density_v3b_dev_2026-12-04/ADOPTION.md; DEVLOG 2026-12-06.
 **Section.** limitations (density check, eccentricity); results (blind-test planet losses by check).
+
+### L8. v2 refits the period from a one-sector search (period drift)
+**Finding (added 2026-12-19).** v2 finds the period by searching ±2% around the catalogue period in one sector, then
+times the transits sector by sector. For shallow or noisy transits that timing can fail, and the fitted period stays
+slightly wrong. Across v2's two sectors (which can be years apart), the catalogue transits then no longer line up in
+the fold, and the shape checks on that fit (odd/even, density, secondary eclipse) are less reliable.
+**Numbers.** Measured from stored records only (scripts/period_drift_diagnostic.py; whole-cycle aliases across data
+gaps not counted; cases where the catalogue's own epoch error is too large to judge counted separately). Frozen v2
+hunt: 66 of 2,892 targets smeared (about 3% of the 2,397 fits that ran; verdicts 31 likely false positive,
+35 planet candidate). blind_v2: 7 of 187 (2 planets, 5 false positives). Of the 9 blind planets v2 called likely
+false positive, 2 sit on smeared fits: the period-mismatch case already excluded from the blind rates, and one
+borderline case (smear 1.06) that failed odd/even. The 2 density-only losses counted in L7 are on well-aligned fits.
+**Implication for paper 1.** Limitations only. v2's numbers are frozen and recorded as is. At most 1 of the 8 counted
+blind-test planet losses is touched. The same weakness exists in v3's refits; it drives most of the false calls in
+the sibling injection test (paper 2).
+**Evidence.** results/period_drift_diagnostic_2026-12-19.md; docs/period_drift_and_B_options_2026-12-19.md;
+results/blind_v2_results_2026-11-25.csv; DEVLOG 2026-12-19.
+**Section.** limitations (period refit); results (blind-test planet losses by check).

@@ -1753,3 +1753,18 @@ set; the eclipsing-binary checks run alongside the re-test.
   losses (L7) are on well-aligned fits. Paper 1 numbers unchanged; suggested limitation L8 (not edited in).
 - docs/period_drift_and_B_options_2026-12-19.md: recommendation B3 (B2 guard first, B1 on what's left), B2 alone
   second. Waiting on Julien.
+
+## 2026-12-19 — candidate drift check, B3 draft, L7/L8 notes, paper-2 list (nothing run or locked)
+Julien: push 258bc70 (done); check the 4 strong candidates for smeared fits; B3 chosen (B2 then B1), draft the
+final rule and re-test rules; add L7 cross-reference and L8; list the hunt verdicts to re-examine for paper 2.
+- Candidates (names in private/candidates/): none of the v2 or v3 fits behind the 4 flags is smeared (smear
+  0.12–0.38); all 4 secondary-eclipse FAILs are also found independently by frozen v2. All 4 flags stand. One
+  candidate's transit sits ≈ 18 h from the TOI ephemeris; its own period explains that (stale catalogue period most
+  likely). Noted for the expert email.
+- Correction: the frozen v2 hunt smear count assumed 2 sectors per v2 fit; some used 1. Corrected 75 → 66 (31 likely
+  FP, 35 candidate) in the diagnostic, the options doc and L8. Dev, blind_v2 and v3-hunt counts unchanged.
+- docs/design_sibling_B3_2026-12-19.md: DRAFT B3 rule text (period guard with tolerance D + 0.0083 d, then density
+  profile √T < 3) and re-test rules B-S2, B-S3, B-E1, B-E2, B-H; T, S1, M, L carried over. Not locked.
+- docs/PAPER_NOTES.md: L7 cross-reference (labelled v3 chain, not v2) and new L8 (v2 period refit).
+- private/paper2_reexamine/: 2 lost-transit hunt fits, 2 pixel-only verdicts on a smeared ephemeris (+1 lower
+  priority with other strong failures).
