@@ -1738,3 +1738,18 @@ Julien: push bb8dd2b (done); design option B with error bars; re-test plan; star
   to S3_DIAGNOSTIC.md and the options doc (the earlier "low SNR" reading was mostly these fits).
 - Proposed rules B-S2, B-S3, B-E1 (EB sim, R4 bar), B-E2 (dev fakes, D3 bar), B-H; T, S1, M, L carried over.
   Fresh stars: 100 of the 731 search stars kept blind (recommended). Re-test ≈ 2.5 days 24/7; search ≈ 1–1.5 days.
+
+## 2026-12-19 — period-drift check (diagnostic only) and B1/B2/B3 comparison; nothing run or locked
+Julien: push a8346a9 (done); check period drift in the v3 hunt, dev and v2 from stored records (never blind_v3);
+compare density profile (B1), period guard (B2), both (B3). Julien's answers: the 100 test stars stay in the search
+set; the eclipsing-binary checks run alongside the re-test.
+- scripts/period_drift_diagnostic.py → results/period_drift_diagnostic_2026-12-19.md (counts only; per-target in
+  private/period_drift/). Metric: per-sector alignment of the catalogue transits in the fit's fold (whole-cycle
+  aliases across gaps not counted; ×k periods and uncertain catalogues counted separately).
+- v3 16-sector fit, dev: smeared 16/448, total loss 2. v3 hunt: total loss 2 of 2,679; partial smear not stored
+  (~95 estimated from the dev rate); pixel ephemeris smeared for 83 targets, 3 pixel FAILs (2 where the pixel FAIL
+  is the only strong failure).
+- Frozen v2: same mechanism. Smeared 75/2,892 in the v2 hunt, 7/187 in blind_v2. The 2 density-only blind planet
+  losses (L7) are on well-aligned fits. Paper 1 numbers unchanged; suggested limitation L8 (not edited in).
+- docs/period_drift_and_B_options_2026-12-19.md: recommendation B3 (B2 guard first, B1 on what's left), B2 alone
+  second. Waiting on Julien.
