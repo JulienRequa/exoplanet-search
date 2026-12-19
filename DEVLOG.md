@@ -1699,3 +1699,20 @@ Fixes (Julien 2026-12-13: "make sure this never happens again"):
   finished star was restarted, and the validation runs behind S1 (0/2,600 normal, 0/2,512 strict), the threshold runs
   and thresholds.json are unchanged. Idle alarm (scripts/sibling_watch.sh) running. When the test ends, every rule's
   pass/fail is reported to Julien; the sibling search does not start until Julien approves.
+
+## 2026-12-19 — sibling injection test phase 1 finished: S3 FAILED (recorded as is)
+
+All 146 stars finished at 06:47 (8,760 injections, 0 failed items; one unit was force-stopped at the 12-18 11:09
+power unplug and its item redone cleanly). The S1 validation runs are unchanged (md5 e9c302af…).
+Final rules (locked in docs/design_sibling_injection_test.md):
+- T: thresholds normal 13.2, strict 30.1 (≤ 0.1% of noise runs at or above): PASS
+- S1: false alarms 0/2,600 normal, 0/2,512 strict (≤ 0.2%): PASS
+- S2: 97.8% recovered (n = 5,234; need ≥ 90%): PASS
+- S3: 10.05% likely false positive overall (need ≤ 10%): FAIL. Bins ≤ 2,000 ppm (need ≤ 15% each):
+  150–250 ppm 17.9% (n 369) FAIL, 250–400 16.2% (n 616) FAIL, 400–600 14.5% PASS, 600–1000 9.2%, 1000–1500 7.7%,
+  1500–2000 5.7%; 2000–3000 7.0%. 15 vetting errors (VizieR 504) excluded as the rules say; even if all 15 were
+  clean, overall S3 would be 10.02%, still a fail.
+- M: 95.5% (n = 22; need ≥ 80%): PASS
+- L: 0.0% (n = 146; need ≤ 1%): PASS
+The driver stopped itself as the rules require. Nothing was tuned or re-run. The sibling search is not started;
+next step is Julien's decision.
