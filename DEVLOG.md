@@ -1850,3 +1850,16 @@ results table was read for its star-ID column only): 627 FP stars in the frame, 
 100 blind_v3 stars removed (200 unique IDs read), 0 also in the v3 hunt lists → N = 267 (96 with an EB-type
 comment). Pass bar K = floor(0.03 × 267) = 8. Lock: docs/sibling_injection_test_1c.lock; design §7 fixes the
 implementation details. Next: code, smoke tests on dev and scratch only, then B-E1 and B-E2 24/7.
+
+## 2026-12-20 — phase 1c: B3b code, smoke tests (dev and scratch only), code md5s added to the lock
+
+- scripts/sibling_class_b3b.py: self-consistency guard (§1, §7); stage 1 / stage 2 reuse sibling_class_b3 unchanged.
+  Synthetic check: a consistent fit and a fit on another eclipse (1.1 d offset, same period) both pass; a fit with a
+  0.003 d period error over 4 sectors is flagged lost; no signal → can't measure (keeps failures).
+- scripts/b3b_eb.py: B-E1 and B-E2 side by side; B-E2 runs frozen v3 (v3_blind_run.star_one) per star in its own
+  process (60-min cap, one retry, re-queued if power or SSD drops), fits recorded in-process; audit hook refuses any
+  open of data/blind_v3*; scorer prints counts only; FINISHED when both are done (then report and wait).
+- Smoke tests (scratch folders, smoke seeds 995,600,000, dev FP stars from data/dev_v3.csv): B-E1 24 sims run, guard
+  measured every density FAIL; B-E2 2 dev FPs: frozen v3 classes reproduce the stored dev re-run classes (2/2);
+  full run path and scorer work. No fresh-set star or real seed touched.
+- scripts/b3b_watch_1c.sh: idle alarm (IDLE 1 h / DEAD / DONE).

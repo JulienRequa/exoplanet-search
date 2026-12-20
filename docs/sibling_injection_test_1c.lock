@@ -12,3 +12,8 @@ Julien 2026-12-20: "I approve the B3b rule, the fresh false-positive set and reu
 Fresh B-E2 set: N = 267; pass bar K = floor(0.03 x 267) = 8 (drop <= 8). In v3 hunt lists: 0.
 Seeds: B-E1 planets 310,000,000 + N*1,000,000 + i; B-E1 EBs 310,000,000 + N*1,000,000 + 1,000,000 + i (N = 2, 4, 8, 16; i = 0..999); re-test injections 3,000,000 + search_row*100 + n (n = 0..59).
 built after the lock (code that runs the locked rules; changes no rule): added below with md5s before the run starts.
+scripts/sibling_class_b3b.py ec4269b92a67d7c4322ed83369ea2f60
+scripts/b3b_eb.py 265b120d40c42201db8298b797b3cb07
+scripts/b3b_watch_1c.sh 96fe620f14146aad3e48d299e7800a87
+scripts/v3_blind_run.py b112d529770a2fe054178519ea245801
+scripts/allsectors_dev_rerun.py d85e984e2984d8dd84ec7fa776c15a8a
