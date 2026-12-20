@@ -1830,3 +1830,14 @@ Recorded as is (results/sibling_injtest_1b/eb_rules.json).
 - STOPPED written by the EB process; the re-test paused all units at 1,212 of 6,000 injections (19/100 stars).
   B-S2, B-S3 and B-H are not judged (§5 item 7: judged only when all 6,000 are done). Nothing else run.
 - Per the lock, B3 is not adopted as it stands. Waiting for Julien.
+
+## 2026-12-20 — phase 1c: run order LOCKED; B3b rule, fresh B-E2 set and re-test choice drafted (nothing run)
+
+docs/design_sibling_B3b_2026-12-20.md. Julien: "Lock this order now." Locked order: B-E1 and a fresh B-E2 first; if
+either fails, the sibling search runs with frozen v3 (S3 limitation as a dated deviation); if both pass, the
+injection re-test; if it passes, the search uses B3b, otherwise frozen v3. Report and wait for Julien at each step.
+Draft for approval: B3b stage 1 = self-consistency guard (per-sector timing of the fit's own model; lost only if
+self-smear > T14 and the one-period test fails at 3σ; no outside reference), stage 2 unchanged; fresh B-E2 = every
+in-frame FP TOI in no earlier table (~264 stars; blind_v3 excluded via its run's verdicts table, needs Julien's OK),
+kept blind, pass bar drop ≤ 3 points; re-test reuses the 100 phase-1b stars with new injection seeds (the 1,212
+phase-1b injection records stay sealed). Pool counted without opening any blind file (364 before blind exclusion).
