@@ -1,7 +1,11 @@
-# Sibling search, phase 1b: rule B3 (period guard, then density profile) and re-test rules — DRAFT FOR APPROVAL
+# Sibling search, phase 1b: rule B3 (period guard, then density profile) and re-test rules — LOCKED 2026-12-19
 
-Date 2026-12-19. **Status: draft. Not locked, nothing run, no code written yet.** Julien chose B3 (B2 first, then
-B1). This doc replaces the rule section of docs/design_sibling_density_profile_2026-12-19.md. Background is in that
+Date 2026-12-19. **Status: LOCKED 2026-12-19, before any code or run** (docs/sibling_injection_test_1b.lock). Julien
+2026-12-19: "If it's a search setting that existed before phase 1 ran, go ahead: lock B3 and its re-test rules as
+written (commit the lock before any run), code and test it, then start the re-test and the eclipsing-binary checks,
+24/7." The 12-minute term is the search grid step (0.05 d / (3 · span)), in the design since 2026-11-24 (46c1448),
+in code since 067dd52 and locked in phase 1 (7b68249), all before phase 1 ran; nothing in it comes from phase-1
+results. Julien chose B3 (B2 first, then B1). This doc replaces the rule section of docs/design_sibling_density_profile_2026-12-19.md. Background is in that
 doc, in docs/period_drift_and_B_options_2026-12-19.md and in results/sibling_injtest/S3_DIAGNOSTIC.md.
 
 Unchanged by this doc: frozen v2, frozen v3 (results/v3_freeze/MANIFEST.md5), pipeline.py's physics and math, the
@@ -132,3 +136,31 @@ because B3 can't be adopted anyway.
    from the fresh stars is touched.
 3. I lock: the star list, seeds, script md5s and this doc's final version are committed before any run.
 4. The run, with B-E1 and B-E2 alongside. The report is pass/fail for every rule, then I wait for you.
+
+## 5. Implementation details fixed at the lock (2026-12-19, before any code or run; no rule or bar changed)
+These say how the rules above are measured where the text left a choice. None was taken from any result.
+1. **Which fit each strong failure comes from:** secondary eclipse → the secondary fit; odd/even → the odd/even fit;
+   density → the density fit (the up-to-16-sector fit; the 2-sector fit when v3 fell back to it); size, grazing,
+   pixel check, neighbour depth → the 2-sector fit; Gaia orbit → no fit (never set aside).
+2. **A fit whose period guard can't be measured** (its record is missing) keeps its strong failures (the cautious
+   choice: B3 then can't move the signal).
+3. **Fit depth > 0:** 1 − the minimum of the fit's transit model > 0.
+4. **Stage 2 data and noise:** the density fit's own cleaned light curve, points with |phase| < max(2·T14, 0.1 d)
+   (as fit_transit); σ = scatter of the free fit's residuals outside transit; the same limb-darkening prior; bounds
+   as pipeline.profile_b (t0 ± 0.01 d, P ± 0.0001 d, Rp/R★ 0.01–1, b 0–1.2). Each grid point is fitted from two
+   starts (the free fit, and the neighbouring grid point's solution) and the lower χ² kept; χ²(best free) = the
+   lowest of the free refit and the grid. Stage 2 runs only when it can change the class.
+5. **B-E1 measures density catches.** The EB simulation (sims/density_v3b_sim.py) has no other strong check, so
+   "called likely false positive" there is: frozen v3 = density FAIL (gaia_v3.density_status); B3 = density FAIL
+   that is not set aside by stage 1 (reference = the true ephemeris and duration) and not moved by stage 2. Same
+   EBs for both. B3's planets in the same simulation (how many density FAILs it moves) are reported, not gated.
+6. **B-E2 re-uses the frozen dev re-run.** Only the 125 fakes frozen v3 calls likely false positive can drop, so only
+   their fits are redone, with the frozen functions on the same files and inputs (allsectors_dev_rerun lc_one and
+   oe_one; the 16-sector detection fit from its 2026-12-01 results; the 2-sector ephemeris from pixel_inputs.csv).
+   Each redone check's status is compared with the stored one and the agreement is reported. Reference ephemeris =
+   the TOI catalogue (data/toi_2026-12-08.csv; duration = its duration), τ widened by the catalogue's propagated
+   timing error at the latest sector the fit used. Drop = (125 − fakes B3 still calls likely false positive) / 218.
+7. **Stopping:** if B-E1 or B-E2 fails, the re-test stops (STOPPED file), as §3 says. B-S2/B-S3/B-H are judged when
+   all 6,000 injections are done. Vetting errors are left out of B-S3 and reported (as phase 1).
+8. **Workers:** the re-test runs 3 workers (as phase 1); B-E1 then B-E2 run in one more process. Same power / SSD
+   pauses, idle alarm and atomic writes as phase 1.

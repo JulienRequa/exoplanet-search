@@ -1,0 +1,10 @@
+# sibling injection re-test phase 1b (rule B3) — locked 2026-12-19, before any code or run
+docs/design_sibling_B3_2026-12-19.md ca5167f5476305080de246ad6096d4cf
+scripts/sibling_split_1b.py 98ee034e61b049faa80ffaa55358f1fe
+data/sibling_retest_1b_order_2026-12-19.csv c2a204369fb742a9f217bb63758b9421
+data/sibling_search_set_2026-12-09.csv a1d66c22aa0f125fc5c705dded1d7097
+scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
+results/sibling_injtest/thresholds.json a96e3749d0689bdbc6bc24f9f2d641bd
+Julien 2026-12-19: "If it's a search setting that existed before phase 1 ran, go ahead: lock B3 and its re-test rules as written (commit the lock before any run), code and test it, then start the re-test and the eclipsing-binary checks, 24/7."
+Seeds: injections 1,000,000 + search_row × 100 + n (n = 0..59); simulated EBs 280,000,000 + N·1,000,000 + i (+1,000,000 for EBs; N = 2, 4, 8, 16).
+built after the lock (code that runs the locked rules; changes no rule): added below with md5s before the run starts.

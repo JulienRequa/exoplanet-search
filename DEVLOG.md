@@ -1768,3 +1768,16 @@ final rule and re-test rules; add L7 cross-reference and L8; list the hunt verdi
 - docs/PAPER_NOTES.md: L7 cross-reference (labelled v3 chain, not v2) and new L8 (v2 period refit).
 - private/paper2_reexamine/: 2 lost-transit hunt fits, 2 pixel-only verdicts on a smeared ephemeris (+1 lower
   priority with other strong failures).
+
+## 2026-12-19 — phase 1b (rule B3) LOCKED before any code or run
+- Julien: push af3545d (done); check 4694.01's light curve (private note); if the 12-minute term predates phase 1,
+  lock B3 and its re-test rules as written, then code, test and start the re-test and EB checks 24/7.
+- 12-minute origin: the search grid step 0.05 d / (3 · span) → half a step = 0.0083 d. In the multi-sector design
+  since 2026-11-24 (46c1448), in scripts/sibling_search.py since 067dd52 (2026-12-09 15:40) and locked in phase 1
+  (7b68249, 16:03), before phase 1 ran. Nothing comes from phase-1 results → lock approved.
+- Locked: docs/design_sibling_B3_2026-12-19.md (status LOCKED; §5 adds measurement details fixed before any code:
+  fit-to-failure map, missing-fit handling, stage-2 data/noise/bounds, B-E1 = density catches in the density-only
+  EB simulation, B-E2 = frozen re-run of the 125 caught dev fakes, stop rule, workers), the draw order
+  data/sibling_retest_1b_order_2026-12-19.csv (712 eligible search stars after removing 19 dev stars; quotas
+  7/21/11/22/9/30 = 100), seeds, and docs/sibling_injection_test_1b.lock. Code md5s are added to the lock before
+  the run starts. No rule, bar or threshold changed.
