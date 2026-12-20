@@ -1808,3 +1808,10 @@ differs from the lock before scoring.
   nothing scored. B-E2 had not started; it is paused too, waiting for Julien. Re-test (3 workers) untouched.
 - Idle alarm: the locked watcher would fire DEAD for the stopped EB process, so it was replaced by a copy without the
   EB-process check (re-test IDLE / DEAD / HOLD / DONE checks unchanged).
+
+## 2026-12-19 23:20 — phase 1b: keep the code's EB seeds; errata; EB checks resume
+
+Julien chose to keep the code's seeds. docs/sibling_injection_test_1b_errata.md (E1) records that the lock's B-E1
+seed text left out the existing 1,000,000 EB offset, that the offset was in sims/density_v3b_sim.py since 82ea684
+(2026-12-04, before the lock), and that no results were seen. The EB checks resume from the 4,872 finished B-E1
+simulations (nothing redone), then B-E2. The original idle alarm (scripts/sibling_watch_1b.sh) is back on.
