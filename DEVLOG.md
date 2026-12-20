@@ -1815,3 +1815,18 @@ Julien chose to keep the code's seeds. docs/sibling_injection_test_1b_errata.md 
 seed text left out the existing 1,000,000 EB offset, that the offset was in sims/density_v3b_sim.py since 82ea684
 (2026-12-04, before the lock), and that no results were seen. The EB checks resume from the 4,872 finished B-E1
 simulations (nothing redone), then B-E2. The original idle alarm (scripts/sibling_watch_1b.sh) is back on.
+
+## 2026-12-20 02:35 — phase 1b: B-E2 FAILED, re-test stopped by the locked stop rule
+
+Recorded as is (results/sibling_injtest_1b/eb_rules.json).
+- **B-E1 PASS** at every N. EB density catches, frozen v3 → B3: N=2 11.1% → 8.0%; N=4 11.8% → 8.4%; N=8 11.8% → 9.4%;
+  N=16 9.4% → 7.5% (limit: drop ≤ 5 points). Simulated planets wrongly failed, frozen → B3: 77→45, 77→47, 97→53, 91→62.
+- **B-E2 FAIL.** Frozen v3 caught 125 of 218 dev fakes; B3 still catches 114. Drop 11/218 = 5.0% (limit 3%, ≤ 6).
+  8 moved by stage 1 (period guard), 3 by stage 2 (density profile, √T 2.4–2.9). 0 errors. Redone fits reproduced the
+  stored status for 124/125 secondary, 124/125 odd/even, 112/125 density.
+- Diagnostic (dev stars only, private/sibling_injtest_1b/eb_e2.jsonl): in all 8 stage-1 drops **every** fit failed the
+  guard against the catalogue ephemeris (offsets of days, or smears of days), i.e. the pipeline's fits follow a
+  different eclipse or period than the catalogue lists, so all their strong failures were set aside.
+- STOPPED written by the EB process; the re-test paused all units at 1,212 of 6,000 injections (19/100 stars).
+  B-S2, B-S3 and B-H are not judged (§5 item 7: judged only when all 6,000 are done). Nothing else run.
+- Per the lock, B3 is not adopted as it stands. Waiting for Julien.

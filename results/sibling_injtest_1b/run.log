@@ -1,0 +1,11 @@
+2026-12-19 19:49 stage tier: 100 stars to do
+2026-12-19 19:49 [EB] B-E1: 0 done, 8000 to go
+2026-12-19 19:52 stage tier: 1 stars to do
+2026-12-19 19:52 selected 100 stars (quota 100); tier-3 or failed skipped: 1
+2026-12-19 19:52 stage inject: 100 stars to do
+2026-12-19 23:03 [EB] B-E1: 4872 done, 3128 to go
+2026-12-20 01:50 [EB] B-E1: finished
+2026-12-20 01:50 [EB] B-E2: 218 dev fakes, 125 caught by frozen v3; 0 done, 125 to go
+2026-12-20 02:35 [EB] B-E2: finished
+2026-12-20 02:35 [EB] STOPPED: B-E2 failed (dev fakes: B3 drops more than 3 points)
+2026-12-20 02:35 STOPPED file found (an eclipsing-binary rule failed): units paused, re-test stops
