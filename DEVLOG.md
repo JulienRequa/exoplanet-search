@@ -1781,3 +1781,15 @@ final rule and re-test rules; add L7 cross-reference and L8; list the hunt verdi
   data/sibling_retest_1b_order_2026-12-19.csv (712 eligible search stars after removing 19 dev stars; quotas
   7/21/11/22/9/30 = 100), seeds, and docs/sibling_injection_test_1b.lock. Code md5s are added to the lock before
   the run starts. No rule, bar or threshold changed.
+
+## 2026-12-19 evening — phase 1b code written and smoke-tested (dev stars, scratch folders, smoke seeds only)
+- scripts/sibling_class_b3.py (stage 1 guard, stage 2 profile), scripts/sibling_vet_1b.py (frozen v3 chain unchanged;
+  records each fit by stage in this process only), scripts/sibling_injtest_1b.py (driver: tier + inject, blinded:
+  only the matched detection is kept), scripts/sibling_b3_eb.py (B-E1, B-E2; writes STOPPED on a fail),
+  scripts/sibling_watch_1b.sh (idle alarm). md5s added to docs/sibling_injection_test_1b.lock under "built after
+  the lock"; no rule changed.
+- Smoke tests: B-E1 on 16 + 4 simulated stars (smoke seeds 995,500,000+; profile ≈ 10 s per density FAIL);
+  B-E2 on 2 caught dev fakes (redone secondary / odd/even / density statuses match the stored ones); driver on 5 dev
+  stars in a scratch folder (tier-3 skip works; 6 found injections vetted; every fit recorded; in one case three
+  vetting fits had locked onto the dev star's own real 0.797 d signal instead of the 0.812 d injection, and stage 1
+  flagged exactly those fits). Nothing from the re-test stars was opened.
