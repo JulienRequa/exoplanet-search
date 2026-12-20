@@ -1,0 +1,14 @@
+# sibling phase 1c (rule B3b, fresh B-E2, run order) — locked 2026-12-20, before any code or run
+docs/design_sibling_B3b_2026-12-20.md ce6be07855cc6bc46cb3a9eb6c8927c8
+scripts/b3b_fresh_set.py e4ba61f8f5ee707eacd36f9d726ebee3
+data/b3b_fresh_fp_2026-12-20.csv 93ff509205b64c261b9bf4afc6182c4f
+data/sibling_retest_1b_order_2026-12-19.csv c2a204369fb742a9f217bb63758b9421
+data/sibling_search_set_2026-12-09.csv a1d66c22aa0f125fc5c705dded1d7097
+scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
+results/sibling_injtest/thresholds.json a96e3749d0689bdbc6bc24f9f2d641bd
+scripts/sibling_class_b3.py fea6e918dcbda03037f10adc5f1a5249
+sims/density_v3b_sim.py 7fd3ca7e52cc451569e91377256a1e95
+Julien 2026-12-20: "I approve the B3b rule, the fresh false-positive set and reusing the 100 test stars" (blind exclusion option 2; pass bar 3% of the final fresh-set count, rounded down; v3-hunt overlap reported). "Lock this order now." (run order, 2b9c1f1)
+Fresh B-E2 set: N = 267; pass bar K = floor(0.03 x 267) = 8 (drop <= 8). In v3 hunt lists: 0.
+Seeds: B-E1 planets 310,000,000 + N*1,000,000 + i; B-E1 EBs 310,000,000 + N*1,000,000 + 1,000,000 + i (N = 2, 4, 8, 16; i = 0..999); re-test injections 3,000,000 + search_row*100 + n (n = 0..59).
+built after the lock (code that runs the locked rules; changes no rule): added below with md5s before the run starts.

@@ -1841,3 +1841,12 @@ self-smear > T14 and the one-period test fails at 3σ; no outside reference), st
 in-frame FP TOI in no earlier table (~264 stars; blind_v3 excluded via its run's verdicts table, needs Julien's OK),
 kept blind, pass bar drop ≤ 3 points; re-test reuses the 100 phase-1b stars with new injection seeds (the 1,212
 phase-1b injection records stay sealed). Pool counted without opening any blind file (364 before blind exclusion).
+
+## 2026-12-20 — phase 1c LOCKED: B3b, fresh B-E2 set (N = 267, pass bar ≤ 8), re-test stars (before any code or run)
+
+Julien approved B3b, the fresh FP set and reusing the 100 test stars, with option 2 for the blind exclusion.
+scripts/b3b_fresh_set.py (run once; counts only; an audit hook refuses any open of data/blind_v3*; the blind run's
+results table was read for its star-ID column only): 627 FP stars in the frame, 367 in no earlier non-blind table,
+100 blind_v3 stars removed (200 unique IDs read), 0 also in the v3 hunt lists → N = 267 (96 with an EB-type
+comment). Pass bar K = floor(0.03 × 267) = 8. Lock: docs/sibling_injection_test_1c.lock; design §7 fixes the
+implementation details. Next: code, smoke tests on dev and scratch only, then B-E1 and B-E2 24/7.

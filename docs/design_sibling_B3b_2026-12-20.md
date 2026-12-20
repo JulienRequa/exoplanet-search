@@ -1,8 +1,10 @@
 # Sibling search, phase 1c: rule B3b (self-consistency guard, then density profile), fresh EB check, run order
 
-Date 2026-12-20. **Status: the run order (§5) is LOCKED 2026-12-20 (Julien: "Lock this order now"). The B3b rule
-(§1), the fresh B-E2 set (§3) and the re-test choice (§4) are a DRAFT for Julien's approval.** Nothing is coded or
-run.
+Date 2026-12-20. **Status: LOCKED 2026-12-20, before any code or run** (docs/sibling_injection_test_1c.lock). The run
+order (§5) was locked first (2b9c1f1, Julien: "Lock this order now"). Julien approved the rest on 2026-12-20: "I approve
+the B3b rule, the fresh false-positive set and reusing the 100 test stars", with three changes, all written in below:
+blind exclusion by option 2 (§3), the exact B-E2 pass bar locked before running (§3), and the v3-hunt-list overlap
+reported (§3).
 
 Why: B3 (locked 600bc24) failed B-E2 on 2026-12-20 (11 of 218 dev fakes dropped, limit 6; fe801d7). In all 8
 stage-1 drops, every fit disagreed with the catalogue timing, by days: the pipeline had fitted a different eclipse or
@@ -87,14 +89,16 @@ earlier table:
 - every star sampling.used_tics() excludes (v1, the 13 known hosts, blind_v2, dev_v2, dev_v3, the whole hunt list,
   and every star named in any results/ or private/ table), except that data/blind_v3* is **not** opened;
 - **blind_v3 stars are excluded through the blind run's own result table** (results/v3_blind_2026-12-06/
-  verdicts.csv, TIC column, read in memory for exclusion only; the script checks it holds 200 unique stars and
-  prints counts only). **This needs your OK:** it is the only way to exclude them without opening data/blind_v3*.
-  (No FP has been added to the frame since the blind draw, so a date cut can't do it.)
+  verdicts.csv): only its star-ID column is read (pandas usecols), in memory; the script checks it holds 200 unique
+  stars and prints counts only. No class or verdict is read, and data/blind_v3* is never opened (an audit hook in
+  the script refuses it). Julien 2026-12-20: option 2.
 - the sibling search set, the re-test stars and the hunt lists (already in those tables).
 
-Counted today without any blind file: 364 FP stars are in the frame and in no non-blind table. Up to 100 of them are
-blind_v3 FPs, so the set should be about **264 stars**, matching the 267 left after the blind draw (DEVLOG
-2026-11-28). All of them are used (no sampling), in TOI order.
+**The set, as built** (scripts/b3b_fresh_set.py, run once 2026-12-20, counts only):
+- FP stars in the frame (12-08 snapshot): 627; in no earlier non-blind table: 367; blind_v3 stars removed: 100
+  (200 unique IDs read); also in the v3 hunt lists: **0**.
+- **N = 267** (the same 267 left after the blind draw, DEVLOG 2026-11-28); 96 have an EB-type ExoFOP comment.
+- data/b3b_fresh_fp_2026-12-20.csv, md5 93ff509205b64c261b9bf4afc6182c4f. All 267 are used, in TOI order.
 
 **Kept blind.** Frozen v3 runs on every star (same chain as the dev re-run: 2-sector pixel step, 16-sector
 detection, secondary, density, odd/even), then B3b is applied. Per-star results go to private/ and are **not
@@ -105,10 +109,11 @@ result is recorded.
 **"Fakes"** (as dev): stars frozen v3 gives a class (planet candidate, needs follow-up or likely false positive).
 Stars it can't classify (no detection, errors) are left out and counted.
 
-**Pass bar (as D3, Julien 2026-12-06):** drop = (fakes frozen v3 calls likely false positive that B3b no longer
-does) / (all fakes) ≤ 3 percentage points. With about 264 stars and roughly 85% classifiable, that is about 6 of
-~225. Reported, not gated: the same counts for the stars whose ExoFOP comment names an eclipsing binary (EB, SEB,
-NEB, BEB, "eclipsing"; 124 in the frame before blind exclusion).
+**Pass bar — LOCKED (Julien 2026-12-20: "3% of the final fresh-set count, rounded down"):**
+**K = floor(0.03 × 267) = 8.** Drop = the number of the 267 stars that frozen v3 calls likely false positive and B3b
+does not. **B-E2 passes if drop ≤ 8.** A star B3b can't process keeps frozen v3's class (it can't drop). Stars
+frozen v3 can't run are counted and reported; they can't drop either. Reported, not gated: the same counts for
+the 96 stars with an EB-type comment, and for the fakes (stars frozen v3 gives a class).
 
 **Disk.** blind_v3's 200 stars needed about 22 GB. About 30 GB for this set goes on the SSD in ExoData/b3b_eb/
 (340 GB free), not on the Mac (44 GB free, 9 GB floor).
@@ -145,3 +150,26 @@ NEB, BEB, "eclipsing"; 124 in the frame before blind exclusion).
 | If an EB check fails: sibling search with frozen v3 starts | — | ~Wed 23 |
 
 All paths finish before 4 January, with about a week to spare. Time unplugged or with the SSD out adds to each step.
+
+## 7. Implementation details fixed at the lock
+1. **Guard data.** Each fit's own cleaned light curve (pipeline.analyze_star's `lc`) and its best fit; blocks are its
+   sectors (the time ranges of its raw sector light curves); T14 = v3_lc_checks.t14_of(fit); depth = fit_depth.
+2. **Half-covered transit.** A predicted transit t0 + nP is half covered if the block has at least half the points
+   T14 / cadence would give inside [t − T14/2, t + T14/2] (cadence = the block's median time step).
+3. **Shift scan.** Δχ²(s) is summed only over points within T14 of the shifted transit centre (elsewhere the model
+   is flat). The coarse grid covers [−P/2, P/2) in steps of T14/5; the fine grid covers ±T14/5 around the best coarse
+   point in steps of T14/50. Merged blocks are re-scanned as one.
+4. **Fit map, stage 2, "never upgrades"**: as B3 (design_sibling_B3_2026-12-19.md §1 stage 2 and §5 items 1–4).
+   A fit the guard can't measure keeps its failures.
+5. **B-E1.** sims/density_v3b_sim.make_v3b with the §2 seeds; the frozen density fit on pipeline.clean_all of the
+   simulated sectors; blocks = the simulated sectors; β = two_tier_threshold_sim.beta2h on that light curve (1 if
+   it fails). Frozen = density FAIL; B3b = density FAIL not set aside and not moved by stage 2.
+6. **B-E2 run.** Frozen v3 per-star chain unchanged (v3_blind_run.star_one: MAST fetch of 2-min SPOC light curves and
+   the first 2 pixel files, Gaia, EB cross-match), with the TOI's catalogue period as the hint, the same way the
+   blind run called it. The fits are recorded in-process (as phase 1b's spy); no frozen file is edited. Downloads
+   go to /Volumes/Extreme SSD/ExoData/b3b_eb/. Each star runs in its own process, 3 at a time, with a 60-minute cap
+   and one retry; a star still failing is counted as "frozen v3 can't run". Per-star records go to
+   private/sibling_b3b_1c/ and are not opened; the scorer prints counts only.
+7. **Order and stopping.** B-E1 (1 process) and B-E2 (3 star processes) run side by side, 24/7 on power; B-E2 also
+   needs the SSD. When both finish, the rule results are written and everything stops: per §5 I report and wait.
+   The idle alarm watches both.

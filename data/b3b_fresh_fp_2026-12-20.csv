@@ -1,0 +1,268 @@
+TOI,TIC ID,TFOPWG Disposition,Period (days),Depth (ppm),TESS Mag,Comments
+147.01,220435095,FP,3.42310017313899,8643.10164549566,11.8999,transit is V-shaped; the minimum planet radius is large (26 Re); the light curve shows a slightly eccentric secondary eclipse; TFOP FP/EB
+154.01,389525208,FP,6.74657,2970.0,10.0704,TFOP FP
+158.01,403136413,FP,2.51266,2790.01,11.2314,retired as NPC
+160.01,253917293,FP,4.608,3213.22,11.2901,Source is star to the WSW (253917292). Retired as NEB.
+164.01,79395355,FP,7.31898,3809.3,11.407,Potential blend with 79395356 to NE; retired as NPC
+165.01,350743714,FP,7.757643018862346,7336.690882160484,9.6686,EBLM J0555-57; 85 Mjup; retired as TFOP FP/SEB1
+184.01,300871545,FP,4.817068725295287,25042.962088987064,10.0433,1000 ppm secondary; retiredTFOP FP/EB
+187.01,260304296,FP,1.0251821787095334,7065.352207337362,9.109901,v-shaped; very likely EB; TFOP APC previously retired as BEB due to chromaticity; retired as EB due to significant odd-even; actual period is 2x alerted period (
+189.01,278866211,FP,2.1940617709339647,6009.383751233072,10.2638,v-shaped; retired as TFOP EB/BEB
+297.01,115242351,FP,5.674832673194568,8390.203821886387,13.1099,~6000 ppm secondary in SPOC s1-s69; retired as TFOP FP/EB
+304.01,262530873,FP,2.24172,23700.0,12.5145,TFOP FP; retired as EB
+307.01,9100874,FP,6.16683440688974,13145.612134691452,13.1198,~2000 ppm secondary in spoc-s01-s69; retired as TFOP FP/EB
+321.01,175476629,FP,1.14057,5009.01,12.8509,TFOP FP; retired as NEB
+331.01,262531275,FP,2.4843369,4450.0,13.0261,possible centroid offset; the fainter star to the north has a smaller radius than the target.
+335.01,41865539,FP,1.26092,4825.94,12.3571,TFOP FP; retired as NEB
+337.01,155986102,FP,6.87168,39248.4,12.0235,TFOP FP: retired as eccentric EB
+360.01,13023738,FP,8.0635,5180.0,12.2524,Centroid shift. Potential secondary at 0.4 phase (eccentric). Very large/inflated planet radius for period. Retired as TFOP FP/NEB.
+366.01,251878904,FP,1.7025848217704769,7466.671982166096,13.5477,~2000 ppm secondary in spoc-s01-s69; retired as TFOP FP/EB
+368.01,77031413,FP,1.38665,24680.0,11.4996,two stars in the same pixel; retired as FP
+373.01,9032368,FP,1.632,5500.0,13.2889,target is likely 9032367 (still possible to be a planet); rereleased on TIC 9032367 as TOI 6731.01
+378.01,20892672,FP,3.10926,5448.84,13.105,2 stars in same pixel with dmag 1; TFOP FP retired as NEB
+416.01,49899799,FP,7.0114,8970.0,8.28222,tropical Jupiter
+425.01,169532369,FP,3.60364,6281.32,11.5781,retired as SB1
+432.01,38686737,FP,2.24704,18890.4,12.6038,
+433.01,188989177,FP,1.17409,3680.0,9.1414,secondary eclipse; two stars in the same pixel; depth is 3.6 ppt; TFOP FP
+436.01,44745077,FP,1.8756,5666.3,13.0734,v-shaped due to short transit duration; retired as NEB
+441.01,316916655,FP,2.87436,2490.41,9.19901,SG1 check if the target is 316916663; possible odd-even; retired as NEB
+463.01,176831592,FP,2.53405,4070.0,9.1013,clear odd-even; some synchronization; retired as a TFOP EB
+464.01,398733009,FP,0.8185671730978292,44712.181161099434,15.61,hot subdwarf star; deep secondary; retired as TFOP FP/EB due to 11000 ppm secondary
+478.01,172464366,FP,2.921685,17562.44572,11.0913,centroid shift because of nearby bright star; some phase variation (non-synchronized) and possible secondary; DR2 RVs show 6.4 km/s scatter.
+484.01,427348923,FP,4.728681,9990.0,11.6888,could be on 427348561 which is 3x as large (2 Rsun) and 33% fainter; depth in 561 is 14.4 ppt so Rp=26 Re assuming Gaia lower percentile R* = 1.99.
+497.01,108645766,FP,2.974175,11707.257241,13.2312,TFOP FP; retired as NEB
+513.01,431999925,FP,1.445433,16635.28994,14.7095,on TIC 431999916; retired as TFOP FP/NEB
+526.01,200593988,FP,7.678746159140782,6458.902955227197,12.3069,possibly marginal; retired as TFOP FP/NEB
+528.01,403693875,FP,3.524869262768182,24987.799245567883,13.3675,TFOP FP/NPC acutally on TIC 403693870; continued as TOI 6875.01
+543.01,53593457,FP,0.530893,33453.597195,15.0404,possible secondary; retired as TFOP FP/NEB
+549.01,32830028,FP,0.516278,20289.210823,14.2321,marginal signal
+584.01,74482749,FP,1.2622657765960106,3711.7152579403096,9.1103,possibly too large; potential odd-even; possible synchronization; TFOP FP/EB
+633.01,348755723,FP,4.503645,12525.725237,13.9036,Follow-up (Will Waalkes and Zach Berta-Thompson) ruled out a transit on TOI 633 but confirmed a 9.6 ppt event on 348755728; GAIA stellar parameters: Teff = 3414 K; R = 0.567 R_solar
+645.01,157568289,FP,1.8361503,2470.0,10.4091,Either diluted or blended PC: matches 17000 ppm deep eclipse on 157568287 of dT=1.8 mag; retired as TFOP FP/NEB
+844.01,380886535,FP,8.90662508791763,2178.833633788,11.7952,centroid offset on TIC 380886534
+922.01,278199349,FP,9.46516,10952.3,11.499,giant; TFOP EB
+935.01,260476837,FP,2.23294,16930.0,12.7918,Low priority
+944.01,434234955,FP,6.0588453,2740.0,11.3818,Hint of secondary may be driven by momentum dumps in second orbit.
+953.01,449050248,FP,2.96844,13028.0,9.87405,SB1 from WASP-South SB1 RV variation=30 km/s	
+961.01,265077027,FP,4.79586,26891.1,10.6596,
+962.01,141776043,FP,4.06269,4210.0,11.2295,V shaped and maybe odd even difference
+964.01,179155220,FP,0.60274,16763.6,10.6659,short period and V-shaped
+985.01,425220920,FP,8.76905,14361.0,10.2462,period might be twice
+986.01,320536216,FP,0.547669905919751,2886.4723578166713,10.1796,TFOP FP/EB/BEB; 8+ sigma odd-even from SPOC s1-s65
+987.01,52548453,FP,5.214675715212412,3754.150648021569,10.1887,
+1005.01,169904935,FP,4.5505945,3731.0,9.1309,TFOP FP; retired as NEB
+1013.01,97700520,FP,5.42555479046561,14939.6342221973,7.6095,hot star; transiting object might be too big; Gaia DR2 delta r mag for 97700562 = 8 mag
+1017.01,182943944,FP,1.10422,14177.7,10.6019,possibly off target to N
+1018.01,291555748,FP,4.95912,7440.0,10.6254,
+1087.01,426077080,FP,9.30992,2220.0,9.4142,possibly 2x period
+1092.01,387079085,FP,1.1923,3730.0,9.0039,v-shaped; possible EB
+1101.01,271581073,FP,2.66903,3110.0,10.5891,Check neighbor star; odd-even; retired as TFOP FP/NEB
+1108.01,295599256,FP,7.143952663874908,11592.527380316753,9.941,Large; retired as TFOP FP/NEB
+1110.01,446549905,FP,2.4545635,4248.0,9.6789,TFOP FP; target is on 446549906 (TOI 2107.01)
+1158.01,379931600,FP,2.9258727,6720.0,9.5967,Could be on neighbor; retired as TFOP FP/NEB
+1164.01,16102323,FP,3.2077145,9640.0,9.329701,retired as TFOP FP/NEB
+1188.01,15247229,FP,8.5112,4172.76,9.886581,Could be on neighbor
+1193.01,89643259,FP,2.2219839,4394.0,10.4813,retired as TFOP FP/NEB
+1289.01,408203470,FP,0.581321957121083,3206.60100155666,12.9984,short period; possible stellar variability; possible centroid offset
+1297.01,229536616,FP,3.93034,9724.58,10.9873,TFOP FP
+1310.01,294179389,FP,2.67941292046765,7467.997866254617,10.5742,NPC from TFOP; 2 stars in pixel; actual source of transits is TIC 294179385 (TOI 1454.01); possible synchronization
+1326.01,275111900,FP,8.0428575,18730.0,8.6746,eccentric EB in qlp-s55-tois; previously released on secondaries; retired as TFOP FP/EB
+1341.01,233390838,FP,6.4474918,9270.0,9.53591,significant secondary in spoc-s14-s41 multisector (849 ppm); retired as EB
+1370.01,155114483,FP,5.2651271,3450.0,9.25068,Possible secondary; two stars in pixel; >3 sigma centroid offset
+1401.01,259126549,FP,7.3845072,25160.0,10.9828,strong secondary; large for insolation
+1403.01,328750515,FP,2.33596224707241,3066.24927491273,10.7387,TFOP FP/NEB
+1426.01,128501004,FP,0.78999,5750.0,9.76952,v-shaped
+1474.01,427654774,FP,5.222621,15867.9920175369,14.1431,3-sigma centroid offset towards another star.
+1498.01,316402246,FP,1.4014167,2730.0,9.6788,TFOP FP/NEB
+1511.01,376682699,FP,1.1025238,2919.0,10.381,Some centroid offset; 2 stars in pixel; TFOP FP/NEB
+1512.01,434718964,FP,1.59722602032646,3834.12606206956,10.262,No stellar info; could be evolved or a small star; if evolved then likely EB; centroid offset centered near another star in spoc-s57; TFOP FP/NEB
+1521.01,366074069,FP,4.1812866,4280.0,9.78876,Match to equally bright TIC 366074071 which has been determined as the correct source by TFOP; retired as TFOP NPC
+1529.01,312259170,FP,0.8229,2660.0,10.4049,Some odd-even
+1535.01,420288086,FP,6.5344463,3240.0,10.4397,TFOP NEB/FP
+1577.01,332154944,FP,0.99837,2730.0,9.60027,Check neighbor 332154930
+1578.01,348135793,FP,1.97741,5470.0,10.1042,Difference images failed. Possible depth aperture correlation between 2 and 3.
+1632.01,51024887,FP,8.24918714462144,117724.028261351,14.9885,Check neighbors
+1637.01,286355915,FP,4.076682089033624,10462.780472839651,10.6479,strong secondary; large; TFOP FP/SEB1
+1639.01,348673213,FP,0.901465043293428,3156.56582644838,12.974,Level one candidate; check neighbors; crowded field
+1644.01,22843856,FP,1.8497201,5750.0,9.8203,V-shaped; seems to be synchronized with variability; TFOP FP; retired as SB2
+1667.01,409183335,FP,3.32125,5760.0,9.7229,
+1712.01,67926921,FP,3.566276,3870.0,9.9841,TFOP SB2/APC; Hot host star; likely too large to be planetary; possible phase modulations
+1724.01,81212286,FP,0.685080805288586,2675.71766622605,12.507,centroid offset towards a brighter star (TIC 81212289).
+1729.01,298666530,FP,0.5732797249602617,192007.95979999265,18.3324,Likely M dwarf or brown dwarf orbitting a white dwarf
+1815.01,233720539,FP,2.555332,6550.0,10.8946,~1000 ppm secondary transit; strong phase modulations; TFOP FP/EB/SB1
+1848.01,219824469,FP,5.4809161,2770.0,10.5038,match to 219824470
+1918.01,308425348,FP,3.39829,4340.0,12.2876,"Originally released as a KP, apparently in error. QLP s10 shows significant depth-aperture correlation. SAFFIs likely show an offset ~30"
+1939.01,325172035,FP,2.89702019618578,3080.92393082621,8.2376,B8III host; transiting object likely too large; SPOC assuming solar radius
+1944.01,461080504,FP,6.09884706393276,8857.72841475846,10.9572,Large centroid offset. Crowded field. Bad transit shape. Likely SV.
+1980.01,127793615,FP,9.27898,9020.0,10.9805,possibly 2x period
+1990.01,457939414,FP,3.78995239619699,4345.43734321077,10.1574,Crowded field; secondary; synchronized; TFOP FP; retired as EB
+1992.01,147340931,FP,4.3114812,6360.0,10.5287,same signal as 147340931; event is actually on 941340744
+2002.01,356453768,FP,2.3330349,2795.0,10.4879,V-shaped; crowded field; TFOP FP; retired as NEB
+2146.01,158916431,FP,5.8924856,4530.0,9.9094,artifact TIC 158916429 close by
+2157.01,298495970,FP,8.424924107374787,19846.16981812731,10.7033,retired as TFOP FP/SEB1
+2205.01,260298958,FP,0.88914831054054,44722.58909944373,15.0804,near neighbor TIC 737476974; V-shaped; large PC
+2240.01,98494121,FP,3.06555,2920.0,10.9931,slight centroid offset; ephemeris match 98494101; v-shaped transit
+2303.01,197959526,FP,0.719629069762069,4971.14565946034,11.8199,likely in the NE star; also observed in S01
+2550.01,294500964,FP,9.07025308892934,3806.1953377544,10.7757,centroid offset on TIC 294500963; retired as TFOP NEB
+2571.01,239638934,FP,6.0027375,6100.0,10.5284,CTOI from Olmschenk (2021)
+2598.01,12036590,FP,5.73436,17740.0,10.9766,possible centroid offset to W but neighboring stars likely too dim for depth of events
+2610.01,268914377,FP,2.153895941085061,96363.09266037476,15.8953,true source of signal is TIC 268914378 which has also been determined to be an EB; this TOI is retired as TFOP FP/NEB
+2708.01,452810327,FP,2.3540172,6660.0,12.5398,found in faint-star QLP search; CTOI from Olmschenk et al. (2021)
+2713.01,332660287,FP,1.2434016,4070.0,12.483,found in faint-star QLP search
+2771.01,437893926,FP,3.8454384,4590.0,12.4432,found in faint-star QLP search
+2816.01,131581522,FP,3.059168,7610.0,13.2864,found in faint-star QLP search; centroid offset centered on neighboring stars in SPOC-s61; TIC 131581534 (17
+2828.01,268042363,FP,4.6141256,4920.0,12.9858,found in faint-star QLP search; ~4000 ppm secondary at phase 0.41 in SPOC s61 and s62; retired as TFOP EB/VPC
+2835.01,98286422,FP,2.9646096,27860.0,13.1057,found in faint-star QLP search; secondary; retired as TFOP FP
+2838.01,81231810,FP,5.4521068,8170.0,12.9,found in faint-star QLP search
+2839.01,182470056,FP,0.879268,4550.0,12.9604,found in faint-star QLP search
+2845.01,177612321,FP,3.145502,6190.0,13.2863,found in faint-star QLP search
+2879.01,146836153,FP,2.3252877906374,29370.9546150175,13.3181,found in faint-star QLP search; ~8000 ppm secondary in SPOC s61; v-shaped
+2944.01,340700241,FP,7.79254478205127,16339.534786253173,13.3106,found in faint-star QLP search; ~2000-3000 ppm secondary in SPOC s1-s65 at half phase; retired as TFOP FP/EB
+2963.01,441334829,FP,4.4433921,6480.0,12.5449,V-shaped; found in faint-star QLP search; centroid offset centered near TIC 441343811 (Tmag~14.7); retired as TFOP FP/NEB
+3005.01,386297468,FP,2.0958074,2350.0,12.3487,found in faint-star QLP search
+3011.01,356461227,FP,1.8418712,10500.0,13.2464,V-shaped; found in faint-star QLP search; no stellar radius; ~1300 ppm secondary in SPOC s1-s65; Gaia DR3 RV error ~ 7.3 km/s; parallax and temperature and log g suggest host star is distant evolved F star; retired as TFOP FP/EB
+3018.01,45684223,FP,6.5832019,5280.0,12.7818,found in faint-star QLP search; TFOP FP/NEB
+3049.01,303867090,FP,1.3168344,3640.0,12.4092,found in faint-star QLP search; TFOP FP; retired as EB
+3060.01,463681005,FP,0.546539104815458,3122.15842925418,13.5552,found in faint-star QLP search; slight depth aperture correlation; possibly SV; centroid offset centered on another star (TIC 463680985; Tmag~ 16.8); retired as TFOP FP/NEB
+3085.01,376740324,FP,4.5300175,35800.0,12.1229,found in faint-star QLP search; TFOP FP; retired as EB
+3109.01,120723776,FP,2.8831285,26290.0,12.483,found in faint-star QLP search; TFOP FP retired as EB
+3110.01,104022675,FP,0.7428708,5167.076142107674,13.0326,found in faint-star QLP search; retired as TFOP FP/NEB
+3122.01,61117473,FP,6.183621108141788,10508.130708332332,12.123,found in faint-star QLP search; retired as TFOP FP/SEB1
+3164.01,419946164,FP,1.7765395,14020.0,12.5348,found in faint-star QLP search
+3174.01,392112968,FP,1.1960086,11770.0,13.2785,found in faint-star QLP search; v-shaped; possible centroid offset to SE
+3176.01,389999924,FP,4.760620669947277,7813.831385305276,12.6453,found in faint-star QLP search; offset on  another star TIC 389999912 (16.7 Tmag 12
+3181.01,372596796,FP,3.5366743,13180.0,12.298,found in faint-star QLP search; CTOI from Olmschenk et al. (2021)
+3217.01,309436531,FP,3.2136333,7810.0,12.3297,V-shaped; found in faint-star QLP search; TFOP FP; retired as EB
+3220.01,304950588,FP,7.4316274,13740.0,13.2566,found in faint-star QLP search
+3221.01,303883880,FP,0.8970184,12070.0,13.3733,found in faint-star QLP search; TFOP FP/NEB
+3236.01,242460075,FP,2.9098435,9480.0,12.9841,found in faint-star QLP search; TFOP FP; retired as EB
+3257.01,76505260,FP,2.5336422,13290.0,13.2608,found in faint-star QLP search; TFOP FP; retired as EB
+3306.01,369861731,FP,3.8780401,5030.0,12.3483,found in faint-star QLP search; TFOP NPC/FP
+3311.01,337274055,FP,4.8435717,6120.0,13.1052,found in faint-star QLP search; possible secondary at ~0.7 phase
+3319.01,310267134,FP,0.5438807,3390.0,13.5252,found in faint-star QLP search
+3323.01,305512837,FP,3.0223957,14800.0,12.7316,V-shaped; found in faint-star QLP search; retired as TFOP FP/NEB
+3358.01,146244533,FP,8.8088443,3550.0,10.5387,possible centroid shift to E
+3377.01,184670625,FP,0.5241284,2400.0,12.5004,V-shaped; found in faint-star QLP search
+3385.01,175079720,FP,2.2623261,2940.0,12.4698,found in faint-star QLP search
+3392.01,80174172,FP,1.1104301,4870.0,13.494,V-shaped; found in faint-star QLP search
+3399.01,153197346,FP,2.642447,4700.0,13.509,found in faint-star QLP search
+3420.01,293978434,FP,1.5971426,2150.0,12.6746,found in faint-star QLP search
+3423.01,144970275,FP,2.5313424,5830.0,12.6067,found in faint-star QLP search
+3440.01,208030798,FP,1.7167587,13620.0,12.052,found in faint-star QLP search
+3468.01,282091493,FP,3.3789946,11150.0,13.5709,found in faint-star QLP search
+3472.01,275562670,FP,1.5810556,33340.0,13.5159,found in faint-star QLP search
+3503.01,459850897,FP,1.1882681205393175,2800.5248691545107,10.2726,10+ sigma odd-even in spoc-s01-s65; star is a pulsator; retired as TFOP FP/EB
+3508.01,278968371,FP,1.2997811,7140.0,12.4162,found in faint-star QLP search
+3524.01,106224626,FP,3.3418892,24860.0,13.4979,found in faint-star QLP search
+3525.01,373576942,FP,0.8912218,9160.0,12.8424,found in faint-star QLP search
+3526.01,89876424,FP,1.5378739487258293,8588.681411644684,13.3403,found in faint-star QLP search; retired as TFOP FP/NEB
+3537.01,294599100,FP,5.6133922,15850.0,12.6275,V-shaped; found in faint-star QLP search; strong odd/even depth difference in the V-shaped event in qlp-s41-tois
+3541.01,291147951,FP,2.5313956,9640.0,13.3888,found in faint-star QLP search; possible centroid offset in qlp-s41-tois
+3561.01,172754786,FP,4.1273472,18840.0,12.8903,found in faint-star QLP search
+3581.01,295413003,FP,3.0373017,6290.0,12.9875,V-shaped; found in faint-star QLP search
+3610.01,267484653,FP,1.73848091918219,3882.89742169919,12.3512,found in faint-star QLP search; weak centroid offset; variable host; retired as TFOP FP/NEB
+3621.01,435861696,FP,5.6902814,21290.0,12.0,found in faint-star QLP search
+3627.01,1979500576,FP,2.6342729,3190.0,12.2546,V-shaped; found in faint-star QLP search
+3634.01,80478272,FP,5.0859432,7091.0,11.224,V-shaped; found in faint-star QLP search
+3644.01,445496795,FP,1.831733,2188.0,12.1497,found in faint-star QLP search
+3659.01,374778982,FP,2.3882776,12572.0,13.4977,low SNR; found in faint-star QLP search; significant odd-even; centroid offset towards two other stars
+3677.01,458876004,FP,3.6923071,14130.0,11.9814,found in faint-star QLP search
+3678.01,34551972,FP,4.85428779682354,7833.316940564742,10.5873,found in faint-star QLP search; strong but shallow secondary of ~700 ppm and likely phase modulations; retired as TFOP FP/SEB1
+3725.01,339250695,FP,4.72622084522307,9512.91656191404,13.135,found in faint-star QLP search
+3728.01,116257066,FP,6.5019596,7130.0,11.1843,V-shaped; found in faint-star QLP search; no stellar radius;  stellar radius from Gaia DR2 is ~5.1 Rsun which would make candidate Rp~50 Re; very likely EB
+3742.01,286696848,FP,8.9279009,49560.0,12.8814,found in faint-star QLP search; signal coming from brighter neighbor TIC 286696848; TOI 3742 retired as FP/NPC by TFOP
+3745.01,666567477,FP,1.6883103,7400.0,13.1464,found in faint-star QLP search
+3753.01,467783290,FP,3.6502527,9000.0,12.4332,found in faint-star QLP search; odd-even in S43 and s44; likely EB
+3799.01,373614579,FP,8.20648666119672,29281.2259568654,12.7085,found in faint-star QLP search
+3808.01,138497780,FP,3.67548152883421,9843.13301154031,12.2337,found in faint-star QLP search; ~4 sigma odd-even in spoc-s14-s60 multisector
+3825.01,39077574,FP,7.1404043,8300.0,13.2971,V-shaped; found in faint-star QLP search; eccentric EB
+3885.01,55748194,FP,2.5227786,18880.0,12.293,found in faint-star QLP search
+3914.01,139118482,FP,6.7136512,11490.0,11.3366,found in faint-star QLP search
+3938.01,367333043,FP,2.8778095,4830.0,13.2875,found in faint-star QLP search
+3957.01,305550963,FP,1.5891628,3550.0,13.2445,found in faint-star QLP search
+3989.01,444413256,FP,4.0104917,6051.0,11.9551,found in faint-star QLP search; no stellar radius in TIC but Gaia DR2 stellar radius is 5.86 Rsun
+3990.01,420446142,FP,5.8423636,2280.0,11.6697,V-shaped found in faint-star QLP search
+4019.01,284305328,FP,2.2963814,7950.0,12.6967,V-shaped; found in faint-star QLP search; Gaia DR2 Rstar ~2.04 slightly larger than TIC value;  nearby TIC 284305330 (delta Tmag 3.2  separation 4.52'')
+4052.01,236775063,FP,0.7409429,2460.0,13.0109,found in faint-star QLP search
+4067.01,162577466,FP,3.67723912054782,13763.2116365298,13.1815,found in faint-star QLP search; actual source is TIC 162577468 / TOI 5669.01
+4068.01,159334269,FP,1.1578392,9660.0,13.3675,V-shaped; found in faint-star QLP search
+4139.01,408729765,FP,4.6200781,3480.0,12.9551,found in faint-star QLP search
+4157.01,461538935,FP,5.289835,2330.0,11.5576,V-shaped; found in faint-star QLP search; off target in spoc-s14-s55-b0A-PC on TIC 461538932
+4181.01,426017070,FP,0.5992533139935603,24379.93834821852,15.951,V-shaped but consistent with grazing incidence; possible odd-even; TFOP FP/EB
+4217.01,108939482,FP,1.18703366694639,8164.57625528385,13.5295,found in faint-star QLP search; centroid offset centered on TIC 108939491 (Tmag~16.3) in spoc-s61-b0A; TIC 108939491 Gaia EB candidate at 2xP. Retired as NEB.
+4219.01,114103136,FP,1.1471548,2670.0,16.0657,found in faint-star QLP search; TFOP FP; retired as NEB
+4222.01,318054782,FP,0.8335712,3340.0,12.9913,found in faint-star QLP search
+4232.01,126357909,FP,1.2247985,7640.0,13.5184,found in faint-star QLP search
+4235.01,157528286,FP,1.6562803,5610.0,13.0556,found in faint-star QLP search
+4251.01,192520375,FP,0.9109508,4720.0,12.5405,found in faint-star QLP search
+4256.01,77102895,FP,1.0962372,2460.0,12.7158,V-shaped; found in faint-star QLP search
+4257.01,75208638,FP,4.6512523,3110.0,11.7159,found in faint-star QLP search; offset on TIC 75208617 in SPOC s62; retired as TFOP FP/NEB
+4258.01,74484886,FP,3.8505662,6070.0,13.3285,found in faint-star QLP search
+4261.01,74197917,FP,1.5040804,6130.0,13.7682,found in faint-star QLP search; no stellar parameters but Gaia DR2 parallax of ~0.06 and color indicate host is likely red giant;  two stars in pixel; ~2300 ppm secondary in spoc-s62-b0A; retired as TFOP FP/NEB
+4279.01,407146536,FP,2.0976705,2503.68568813699,11.2851,found in faint-star QLP search; true signal source is TIC 1104064500; TOI 4279.01 has been retired as TFOP/NPC
+4292.01,255918903,FP,1.7201092,7570.0,13.0566,found in faint-star QLP search; retired as TFOP FP/NPC; true source is TIC 255918904
+4294.01,30499203,FP,2.4330551,15280.0,13.5137,found in faint-star QLP search
+4335.01,443658196,FP,4.5006638,2110.0,11.5124,TFOP FP; retired as NEB
+4383.01,384744828,FP,3.04213336933983,2054.30502765432,9.8062,possible synchronization; v-shaped; possible odd-even
+4453.01,243333538,FP,2.99855314485737,28715.642512763505,13.7703,~2000 ppm secondary in spoc-s14-s55 multisector; retired as TFOP FP/EB
+4738.01,247873937,FP,4.6498719,8110.0,12.1359,found in faint-star QLP search
+4808.01,126772538,FP,1.4700596,4760.0,13.4542,found in faint-star QLP search
+4817.01,60074373,FP,3.190373,42550.0,14.6435,found in faint-star QLP search
+4829.01,268439377,FP,0.9855374,3290.0,13.1591,found in faint-star QLP search
+4934.01,292797572,FP,2.8013515,4590.0,12.6554,found in faint-star QLP search
+4946.01,319783554,FP,1.819376,5240.0,12.1164,crowded; found in faint-star QLP search
+5041.01,324609476,FP,0.7338919631503077,41803.84140844531,14.9276,found in faint-star QLP search; ~8-10 sigma odd-even in SPOC s1-s69; v-shaped; retired as TFOP FP/EB
+5150.01,40954422,FP,1.7578288,2116.0,10.0768,TFOP FP/NEB
+5189.01,408549705,FP,9.5064017,8710.0,12.9177,found in faint-star QLP search; centroid offset centered on another star in spoc s59
+5198.01,193628179,FP,3.262344589180432,8471.372276227912,11.9993,found in faint-star QLP search; retired as TFOP FP/SEB1
+5212.01,424699834,FP,2.40114065612324,3193.98930376973,12.8257,found in faint-star QLP search; retired as TFOP FP/EB
+5226.01,195093356,FP,7.828359170821241,30592.168789271134,11.8572,found in faint-star QLP search; retired as TFOP FP/SEB1
+5240.01,40055053,FP,4.1793301,4900.0,11.6917,found in faint-star QLP search
+5257.01,185226925,FP,3.1979589129858743,3626.4304902338727,12.1624,found in faint-star QLP search; retired as TFOP FP/SEB1; phase modulations; synchronized
+5266.01,312899686,FP,4.413741526628374,9260.6392449133,12.7821,found in faint-star QLP search; retired as TFOP FP/NEB
+5268.01,202468443,FP,2.0685871,38060.0,14.5982,found in faint-star QLP search; slightly v-shaped
+5337.01,27294830,FP,0.7135221,4660.0,12.8997,found in faint-star QLP search
+5446.01,84788795,FP,4.49773074756828,5324.06155198169,12.7601,found in faint-star QLP search; possible centroid offset towards TIC 84788789
+5467.01,83275782,FP,2.6570006,4050.0,11.8423,found in faint-star QLP search
+5540.01,456305193,FP,1.0995742,3168.0,10.2003,possibly too large for period; short period; significant odd-even at 2x previous period (0.55 d); retired as TFOP FP/NEB
+5769.01,462715015,FP,1.7548863,2620.0,11.5578,found in faint-star QLP search
+5862.01,20988926,FP,5.319443734120623,5531.728794350851,12.0997,found in faint-star QLP search; retired as TFOP FP/SEB1
+5866.01,341297143,FP,3.8421028,8920.0,11.1838,found in faint-star QLP search
+5892.01,375199523,FP,1.9447712,2880.0,11.6866,found in faint-star QLP search
+5896.01,14956304,FP,0.9965843,14280.0,14.6656,found in faint-star QLP search
+5899.01,126171392,FP,0.7835688,7440.0,12.935,V-shaped; found in faint-star QLP search
+5908.01,452483795,FP,2.4515393,7520.0,13.0008,found in faint-star QLP search
+5924.01,289125016,FP,6.2043746,4380.0,11.429,found in faint-star QLP search
+5940.01,296898634,FP,2.853537855989455,16171.61291662329,14.1736,found in faint-star QLP search; retired as TFOP FP/NEB
+5962.01,239541449,FP,1.9259663255854744,3769.2430414256337,10.9417,Two stars in pixel; retired as TFOP FP/NEB
+6133.01,129107501,FP,3.6534344,24705.0,11.5102,found in faint-star QLP search
+6172.01,26583436,FP,6.143260903357856,3620.724787898372,13.0091,found in faint-star QLP search; retired as TFOP FP/NEB
+6186.01,345333936,FP,1.4252334,6901.0,12.4033,found in faint-star QLP search
+6355.01,98613492,FP,1.0617107,2369.0,11.8275,found in faint-star QLP search
+6396.01,73244652,FP,8.2100627547652,3706.847439841116,11.8431,found in faint-star QLP search; varying transit depth and possible odd-even; retired as TFOP FP/SEB2
+6447.01,347442932,FP,0.6646521,7197.0,13.346,found in faint-star QLP search
+6693.01,35377903,FP,2.993758709116834,3142.652292451062,10.3313,variable evolved host; possibly synchronized; retired as TFOP FP/SEB1
+6696.01,104195270,FP,3.68599576499905,12982.7214564412,10.9988,Possible phase modulations; ~800 ppm secondary; Gaia DR3 RV error ~5 km/s; CTOI from Greg Olmschenk
+6750.01,299876474,FP,2.5950111,28870.0,14.4757,found in faint-star QLP search
+6764.01,148523092,FP,2.8562935,22525.0,12.9573,found in faint-star QLP search
+6866.01,344224831,FP,8.0179256,8684.0,12.5227,found in faint-star QLP search
+6874.01,4426490,FP,2.6687292242677825,17904.578561231952,12.1616,multiple stars in pixel; retired as TFOP FP/SEB1
+6920.01,84126162,FP,3.6688102,8447.0,13.3268,found in faint-star QLP search
+6989.01,261141602,FP,1.4956727,3708.0,11.9409,found in faint-star QLP search
+7104.01,371579161,FP,2.2215349,3539.0,12.0545,found in faint-star QLP search; possible slight odd-even
+7106.01,66545173,FP,2.7945508,8242.0,13.3622,found in faint-star QLP search
+7114.01,365712006,FP,3.0436916,8182.0,13.0267,found in faint-star QLP search
+7121.01,469436001,FP,0.9739887,2904.0,13.149,found in faint-star QLP search
+7173.01,268727719,FP,0.625735199660581,13403.1636987354,13.3892,V-shaped; multiple stars in pixel; CTOI from Yoshi Eschen
+7193.01,325086150,FP,5.4934218,18470.0,11.9742,found in faint-star QLP search
+7220.01,344416349,FP,7.8365317,4532.0,11.86,found in faint-star QLP search
+7247.01,51318828,FP,6.8782937,11342.0,11.3321,found in faint-star QLP search
+7255.01,166099360,FP,1.6831237,2192.0,12.6221,found in faint-star QLP search
+7260.01,418866096,FP,6.6308943,6379.0,12.2011,found in faint-star QLP search
+7332.01,273069412,FP,3.5399394,6448.0,12.3711,found in faint-star QLP search
+7352.01,411347315,FP,4.0662367,6676.0,13.1678,found in faint-star QLP search
+7372.01,369581703,FP,8.508462,10649.0,12.7919,found in faint-star QLP search
+7419.01,199296714,FP,1.3777496,2957.0,13.1291,found in faint-star QLP search
+7519.01,156678143,FP,7.2585778872979505,3827.339850947089,11.0139,found in faint-star QLP search; retired as TFOP FP/SEB1
+7527.01,187495621,FP,3.26621371091915,5722.0629589911205,11.6429,found in faint-star QLP search; retired as TFOP FP/NEB; true source is TIC 187495613
+7634.01,124183167,FP,2.2807843221567334,4329.748425006679,13.0384,found in faint-star QLP search
