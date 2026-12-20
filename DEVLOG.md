@@ -1793,3 +1793,18 @@ final rule and re-test rules; add L7 cross-reference and L8; list the hunt verdi
   stars in a scratch folder (tier-3 skip works; 6 found injections vetted; every fit recorded; in one case three
   vetting fits had locked onto the dev star's own real 0.797 d signal instead of the 0.812 d injection, and stage 1
   flagged exactly those fits). Nothing from the re-test stars was opened.
+
+## 2026-12-19 23:00 — phase 1b: EB checks paused (seed text vs code), re-test continues
+
+Julien asked to explain the B-E1/B-E2 counts against the lock, without looking at results, and to stop any check that
+differs from the lock before scoring.
+- B-E1 count: 8,000 = 1,000 EBs + 1,000 planets at each of N = 2, 4, 8, 16. The 4,000 EBs are the gated test; the
+  4,000 planets are the "reported, not gated" planets of the locked doc (§2 list, §5 item 5). Matches the lock.
+- B-E2 count: 218 dev fakes, of which frozen v3 calls 125 likely false positive; only those 125 are redone, drop is
+  scored out of 218 (§5 item 6). Checked from verdicts.csv: 218 and 125. Matches the lock.
+- Mismatch: the locked doc gives EB seeds as 280,000,000 + N·1,000,000 + i. The code uses + 1,000,000 more for EBs,
+  because sims/density_v3b_sim.make_v3b always offsets EBs by 1,000,000 from planets (the code docstring says so, but
+  the locked doc text does not). Per Julien's instruction the EB process was stopped at 4,872 of 8,000 B-E1 stars,
+  nothing scored. B-E2 had not started; it is paused too, waiting for Julien. Re-test (3 workers) untouched.
+- Idle alarm: the locked watcher would fire DEAD for the stopped EB process, so it was replaced by a copy without the
+  EB-process check (re-test IDLE / DEAD / HOLD / DONE checks unchanged).
