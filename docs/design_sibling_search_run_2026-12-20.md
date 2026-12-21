@@ -1,6 +1,6 @@
-# Sibling search on the 731 search-set stars — run rules: DRAFT 2026-12-20 (not locked)
+# Sibling search on the 731 search-set stars — run rules: LOCKED 2026-12-21
 
-Status: **draft for Julien's approval (morning of 2026-12-21). Not locked; nothing here has run.** Written on the
+Status: **LOCKED 2026-12-21 (morning), Julien: "I approve the search-run draft, sections 2, 4 and 5 as written. Lock it and commit before any re-test result is seen."** Locked while the phase-1c injection re-test was still running (progress counts only; no re-test rule result seen). Nothing here has run on the search set. md5 in docs/sibling_search_run.lock. Written as a draft Written on the
 night of 2026-12-20 while the phase-1c eclipsing-binary checks (B-E1, B-E2) were still running, and committed
 **before any of their results were seen** (progress counts only). Julien, 2026-12-20: "draft the sibling-search run
 rules now (real-signal vetting with pixel, neighbour and Gaia checks on; noisiest-star handling; what's reported per
@@ -111,7 +111,9 @@ sensitivity map for completeness; the S3 limitation. No star, TOI or candidate i
    Julien's approval.
 3. 10–50 d (phase 2) needs its own test and rules; nothing here covers it.
 
-## 7. Before the lock (Julien)
-- §3 answered (option a, 2026-12-20). Confirm or change §2 (known planets left in during vetting, and the matching check), §4
-  (the candidate definition, alias rule) and §5.
-- Then: lock (commit the doc with md5s), build the driver, dev-test on dev stars and scratch folders only, start.
+## 7. Lock record
+- §3 answered (option a, 2026-12-20). §2, §4 and §5 approved as written (Julien, 2026-12-21). No other change.
+- Then: build the driver, dev-test on dev stars and scratch folders only. Start: Julien, 2026-12-21: when the re-test
+  finishes, follow the locked order without waiting: all of B-S2, B-S3, B-H pass → search with B3b; any fail →
+  search with frozen v3, with the S3 deviation note and the density-only tag; anything off (errors, crash, mismatch
+  with the lock) → start nothing and wait.
