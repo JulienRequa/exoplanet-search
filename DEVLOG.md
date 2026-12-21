@@ -1863,3 +1863,36 @@ implementation details. Next: code, smoke tests on dev and scratch only, then B-
   measured every density FAIL; B-E2 2 dev FPs: frozen v3 classes reproduce the stored dev re-run classes (2/2);
   full run path and scorer work. No fresh-set star or real seed touched.
 - scripts/b3b_watch_1c.sh: idle alarm (IDLE 1 h / DEAD / DONE).
+
+## 2026-12-20 (22:50) — pre-decided plan for every outcome of the EB checks (Julien), recorded before they finish
+
+Julien, 2026-12-20: "follow a pre-decided plan for every outcome of the binary checks overnight, so the Mac doesn't
+sit idle." Written and committed while B-E1 / B-E2 are still running; no EB result has been looked at (progress
+counts only). "Exactly at the bar counts as a pass" (as locked: B-E2 drop ≤ 8; B-E1 B3b ≥ frozen − 5 points).
+
+1. **Both B-E1 and B-E2 pass:** commit the results and start the injection re-test right away, exactly as locked
+   (design_sibling_B3b §2, §4: the same 100 phase-1b stars, seeds 3,000,000 + search_row × 100 + n, B3b, rules
+   B-S2 / B-S3 / B-H of 600bc24). Driver: scripts/sibling_injtest_1c.py (a copy of the phase-1b driver with only the
+   locked phase-1c changes) + scripts/sibling_vet_1c.py (frozen v3 + B3b via b3b_eb.py's Spy and b3b_of); idle alarm
+   scripts/sibling_watch_1c.sh. Their md5s go into the 1c lock (code only, no rule change) after the dev test.
+2. **Either fails:** B3b is dropped, as locked. Write the dated deviation note for the S3 limitation. Start the
+   sibling search with frozen v3 on the 731 stars **only if its search rules are already locked in a committed doc
+   from before today**. Finding, checked now (before any result): the search itself is locked (design_sibling_
+   injection_test.md §3, 2026-12-09; thresholds normal 13.2 / strict 30.1 from rule T, DEVLOG 2026-12-12 and
+   results/sibling_injtest/rules_final.json), but the rules for running it on the 731 stars are not: how a real
+   detection is vetted (the injection adapter's neutral PASS for pixel, neighbour depth, RUWE and Gaia checks is not
+   right for real signals; design_sibling_search.md, 2026-11-24, is an unlocked proposal), what tier-3 stars report
+   (§3.7 sets no threshold), and what is reported per detection. So on a fail **the search does not start**: I draft
+   those rules for Julien and wait.
+   **Density-only tag (bookkeeping only, decided now, before any search result):** in that search, every detection
+   frozen v3 calls "likely false positive" whose list of strong failures (v3_verdict.strong_v3) is exactly
+   ["density FAIL"] is tagged "density-only, re-vet with v4". Verdicts don't change. The list stays in private/.
+3. **Anything off** (errors, a crash, unfinished stars, a mismatch with the lock, anything unusual): start nothing,
+   notify Julien, wait. Concretely, before results: eb_rules.json missing, or a STOPPED file, or the driver ended
+   without FINISHED; any B-E1 N with fewer than 1,000 EBs or any error; any B-E2 star missing; any B3b error; frozen
+   v3 unable to run on more than 27 of the 267 stars (10%; fewer are counted and reported, as locked); any locked or
+   frozen file whose md5 differs from the 1c lock or the v3 freeze manifest; anything else unusual.
+
+Every case: 24/7 with the idle alarm on; a phone notification right away when a run pauses (battery, SSD, disk, the
+driver not running) and every hour it stays paused; a phone notification with the pass/fail numbers and what was
+started. Pushes are asked for in the report and not waited on.
