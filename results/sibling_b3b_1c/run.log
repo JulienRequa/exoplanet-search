@@ -1,0 +1,22 @@
+2026-12-20 13:38 [1c] run started: B-E1 and B-E2 side by side
+2026-12-20 13:38 [1c] B-E1: 0 done, 8000 to go
+2026-12-20 13:38 [1c] B-E2: 267 stars, 0 done, 267 to go
+2026-12-20 14:13 [1c] B-E1: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 14:14 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 14:14 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 14:15 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 19:04 [1c] B-E2: resumed
+2026-12-20 19:04 [1c] B-E1: resumed
+2026-12-20 19:04 [1c] B-E2: resumed
+2026-12-20 19:04 [1c] B-E2: resumed
+2026-12-20 23:10 [1c] B-E1: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 23:10 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 23:10 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 23:10 [1c] B-E2: paused (power, SSD, Mac disk or hold); nothing reading the SSD
+2026-12-20 23:12 [1c] B-E2: resumed
+2026-12-20 23:12 [1c] B-E2: resumed
+2026-12-20 23:12 [1c] B-E1: resumed
+2026-12-20 23:12 [1c] B-E2: resumed
+2026-12-20 23:15 [1c] B-E2: finished
+2026-12-20 23:16 [1c] B-E1: finished
+2026-12-20 23:16 [1c] EB checks finished: B-E1 True, B-E2 True (counts in eb_rules.json)

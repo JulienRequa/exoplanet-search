@@ -1,0 +1,74 @@
+{
+ "E1": {
+  "PASS": true,
+  "by_N": {
+   "2": {
+    "n": 1000,
+    "frozen": 0.104,
+    "b3b": 0.08,
+    "PASS": true,
+    "errors": 0,
+    "planets": {
+     "n": 1000,
+     "frozen_fail": 61,
+     "b3b_fail": 31
+    }
+   },
+   "4": {
+    "n": 1000,
+    "frozen": 0.117,
+    "b3b": 0.09,
+    "PASS": true,
+    "errors": 0,
+    "planets": {
+     "n": 1000,
+     "frozen_fail": 95,
+     "b3b_fail": 67
+    }
+   },
+   "8": {
+    "n": 1000,
+    "frozen": 0.106,
+    "b3b": 0.082,
+    "PASS": true,
+    "errors": 0,
+    "planets": {
+     "n": 1000,
+     "frozen_fail": 78,
+     "b3b_fail": 50
+    }
+   },
+   "16": {
+    "n": 1000,
+    "frozen": 0.097,
+    "b3b": 0.077,
+    "PASS": true,
+    "errors": 0,
+    "planets": {
+     "n": 1000,
+     "frozen_fail": 92,
+     "b3b_fail": 69
+    }
+   }
+  }
+ },
+ "E2": {
+  "N": 267,
+  "K": 8,
+  "ran": 267,
+  "cannot_run": 0,
+  "missing": 0,
+  "fakes": 207,
+  "frozen_lfp": 111,
+  "b3b_still_lfp": 110,
+  "drop": 1,
+  "b3b_errors": 0,
+  "moved_stage1": 1,
+  "moved_stage2": 0,
+  "eb_comment": {
+   "frozen_lfp": 47,
+   "drop": 1
+  },
+  "PASS": true
+ }
+}

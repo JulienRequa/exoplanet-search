@@ -1909,3 +1909,18 @@ started. Pushes are asked for in the report and not waited on.
 - Dev test (3 dev stars, 4 injections each, scratch folder): 12/12 injections ran, 2 found, both vetted by frozen v3
   and B3b, 0 errors; scorer runs (B-H "blocks" there is the expected result on 2 found injections, as in phase 1b's
   dev test). Real-run md5 guards pass; 101 phase-1b tier records found for the selection. Nothing real started.
+
+## 2026-12-20 23:16 — phase 1c EB checks: B-E1 PASS, B-E2 PASS → plan outcome 1 (re-test starts)
+
+Counts only (results/sibling_b3b_1c/eb_rules.json). Run 13:38–23:16 with two battery pauses (14:13–19:04,
+23:10–23:12), resumed cleanly.
+- **B-E1 PASS** (B3b EB catch ≥ frozen − 5 points at every N; 1,000 EBs and 1,000 planets per N, 0 errors):
+  N = 2: frozen 0.104 → B3b 0.080; N = 4: 0.117 → 0.090; N = 8: 0.106 → 0.082; N = 16: 0.097 → 0.077.
+  Planets wrongly failed (reported, not gated): N = 2: 61 → 31; N = 4: 95 → 67; N = 8: 78 → 50; N = 16: 92 → 69.
+- **B-E2 PASS** (fresh blind set, N = 267, K = 8): ran 267, frozen v3 can't run 0, missing 0, fakes 207, frozen v3
+  likely FP 111, B3b still likely FP 110, **drop 1 ≤ 8**; moved by stage 1: 1, by stage 2: 0; B3b errors 0. Stars
+  with an EB-type comment: frozen likely FP 47, drop 1. No per-star record opened.
+- "Anything off" checks (DEVLOG plan, before results): none. Every N complete with 0 errors; 267/267 stars ok;
+  0 B3b errors; empty stderr logs; md5 guards on the freeze manifest and the 1c lock pass.
+- Next, per the plan: commit, start the injection re-test exactly as locked (scripts/sibling_injtest_1c.py), idle
+  alarm and pause watcher on.
