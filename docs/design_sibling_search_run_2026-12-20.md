@@ -1,6 +1,6 @@
 # Sibling search on the 731 search-set stars — run rules: LOCKED 2026-12-21
 
-Status: **LOCKED 2026-12-21 (morning), Julien: "I approve the search-run draft, sections 2, 4 and 5 as written. Lock it and commit before any re-test result is seen."** Locked while the phase-1c injection re-test was still running (progress counts only; no re-test rule result seen). Nothing here has run on the search set. md5 in docs/sibling_search_run.lock. Written as a draft Written on the
+Status: **LOCKED 2026-12-21 (morning), Julien: "I approve the search-run draft, sections 2, 4 and 5 as written. Lock it and commit before any re-test result is seen."** Locked while the phase-1c injection re-test was still running (progress counts only; no re-test rule result seen). Nothing here has run on the search set. md5 in docs/sibling_search_run.lock. Written as a draft on the
 night of 2026-12-20 while the phase-1c eclipsing-binary checks (B-E1, B-E2) were still running, and committed
 **before any of their results were seen** (progress counts only). Julien, 2026-12-20: "draft the sibling-search run
 rules now (real-signal vetting with pixel, neighbour and Gaia checks on; noisiest-star handling; what's reported per
