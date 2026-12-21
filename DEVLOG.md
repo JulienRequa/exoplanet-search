@@ -1896,3 +1896,16 @@ counts only). "Exactly at the bar counts as a pass" (as locked: B-E2 drop ≤ 8;
 Every case: 24/7 with the idle alarm on; a phone notification right away when a run pauses (battery, SSD, disk, the
 driver not running) and every hour it stays paused; a phone notification with the pass/fail numbers and what was
 started. Pushes are asked for in the report and not waited on.
+
+## 2026-12-20 — phase 1c re-test code (for outcome 1 of the plan), dev-tested; md5s added to the 1c lock
+
+(Time correction for the entry above: it was written at about 22:15, not 22:50.)
+- scripts/sibling_injtest_1c.py: a copy of the phase-1b driver with only the locked phase-1c changes (seed base
+  3,000,000; B3b vetting; new folders private/ and results/sibling_injtest_1c; the 1c lock in its md5 guard; the
+  phase-1b noise-tier records copied read-only at start, noise only; the 1,212 phase-1b injection records never read).
+- scripts/sibling_vet_1c.py: frozen v3 (sibling_vet.vet, unchanged) + B3b through b3b_eb.py's Spy and b3b_of (the
+  code that B-E1/B-E2 use); the spy is removed after every vet.
+- scripts/sibling_watch_1c.sh: idle alarm (IDLE 1 h / DEAD / DONE).
+- Dev test (3 dev stars, 4 injections each, scratch folder): 12/12 injections ran, 2 found, both vetted by frozen v3
+  and B3b, 0 errors; scorer runs (B-H "blocks" there is the expected result on 2 found injections, as in phase 1b's
+  dev test). Real-run md5 guards pass; 101 phase-1b tier records found for the selection. Nothing real started.

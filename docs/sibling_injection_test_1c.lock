@@ -17,3 +17,9 @@ scripts/b3b_eb.py 265b120d40c42201db8298b797b3cb07
 scripts/b3b_watch_1c.sh 96fe620f14146aad3e48d299e7800a87
 scripts/v3_blind_run.py b112d529770a2fe054178519ea245801
 scripts/allsectors_dev_rerun.py d85e984e2984d8dd84ec7fa776c15a8a
+re-test code built 2026-12-20 after the lock (runs the locked phase-1c re-test rules; changes no rule); dev-tested on 3 dev stars in a scratch folder only:
+scripts/sibling_injtest_1c.py 642be4b0855bc3b724c0d700a88528e9
+scripts/sibling_vet_1c.py 872b1e8a8831e78327be2596bce1694c
+scripts/sibling_watch_1c.sh bddaa29e15bc6ad83f62f6a02e821bf4
+scripts/sibling_vet.py 985c55583e110f3f685a65768da3b59d
+scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
