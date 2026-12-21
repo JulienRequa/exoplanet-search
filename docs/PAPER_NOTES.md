@@ -217,6 +217,29 @@ ellipsoidal 1.7σ (not counted). results/review_checks_2026-11-26/.
 results/extra_sectors_2026-11-26_r2/, results/caveat_checks_2026-11-26/; DEVLOG.
 **Section.** results (flagged candidates).
 
+
+### R6. Flagged candidates: catalogue context as of 2026-12-21 (no verdict, number or flag changed)
+Names are withheld here until the expert check (Julien, 2026-12-21); the per-candidate version is in private/.
+**Status.** All four strong candidates are still PC in the TESS and TFOPWG dispositions (ExoFOP TOI table of
+2026-12-21) and in the NASA Exoplanet Archive; none changed since the 2026-11-26 snapshot, and none has a new
+ExoFOP observing note. No public comment calls any of them an eclipsing binary or a false positive (one 2026-05-31
+note on one candidate leans to "brown dwarf or stellar remnant").
+**Follow-up on record.** Ground-based time series on ExoFOP: 4, 3, 2 and 0 observations (the newest, a 2026 multi-colour
+transit and a 2026 single-band transit, have no public result summary). One candidate has no ground follow-up at all.
+**Speckle companions.** One candidate: 0.18″, ΔI = 0.0 (near-equal brightness); another: 0.19″, Δmag 2.2.
+**Catalogues.** None of the four targets is in VSX, the Gaia DR3 eclipsing-binary table or the TESS EB catalogue.
+One target is a VSX rotational variable (Gaia DR3); read-only check: 300–700 ppm half-amplitude, period changing by
+sector (2.7–9.0 d), never at P or P/2, on day timescales much longer than the eclipse, so it cannot create the
+phase-0.5 signal. One candidate has a catalogued eclipsing binary 53″ away (P = 0.379 d; no period match with the
+candidate's period, ratio 14.08); it is ≈ 2.5 TESS pixels away, outside the 0.19 px difference-image floor (M9).
+**Ephemeris.** For one candidate the SPOC 2-min transits of its last sector arrive ≈ 18 h before the ExoFOP
+ephemeris; one period fits the QLP and SPOC transits, so the catalogue period appears slightly too long.
+**Secondary-eclipse strength (stored v3 fits, local fit).** Significance 6.7σ, 6.3σ, 6.2σ, 5.5σ; secondary-to-primary
+depth ratio 0.34, 0.26, 0.21, 0.13 (the two orderings differ; the ratio does not depend on dilution).
+**Evidence.** private/catalog_check_2026-12-21/ (TOI table, ExoFOP target records, notes);
+private/evidence_2026-11-26/onepagers/strong_candidates_review_v4.pdf.
+**Section.** 6 (flagged candidates).
+
 ---
 
 ## Limitations
