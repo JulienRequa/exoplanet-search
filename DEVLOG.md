@@ -1924,3 +1924,34 @@ Counts only (results/sibling_b3b_1c/eb_rules.json). Run 13:38–23:16 with two b
   0 B3b errors; empty stderr logs; md5 guards on the freeze manifest and the 1c lock pass.
 - Next, per the plan: commit, start the injection re-test exactly as locked (scripts/sibling_injtest_1c.py), idle
   alarm and pause watcher on.
+
+## 2026-12-21 — sibling search run rules LOCKED; driver built and dev-tested; auto-start after the re-test
+
+Julien, 2026-12-21 (morning, re-test still running, no rule result seen): "I approve the search-run draft, sections
+2, 4 and 5 as written. Lock it and commit" (87e225a; e7f7625 typo only). Build, dev-test on dev stars only, then
+follow the locked order on its own when the re-test ends: all of B-S2, B-S3, B-H pass → search with B3b; any fail →
+frozen v3 + S3 deviation note + density-only tag; anything off → start nothing and wait.
+- scripts/sibling_search_run.py: driver (one child per star, 3 workers, caps 2 h search / 30 min vetting / 6 h star,
+  one retry, resume, pauses on power/SSD, md5 guards on the v3 manifest + 1c lock + this run's lock, 9 GB floor).
+  Classifier fixed at first start (b3b|frozen). Per-signal records in private/sibling_search/; counts only in
+  results/sibling_search/. Tier 3: strict threshold, "low confidence" only (§3 a).
+- scripts/sibling_vet_real.py: frozen v3's star_one unchanged with every check on; only the data source is replaced
+  in-process (the search's own light-curve files; pixel files by frozen v3's own fetch logic into
+  ExoData/sibling_search_tp). B3b via b3b_eb's Spy/b3b_of when in use. Density-only tag recorded.
+- Two implementation details settled in the dev test, before any real search (no rule change):
+  (1) §2 match check: the fit's mid-transit is compared with the detection's ephemeris carried to the fit's own
+  epoch (the detection is the reference, as the injection is in the recovered rule). Carrying the 2-sector fit to
+  mid-data failed a clear match (period 0.004% off moved it > D/2 over ~60 cycles).
+  (2) §4 order: the alias and harmonic checks are applied before the vetting outcome, so a detection that is an
+  alias of a known TOI is reported as such even if its vetting fit did not match (dev star: the secondary eclipse
+  of a known FP TOI at the same period). Neither can ever make a candidate.
+- Dev tests (scratch folders; dev stars from data/blind_v2-era dev set; real-run guards on): b3b 3 stars, frozen 5
+  stars, b3b 5 stars with known TOIs left unmasked (test-only switch) to exercise vetting: 13 detections vetted,
+  0 errors, 0 timeouts; categories seen: alias of a known TOI, low confidence (tier 3), likely false positive,
+  not vetted (fit locked onto another signal), needs-follow-up-only; pixel files downloaded and the pixel check ran
+  (its own CANNOT_RUN outcomes: < 3 transits / S/N < 5). Pause/resume mid-vetting tested (FAKE_NO_POWER).
+- scripts/sibling_chain_after_retest.py: waits for the re-test driver to end; "off" if rules_final.json is missing,
+  not exactly one of FINISHED/STOPPED, STOPPED not for a rule result, any failed item or vetting error, not 100 stars
+  / 6,000 injections, the re-test's md5s not those of the 1c lock, or md5 guards fail → CHAIN_HELD, nothing started.
+  Otherwise commits the re-test's public results, writes the S3 deviation note if frozen, starts the search.
+- scripts/sibling_watch_search.sh: idle alarm (as the 1c one). md5s of all four added to docs/sibling_search_run.lock.
