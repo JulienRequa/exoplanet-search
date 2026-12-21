@@ -67,7 +67,8 @@ cannot test them. A real signal can, so **all of them run, unchanged**:
   be called "likely false positive".
 
 ## 3. Noisiest stars (tier 3, beta_2h > 2.0)
-The locked search (§3.7) searches them but sets no threshold. **[choose]**
+The locked search (§3.7) searches them but sets no threshold. **Julien chose (a), 2026-12-20: "low confidence only,
+never a candidate," at the strictest threshold.** The rest of this draft waits for his confirmation (morning of 12-21).
 - **(a) Recommended: searched, reported only as "low confidence".** A detection needs S* ≥ the strict threshold
   (30.1), the highest measured, plus the usual two-halves and ≥ 3 transits. These signals are vetted the same way,
   but listed separately, never called a sibling candidate, and left out of the summary counts (no false-alarm rate
@@ -111,6 +112,6 @@ sensitivity map for completeness; the S3 limitation. No star, TOI or candidate i
 3. 10–50 d (phase 2) needs its own test and rules; nothing here covers it.
 
 ## 7. Before the lock (Julien)
-- Answer §3 (tier 3) and confirm or change §2 (known planets left in during vetting, and the matching check), §4
+- §3 answered (option a, 2026-12-20). Confirm or change §2 (known planets left in during vetting, and the matching check), §4
   (the candidate definition, alias rule) and §5.
 - Then: lock (commit the doc with md5s), build the driver, dev-test on dev stars and scratch folders only, start.
