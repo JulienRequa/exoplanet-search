@@ -130,3 +130,79 @@ New binary candidates go to the expert check first; nothing to ExoFOP or VSX bef
 - Before Jan 3 (if the rules are approved by Dec 24–25): build ~1 day, tests ~1 day, stage A ~half a day → stage B
   from about Dec 27 to Jan 3, ~150 h. At 55 stars/h minus ~15% pauses: **about 6,000–8,000 new stars** (one
   stream). Two or three streams could reach ~12,000–20,000 if MAST allows; that would need a short measured test.
+
+## 10. Approved additions (Julien 2026-12-23) — LOCKED with §1–9
+Julien approved §1–9 with these additions. Where this section and §1–9 disagree, this section wins. Nothing here
+changes the frozen v2/v3 code or pipeline.py.
+
+1. **Stage A** = data/eb_stageA_targets_2026-12-23.csv exactly as built (3,347 stars, light curves already on the SSD).
+   §8's "3,796" is replaced by 3,347.
+2. **Stage B sample (10,000 new stars).**
+   - Pool: every TIC in the TESS GI 2-minute target lists (tess.mit.edu, all sectors published on 2026-12-23; snapshot
+     saved in data/ with its md5).
+   - Removed from the pool: every star in any data/, results/ or private/ table (as sampling.used_tics, the 13 known
+     hosts included; data/blind_v3* is never opened); the blind_v3 stars, through the blind run's own result table
+     (star column only); and the stage A list.
+   - Draw: sort the pool by TIC, then numpy default_rng(20261223).permutation. The first 10,000 are stage B, and
+     **their order in the file is the processing order**. Stars 10,001–10,030 of the same permutation are the speedup
+     test batch (rule 6); they are never stage B stars. The list and its md5 go into the lock before any run.
+   - A star with no SPOC 2-min light curve at MAST is counted "no data". It is not replaced, and there is no redraw.
+3. **Data per star.** Light curves: every SPOC 2-min sector, at most 6, earliest first (MAST order). Pixel files:
+   only for a star with a binary-class detection (EB-2, EB-T or EB-1), using frozen v3's own target-pixel fetch (the
+   first 2 distinct sectors, MAST order). The pixel check is v3_pixel_check.pixel_v3, version F.PIX_VERSION, with
+   neighbours from v3_pixel_dev.neighbours, inputs t0, P, D1 and δ1. "FAIL" = off target.
+4. **Schedule.**
+   - Stage A first, then stage B in list order, 24/7, while on power with the SSD connected. Idle alarm and pause
+     watcher on; phone notification on any pause.
+   - No new stage-B star is started after **2027-01-02 18:00 Pacific**. Stars already started and all pixel checks
+     finish. The report is due by 2027-01-03 07:00.
+   - After that, the same list continues in the same order on **school nights only**: evenings Sunday–Thursday,
+     18:00–07:00, on power with the SSD. No new star starts after 06:45. A star still running at 07:00 is stopped and
+     redone from scratch the next night.
+   - Partial results are never kept: a star is "done" only when its whole search, classification and cross-match
+     are saved. Each check-in reports the exact number of done stars.
+5. **Storage.**
+   - Stage-B light curves are kept on the SSD (ExoData/eb_search_B/) while free space is above 100 GB.
+   - When free space goes below 115 GB, light curves switch to process-and-delete (the results are kept, the files
+     deleted) and Julien is told.
+   - Pixel files go to ExoData/eb_search_tp/.
+   - The Mac stays above 9 GB free. Nothing outside ExoData is touched on the drive.
+6. **Speedups (downloads and scheduling only; the search, classes and cross-match never change).**
+   - Tried on the 30-star test batch:
+     - (a) 2 and 3 parallel download streams;
+     - (b) direct file downloads (MAST file URLs from one product query per star, instead of lightkurve's per-star
+       archive search plus download);
+     - (c) MAST's AWS open-data copies (s3://stpubdata/tess/public/, anonymous access);
+     - (d) downloading the next star while the current one is searched.
+   - A speedup is kept only if all of these hold: stars per hour are higher than the baseline (one stream,
+     lightkurve, serial); the batch has 0 download errors; there is no HTTP 429/503 or other sign of throttling; and
+     the files are byte-identical (md5) to the baseline's for all 30 stars. Byte-identical files make the search
+     results identical, because the search is deterministic.
+   - Any speedup that fails a condition is dropped. The kept set is then run together once on the same batch, under
+     the same conditions.
+   - Stars per hour before and after, and the 10,000-star estimate, are reported. The kept set is written into the
+     lock before stage B.
+7. **Network failures.** A download or catalogue query that times out, fails to connect or returns HTTP 5xx is
+   marked "not searched (network)", and the run keeps going. Those stars are retried once at the end of each stage,
+   with the same frozen code. The report gives the number that failed, the number retried and the number still
+   failing. Throttling (HTTP 429) pauses downloads for 10 min before continuing; it never stops the run.
+8. **EW-like** detections have their own separate count, as in §3; they never count as new binaries.
+9. **Tests.**
+   - T1 reuses the B3b test binaries' light curves on the SSD where they are among the 200 drawn. The draw is from
+     the TESS EB catalogue with seed 20261223, and the files are only a cache.
+   - T1/T2 stars are drawn after stage B, from stars in neither stage A nor stage B.
+   - T2's pool: VSX entries of type ROT, BY, DSCT, GDOR, RRAB, RRC, ACV or SPB (no "E" anywhere in the type) that
+     match a 2-min target within 2″ and have no VSX eclipsing type within 2′.
+   - Pass bars are as in §6. If all three pass, stage A starts on its own, then stage B. Any fail, or anything off
+     (an edge pile-up, errors above 2% in a test), → nothing starts, Julien is told, and the run waits.
+10. **Code lock.** The EB search code is written and dev-tested on dev stars before T1, and its md5s go into
+    docs/eb_search.lock before T1 starts. After that the code is never changed for this run. A bug fix would mean
+    new locked rules and a fresh test, as for every earlier run.
+11. **Reporting.** Once a day:
+    - stars done in A and B;
+    - detections by class and catalogue category;
+    - errors and network counts;
+    - SSD free space;
+    - stars per hour;
+    - the finish estimate.
+    Per-star results stay in private/; commits hold counts only.
