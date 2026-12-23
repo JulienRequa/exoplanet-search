@@ -213,3 +213,26 @@ changes the frozen v2/v3 code or pipeline.py.
     data" should be ~0. Draw: scripts/eb_stageB_draw.py. The full index is gzipped in ExoData/eb_search_meta/, with
     its md5 in the lock. Julien can veto this before stage B starts; that would mean a redraw before any stage-B star
     is searched.
+
+## 11. Approved changes before any test (Julien 2026-12-23, second message) — LOCKED
+1. **P1 (docs/eb_proposals_2026-12-23.md).** A one-sector star's halves test uses its two TESS orbits: the data are
+   split at the largest time gap (the mid-sector downlink), and the test, thresholds and ≥ 3 eclipses rule are
+   unchanged. Stars with ≥ 2 sectors are unchanged.
+   **Longest period a one-sector star can give:** ≥ 3 eclipses with data must fit in one sector (~27 d with a ~1 d
+   gap), and each orbit (~13 d) must hold at least one of them, so P ≲ 13 d (P ≤ ~12–13 d in practice, depending on
+   the gap and the eclipse phase). The twin rule can then report 2P (up to ~26 d). Longer periods need ≥ 2 sectors.
+2. **P2.** After a detection, the light curve is re-cleaned with that eclipse (1.5 × D) hidden from the flattening
+   trend only (points kept), and the twin rule, classes and shape test run on it. After a first classification
+   finds a secondary or a 2P period, a second re-cleaning hides those too, and the classification is redone.
+   The detection step is unchanged.
+3. **Downloads:** MAST's AWS open-data copies, 3 parallel streams, plus prefetch (next stars downloaded while the
+   current ones are searched). The speedup test is in results/eb_speedup_2026-12-23/.
+4. **Pool source:** the MAST per-sector file lists (§10.12) are approved.
+5. **Batch 2.** After all 10,000 stage-B stars are done, the run continues with the next stars of the same fixed
+   order. Positions 10,031 onward of the same permutation of the same pool (the 30 speedup stars stay out) are in
+   data/eb_batch2_order_2026-12-23.csv, drawn before any run by scripts/eb_batch2_draw.py, which checks that
+   positions 1–10,030 equal the locked sample. T1/T2 stars are skipped. Batch 2 starts no new star after
+   **2027-01-02 18:00 Pacific**; started stars finish. There are no school nights for batch 2: school nights
+   continue only the 10,000. Batch 2 is reported separately. Storage: batch-2 light curves are kept on the SSD
+   while free space is ≥ 150 GB (50 GB above the 100 GB floor); below that, process-and-delete. The pixel-file
+   rule is as for stage B.

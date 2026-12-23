@@ -1,2 +1,2 @@
-{"download": "direct", "streams": 1, "prefetch": false, "split_single": false, "flat_mask": false,
- "_note": "Locked run settings. download/streams/prefetch are set from the speedup test (§10.6); split_single and flat_mask are Julien's decision (proposals P1, P2), off unless approved."}
+{"download": "aws", "streams": 3, "prefetch": true, "split_single": true, "flat_mask": true,
+ "_note": "Locked run settings (Julien 2026-12-23): AWS, 3 streams, prefetch; P1 split_single and P2 flat_mask approved."}

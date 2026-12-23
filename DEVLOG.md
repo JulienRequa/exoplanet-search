@@ -2016,3 +2016,11 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - **Done:** 4,802 files deleted (231.4 GB of file data); the drive's free space went from 339 to 579 GB (drive blocks and
   macOS sidecar files account for the ~8 GB more than the file sizes). All 84 kept files were checked present; 0 deleted
   files remain. (Earlier reports' "317 GB free" were GiB from df; in GB that was 339.)
+
+## 2026-12-23 — EB search: locked and started (Julien approved P1, P2, AWS×3 + prefetch, MAST pool, batch 2)
+- Design §10 (additions) and §11 (P1 single-sector orbit split, longest period ~13 d; P2 flatten mask; downloads;
+  batch 2) locked with every code and list md5 in docs/eb_search.lock before any test.
+- Stage B: 10,000 stars (seed 20261223) from 588,387; batch 2: the next 39,978 of the same order (first 10,030
+  re-checked identical). T1: 200 TESS-EB-catalogue binaries (100 detached). T2: 200 VSX variables (177 ROT).
+- Speedup: AWS 3 streams 6,613 stars/h vs 53 baseline; files byte-identical.
+- Auto chain: T1 → T2 → T3 → score; all pass → A → B → batch 2 (until 2027-01-02 18:00 PT).

@@ -1,5 +1,6 @@
 # EB search lock (Julien approved 2026-12-23). path md5. Code md5s are added before T1 (§10.10).
-docs/design_eb_search_2026-12-23.md 9078dabfaeca27fc2c1c9ea9c6744b6d
+# 2026-12-23 (Julien's 2nd approval): P1, P2, AWS 3 streams + prefetch, MAST pool, batch 2; code locked before T1 (§10.10, §11).
+docs/design_eb_search_2026-12-23.md 100f640ed1feae7b79a7e253b6312412
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
 scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
 data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
@@ -10,3 +11,14 @@ scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
+scripts/eb_run.py 58cf597fe037ce110347ae447a08f444
+scripts/eb_search.py d9376c90b830904d7d1d97844883e410
+scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
+docs/eb_search_config.json 073dc376bb17893d287c0fae962a86c0
+docs/eb_proposals_2026-12-23.md 5ba37468596ee58410ca51e94babfcf6
+data/eb_test_T1_2026-12-23.csv ba2c691db6d71eb885e43e2669dbd2f6
+data/eb_test_T2_2026-12-23.csv efec5751accf1bf6e621d18b6a6c36b1
+scripts/eb_batch2_draw.py 99a54f42b3a01bd6f31787e8e16a5834
+data/eb_batch2_order_2026-12-23.csv dbacf6d67c75a3fba17ad1b99fd1b804
+scripts/eb_watch.sh 3c2843e1f37dfc278c042d6728718dcc
+scripts/eb_speedup_test.py 1a5fda708abd5ba5d416e88fa47dc75e

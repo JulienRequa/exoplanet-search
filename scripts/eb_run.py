@@ -48,7 +48,9 @@ NET_MARKS = ("timed out", "timeout", "Timeout", "ConnectionError", "Connection r
              "Max retries", "Name or service not known", "nodename nor servname", "SSLError", "IncompleteRead")
 STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12-23.csv",
           "T3": "data/eb_stageA_targets_2026-12-23.csv", "A": "data/eb_stageA_targets_2026-12-23.csv",
-          "B": "data/eb_stageB_sample_2026-12-23.csv"}
+          "B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv"}
+B2DIR = os.path.join(X.EXODATA, "eb_search_B2")
+B2_KEEP_GB = 150.0                                 # batch 2: keep light curves only while ≥ 150 GB free (§11.5)
 ROOTS = None
 
 
@@ -157,6 +159,8 @@ def rows(stage):
     d = pd.read_csv(os.path.join(ROOT, STAGES[stage]))
     if stage == "B":
         d = d[d["role"] == "stageB"].sort_values("order")
+    if stage == "B2":
+        d = d.sort_values("order")
     return d.to_dict("records")
 
 
@@ -198,9 +202,9 @@ def find_existing(fn):
 def dest_dir(stage):
     if stage in ("T1", "T2"):
         return os.path.join(TESTDIR, stage)
-    if free_gb(X.EXODATA) < SSD_KEEP_GB:
-        return MACSTAGE                                # process-and-delete (§10.5)
-    return BDIR
+    if free_gb(X.EXODATA) < (B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB):
+        return MACSTAGE                                # process-and-delete (§10.5, §11.5)
+    return B2DIR if stage == "B2" else BDIR
 
 
 def ensure_files(stage, row, streams=1):
@@ -300,7 +304,7 @@ def unit(stage, tic):
             o = E.search(raw, star, flip=(stage == "T3"), timing=tm)
             rec.update(status="ok" if o["status"] == "ok" else "no data", search=o, star=star, timing=tm,
                        n_files=len(files), process_and_delete=bool(staged))
-            if stage in ("A", "B") and o["status"] == "ok":
+            if stage in ("A", "B", "B2") and o["status"] == "ok":
                 cache = os.path.join(PRIV, stage, "xmatch_cache")
                 for d in o["detections"]:
                     cl = d["cls"]["cls"]
@@ -380,7 +384,7 @@ class Prefetch:
 
 def run_units(stage, todo, retry_pass=False):
     c = cfg()
-    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "B") and c.get("prefetch")) else None
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "B", "B2") and c.get("prefetch")) else None
     byt = {int(r["tic"]): r for r in rows(stage)}
     running, attempts = {}, {}
     todo = list(todo)
@@ -417,12 +421,18 @@ def run_units(stage, todo, retry_pass=False):
         if free_gb(ROOT) < MAC_FLOOR_GB:
             stop_units(running); say(f"Mac below {MAC_FLOOR_GB} GB free: stopping"); sys.exit(76)
         f = free_gb(X.EXODATA)
-        if stage == "B" and f < SSD_KEEP_GB and (last_free is None or last_free >= SSD_KEEP_GB):
+        keep = B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB
+        if stage in ("B", "B2") and f < keep and (last_free is None or last_free >= keep):
             open(os.path.join(PUB, "STORAGE_PROCESS_AND_DELETE"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} "
                                                                            f"SSD {f:.0f} GB free\n")
-            say(f"SSD {f:.0f} GB free (< {SSD_KEEP_GB:.0f}): light curves now process-and-delete; Julien to be told")
+            say(f"{stage}: SSD {f:.0f} GB free (< {keep:.0f}): light curves now process-and-delete; Julien to be told")
         last_free = f
         may = True
+        if stage == "B2" and now_pt() >= B_CUTOFF:
+            if not running:
+                say(f"B2: cutoff reached; every started star finished; {len(todo)} batch-2 stars left unsearched")
+                return
+            may = False
         if stage == "B":
             may, must_stop, phase = b_window()
             if must_stop and running and phase == "school nights":
@@ -617,8 +627,13 @@ def auto():
         say("tests did not all pass (or something looked off): nothing starts; waiting for Julien"); sys.exit(10)
     say("all three tests passed: stage A starts")
     run("A")
-    run("B")
-    say("stage B list finished")
+    if now_pt() < B_CUTOFF:
+        run("B")
+        if now_pt() < B_CUTOFF:
+            run("B2")
+    else:
+        run("B")
+    say("auto: done")
 
 
 if __name__ == "__main__":
