@@ -1,0 +1,604 @@
+2026-12-22 22:34 classifier b3b
+2026-12-22 22:34 731 stars to do
+# Sibling search on the search set — status 2026-12-22 22:35 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 10/731 (search failed 0); by tier: {'strict': 1, 'normal': 9}
+- detections: 0; vetted categories: {}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.01
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 721
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:37 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 21/731 (search failed 0); by tier: {'strict': 2, 'normal': 19}
+- detections: 0; vetted categories: {}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.02
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 710
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:40 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 30/731 (search failed 0); by tier: {'strict': 2, 'normal': 28}
+- detections: 0; vetted categories: {}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.03
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 701
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:42 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 40/731 (search failed 0); by tier: {'strict': 5, 'normal': 35}
+- detections: 0; vetted categories: {}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.04
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 691
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:45 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 50/731 (search failed 0); by tier: {'strict': 6, 'normal': 44}
+- detections: 1; vetted categories: {'not vetted: vetting fit locked onto another signal': 1}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.05
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 681
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:46 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 61/731 (search failed 0); by tier: {'strict': 9, 'normal': 51, 'tier3': 1}
+- detections: 2; vetted categories: {'not vetted: vetting fit locked onto another signal': 1}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.06
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 671
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:50 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 72/731 (search failed 0); by tier: {'strict': 11, 'normal': 59, 'tier3': 2}
+- detections: 8; vetted categories: {'not vetted: vetting fit locked onto another signal': 2, 'low confidence (tier 3)': 1}
+- sibling candidates (incl. needs-follow-up-only): 0; expected false alarms (0.1% per tier-1/2 star): 0.07
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 664
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:52 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 81/731 (search failed 0); by tier: {'strict': 14, 'normal': 65, 'tier3': 2}
+- detections: 8; vetted categories: {'not vetted: vetting fit locked onto another signal': 5, 'low confidence (tier 3)': 1, 'needs-follow-up-only': 1}
+- sibling candidates (incl. needs-follow-up-only): 1; expected false alarms (0.1% per tier-1/2 star): 0.08
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 651
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:56 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 90/731 (search failed 0); by tier: {'strict': 15, 'normal': 73, 'tier3': 2}
+- detections: 8; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 1, 'needs-follow-up-only': 1}
+- sibling candidates (incl. needs-follow-up-only): 1; expected false alarms (0.1% per tier-1/2 star): 0.09
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 641
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 22:57 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 100/731 (search failed 0); by tier: {'strict': 19, 'normal': 79, 'tier3': 2}
+- detections: 8; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 1, 'needs-follow-up-only': 1}
+- sibling candidates (incl. needs-follow-up-only): 1; expected false alarms (0.1% per tier-1/2 star): 0.1
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 631
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:01 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 110/731 (search failed 0); by tier: {'strict': 19, 'normal': 89, 'tier3': 2}
+- detections: 8; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 1, 'needs-follow-up-only': 1}
+- sibling candidates (incl. needs-follow-up-only): 1; expected false alarms (0.1% per tier-1/2 star): 0.11
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 621
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:04 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 122/731 (search failed 0); by tier: {'strict': 21, 'normal': 97, 'tier3': 4}
+- detections: 13; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 1, 'needs-follow-up-only': 1}
+- sibling candidates (incl. needs-follow-up-only): 1; expected false alarms (0.1% per tier-1/2 star): 0.12
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 614
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:07 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 131/731 (search failed 0); by tier: {'strict': 24, 'normal': 103, 'tier3': 4}
+- detections: 13; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 3, 'needs-follow-up-only': 2, 'alias of a known TOI': 1}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.13
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 601
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:10 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 142/731 (search failed 0); by tier: {'strict': 24, 'normal': 113, 'tier3': 5}
+- detections: 17; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 4, 'needs-follow-up-only': 2, 'alias of a known TOI': 1}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.14
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 593
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:12 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 150/731 (search failed 0); by tier: {'strict': 24, 'normal': 121, 'tier3': 5}
+- detections: 17; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 7, 'needs-follow-up-only': 2, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.14
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 581
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:14 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 160/731 (search failed 0); by tier: {'strict': 27, 'normal': 127, 'tier3': 6}
+- detections: 17; vetted categories: {'not vetted: vetting fit locked onto another signal': 6, 'low confidence (tier 3)': 7, 'needs-follow-up-only': 2, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.15
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 571
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:18 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 171/731 (search failed 0); by tier: {'strict': 27, 'normal': 137, 'tier3': 7}
+- detections: 19; vetted categories: {'not vetted: vetting fit locked onto another signal': 7, 'low confidence (tier 3)': 7, 'needs-follow-up-only': 2, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.16
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 561
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:21 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 181/731 (search failed 0); by tier: {'strict': 28, 'normal': 146, 'tier3': 7}
+- detections: 19; vetted categories: {'not vetted: vetting fit locked onto another signal': 7, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 2, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.17
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 550
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:24 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 191/731 (search failed 0); by tier: {'strict': 29, 'normal': 155, 'tier3': 7}
+- detections: 21; vetted categories: {'not vetted: vetting fit locked onto another signal': 7, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 2, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 2; expected false alarms (0.1% per tier-1/2 star): 0.18
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 542
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:28 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 200/731 (search failed 0); by tier: {'strict': 30, 'normal': 163, 'tier3': 7}
+- detections: 21; vetted categories: {'not vetted: vetting fit locked onto another signal': 8, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.19
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 531
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:29 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 210/731 (search failed 0); by tier: {'strict': 32, 'normal': 170, 'tier3': 8}
+- detections: 21; vetted categories: {'not vetted: vetting fit locked onto another signal': 8, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.2
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 521
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:31 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 221/731 (search failed 0); by tier: {'strict': 35, 'normal': 178, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 8, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.21
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 511
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:34 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 230/731 (search failed 0); by tier: {'strict': 35, 'normal': 187, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.22
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 501
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:36 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 239/731 (search failed 1); by tier: {'strict': 35, 'normal': 196, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.23
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 491
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:39 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 249/731 (search failed 1); by tier: {'strict': 35, 'normal': 206, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.24
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 481
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:42 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 259/731 (search failed 1); by tier: {'strict': 36, 'normal': 215, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.25
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 471
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:45 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 270/731 (search failed 1); by tier: {'strict': 38, 'normal': 224, 'tier3': 8}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.26
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 460
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:46 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 279/731 (search failed 1); by tier: {'strict': 39, 'normal': 231, 'tier3': 9}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.27
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 451
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:49 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 289/731 (search failed 1); by tier: {'strict': 39, 'normal': 241, 'tier3': 9}
+- detections: 22; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.28
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 441
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:52 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 300/731 (search failed 1); by tier: {'strict': 40, 'normal': 250, 'tier3': 10}
+- detections: 25; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 8, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.29
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 433
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-22 23:57 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 311/731 (search failed 1); by tier: {'strict': 41, 'normal': 260, 'tier3': 10}
+- detections: 28; vetted categories: {'not vetted: vetting fit locked onto another signal': 9, 'low confidence (tier 3)': 10, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.3
+- vetting errors 0, timeouts 0; density-only tags 0; unfinished items 423
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:00 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 321/731 (search failed 1); by tier: {'strict': 42, 'normal': 269, 'tier3': 10}
+- detections: 28; vetted categories: {'not vetted: vetting fit locked onto another signal': 11, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.31
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 410
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:02 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 329/731 (search failed 1); by tier: {'strict': 42, 'normal': 277, 'tier3': 10}
+- detections: 28; vetted categories: {'not vetted: vetting fit locked onto another signal': 12, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.32
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 401
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:06 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 340/731 (search failed 1); by tier: {'strict': 44, 'normal': 286, 'tier3': 10}
+- detections: 30; vetted categories: {'not vetted: vetting fit locked onto another signal': 12, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.33
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 392
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:08 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 350/731 (search failed 1); by tier: {'strict': 47, 'normal': 293, 'tier3': 10}
+- detections: 30; vetted categories: {'not vetted: vetting fit locked onto another signal': 14, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.34
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 380
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:09 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 359/731 (search failed 1); by tier: {'strict': 47, 'normal': 302, 'tier3': 10}
+- detections: 30; vetted categories: {'not vetted: vetting fit locked onto another signal': 14, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.35
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 371
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:12 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 369/731 (search failed 1); by tier: {'strict': 48, 'normal': 311, 'tier3': 10}
+- detections: 30; vetted categories: {'not vetted: vetting fit locked onto another signal': 14, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.36
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 361
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:16 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 380/731 (search failed 1); by tier: {'strict': 50, 'normal': 320, 'tier3': 10}
+- detections: 32; vetted categories: {'not vetted: vetting fit locked onto another signal': 14, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 3, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 3; expected false alarms (0.1% per tier-1/2 star): 0.37
+- vetting errors 0, timeouts 0; density-only tags 1; unfinished items 352
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:19 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 390/731 (search failed 1); by tier: {'strict': 53, 'normal': 327, 'tier3': 10}
+- detections: 33; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 11, 'needs-follow-up-only': 4, 'alias of a known TOI': 2}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.38
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 341
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:22 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 400/731 (search failed 1); by tier: {'strict': 53, 'normal': 336, 'tier3': 11}
+- detections: 37; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 12, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.39
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 332
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:25 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 409/731 (search failed 1); by tier: {'strict': 55, 'normal': 343, 'tier3': 11}
+- detections: 37; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 14, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.4
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 321
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:27 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 421/731 (search failed 1); by tier: {'strict': 55, 'normal': 355, 'tier3': 11}
+- detections: 37; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 14, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.41
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 309
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:28 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 430/731 (search failed 1); by tier: {'strict': 55, 'normal': 363, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 14, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.42
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 303
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:33 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 440/731 (search failed 1); by tier: {'strict': 56, 'normal': 372, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 16, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.43
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 291
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:35 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 449/731 (search failed 1); by tier: {'strict': 56, 'normal': 381, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.44
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 281
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:37 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 459/731 (search failed 1); by tier: {'strict': 57, 'normal': 390, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.45
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 271
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:38 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 470/731 (search failed 1); by tier: {'strict': 58, 'normal': 400, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.46
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 260
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:40 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 479/731 (search failed 1); by tier: {'strict': 61, 'normal': 406, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.47
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 251
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:42 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 489/731 (search failed 1); by tier: {'strict': 63, 'normal': 414, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.48
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 241
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:44 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 500/731 (search failed 1); by tier: {'strict': 64, 'normal': 424, 'tier3': 12}
+- detections: 40; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.49
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 230
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:47 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 511/731 (search failed 1); by tier: {'strict': 65, 'normal': 433, 'tier3': 13}
+- detections: 42; vetted categories: {'not vetted: vetting fit locked onto another signal': 15, 'low confidence (tier 3)': 17, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.5
+- vetting errors 0, timeouts 0; density-only tags 2; unfinished items 221
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:53 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 520/731 (search failed 1); by tier: {'strict': 65, 'normal': 440, 'tier3': 15}
+- detections: 47; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 22, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.51
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 211
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:54 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 529/731 (search failed 1); by tier: {'strict': 66, 'normal': 448, 'tier3': 15}
+- detections: 47; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 23, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.51
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 201
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:56 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 539/731 (search failed 1); by tier: {'strict': 67, 'normal': 457, 'tier3': 15}
+- detections: 47; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 23, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.52
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 191
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 00:57 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 549/731 (search failed 1); by tier: {'strict': 69, 'normal': 465, 'tier3': 15}
+- detections: 47; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 23, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.53
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 181
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:01 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 559/731 (search failed 1); by tier: {'strict': 69, 'normal': 475, 'tier3': 15}
+- detections: 47; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 23, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.54
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 171
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:03 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 570/731 (search failed 1); by tier: {'strict': 70, 'normal': 484, 'tier3': 16}
+- detections: 48; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 23, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.55
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 161
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:05 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 579/731 (search failed 1); by tier: {'strict': 72, 'normal': 491, 'tier3': 16}
+- detections: 48; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.56
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 151
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:07 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 589/731 (search failed 1); by tier: {'strict': 73, 'normal': 500, 'tier3': 16}
+- detections: 48; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.57
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 141
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:08 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 599/731 (search failed 1); by tier: {'strict': 74, 'normal': 509, 'tier3': 16}
+- detections: 48; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.58
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 131
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:10 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 611/731 (search failed 1); by tier: {'strict': 76, 'normal': 519, 'tier3': 16}
+- detections: 50; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 4}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.59
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 121
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:15 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 620/731 (search failed 1); by tier: {'strict': 76, 'normal': 528, 'tier3': 16}
+- detections: 51; vetted categories: {'not vetted: vetting fit locked onto another signal': 16, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 4, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.6
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 111
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:19 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 631/731 (search failed 1); by tier: {'strict': 78, 'normal': 536, 'tier3': 17}
+- detections: 57; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 24, 'needs-follow-up-only': 4, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 4; expected false alarms (0.1% per tier-1/2 star): 0.61
+- vetting errors 0, timeouts 0; density-only tags 3; unfinished items 103
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:23 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 639/731 (search failed 1); by tier: {'strict': 79, 'normal': 543, 'tier3': 17}
+- detections: 57; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 5, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 5; expected false alarms (0.1% per tier-1/2 star): 0.62
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 91
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:25 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 649/731 (search failed 1); by tier: {'strict': 81, 'normal': 551, 'tier3': 17}
+- detections: 57; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 5, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 5; expected false alarms (0.1% per tier-1/2 star): 0.63
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 81
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:26 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 660/731 (search failed 1); by tier: {'strict': 84, 'normal': 559, 'tier3': 17}
+- detections: 58; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 5, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 5; expected false alarms (0.1% per tier-1/2 star): 0.64
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 71
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:28 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 670/731 (search failed 1); by tier: {'strict': 86, 'normal': 566, 'tier3': 18}
+- detections: 58; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 5, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 5; expected false alarms (0.1% per tier-1/2 star): 0.65
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 61
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:30 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 680/731 (search failed 1); by tier: {'strict': 87, 'normal': 575, 'tier3': 18}
+- detections: 58; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 5, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 5; expected false alarms (0.1% per tier-1/2 star): 0.66
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 51
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:32 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 690/731 (search failed 1); by tier: {'strict': 88, 'normal': 582, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 27, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.67
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 42
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:35 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 700/731 (search failed 1); by tier: {'strict': 90, 'normal': 590, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 28, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.68
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 31
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:37 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 709/731 (search failed 1); by tier: {'strict': 92, 'normal': 597, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 29, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.69
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 21
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:38 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 719/731 (search failed 1); by tier: {'strict': 93, 'normal': 606, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 29, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.7
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 11
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:39 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 725/731 (search failed 5); by tier: {'strict': 93, 'normal': 612, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 29, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.7
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 1
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+# Sibling search on the search set — status 2026-12-23 01:40 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 726/731 (search failed 5); by tier: {'strict': 93, 'normal': 613, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 29, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.71
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 0
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+2026-12-23 01:40 network re-run pass: 0 stars with 'not vetted (network)' items
+# Sibling search on the search set — status 2026-12-23 01:40 (counts only, no names)
+
+- classifier: b3b
+- stars searched: 726/731 (search failed 5); by tier: {'strict': 93, 'normal': 613, 'tier3': 20}
+- detections: 60; vetted categories: {'not vetted: vetting fit locked onto another signal': 18, 'low confidence (tier 3)': 29, 'needs-follow-up-only': 6, 'alias of a known TOI': 5, 'likely false positive': 2}
+- sibling candidates (incl. needs-follow-up-only): 6; expected false alarms (0.1% per tier-1/2 star): 0.71
+- vetting errors 0, timeouts 0; density-only tags 4; unfinished items 0
+- not vetted (network) on the first pass: 0; re-run at the end: 0; still failed after the re-run: 0
+2026-12-23 01:40 FINISHED. Counts only here; per-signal records in private/sibling_search/. Waiting for Julien.
