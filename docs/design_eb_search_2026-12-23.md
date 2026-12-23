@@ -114,7 +114,7 @@ New binary candidates go to the expert check first; nothing to ExoFOP or VSX bef
 | Stage B (new stars, §9) | whatever time is left before Jan 3 |
 
 ## 9. Stage B capacity (measured 2026-12-23)
-- SSD free: 317 GB of 932 GB. Mac: ~32 GB free (floor 9 GB). Process-and-delete keeps only the current stars'
+- SSD free: 579 GB of 1,000 GB after the 2026-12-23 cleanup (was 339 GB; earlier "317" was GiB). Mac: ~32 GB free (floor 9 GB). Process-and-delete keeps only the current stars'
   files, so space does not limit stage B.
 - SSD lines (Julien 2026-12-23): copying stops below 100 GB free; pixel files are not kept below 115 GB free.
   The 2026-12-23 cleanup deleted the finished hunt pixel files (light curves all kept; re-download manifest in

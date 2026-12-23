@@ -2013,3 +2013,6 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - SSD lines (Julien): copying stops below 100 GB free (was 300), pixel files are not kept below 115 GB (was 315).
   scripts/v3_hunt_mover.py; all hunt lists are finished, so nothing in flight changes. The Mac floor stays at 9 GB.
 - EB search setup (nothing searched): scripts/eb_stageA_targets.py → data/eb_stageA_targets_2026-12-23.csv, 3,347 stars.
+- **Done:** 4,802 files deleted (231.4 GB of file data); the drive's free space went from 339 to 579 GB (drive blocks and
+  macOS sidecar files account for the ~8 GB more than the file sizes). All 84 kept files were checked present; 0 deleted
+  files remain. (Earlier reports' "317 GB free" were GiB from df; in GB that was 339.)
