@@ -1,0 +1,637 @@
+"""EB search driver (docs/design_eb_search_2026-12-23.md, LOCKED with §10; docs/eb_search.lock).
+
+    python scripts/eb_run.py auto                 T1 → T2 → T3 → score; all pass → stage A → stage B (on its own)
+    python scripts/eb_run.py run STAGE            one stage (T1, T2, T3, A, B), resumable
+    python scripts/eb_run.py unit STAGE TIC       child process: one star (never run by hand)
+    python scripts/eb_run.py score                tests → results/eb_search/TESTS.md (+ TESTS_PASS / TESTS_FAIL)
+    python scripts/eb_run.py summary              counts → results/eb_search/SUMMARY.md
+    python scripts/eb_run.py check                guards only
+
+Per star, one record private/eb_search/<STAGE>/stars/<TIC>.json written only when the star is finished
+(no partial results): status ok | no data | network | error. Commits hold counts only (results/eb_search/).
+Pauses (power unplugged, SSD missing) stop the running stars, which are redone from scratch. Network failures
+are retried once at the end of each stage. Stage B: no new star after 2027-01-02 18:00 Pacific; then school nights
+(Sun–Thu 18:00–07:00; no start after 06:45; a star running at 07:00 is stopped and redone).
+"""
+import os, sys, json, time, glob, shutil, signal, hashlib, subprocess, datetime as dt, threading
+from concurrent.futures import ThreadPoolExecutor
+import urllib.request, urllib.error
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [ROOT, HERE, os.path.join(ROOT, "sims")]
+import numpy as np
+import pandas as pd
+import exodata as X
+
+PY = sys.executable
+LOCK = os.path.join(ROOT, "docs/eb_search.lock")
+CONFIG = os.path.join(ROOT, "docs/eb_search_config.json")
+MANIFEST = os.path.join(ROOT, "results/v3_freeze/MANIFEST.md5")
+DEV = os.environ.get("EB_DEV")                  # dev tests: records go to this scratch folder, never the run's
+PRIV = os.path.join(DEV, "private") if DEV else os.path.join(ROOT, "private/eb_search")
+PUB = os.path.join(DEV, "results") if DEV else os.path.join(ROOT, "results/eb_search")
+TESTDIR = os.path.join(X.EXODATA, "eb_tests")
+BDIR = os.path.join(X.EXODATA, "eb_search_B")
+TPDIR = os.path.join(X.EXODATA, "eb_search_tp")
+MACSTAGE = os.path.expanduser("~/exoplanet-data/eb_stage")
+WORKERS, UNIT_LIMIT, MAX_ATTEMPTS, PREFETCH = 3, 45 * 60, 3, 6
+MAC_FLOOR_GB, SSD_KEEP_GB, SSD_STOP_GB = 9.0, 115.0, 100.0
+PILEUP_N, PILEUP_FRAC = 500, 0.25
+PT = dt.timezone(dt.timedelta(hours=-8))           # Pacific standard time (no DST change before March)
+B_CUTOFF = dt.datetime(2027, 1, 2, 18, 0, tzinfo=PT)
+BINARY = ("EB-2", "EB-T", "EB-1")
+MAST = "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/"
+AWS = "https://stpubdata.s3.amazonaws.com/tess/public/tid/"
+NET_MARKS = ("timed out", "timeout", "Timeout", "ConnectionError", "Connection reset", "Connection refused",
+             "RemoteDisconnected", "NetworkError", "URLError", "HTTP 5", "503", "502", "504", "429",
+             "Max retries", "Name or service not known", "nodename nor servname", "SSLError", "IncompleteRead")
+STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12-23.csv",
+          "T3": "data/eb_stageA_targets_2026-12-23.csv", "A": "data/eb_stageA_targets_2026-12-23.csv",
+          "B": "data/eb_stageB_sample_2026-12-23.csv"}
+ROOTS = None
+
+
+def cfg():
+    return json.load(open(CONFIG))
+
+
+def md5(p):
+    return hashlib.md5(open(p, "rb").read()).hexdigest()
+
+
+def say(msg, stage=None):
+    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}"
+    print(line, flush=True)
+    os.makedirs(PUB, exist_ok=True)
+    open(os.path.join(PUB, "run.log"), "a").write(line + "\n")
+
+
+def dump(obj, path):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    os.replace(tmp, path)
+
+
+# ------------------------------------------------------------------------------------------------ guards
+def guards():
+    bad = []
+    for line in open(MANIFEST):
+        h, f = line.split(maxsplit=1); f = f.strip()
+        if f.endswith(".py") and (not os.path.exists(os.path.join(ROOT, f)) or md5(os.path.join(ROOT, f)) != h):
+            bad.append(f)
+    for line in open(LOCK):
+        w = line.split()
+        if line.startswith("#") or len(w) < 2 or len(w[1]) != 32:
+            continue
+        p = os.path.join(X.EXODATA, w[0][len("ExoData/"):]) if w[0].startswith("ExoData/") else os.path.join(ROOT, w[0])
+        if not os.path.exists(p) or md5(p) != w[1]:
+            bad.append(w[0])
+    need = ["scripts/eb_run.py", "scripts/eb_search.py", "docs/eb_search_config.json"]
+    locked = {l.split()[0] for l in open(LOCK) if l.strip() and not l.startswith("#")}
+    bad += [f"{n} (not in lock)" for n in need if n not in locked]
+    if bad:
+        sys.exit(f"Refusing: files differ from or are missing in the lock: {bad[:8]}")
+
+
+# ------------------------------------------------------------------------------------------------ conditions
+def power_ok():
+    try:
+        return "AC Power" in subprocess.run(["pmset", "-g", "ps"], capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return False
+
+
+def drive_ok():
+    return X.available()
+
+
+def why_paused():
+    r = []
+    if not power_ok():
+        r.append("power unplugged")
+    if not drive_ok():
+        r.append("SSD missing")
+    return r
+
+
+def free_gb(p):
+    return shutil.disk_usage(p).free / 1e9
+
+
+def now_pt():
+    return dt.datetime.now(PT)
+
+
+def school_night(t):
+    """Sun–Thu evenings 18:00 → 07:00 next morning. Returns (may_start, must_stop)."""
+    wd, hm = t.weekday(), t.hour * 60 + t.minute           # Mon=0 … Sun=6
+    evening = wd in (6, 0, 1, 2, 3) and hm >= 18 * 60
+    morning = wd in (0, 1, 2, 3, 4) and hm < 7 * 60
+    may_start = evening or (morning and hm < 6 * 60 + 45)
+    must_stop = wd in (0, 1, 2, 3, 4) and 7 * 60 <= hm < 18 * 60          # a school night just ended at 07:00
+    return may_start, must_stop
+
+
+def b_window():
+    """→ (may_start, must_stop_running, phase) for stage B."""
+    t = now_pt()
+    if t < B_CUTOFF:
+        return True, False, "break"
+    s, stop = school_night(t)
+    if t < B_CUTOFF + dt.timedelta(hours=13):      # Jan 2 18:00 → Jan 3 07:00: started stars finish, none start
+        return False, False, "cutoff"
+    return s, stop, "school nights"
+
+
+# ------------------------------------------------------------------------------------------------ data
+def roots():
+    global ROOTS
+    if ROOTS is None:
+        ROOTS = sorted(glob.glob(os.path.join(X.EXODATA, "**", "mastDownload", "TESS"), recursive=True))
+    return ROOTS
+
+
+def rows(stage):
+    d = pd.read_csv(os.path.join(ROOT, STAGES[stage]))
+    if stage == "B":
+        d = d[d["role"] == "stageB"].sort_values("order")
+    return d.to_dict("records")
+
+
+def aws_url(fn):
+    sec, tic = fn.split("-")[1], fn.split("-")[2]
+    return f"{AWS}{sec}/{tic[0:4]}/{tic[4:8]}/{tic[8:12]}/{tic[12:16]}/{fn}"
+
+
+def get(url, dest):
+    last = None
+    for k in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r, open(dest + ".part", "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+            os.replace(dest + ".part", dest)
+            return
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}"
+            if e.code == 429:
+                say("HTTP 429 from the archive: downloads wait 10 min"); time.sleep(600)
+            elif e.code < 500:
+                raise RuntimeError(f"download refused: {last}")
+            time.sleep(10)
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+            time.sleep(10)
+    raise ConnectionError(f"network: {last}")
+
+
+def find_existing(fn):
+    obs = fn[:-len("_lc.fits")]
+    for r in roots():
+        p = os.path.join(r, obs, fn)
+        if os.path.exists(p) and os.path.getsize(p) > 0:
+            return p
+    return None
+
+
+def dest_dir(stage):
+    if stage in ("T1", "T2"):
+        return os.path.join(TESTDIR, stage)
+    if free_gb(X.EXODATA) < SSD_KEEP_GB:
+        return MACSTAGE                                # process-and-delete (§10.5)
+    return BDIR
+
+
+def ensure_files(stage, row, streams=1):
+    """→ [(sector, path)] ≤ 6 earliest, downloading what is missing with the locked method."""
+    import sibling_search as S
+    if stage in ("A", "T3"):
+        return S.star_files(int(row["tic"]), roots())[:6]
+    out, todo = [], []
+    for fn in str(row["lc_files"]).split():
+        sec = int(fn.split("-")[1][1:])
+        p = find_existing(fn)
+        if p:
+            out.append((sec, p)); continue
+        d = dest_dir(stage)
+        base = d if d == MACSTAGE else X.subdir(os.path.join(d, "mastDownload", "TESS", fn[:-len("_lc.fits")]))
+        os.makedirs(base, exist_ok=True)
+        todo.append((sec, fn, os.path.join(base, fn)))
+    method = cfg()["download"]
+    url = (lambda fn: aws_url(fn)) if method == "aws" else (lambda fn: MAST + fn)
+    with ThreadPoolExecutor(max(1, streams)) as ex:
+        list(ex.map(lambda x: get(url(x[1]), x[2]), todo))
+    out += [(s, p) for s, _, p in todo]
+    return sorted(out)
+
+
+def header(path):
+    from astropy.io import fits
+    h = fits.getheader(path, 0)
+    g = lambda k: float(h[k]) if h.get(k) not in (None, "") else np.nan
+    return dict(ra=g("RA_OBJ"), dec=g("DEC_OBJ"), R=g("RADIUS"), logg=g("LOGG"), teff=g("TEFF"), tmag=g("TESSMAG"))
+
+
+def is_net(e):
+    s = f"{type(e).__name__}: {e}"
+    return any(m in s for m in NET_MARKS)
+
+
+# ------------------------------------------------------------------------------------------------ one star
+def pixel_check(tic, c):
+    import lightkurve as lk
+    import v3_frozen as F
+    from sibling_vet_real import tp_fetch
+    from v3_pixel_check import pixel_v3
+    from v3_pixel_dev import neighbours
+    tpdir = X.subdir(TPDIR) if free_gb(X.EXODATA) >= SSD_KEEP_GB else os.path.join(MACSTAGE, "tp")
+    os.makedirs(tpdir, exist_ok=True)
+    got = tp_fetch(tic, tpdir)
+    tpfs = [lk.read(p) for _, p in got]
+    if not tpfs:
+        return dict(status="CANNOT_RUN", detail="no pixel files")
+    nb = neighbours(tpfs[0])
+    r = pixel_v3(tpfs, int(tic), c["t0"], c["P_adopt"], c["D1"], c["depth1"], nb, version=F.PIX_VERSION)
+    if tpdir.startswith(MACSTAGE):
+        for _, p in got:
+            os.remove(p)
+    return dict(status=r["status"], detail=r["detail"])
+
+
+def category(det, xm, pix):
+    c = det["cls"]["cls"]
+    if xm["category"] != "no catalogue match":
+        return xm["category"]
+    if c in BINARY:
+        if pix is None:
+            return "new, source not checked"
+        if pix["status"] == "FAIL":
+            return "neighbour, new"
+        if pix["status"] == "CANNOT_RUN":
+            return "new, source not checked"
+        return "new binary candidate"
+    if c == "EW-like":
+        return "EW-like, no catalogue match"
+    return "not a binary class"
+
+
+def unit(stage, tic):
+    import eb_search as E
+    import eb_xmatch as XM
+    c = cfg()
+    E.SPLIT_SINGLE, E.FLAT_MASK = bool(c.get("split_single")), bool(c.get("flat_mask"))
+    tic = int(tic)
+    row = next(r for r in rows(stage) if int(r["tic"]) == tic)
+    out = os.path.join(PRIV, stage, "stars", f"{tic}.json")
+    rec = dict(tic=tic, stage=stage, started=time.strftime("%Y-%m-%d %H:%M:%S"))
+    t0 = time.time()
+    staged = []
+    try:
+        files = ensure_files(stage, row)
+        staged = [p for _, p in files if p.startswith(MACSTAGE)]
+        if not files:
+            rec.update(status="no data")
+        else:
+            import sibling_search as S
+            raw = S.load(files)
+            star = header(files[0][1])
+            tm = {}
+            o = E.search(raw, star, flip=(stage == "T3"), timing=tm)
+            rec.update(status="ok" if o["status"] == "ok" else "no data", search=o, star=star, timing=tm,
+                       n_files=len(files), process_and_delete=bool(staged))
+            if stage in ("A", "B") and o["status"] == "ok":
+                cache = os.path.join(PRIV, stage, "xmatch_cache")
+                for d in o["detections"]:
+                    cl = d["cls"]["cls"]
+                    if cl not in BINARY + ("EW-like",) or d.get("same_system_as") is not None:
+                        continue
+                    xm = XM.crossmatch(tic, star["ra"], star["dec"], d["cls"]["P_adopt"], cache)
+                    pix = None
+                    if cl in BINARY and xm["category"] == "no catalogue match":
+                        pix = pixel_check(tic, d["cls"])
+                    d["xmatch"], d["pixel"] = xm, pix
+                    d["category"] = category(d, xm, pix)
+    except Exception as e:
+        import traceback
+        rec.update(status="network" if is_net(e) else "error", error=f"{type(e).__name__}: {e}"[:400],
+                   trace=traceback.format_exc()[-1500:])
+    finally:
+        for p in staged:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    rec["seconds"] = round(time.time() - t0, 1)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    dump(rec, out)
+
+
+# ------------------------------------------------------------------------------------------------ stage loop
+def record(stage, tic):
+    p = os.path.join(PRIV, stage, "stars", f"{int(tic)}.json")
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def finished(stage, tic, retry_net=False):
+    r = record(stage, tic)
+    if r is None:
+        return False
+    if r["status"] == "network":
+        return not retry_net or r.get("net_retried", False)
+    return r["status"] in ("ok", "no data", "error")
+
+
+def stop_units(running):
+    for tic, (p, _) in running.items():
+        if p.poll() is None:
+            try:
+                os.killpg(p.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+    t = time.monotonic()
+    while any(p.poll() is None for p, _ in running.values()) and time.monotonic() - t < 60:
+        time.sleep(1)
+    for p, _ in running.values():
+        if p.poll() is None:
+            os.killpg(p.pid, signal.SIGKILL); p.wait()
+
+
+class Prefetch:
+    """§10.6 (d): the next stars' light curves are fetched while the current ones are searched."""
+    def __init__(self, stage, streams):
+        self.stage, self.streams, self.q, self.busy = stage, streams, [], set()
+        self.lock = threading.Lock()
+
+    def ahead(self, todo_rows):
+        with self.lock:
+            want = [r for r in todo_rows[:PREFETCH] if int(r["tic"]) not in self.busy]
+            for r in want:
+                self.busy.add(int(r["tic"]))
+                threading.Thread(target=self._get, args=(r,), daemon=True).start()
+
+    def _get(self, r):
+        try:
+            if not why_paused():
+                ensure_files(self.stage, r, self.streams)
+        except Exception:
+            pass                                     # the unit itself will retry and record a network failure
+
+
+def run_units(stage, todo, retry_pass=False):
+    c = cfg()
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "B") and c.get("prefetch")) else None
+    byt = {int(r["tic"]): r for r in rows(stage)}
+    running, attempts = {}, {}
+    todo = list(todo)
+    say(f"{stage}: {len(todo)} stars to do" + (" (network re-run pass)" if retry_pass else ""))
+    last_free = None
+    while todo or running:
+        if os.path.exists(os.path.join(PUB, "STOPPED")):
+            stop_units(running); say("STOPPED file found: run stops"); sys.exit(2)
+        for tic, (p, t0) in list(running.items()):
+            if p.poll() is not None:
+                del running[tic]
+                r = record(stage, tic)
+                if r is None:
+                    attempts[tic] = attempts.get(tic, 0) + 1
+                    if attempts[tic] < MAX_ATTEMPTS:
+                        todo.append(tic)
+                    else:
+                        dump(dict(tic=tic, stage=stage, status="error", error="unit died 3 times"),
+                             os.path.join(PRIV, stage, "stars", f"{tic}.json"))
+                elif retry_pass and r["status"] in ("network", "ok", "no data", "error"):
+                    r["net_retried"] = True
+                    dump(r, os.path.join(PRIV, stage, "stars", f"{tic}.json"))
+            elif time.monotonic() - t0 > UNIT_LIMIT:
+                os.killpg(p.pid, signal.SIGKILL)
+        why = why_paused()
+        if why:
+            stop_units(running); todo = list(running) + todo; running.clear()
+            open(os.path.join(PUB, "PAUSED"), "w").write(f"{time.strftime('%Y-%m-%d %H:%M')} {', '.join(why)}\n")
+            say(f"paused ({', '.join(why)}); running stars stopped, redone later; nothing reading the SSD")
+            while why_paused():
+                time.sleep(10)
+            os.remove(os.path.join(PUB, "PAUSED")); say("resumed")
+            continue
+        if free_gb(ROOT) < MAC_FLOOR_GB:
+            stop_units(running); say(f"Mac below {MAC_FLOOR_GB} GB free: stopping"); sys.exit(76)
+        f = free_gb(X.EXODATA)
+        if stage == "B" and f < SSD_KEEP_GB and (last_free is None or last_free >= SSD_KEEP_GB):
+            open(os.path.join(PUB, "STORAGE_PROCESS_AND_DELETE"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} "
+                                                                           f"SSD {f:.0f} GB free\n")
+            say(f"SSD {f:.0f} GB free (< {SSD_KEEP_GB:.0f}): light curves now process-and-delete; Julien to be told")
+        last_free = f
+        may = True
+        if stage == "B":
+            may, must_stop, phase = b_window()
+            if must_stop and running and phase == "school nights":
+                stop_units(running); todo = list(running) + todo; running.clear()
+                say("07:00: running stars stopped (redone next school night)")
+            if not may and not running and phase == "cutoff" and not os.path.exists(os.path.join(PUB, "B_CUTOFF_REPORT")):
+                write_summary()
+                open(os.path.join(PUB, "B_CUTOFF_REPORT"), "w").write(f"{time.strftime('%Y-%m-%d %H:%M')} "
+                                                                    f"{json.dumps(counts('B'))}\n")
+                say("stage B: cutoff reached and every started star finished; report due by Jan 3 07:00")
+            if not may and not running:
+                if not os.path.exists(os.path.join(PUB, "B_WAITING")):
+                    open(os.path.join(PUB, "B_WAITING"), "w").write(time.strftime("%Y-%m-%d %H:%M") + "\n")
+                    say(f"stage B outside its window ({phase}); waiting; {len(todo)} stars left")
+                    write_summary()
+                time.sleep(60); continue
+            if may and os.path.exists(os.path.join(PUB, "B_WAITING")):
+                os.remove(os.path.join(PUB, "B_WAITING")); say("stage B window open: starting stars")
+        while may and todo and len(running) < WORKERS:
+            tic = todo.pop(0)
+            log = open(os.path.join(PRIV, "children.log"), "a")
+            p = subprocess.Popen([PY, os.path.abspath(__file__), "unit", stage, str(tic)], cwd=ROOT,
+                                 start_new_session=True, stdout=log, stderr=subprocess.STDOUT)
+            running[tic] = (p, time.monotonic())
+        if pre is not None:
+            pre.ahead([byt[t] for t in todo if t in byt])
+        if stage == "A" and not retry_pass:
+            pile = pileup(stage)
+            if pile:
+                stop_units(running)
+                open(os.path.join(PUB, "PILEUP_PAUSE"), "w").write(pile + "\n")
+                say(f"edge pile-up stop (§4.3): {pile}"); write_summary(); sys.exit(20)
+        time.sleep(3)
+
+
+def detections(stage):
+    out = []
+    for p in glob.glob(os.path.join(PRIV, stage, "stars", "*.json")):
+        r = json.load(open(p))
+        if r.get("status") == "ok":
+            for d in r["search"]["detections"]:
+                out.append((r, d))
+    return out
+
+
+def pileup(stage):
+    recs = [json.load(open(p)) for p in glob.glob(os.path.join(PRIV, stage, "stars", "*.json"))]
+    if len(recs) < PILEUP_N or os.path.exists(os.path.join(PUB, f"PILEUP_CHECKED_{stage}")):
+        return None
+    ds = [d for r in recs if r.get("status") == "ok" for d in r["search"]["detections"]]
+    edge = sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"])
+    open(os.path.join(PUB, f"PILEUP_CHECKED_{stage}"), "w").write(f"{len(recs)} stars, {len(ds)} detections, "
+                                                                 f"{edge} at an edge\n")
+    if ds and edge / len(ds) > PILEUP_FRAC:
+        return f"{edge} of {len(ds)} detections at the shortest-period or longest-duration edge"
+    return None
+
+
+def run(stage):
+    guards()
+    os.makedirs(os.path.join(PRIV, stage, "stars"), exist_ok=True); os.makedirs(PUB, exist_ok=True)
+    if os.path.exists(os.path.join(PUB, f"FINISHED_{stage}")):
+        say(f"{stage} already finished"); return
+    if os.path.exists(os.path.join(PUB, "STOPPED")):
+        sys.exit("Refusing: STOPPED file")
+    me = {f: md5(os.path.join(ROOT, f)) for f in ("scripts/eb_run.py", "scripts/eb_search.py", "scripts/eb_xmatch.py",
+                                                  "docs/eb_search_config.json")}
+    open(os.path.join(PUB, "RUN_STARTED"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} {stage} {me}\n")
+    while why_paused():
+        time.sleep(10)
+    allt = [int(r["tic"]) for r in rows(stage)]
+    run_units(stage, [t for t in allt if not finished(stage, t)])
+    redo = [t for t in allt if (record(stage, t) or {}).get("status") == "network"]
+    say(f"{stage}: network re-run pass: {len(redo)} stars")
+    if redo:
+        for t in redo:
+            r = record(stage, t); r["first_try"] = "network"
+            dump(r, os.path.join(PRIV, stage, "stars", f"{t}.json"))
+            os.rename(os.path.join(PRIV, stage, "stars", f"{t}.json"),
+                      os.path.join(PRIV, stage, "stars", f"{t}.first_network.json"))
+        run_units(stage, redo, retry_pass=True)
+    write_summary()
+    c = counts(stage)
+    open(os.path.join(PUB, f"FINISHED_{stage}"), "w").write(f"{time.strftime('%Y-%m-%d %H:%M')} {json.dumps(c)}\n")
+    say(f"{stage} FINISHED: {c['done']} stars done")
+
+
+# ------------------------------------------------------------------------------------------------ counts, tests
+def counts(stage):
+    allt = [int(r["tic"]) for r in rows(stage)]
+    recs = [record(stage, t) for t in allt]
+    st = pd.Series([r["status"] if r else "not started" for r in recs]).value_counts().to_dict()
+    netfirst = len(glob.glob(os.path.join(PRIV, stage, "stars", "*.first_network.json")))
+    ds = [(r, d) for r in recs if r and r["status"] == "ok" for d in r["search"]["detections"]]
+    cls = pd.Series([d["cls"]["cls"] for _, d in ds if d.get("same_system_as") is None]).value_counts().to_dict()
+    cat = pd.Series([d.get("category") for _, d in ds if d.get("category")]).value_counts().to_dict()
+    low = sum(1 for _, d in ds if d.get("low_confidence"))
+    secs = [r["seconds"] for r in recs if r and r.get("seconds")]
+    done = sum(1 for r in recs if r and r["status"] in ("ok", "no data"))
+    return dict(stage=stage, n=len(allt), done=done, status=st, network_first_pass=netfirst,
+                network_still_failed=st.get("network", 0), detections_by_class=cls, categories=cat,
+                low_confidence=low, mean_seconds=round(float(np.mean(secs)), 1) if secs else None)
+
+
+def write_summary():
+    os.makedirs(PUB, exist_ok=True)
+    out = {s: counts(s) for s in STAGES if os.path.exists(os.path.join(ROOT, STAGES[s]))
+           and os.path.isdir(os.path.join(PRIV, s, "stars"))}
+    out["ssd_free_gb"] = round(free_gb(X.EXODATA), 1) if X.available() else None
+    out["time"] = time.strftime("%Y-%m-%d %H:%M")
+    dump(out, os.path.join(PUB, "counts.json"))
+    with open(os.path.join(PUB, "SUMMARY.md"), "w") as f:
+        f.write(f"# EB search counts ({out['time']}; counts only)\n\nSSD free: {out['ssd_free_gb']} GB\n\n")
+        for s, c in out.items():
+            if isinstance(c, dict):
+                f.write(f"## {s}: {c['done']} of {c['n']} done\n- status: {c['status']}\n- network: first pass "
+                        f"{c['network_first_pass']}, still failed {c['network_still_failed']}\n- classes: "
+                        f"{c['detections_by_class']}\n- categories: {c['categories']}\n- low confidence: "
+                        f"{c['low_confidence']}\n- mean seconds per star: {c['mean_seconds']}\n\n")
+
+
+def best_det(r):
+    ds = r["search"]["detections"] if r and r.get("status") == "ok" else []
+    return ds
+
+
+def score():
+    """§6 pass bars → results/eb_search/TESTS.md; TESTS_PASS or TESTS_FAIL."""
+    res, ok_all, off = {}, True, []
+    t1 = pd.read_csv(os.path.join(ROOT, STAGES["T1"]))
+    rec_det, rec_all = [], []
+    for _, s in t1.iterrows():
+        r = record("T1", s["tic"])
+        hit_bin = hit_any = False
+        for d in best_det(r):
+            c = d["cls"]
+            Pa, Pc = c["P_adopt"], s["P_cat"]
+            ms = (1.0,) + ((0.5, 2.0) if c["twin_ambiguous"] else ())
+            if any(abs(Pa / (m * Pc) - 1) < 0.005 for m in ms):
+                if c["cls"] in BINARY:
+                    hit_bin = True
+                if c["cls"] in BINARY or (c["cls"] == "EW-like" and s["morph"] >= 0.7):
+                    hit_any = True
+        if s["group"] == "detached":
+            rec_det.append(hit_bin)
+        rec_all.append(hit_any)
+    f_det, f_all = float(np.mean(rec_det)), float(np.mean(rec_all))
+    res["T1"] = dict(detached=f"{sum(rec_det)}/{len(rec_det)}", all=f"{sum(rec_all)}/{len(rec_all)}",
+                     passed=bool(f_det >= 0.90 and f_all >= 0.80))
+    for stage, binbar, ewbar in (("T2", 0.02, 0.10), ("T3", 0.01, None)):
+        allt = [int(r["tic"]) for r in rows(stage)]
+        recs = [record(stage, t) for t in allt]
+        n = sum(1 for r in recs if r and r["status"] == "ok")
+        nb = sum(1 for r in recs if r and r["status"] == "ok" and any(d["cls"]["cls"] in BINARY for d in best_det(r)))
+        ne = sum(1 for r in recs if r and r["status"] == "ok" and any(d["cls"]["cls"] == "EW-like" for d in best_det(r)))
+        p = bool(n > 0 and nb / n <= binbar and (ewbar is None or ne / n <= ewbar))
+        res[stage] = dict(searched=n, binary_class=nb, ew_like=ne, passed=p)
+    for stage in ("T1", "T2", "T3"):
+        c = counts(stage)
+        bad = c["status"].get("error", 0) + c["status"].get("network", 0)
+        res[stage]["errors"] = bad
+        if bad > 0.02 * c["n"]:
+            off.append(f"{stage}: {bad} errors/network of {c['n']}")
+        ds = [d for r in [record(stage, t) for t in [int(x["tic"]) for x in rows(stage)]] if r and r["status"] == "ok"
+              for d in r["search"]["detections"]]
+        edge = sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"])
+        res[stage]["edge"] = f"{edge}/{len(ds)}"
+        if ds and edge / len(ds) > PILEUP_FRAC:
+            off.append(f"{stage}: edge pile-up {edge}/{len(ds)}")
+    ok_all = all(res[s]["passed"] for s in ("T1", "T2", "T3")) and not off
+    with open(os.path.join(PUB, "TESTS.md"), "w") as f:
+        f.write(f"# EB search tests ({time.strftime('%Y-%m-%d %H:%M')}; counts only)\n\n")
+        f.write(f"- T1 catalogue binaries: detached recovered as a binary class {res['T1']['detached']} (bar ≥ 90%); "
+                f"all {res['T1']['all']} (bar ≥ 80%) → {'PASS' if res['T1']['passed'] else 'FAIL'}\n")
+        f.write(f"- T2 variables: binary class {res['T2']['binary_class']}/{res['T2']['searched']} (bar ≤ 2%), EW-like "
+                f"{res['T2']['ew_like']} (bar ≤ 10%) → {'PASS' if res['T2']['passed'] else 'FAIL'}\n")
+        f.write(f"- T3 flipped: binary class {res['T3']['binary_class']}/{res['T3']['searched']} (bar ≤ 1%); EW-like "
+                f"{res['T3']['ew_like']} (reported) → {'PASS' if res['T3']['passed'] else 'FAIL'}\n")
+        f.write(f"- errors: " + ", ".join(f"{s} {res[s]['errors']}" for s in ("T1", "T2", "T3")) + "; edge: "
+                + ", ".join(f"{s} {res[s]['edge']}" for s in ("T1", "T2", "T3")) + "\n")
+        f.write(f"- anything off: {off or 'nothing'}\n\n**{'ALL PASS' if ok_all else 'NOT ALL PASS: nothing starts'}**\n")
+    dump(res, os.path.join(PUB, "tests.json"))
+    open(os.path.join(PUB, "TESTS_PASS" if ok_all else "TESTS_FAIL"), "w").write(time.strftime("%Y-%m-%d %H:%M") + "\n")
+    return ok_all
+
+
+def auto():
+    guards()
+    for s in ("T1", "T2", "T3"):
+        run(s)
+    if not score():
+        say("tests did not all pass (or something looked off): nothing starts; waiting for Julien"); sys.exit(10)
+    say("all three tests passed: stage A starts")
+    run("A")
+    run("B")
+    say("stage B list finished")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "unit":
+        unit(sys.argv[2], sys.argv[3])
+    elif cmd == "run":
+        run(sys.argv[2])
+    elif cmd == "auto":
+        auto()
+    elif cmd == "score":
+        print(score())
+    elif cmd == "summary":
+        write_summary()
+    elif cmd == "check":
+        guards(); print("OK")
