@@ -2,3 +2,6 @@
 docs/design_eb_search_2026-12-23.md 9078dabfaeca27fc2c1c9ea9c6744b6d
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
 scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
+data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
+ExoData/eb_search_meta/tess_2min_lc_index_2026-12-23.tsv.gz c51b2941ab276400ad75e1dede8618fb
+ExoData/eb_search_meta/mast_sector_lists_2026-12-23.tar.gz 600f18816c396552869dfd45a45d0e48
