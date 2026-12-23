@@ -37,6 +37,8 @@ TP_DIR = "/Volumes/Extreme SSD/ExoData/sibling_search_tp"
 WORKERS, UNIT_LIMIT, ITEM_LIMIT, SEARCH_LIMIT = 3, 6 * 3600, 1800, 2 * 3600
 MAC_FLOOR_GB = 9.0
 LFP, PC, NFU = "likely false positive", "planet candidate", "needs follow-up"
+NET_CAT = "not vetted (network)"
+RETRY = os.environ.get("SIBLING_NET_RETRY") == "1"   # set by the driver for the end-of-run network re-run pass
 HARMONICS = [6.85]                    # TESS orbit harmonics inside 0.5-10 d (design §4.5)
 PY = sys.executable
 TEST = bool(os.environ.get("SIBLING_TEST"))      # dev-star test: a dev star list, scratch folders
@@ -151,8 +153,14 @@ def items_done(tic):
     return done, started
 
 
+def needs_net_retry(r):
+    return r.get("category") == NET_CAT and not r.get("network_retry")
+
+
 def star_finished(tic):
     done, _ = items_done(tic)
+    if RETRY:
+        return not any(needs_net_retry(r) for it, r in done.items() if it.startswith("vet:"))
     s = done.get("search")
     if s is None:
         return False
@@ -177,6 +185,21 @@ def harmonic(P):
     return any(abs(P / h - 1) < 0.02 for h in HARMONICS)
 
 
+NET_MARKS = ("Timeout", "timed out", "ConnectionError", "ConnectionPool", "Max retries", "RemoteDisconnected",
+             "Connection reset", "Connection refused", "URLError", "Name or service not known",
+             "nodename nor servname", "Temporary failure in name resolution")
+
+
+def network_failed(vet):
+    """Julien 2026-12-22: a vetting that failed only because a server did not answer (timeout / connection) is
+    "not vetted (network)" and is re-run once at the end with the same frozen code. Our own time caps
+    (status TIMEOUT from ITEM_LIMIT) are not network failures."""
+    if vet.get("status") == "ok" and vet.get("v3_class") not in (None, "ERROR"):
+        return False
+    txt = " ".join(str(x) for x in (vet.get("error"), vet.get("why"), (vet.get("b3b") or {}).get("error")) if x)
+    return any(m in txt for m in NET_MARKS)
+
+
 def category(srch, det, vet, known, classifier):
     """§4 / §5. → (category, sibling_candidate, reported_class, alias_index)."""
     a = alias_of(det["P"], known)
@@ -189,6 +212,8 @@ def category(srch, det, vet, known, classifier):
         return "alias of a known TOI", False, cls, a
     if harmonic(det["P"]):
         return "TESS-orbit harmonic", False, cls, a
+    if network_failed(vet):
+        return NET_CAT, False, None, a
     if vet.get("status") != "ok" or vet.get("v3_class") in (None, "ERROR", "NOT_TESTABLE"):
         return "not vetted", False, None, a
     if not vet.get("matched"):
@@ -310,7 +335,13 @@ def _work(tic, toi, classifier, put):
     out = os.path.join(PRIV, "vet_out")
     for k, det in enumerate(srch["detections"]):
         it = f"vet:{k}"
+        first = None
         if it in done:
+            if not (RETRY and needs_net_retry(done[it])):
+                continue
+            first = done[it]
+            started[it] = 0
+        elif RETRY:
             continue
         if started.get(it, 0) >= 2:
             put(dict(item=it, status="TIMEOUT", category="not vetted", sibling_candidate=False)); continue
@@ -333,6 +364,10 @@ def _work(tic, toi, classifier, put):
         r = dict(item=it, status=v.get("status"), det=det, vet=v, category=cat, sibling_candidate=cand,
                  reported_class=cls, classifier=classifier, alias_of_known=a,
                  density_only_tag=bool(v.get("density_only_tag")), seconds=round(time.monotonic() - t1, 1))
+        if first is not None:
+            r["network_retry"] = True
+            r["first_try"] = dict(category=first.get("category"), error=(first.get("vet") or {}).get("error")
+                                  or (first.get("vet") or {}).get("why"))
         _st["cur"] = None
         put(r)
 
@@ -340,7 +375,8 @@ def _work(tic, toi, classifier, put):
 # ------------------------------------------------------------------------------------------------ counts
 def counts():
     c = dict(stars=0, searched=0, search_failed=0, by_tier={}, detections=0, categories={}, candidates=0,
-             vet_errors=0, vet_timeouts=0, density_only_tags=0, unfinished=0)
+             vet_errors=0, vet_timeouts=0, density_only_tags=0, unfinished=0,
+             network_first_pass=0, network_retried=0, network_still_failed=0)
     for tic in stars():
         done, _ = items_done(tic)
         c["stars"] += 1
@@ -361,6 +397,10 @@ def counts():
             c["vet_errors"] += v.get("status") == "ERROR"
             c["vet_timeouts"] += v.get("status") == "TIMEOUT"
             c["density_only_tags"] += bool(v.get("density_only_tag"))
+            first_net = v["category"] == NET_CAT or (v.get("first_try") or {}).get("category") == NET_CAT
+            c["network_first_pass"] += first_net
+            c["network_retried"] += bool(v.get("network_retry"))
+            c["network_still_failed"] += v["category"] == NET_CAT and bool(v.get("network_retry"))
     n12 = sum(v for k, v in c["by_tier"].items() if k in ("normal", "strict"))
     c["expected_false_alarms_tier12"] = round(0.001 * n12, 2)
     return c
@@ -378,6 +418,8 @@ def write_summary():
                  f"(0.1% per tier-1/2 star): {c['expected_false_alarms_tier12']}")
         L.append(f"- vetting errors {c['vet_errors']}, timeouts {c['vet_timeouts']}; density-only tags {c['density_only_tags']}; "
                  f"unfinished items {c['unfinished']}")
+        L.append(f"- not vetted (network) on the first pass: {c['network_first_pass']}; re-run at the end: "
+                 f"{c['network_retried']}; still failed after the re-run: {c['network_still_failed']}")
         dump(c, os.path.join(PUB, "counts.json"), indent=1)
     except Exception as e:
         L.append(f"- status unavailable: {type(e).__name__}")
@@ -486,6 +528,16 @@ def run(classifier):
     os.makedirs(TP_DIR, exist_ok=True)
     say(f"classifier {classifier}")
     run_units([t for t in stars() if not star_finished(t)])
+    write_summary()
+    global RETRY
+    RETRY = True                                  # end-of-run pass: network failures re-run once, same frozen code
+    os.environ["SIBLING_NET_RETRY"] = "1"         # children inherit it
+    redo = [t for t in stars() if not star_finished(t)]
+    say(f"network re-run pass: {len(redo)} stars with 'not vetted (network)' items")
+    if redo:
+        run_units(redo)
+    RETRY = False
+    os.environ.pop("SIBLING_NET_RETRY", None)
     write_summary()
     c = counts()
     dump(time.strftime("%Y-%m-%d %H:%M") + f" {c['searched']} stars searched, {c['detections']} detections, "

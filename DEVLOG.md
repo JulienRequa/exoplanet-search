@@ -1955,3 +1955,18 @@ frozen v3 + S3 deviation note + density-only tag; anything off → start nothing
   / 6,000 injections, the re-test's md5s not those of the 1c lock, or md5 guards fail → CHAIN_HELD, nothing started.
   Otherwise commits the re-test's public results, writes the S3 deviation note if frozen, starts the search.
 - scripts/sibling_watch_search.sh: idle alarm (as the 1c one). md5s of all four added to docs/sibling_search_run.lock.
+
+## 2026-12-22 — phase 1c re-test finished; auto-start hold overridden; sibling search started with B3b
+- Re-test (6,000 injections, 100 stars, 0 failed items): B-S2 PASS 0.967 (n 3,109); B-S3 PASS, B3b LFP 2.1%
+  (n 3,340, every bin ≤ 3.3%); B-H does not block (frozen v3 S3 9.9% overall but the 150–250 ppm bin is 16.8%
+  > 15%, so frozen v3 alone fails). Locked order → B3b.
+- The auto-start held (by its lock: any vetting error → start nothing): 1 vetting error, the same injection in
+  B3b and frozen v3, a VizieR read timeout (1 of 6,000). It is a network failure, not a pipeline error. Counting
+  it as a failure in both classifiers leaves B-S2, B-S3 and B-H unchanged. Hold overridden by Julien
+  (2026-12-22); the failed vetting was not re-run (no retry in the 1c lock). Results recorded as is (f348860).
+- Search-run amendment 1 (Julien, 2026-12-22, before any search result): a search vetting that fails only because
+  a server did not answer (timeout or connection error; our own time caps excluded) is "not vetted (network)";
+  the search keeps going; those are re-run once at the end with the same frozen code, and the counts (first
+  pass, re-run, still failed) are reported. Design doc §7 and the lock md5s updated. Dev test on dev stars, scratch
+  folder: one record faked as a VizieR timeout → re-run pass re-vetted it to the same category as the original
+  run; first pass 1, re-run 1, still failed 0.

@@ -117,3 +117,9 @@ sensitivity map for completeness; the S3 limitation. No star, TOI or candidate i
   finishes, follow the locked order without waiting: all of B-S2, B-S3, B-H pass → search with B3b; any fail →
   search with frozen v3, with the S3 deviation note and the density-only tag; anything off (errors, crash, mismatch
   with the lock) → start nothing and wait.
+- Amendment 1 (Julien, 2026-12-22, before any search result). (a) The auto-start held on 1 vetting error in the
+  re-test (a VizieR read timeout, 1 of 6,000); Julien overrode the hold and started the search with B3b.
+  (b) During the search, a vetting that fails only because a server did not answer (timeout or connection error)
+  is marked "not vetted (network)", the search keeps going, and those are re-run once at the end with the same
+  frozen code; the count is reported. Our own time caps are not network failures. No rule, threshold or
+  classifier changed.
