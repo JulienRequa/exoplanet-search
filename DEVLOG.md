@@ -1970,3 +1970,27 @@ frozen v3 + S3 deviation note + density-only tag; anything off → start nothing
   pass, re-run, still failed) are reported. Design doc §7 and the lock md5s updated. Dev test on dev stars, scratch
   folder: one record faked as a VizieR timeout → re-run pass re-vetted it to the same category as the original
   run; first pass 1, re-run 1, still failed 0.
+
+## 2026-12-23 — sibling search follow-up diagnostics (counts only; per-signal details in private/)
+Diagnostic only: no verdict, number, flag or locked rule changed.
+- **6 needs-follow-up flags** (private one-pagers): none has a TOI or CTOI at its period on ExoFOP (2026-12-23).
+  - 1 of 6 is the host star's own eclipsing binary: the star is in the TESS EB catalogue and the signal's period
+    is P_EB/3 (< 0.001% off). Frozen v3 called it likely false positive on density alone; B3b set the density
+    failure aside and moved it to needs follow-up. B3b let one known binary harmonic through.
+  - 5 of 6 have P = 0.55–0.62 d, the longest search box (4.8 h), and hundreds of "transits". For all 5 the box
+    is longer than the longest transit the star allows; for one the orbit would be inside the star. For 3 of
+    them the vetting fit's SNR is 1.8–5.5 against a search SNR of 17–52. One star has variable stars at a
+    similar period nearby (no period match). This looks like stellar variability, not transits.
+  - Period ratios to the known planets: none within 1% of a small ratio (alias rule); one is within 0.22% of 5:2.
+    Every pair is Hill-stable on paper (8.8–88 mutual Hill radii); that does not help when the signal is not a transit.
+- **18 "fit locked onto another signal"**: 0 of 18 on the known planet's period (or ½×, 2×). 10 of 18 had the
+  right period but the wrong transit time; 8 of 18 a period 1–3% off. Same measure in the 1c injection re-test
+  (vetting period within 1% of the detection's): 89% agree there vs 57% in the search (under 1 d: 92% vs 56%).
+  The difference comes from the signals: 50 of 60 search signals have P < 1 d (piled up above the 0.5 d floor)
+  and 38 of 60 use the longest box, the signature of smooth variability with no single dip to fit; injections
+  are clean transit shapes.
+- **4 density-only tags**: B3b set the density failure aside on all 4 and called them needs follow-up. 3 are on
+  tier-3 stars (reported only as low confidence); the 4th is the binary harmonic above.
+- Draft (not locked, not run): docs/design_masked_vetting_2026-12-23.md — vetting with the known planets'
+  transits masked, an M1/M2 injection test, about one day of computer time. The diagnostics say masking is unlikely
+  to bring back most of the 18; it also notes a separate "duration too long for this star" check idea.
