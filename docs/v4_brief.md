@@ -40,3 +40,35 @@ locked before it is tested. Frozen v2 and frozen v3 stay frozen; v4 is a new, se
 
 ## 7. After v4 passes its blind test
 - Re-vet the sibling search's "density-only, re-vet with v4" list (private/; defined in DEVLOG 2026-12-20).
+
+## 8. Lessons from the sibling search (added 2026-12-23)
+Evidence for all four: DEVLOG 2026-12-23 (counts only; per-signal details in private/sibling_followup_2026-12-23/).
+
+### 8a. "Transit too long for this star" duration check
+- **Physics.** A planet's transit cannot last longer than a central transit across the star:
+  T14 ≤ (P/π) · asin[(1 + k) / (a/R*)], with a/R* from Kepler's third law using the star's mass and radius
+  (k = Rp/R*). If a/R* < 1 + k the orbit would be inside the star and no transit is possible. Errors on M* and R*
+  must be carried (the bound scales as ρ*^(-1/3)), and eccentric orbits can lengthen a transit somewhat, so the
+  check needs a tested margin, not a hard cut.
+- **Evidence.** It would have caught 5 of the 6 sibling flags (search box 4.8 h vs a physical maximum of
+  1.4–3.2 h; one orbit inside the star).
+- **Goal.** A tested check with a margin that does not fail real (including eccentric) planets.
+
+### 8b. Short-period stellar-variability filter
+- **Evidence.** 50 of 60 sibling signals had P < 1 d, piled up just above the 0.5 d search floor; 38 of 60 used
+  the longest box (0.2 d). For 3 of the 6 flags the vetting fit's SNR was 1.8–5.5 against 17–52 in the search.
+  That is the signature of smooth variability (pulsation, rotation, ellipsoidal light), not a transit dip.
+- **Goal.** A filter with a physics basis, e.g. compare a box/transit model with a sinusoid (plus harmonics) at
+  the same period, and check the in-transit shape and the out-of-transit phase curve; tested on simulated
+  pulsators/rotators (goal 5) and on injected planets so real short-period planets are not lost.
+
+### 8c. B3b let a known eclipsing binary through on a real star
+- One sibling flag is the host's own catalogued eclipsing binary, found at P_EB/3. Frozen v3 called it likely
+  false positive on density alone; B3b set the density failure aside (its self-consistency guard failed) and
+  moved it to needs follow-up. The 1c injection tests (B-E1, B-E2) did not catch this case: the period was a
+  harmonic of the binary's, so odd/even and secondary checks at that period saw nothing.
+- **Goal.** v4's density redesign must not let harmonics of a binary through; add catalogue EB cross-matching and
+  harmonic checks (P × 2, × 3, × 1/2) to the test set.
+
+### 8d. Scaling the planet search to new stars
+- Search new stars for planets only after 8a and 8b are in place and tested.

@@ -1994,3 +1994,12 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - Draft (not locked, not run): docs/design_masked_vetting_2026-12-23.md — vetting with the known planets'
   transits masked, an M1/M2 injection test, about one day of computer time. The diagnostics say masking is unlikely
   to bring back most of the 18; it also notes a separate "duration too long for this star" check idea.
+
+## 2026-12-23 (later) — masking test dropped; completeness and limits; v4 brief items; EB search draft
+- **Masked-vetting test not built** (Julien, 2026-12-23): the diagnostics show 0 of 18 unmatched fits landed on the
+  known planet's period, so masking the known planets has low expected payoff. docs/design_masked_vetting_2026-12-23.md
+  stays as a draft for the record.
+- Completeness table and sibling upper limits from the 1c re-test: results/sibling_completeness_2026-12-23/;
+  PAPER_NOTES P2-R1.
+- v4 brief: duration check, short-period variability filter, B3b's binary leak, scale-up condition.
+- Eclipsing-binary search: design DRAFT docs/design_eb_search_2026-12-23.md (not locked, nothing run).

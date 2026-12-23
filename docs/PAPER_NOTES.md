@@ -368,3 +368,36 @@ the sibling injection test (paper 2).
 **Evidence.** results/period_drift_diagnostic_2026-12-19.md; docs/period_drift_and_B_options_2026-12-19.md;
 results/blind_v2_results_2026-11-25.csv; DEVLOG 2026-12-19.
 **Section.** limitations (period refit); results (blind-test planet losses by check).
+
+---
+
+## Paper 2 — sibling search (results)
+
+### P2-R1. Completeness and what the sibling null result rules out (2026-12-23; counts and limits only)
+**Finding.** 731 stars hosting a known TOI were searched for a second transiting planet at 0.5–10 d with frozen v3
++ B3b vetting (2026-12-22): 726 searched, 706 on tier-1/2 stars. Result: **0 planet candidates**; 6 "needs
+follow-up only" flags, which the diagnostics (DEVLOG 2026-12-23) find non-planetary: 1 is the host's own
+catalogued eclipsing binary (P_EB/3), 5 are short-period signals longer than any transit the star allows.
+**Completeness** (phase-1c injection re-test, 100 other stars × 60 injections, P log-uniform 0.5–10 d; "candidate" =
+recovered and B3b PC/NFU with ≥ 3 transits; the halves test and the vetting match rule were not recorded per
+injection, so these are slight overestimates):
+
+| depth (ppm) | 0.5–1 d | 1–3 d | 3–10 d | all P |
+|---|---|---|---|---|
+| 150–250 | 0.29 | 0.19 | 0.05 | 0.16 |
+| 250–400 | 0.48 | 0.26 | 0.19 | 0.28 |
+| 400–600 | 0.65 | 0.48 | 0.30 | 0.45 |
+| 600–1000 | 0.81 | 0.65 | 0.47 | 0.62 |
+| 1000–1500 | 0.88 | 0.83 | 0.63 | 0.76 |
+| 1500–2000 | 0.97 | 0.86 | 0.77 | 0.84 |
+| 2000–3000 | 0.96 | 0.92 | 0.85 | 0.90 |
+
+**Limits** (95% Poisson, f < 3.00 / (c × 706) with 0 real candidates; in brackets, the conservative version
+counting all 6 flags, f < 11.84 / (c × 706)): the fraction of these stars with a *transiting* sibling at 0.5–10 d is
+< 0.5% [1.9%] for depths ≥ 2,000 ppm, < 0.5% [2.0%] for ≥ 1,000 ppm, < 0.6% [2.4%] for ≥ 400 ppm, < 1.5% [6.0%]
+at 250–400 ppm and < 2.6% [10.3%] at 150–250 ppm. Each depth band is a separate statement.
+**Caveats.** Limits are on transiting, detectable siblings (no correction for transit geometry or mutual
+inclination); completeness was measured on 100 different stars of the same kind; depth, not radius; P ≥ 0.5 d only.
+**Evidence.** results/sibling_completeness_2026-12-23/ (COMPLETENESS.md, completeness.json); results/sibling_search/;
+results/sibling_injtest_1c/; DEVLOG 2026-12-22, 2026-12-23.
+**Section.** paper 2 results (sibling search null result).
