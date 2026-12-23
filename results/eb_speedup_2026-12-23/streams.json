@@ -1,0 +1,50 @@
+[
+ {
+  "method": "aws",
+  "streams": 2,
+  "seconds": 23.4,
+  "stars_per_h": 4606.5,
+  "stars_ok": 30,
+  "files": 58,
+  "errors": 0,
+  "throttle": 0,
+  "other_codes": [],
+  "identical_to_direct_and_baseline": true
+ },
+ {
+  "method": "aws",
+  "streams": 3,
+  "seconds": 16.3,
+  "stars_per_h": 6613.2,
+  "stars_ok": 30,
+  "files": 58,
+  "errors": 0,
+  "throttle": 0,
+  "other_codes": [],
+  "identical_to_direct_and_baseline": true
+ },
+ {
+  "method": "direct",
+  "streams": 2,
+  "seconds": 32.1,
+  "stars_per_h": 3363.5,
+  "stars_ok": 30,
+  "files": 58,
+  "errors": 0,
+  "throttle": 0,
+  "other_codes": [],
+  "identical_to_direct_and_baseline": true
+ },
+ {
+  "method": "direct",
+  "streams": 3,
+  "seconds": 20.6,
+  "stars_per_h": 5231.6,
+  "stars_ok": 30,
+  "files": 58,
+  "errors": 0,
+  "throttle": 0,
+  "other_codes": [],
+  "identical_to_direct_and_baseline": true
+ }
+]
