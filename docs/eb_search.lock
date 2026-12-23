@@ -5,3 +5,8 @@ scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
 data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
 ExoData/eb_search_meta/tess_2min_lc_index_2026-12-23.tsv.gz c51b2941ab276400ad75e1dede8618fb
 ExoData/eb_search_meta/mast_sector_lists_2026-12-23.tar.gz 600f18816c396552869dfd45a45d0e48
+scripts/eb_test_draw.py dab1c79eda504d816f461c82fb690904
+scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
+data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
+data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
+data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
