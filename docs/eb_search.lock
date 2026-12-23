@@ -1,3 +1,4 @@
 # EB search lock (Julien approved 2026-12-23). path md5. Code md5s are added before T1 (§10.10).
-docs/design_eb_search_2026-12-23.md 793f7bfc28c7c115eece8f5aff848647
+docs/design_eb_search_2026-12-23.md 9078dabfaeca27fc2c1c9ea9c6744b6d
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
+scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291

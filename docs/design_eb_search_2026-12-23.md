@@ -206,3 +206,10 @@ changes the frozen v2/v3 code or pipeline.py.
     - stars per hour;
     - the finish estimate.
     Per-star results stay in private/; commits hold counts only.
+12. **Pool source (written before the draw, 2026-12-23).** The tess.mit.edu GI target lists named in rule 2 return
+    404/403 now. The pool therefore uses MAST's per-sector lists of every SPOC 2-min light-curve file
+    (archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_N_lc.sh, sectors 1–109, all that exist
+    on 2026-12-23). These are the same 2-min stars, restricted to those that really have a SPOC light curve, so "no
+    data" should be ~0. Draw: scripts/eb_stageB_draw.py. The full index is gzipped in ExoData/eb_search_meta/, with
+    its md5 in the lock. Julien can veto this before stage B starts; that would mean a redraw before any stage-B star
+    is searched.
