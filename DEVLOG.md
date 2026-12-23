@@ -2003,3 +2003,13 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   PAPER_NOTES P2-R1.
 - v4 brief: duration check, short-period variability filter, B3b's binary leak, scale-up condition.
 - Eclipsing-binary search: design DRAFT docs/design_eb_search_2026-12-23.md (not locked, nothing run).
+
+## 2026-12-23 — SSD cleanup (Julien approved; ExoData only) + SSD lines lowered + EB stage-A list
+- Re-download manifest committed **before** deleting: results/ssd_cleanup_2026-12-23/ (4,886 hunt A/C pixel files with md5;
+  covers both the deleted and the kept files, so the public file does not reveal the keep list, which is in private/).
+- Deleting: 4,802 pixel files (231.4 GB) of finished hunt A/C stars. Kept: every light curve, the paper-1 stars,
+  the evidence stars, the 6 sibling flags, hunt B/T, b3b_eb, sibling_search_tp, prepared, and all non-hunt cache files
+  (blind and dev included, never opened).
+- SSD lines (Julien): copying stops below 100 GB free (was 300), pixel files are not kept below 115 GB (was 315).
+  scripts/v3_hunt_mover.py; all hunt lists are finished, so nothing in flight changes. The Mac floor stays at 9 GB.
+- EB search setup (nothing searched): scripts/eb_stageA_targets.py → data/eb_stageA_targets_2026-12-23.csv, 3,347 stars.

@@ -10,6 +10,10 @@ for Julien to approve, change or drop; the approved text is then locked and comm
   3,893 stars; 3,796 distinct stars have light-curve files on the SSD (some of those come from other caches and
   are not on the lists, so the run uses only listed stars that have files). No star from any blind list is
   searched or opened.
+  **Built 2026-12-23 (setup, nothing searched):** scripts/eb_stageA_targets.py → data/eb_stageA_targets_2026-12-23.csv:
+  3,347 listed stars with light curves on the SSD, 25,300 star-sectors (hunt A 2,381, B 3, C 272, sibling search
+  727, sibling calibration 150). 0 of the 3,893 are in blind_v2 / the hunt dev-test list or the blind_v3 run table;
+  15 are dev stars (not blind) and stay in. The SSD cleanup kept every light curve, so this list is unchanged by it.
 - **Stage B (optional, after stage A and Julien's OK).** New 2-min stars in process-and-delete mode (§9).
 - Known TOIs on the star are **not masked**: a TOI can itself be a binary. A detection at a TOI's period (or ½×, 2×)
   is reported as "at a known TOI" (§5), not as a new binary.
@@ -112,6 +116,11 @@ New binary candidates go to the expert check first; nothing to ExoFOP or VSX bef
 ## 9. Stage B capacity (measured 2026-12-23)
 - SSD free: 317 GB of 932 GB. Mac: ~32 GB free (floor 9 GB). Process-and-delete keeps only the current stars'
   files, so space does not limit stage B.
+- SSD lines (Julien 2026-12-23): copying stops below 100 GB free; pixel files are not kept below 115 GB free.
+  The 2026-12-23 cleanup deleted the finished hunt pixel files (light curves all kept; re-download manifest in
+  results/ssd_cleanup_2026-12-23/). Stage A reads light curves only. The pixel check (§6) for a new-binary
+  candidate whose pixel file was deleted re-downloads that one file (~25 s each) and checks its md5 against
+  the manifest; a mismatch (MAST reprocessed it) is recorded, not hidden.
 - Download speed, measured from the 2026-11-30 download log (463 stars): ~8 s per light-curve file plus ~33 s per
   star → about 55 stars/h for a typical 3–4-sector star, one download stream. Searching is faster than downloading
   (the sibling search did 731 stars in about 3 h on 3 workers, vetting included), so stage B is download-bound.

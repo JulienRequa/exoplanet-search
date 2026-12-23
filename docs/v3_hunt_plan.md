@@ -54,6 +54,7 @@ hours, restarts), plus the existing scripts/usb_reset_watch.py.
   light curves still copied; below 351 GB nothing is copied. Tested.
   **Changed 2026-12-06 23:19 (Julien, storage only, during List A):** pixel files deleted below 315 GB free, copying
   stops below 300 GB free.
+  **Changed 2026-12-23 (Julien, storage only, all lists finished):** pixel line 115 GB free, copy stop 100 GB free.
 - **Mac above 9 GB free:** no new target starts below 10 GB; below 9 GB the run stops (progress kept).
 - Per-target Gaia snapshots and EB cross-match files stay in results/v3_hunt_<list>/ on the Mac (not committed:
   ~220 MB for A); copied to ExoData at the end only with Julien's OK.

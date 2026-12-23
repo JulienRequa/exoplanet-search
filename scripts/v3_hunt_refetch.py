@@ -10,7 +10,7 @@ result, verdict or run record of List A is touched.
 
 Writing: the hunt's one gentle writer (scripts/v3_hunt_mover.py A refetch → ExoData/hunt_v3/A/, same paths as the
 hunt) with the USB reset watcher on results/v3_hunt_A_refetch/. Same drive lines as the hunt (pixel files skipped
-below 315 GB free, nothing below 300). A write-time reset (DRIVE_STOPPED) or a missing drive stops this job — there
+below 115 GB free, nothing below 100; Julien 2026-12-23, was 315 / 300). A write-time reset (DRIVE_STOPPED) or a missing drive stops this job — there
 is no Mac fallback, since a re-download that is deleted again is pointless. At most 2 targets wait for the writer.
 Stops at 07:00 on weekdays (run hours) and when the Mac is below 9 GB free; restart resumes (done rows are skipped).
 
