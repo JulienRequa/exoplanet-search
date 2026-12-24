@@ -31,7 +31,7 @@ OUT = {"T1p": "data/eb_retest_T1p_2026-12-24.csv", "T2p": "data/eb_retest_T2p_20
        "T3p": "data/eb_retest_T3p_2026-12-24.csv"}
 OLD = ("data/eb_test_T1_2026-12-23.csv", "data/eb_test_T2_2026-12-23.csv")
 N_T3P = 1200
-LATER = ("eb_stageB_sample", "eb_test_", "eb_batch2_", "eb_retest_")
+LATER = ("eb_stageB_sample", "eb_test_", "eb_batch2_", "eb_batch3_", "eb_retest_")
 
 
 def tics(paths):

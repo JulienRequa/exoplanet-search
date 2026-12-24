@@ -1,0 +1,3 @@
+3 workers: 30 stars in 110 s → 979 stars/h; mean 10.1 s per star; largest process 0.29 GB
+4 workers: 30 stars in 96 s → 1124 stars/h; mean 11.7 s per star; largest process 0.29 GB
+identical results: True (30/30); 4 faster: True (+15 %) → keep 4: True

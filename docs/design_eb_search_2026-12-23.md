@@ -331,3 +331,31 @@ docs/eb_search_config.json; round 1 stays reproducible with it off.
       *Seen in passing (no change made):* in 1 benefit case, F-b correctly brought P/2 to P, and F-c then doubled the
       true single-eclipse period because the within-sector odd/even z was 3.15 by chance (red noise, 4–6 eclipses per
       parity). The safety cases had none (0 of 396).
+
+## 13. Scale-up (Julien 2026-12-24) — locked with §12
+1. **Goal 50,000 stars searched, stretch 100,000.** Running total = stage A + stage B + batch 2 + batch 3 (stars done).
+2. **Batch 3** = positions 50,031–100,030 of the same fixed random order (same pool, seed 20261223 method), drawn
+   before the lock by scripts/eb_batch3_draw.py into data/eb_batch3_order_2026-12-24.csv. The script refuses unless
+   positions 1–10,030 equal the stage-B sample and 10,031–50,030 equal the batch-2 file. 49,973 stars (27 T1/T2 stars
+   skipped; 24,757 single-sector; 2.90 sectors on average). T1′/T2′/T3′ are drawn after the lock, so their stars are
+   dropped from batch 3 at run time (locked rule in eb_run.rows). T3′ is the first 1,200 non-test stars after 50,030,
+   so batch 3 runs from just after them.
+3. **Order and stopping.** After the tests pass: stage A → stage B (10,000) → batch 2 → batch 3, one after another.
+   No new star starts after **2027-01-02 18:00 Pacific**; started stars finish (no star is stopped then), and the
+   report is sent (B_CUTOFF_REPORT, by Jan 3 07:00). Then the run resumes **only on school nights** (Sun–Thu 18:00 →
+   07:00 next morning; no start after 06:45; a star still running at 07:00 is stopped and redone; on power with the
+   SSD) in the same order — the rest of the 10,000, then batch 2, then batch 3 — until batch 3 is done or Julien says
+   stop. This replaces §11.5's "batch 2 stops at the cutoff".
+4. **Storage.** For stage B, batch 2 and batch 3, light curves are kept on the SSD (ExoData/eb_search_B, _B2, _B3)
+   only while free space is ≥ 150 GB. Below that, new stars switch to process-and-delete (downloaded to
+   ~/exoplanet-data/eb_stage, searched, deleted), and Julien is told (STORAGE_PROCESS_AND_DELETE). Pixel files are
+   only fetched for binary-class detections with no catalogue match. They are kept in ExoData/eb_search_tp at
+   ≥ 150 GB free, otherwise processed and deleted. The 100 GB SSD floor and the 9 GB Mac floor stay. Nothing outside ExoData
+   is touched.
+5. **Workers.** The Mac is an Apple M3: 8 cores (4 performance + 4 efficiency) and 8 GB memory. A 4th worker is used
+   only while Julien is not using the Mac (no keyboard or mouse for 10 min) **and** ≥ 3 GB memory stays available.
+   Otherwise 3 are used, leaving ≥ 4 cores free. The check runs once a minute, changes are logged, and running stars are
+   never stopped by it. Kept only if the small-batch test is faster with identical results (§13.6).
+6. **4th-worker test** (results/eb_r2_build_2026-12-24/worker4_test.*): see the result line there and in DEVLOG.
+7. **Reports.** Daily: each stage and batch separately (A, B, batch 2, batch 3), the running total, detections by
+   class and category, errors/network, SSD free, stars per hour, and finish estimates for 50,000 and 100,000.

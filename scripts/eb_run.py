@@ -51,11 +51,14 @@ STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12
           "T3": "data/eb_stageA_targets_2026-12-23.csv", "A": "data/eb_stageA_targets_2026-12-23.csv",
           "B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv",
           "T1p": "data/eb_retest_T1p_2026-12-24.csv", "T2p": "data/eb_retest_T2p_2026-12-24.csv",
-          "T3p": "data/eb_retest_T3p_2026-12-24.csv"}
+          "T3p": "data/eb_retest_T3p_2026-12-24.csv", "B3": "data/eb_batch3_order_2026-12-24.csv"}
+RUN_LATE = ("B", "B2", "B3")                       # §13: cutoff Jan 2 18:00 PT, then school nights, in this order
 TEST_STAGES = ("T1", "T2", "T3", "T1p", "T2p", "T3p")
 FLIPPED = ("T3", "T3p")
 B2DIR = os.path.join(X.EXODATA, "eb_search_B2")
 B2_KEEP_GB = 150.0                                 # batch 2: keep light curves only while ≥ 150 GB free (§11.5)
+KEEP_GB = 150.0                                    # §13 (Julien 2026-12-24): B, B2, B3 keep files only while ≥ 150 GB free
+B3DIR = os.path.join(X.EXODATA, "eb_search_B3")
 ROOTS = None
 
 
@@ -141,6 +144,45 @@ def why_paused():
     return r
 
 
+_W = {"n": None, "t": 0.0}
+
+
+def user_idle_s():
+    try:
+        out = subprocess.run(["ioreg", "-c", "IOHIDSystem"], capture_output=True, text=True, timeout=20).stdout
+        v = [int(l.split("=")[-1]) for l in out.splitlines() if "HIDIdleTime" in l]
+        return v[0] / 1e9 if v else 1e9
+    except Exception:
+        return 0.0
+
+
+def mem_avail_gb():
+    try:
+        out = subprocess.run(["vm_stat"], capture_output=True, text=True, timeout=20).stdout
+        page = int(out.split("page size of ")[1].split()[0])
+        get = lambda k: int(next(l for l in out.splitlines() if l.startswith(k)).split(":")[1].strip(" ."))
+        return (get("Pages free") + get("Pages inactive") + get("Pages speculative")) * page / 1e9
+    except Exception:
+        return 0.0
+
+
+def n_workers():
+    """§13 (Julien 2026-12-24): 4 workers only while Julien is not using the Mac (no keyboard/mouse for 10 min) and
+    ≥ 3 GB memory stays available; otherwise 3 (≥ 4 of 8 cores free). Checked once a minute; running stars are never
+    stopped by this — it only decides whether a new star may start."""
+    c = cfg()
+    w = int(c.get("workers", WORKERS))
+    if w <= WORKERS:
+        return w
+    if time.monotonic() - _W["t"] > 60 or _W["n"] is None:
+        busy = user_idle_s() < 600 or mem_avail_gb() < float(c.get("min_free_mem_gb", 3.0))
+        n = WORKERS if busy else w
+        if n != _W["n"] and _W["n"] is not None:
+            say(f"workers {_W['n']} → {n} ({'Mac in use or memory low' if busy else 'Mac idle, memory OK'})")
+        _W.update(n=n, t=time.monotonic())
+    return _W["n"]
+
+
 def free_gb(p):
     return shutil.disk_usage(p).free / 1e9
 
@@ -182,8 +224,15 @@ def rows(stage):
     d = pd.read_csv(os.path.join(ROOT, STAGES[stage]))
     if stage == "B":
         d = d[d["role"] == "stageB"].sort_values("order")
-    if stage == "B2":
+    if stage in ("B2", "B3"):
         d = d.sort_values("order")
+    if stage == "B3":                              # §13: T1′/T2′/T3′ stars (drawn after the lock) never run in batch 3
+        tt = set()
+        for k in ("T1p", "T2p", "T3p"):
+            f = os.path.join(ROOT, STAGES[k])
+            if os.path.exists(f):
+                tt |= set(pd.read_csv(f)["tic"].astype(int))
+        d = d[~d["tic"].astype(int).isin(tt)]
     return d.to_dict("records")
 
 
@@ -225,9 +274,13 @@ def find_existing(fn):
 def dest_dir(stage):
     if stage in TEST_STAGES:
         return os.path.join(TESTDIR, stage)
-    if free_gb(X.EXODATA) < (B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB):
-        return MACSTAGE                                # process-and-delete (§10.5, §11.5)
-    return B2DIR if stage == "B2" else BDIR
+    if free_gb(X.EXODATA) < keep_gb(stage):
+        return MACSTAGE                                # process-and-delete (§10.5, §11.5, §13)
+    return {"B2": B2DIR, "B3": B3DIR}.get(stage, BDIR)
+
+
+def keep_gb(stage):
+    return KEEP_GB if (stage in RUN_LATE and round2()) else (B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB)
 
 
 def ensure_files(stage, row, streams=1):
@@ -285,7 +338,7 @@ def pixel_check(tic, c):
     from sibling_vet_real import tp_fetch
     from v3_pixel_check import pixel_v3
     from v3_pixel_dev import neighbours
-    tpdir = X.subdir(TPDIR) if free_gb(X.EXODATA) >= SSD_KEEP_GB else os.path.join(MACSTAGE, "tp")
+    tpdir = X.subdir(TPDIR) if free_gb(X.EXODATA) >= (KEEP_GB if round2() else SSD_KEEP_GB) else os.path.join(MACSTAGE, "tp")
     os.makedirs(tpdir, exist_ok=True)
     got = tp_fetch(tic, tpdir)
     tpfs = [lk.read(p) for _, p in got]
@@ -340,7 +393,7 @@ def unit(stage, tic):
             star["crowdsap"] = crowdsap(files)
             rec.update(status="ok" if o["status"] == "ok" else "no data", search=o, star=star, timing=tm,
                        n_files=len(files), process_and_delete=bool(staged))
-            if stage in ("A", "B", "B2") and o["status"] == "ok":
+            if stage in ("A", "B", "B2", "B3") and o["status"] == "ok":
                 cache = os.path.join(PRIV, stage, "xmatch_cache")
                 for d in o["detections"]:
                     cl = d["cls"]["cls"]
@@ -420,7 +473,7 @@ class Prefetch:
 
 def run_units(stage, todo, retry_pass=False):
     c = cfg()
-    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "B", "B2") and c.get("prefetch")) else None
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "B", "B2", "B3") and c.get("prefetch")) else None
     byt = {int(r["tic"]): r for r in rows(stage)}
     running, attempts = {}, {}
     todo = list(todo)
@@ -457,37 +510,39 @@ def run_units(stage, todo, retry_pass=False):
         if free_gb(ROOT) < MAC_FLOOR_GB:
             stop_units(running); say(f"Mac below {MAC_FLOOR_GB} GB free: stopping"); sys.exit(76)
         f = free_gb(X.EXODATA)
-        keep = B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB
-        if stage in ("B", "B2") and f < keep and (last_free is None or last_free >= keep):
+        keep = keep_gb(stage)
+        if stage in RUN_LATE and f < keep and (last_free is None or last_free >= keep):
             open(os.path.join(PUB, "STORAGE_PROCESS_AND_DELETE"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} "
                                                                            f"SSD {f:.0f} GB free\n")
             say(f"{stage}: SSD {f:.0f} GB free (< {keep:.0f}): light curves now process-and-delete; Julien to be told")
         last_free = f
         may = True
-        if stage == "B2" and now_pt() >= B_CUTOFF:
+        late = stage in RUN_LATE and (round2() or stage == "B")
+        if stage == "B2" and not round2() and now_pt() >= B_CUTOFF:
             if not running:
                 say(f"B2: cutoff reached; every started star finished; {len(todo)} batch-2 stars left unsearched")
                 return
             may = False
-        if stage == "B":
+        if late:
             may, must_stop, phase = b_window()
             if must_stop and running and phase == "school nights":
                 stop_units(running); todo = list(running) + todo; running.clear()
                 say("07:00: running stars stopped (redone next school night)")
             if not may and not running and phase == "cutoff" and not os.path.exists(os.path.join(PUB, "B_CUTOFF_REPORT")):
                 write_summary()
-                open(os.path.join(PUB, "B_CUTOFF_REPORT"), "w").write(f"{time.strftime('%Y-%m-%d %H:%M')} "
-                                                                    f"{json.dumps(counts('B'))}\n")
-                say("stage B: cutoff reached and every started star finished; report due by Jan 3 07:00")
+                open(os.path.join(PUB, "B_CUTOFF_REPORT"), "w").write(
+                    f"{time.strftime('%Y-%m-%d %H:%M')} " + json.dumps({k: counts(k) for k in RUN_LATE + ("A",)
+                                                                        if os.path.isdir(os.path.join(PRIV, k, "stars"))}) + "\n")
+                say(f"cutoff reached and every started star finished ({stage} running); report due by Jan 3 07:00")
             if not may and not running:
                 if not os.path.exists(os.path.join(PUB, "B_WAITING")):
                     open(os.path.join(PUB, "B_WAITING"), "w").write(time.strftime("%Y-%m-%d %H:%M") + "\n")
-                    say(f"stage B outside its window ({phase}); waiting; {len(todo)} stars left")
+                    say(f"{stage} outside its window ({phase}); waiting; {len(todo)} stars left")
                     write_summary()
                 time.sleep(60); continue
             if may and os.path.exists(os.path.join(PUB, "B_WAITING")):
-                os.remove(os.path.join(PUB, "B_WAITING")); say("stage B window open: starting stars")
-        while may and todo and len(running) < WORKERS:
+                os.remove(os.path.join(PUB, "B_WAITING")); say(f"{stage} window open: starting stars")
+        while may and todo and len(running) < n_workers():
             tic = todo.pop(0)
             log = open(os.path.join(PRIV, "children.log"), "a")
             p = subprocess.Popen([PY, os.path.abspath(__file__), "unit", stage, str(tic)], cwd=ROOT,
@@ -584,13 +639,16 @@ def write_summary():
     os.makedirs(PUB, exist_ok=True)
     out = {s: counts(s) for s in STAGES if os.path.exists(os.path.join(ROOT, STAGES[s]))
            and os.path.isdir(os.path.join(PRIV, s, "stars"))}
+    out["running_total"] = sum(out[k]["done"] for k in ("A", "B", "B2", "B3") if k in out)   # §13 goal 50,000 / 100,000
     out["ssd_free_gb"] = round(free_gb(X.EXODATA), 1) if X.available() else None
     out["time"] = time.strftime("%Y-%m-%d %H:%M")
     dump(out, os.path.join(PUB, "counts.json"))
     with open(os.path.join(PUB, "SUMMARY.md"), "w") as f:
-        f.write(f"# EB search counts ({out['time']}; counts only)\n\nSSD free: {out['ssd_free_gb']} GB\n\n")
+        f.write(f"# EB search counts ({out['time']}; counts only)\n\nSSD free: {out['ssd_free_gb']} GB\n\n"
+                f"Running total searched (A + B + batch 2 + batch 3): {out['running_total']} "
+                f"(goal 50,000; stretch 100,000)\n\n")
         for s, c in out.items():
-            if isinstance(c, dict):
+            if isinstance(c, dict) and "done" in c:
                 f.write(f"## {s}: {c['done']} of {c['n']} done\n- status: {c['status']}\n- network: first pass "
                         f"{c['network_first_pass']}, still failed {c['network_still_failed']}\n- classes: "
                         f"{c['detections_by_class']}\n- categories: {c['categories']}\n- low confidence: "
@@ -672,7 +730,10 @@ def auto():
         say("tests did not all pass (or something looked off): nothing starts; waiting for Julien"); sys.exit(10)
     say("all three tests passed: stage A starts")
     run("A")
-    if now_pt() < B_CUTOFF:
+    if round2():                                   # §13: B, batch 2, batch 3 in order; each waits for its windows
+        for s in RUN_LATE:
+            run(s)
+    elif now_pt() < B_CUTOFF:
         run("B")
         if now_pt() < B_CUTOFF:
             run("B2")

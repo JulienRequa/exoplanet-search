@@ -2047,3 +2047,13 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   benefit cases F-b missed were fixed (24 are one-sector 9–12 d stars that fail the halves test c also needs) → c is
   OFF, recorded as a future fix. Seen in passing: one benefit case where F-c doubled a true single-eclipse period on a
   chance 3.15σ odd/even (red noise, few eclipses); 0 such in the 396 safety cases. No change made.
+
+## 2026-12-24 — EB search scale-up (Julien): goal 50,000, stretch 100,000; batch 3; school nights; 4th worker
+- Batch 3 = positions 50,031–100,030 of the same order (49,973 stars; pool 588,387 rebuilt identical; stage B and
+  batch 2 re-checked). T1′/T2′/T3′ stars are dropped from batch 3 at run time.
+- After Jan 2 18:00 PT: nothing new starts, started stars finish, report; then school nights only (B rest → batch 2 →
+  batch 3) until batch 3 is done or Julien says stop. Light curves kept only while the SSD has ≥ 150 GB free.
+- Mac: Apple M3, 8 cores (4P + 4E), 8 GB. 4th-worker test (30 speedup stars, round-2 code): 3 workers 979 stars/h,
+  4 workers 1,124 stars/h (+15 %), identical results 30/30, largest process 0.29 GB → 4 kept, but only while Julien
+  is not using the Mac (10 min idle) and ≥ 3 GB memory is free; otherwise 3.
+- Round-1 result files moved to results/eb_search/round1_2026-12-23/.
