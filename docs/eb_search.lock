@@ -32,3 +32,7 @@ docs/eb_fixes_2026-12-24.md 7bbe962461fc54f40fb651201ef0dd3c
 results/eb_r2_build_2026-12-24/fb_simulation.py 470a6fcaea29c3dc2a63b870df97ae6f
 results/eb_r2_build_2026-12-24/twin_one_simulation.py 7fe3d1cc2a158f12af3b4e818ccf8b15
 results/eb_r2_build_2026-12-24/worker4_test.py 72ce3e570f5dd0c4133ca3a0ae02d265
+# 2026-12-24 fresh tests drawn AFTER the lock above (scripts/eb_retest_draw.py, T1p → T2p → T3p), before any run:
+data/eb_retest_T1p_2026-12-24.csv d10d849659e929d1516bcd5853c50032
+data/eb_retest_T2p_2026-12-24.csv 70804cc2d14db4356bc27e78ef368a5d
+data/eb_retest_T3p_2026-12-24.csv d208523bb8e5bd37c86454a33cb499b8

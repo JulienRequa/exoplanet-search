@@ -2057,3 +2057,6 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   4 workers 1,124 stars/h (+15 %), identical results 30/30, largest process 0.29 GB → 4 kept, but only while Julien
   is not using the Mac (10 min idle) and ≥ 3 GB memory is free; otherwise 3.
 - Round-1 result files moved to results/eb_search/round1_2026-12-23/.
+- Fresh tests drawn after the lock (344b5b7): T1′ 200 binaries (eligible 1,338 detached, 1,738 others); T2′ 200
+  VSX variables (618 tried; 177 ROT, 11 ACV, 4 DSCT, 3 BY, 3 RRAB, 1 GDOR, 1 RRC); T3′ 1,200 stars at positions
+  50,031–51,231 (2.81 sectors on average; dropped from batch 3 at run time → batch 3 runs 48,773 stars).
