@@ -1,0 +1,1 @@
+2026-12-23 13:06 {"stage": "T1", "n": 200, "done": 199, "status": {"ok": 199, "error": 1}, "network_first_pass": 0, "network_still_failed": 0, "detections_by_class": {"EB-2": 113, "EW-like": 68, "variable, not a binary": 38, "eclipse-like, not confirmed": 7, "EB-1": 7, "EB-T": 4}, "categories": {}, "low_confidence": 115, "mean_seconds": 81.2}

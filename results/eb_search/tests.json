@@ -1,0 +1,1 @@
+{"T1": {"detached": "62/100", "all": "124/200", "passed": false, "errors": 1, "edge": "130/383"}, "T2": {"searched": 200, "binary_class": 0, "ew_like": 11, "passed": true, "errors": 0, "edge": "26/38"}, "T3": {"searched": 3347, "binary_class": 264, "ew_like": 90, "passed": false, "errors": 0, "edge": "358/816"}}

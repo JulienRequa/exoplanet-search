@@ -1,0 +1,10 @@
+2026-12-23 11:32:16 T1: 200 stars to do
+2026-12-23 13:06:15 T1: network re-run pass: 0 stars
+2026-12-23 13:06:15 T1 FINISHED: 199 stars done
+2026-12-23 13:06:15 T2: 200 stars to do
+2026-12-23 13:40:06 T2: network re-run pass: 0 stars
+2026-12-23 13:40:07 T2 FINISHED: 200 stars done
+2026-12-23 13:40:07 T3: 3347 stars to do
+2026-12-24 01:36:59 T3: network re-run pass: 0 stars
+2026-12-24 01:36:59 T3 FINISHED: 3347 stars done
+2026-12-24 01:37:00 tests did not all pass (or something looked off): nothing starts; waiting for Julien
