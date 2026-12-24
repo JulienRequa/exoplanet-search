@@ -2024,3 +2024,14 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   re-checked identical). T1: 200 TESS-EB-catalogue binaries (100 detached). T2: 200 VSX variables (177 ROT).
 - Speedup: AWS 3 streams 6,613 stars/h vs 53 baseline; files byte-identical.
 - Auto chain: T1 → T2 → T3 → score; all pass → A → B → batch 2 (until 2027-01-02 18:00 PT).
+
+## 2026-12-24 — EB search round 1 failed (T1, T3); round 2 fixes approved (F-a…F-e) and built
+- Round 1 (counts): T1 detached 62/100 (bar 90), all 124/200 (bar 80) → FAIL; T2 0/200 binary, 11 EW-like → PASS;
+  T3 264/3,347 flipped called binary (bar 1 %) → FAIL; edge pile-up flagged in all three. Nothing started.
+  Diagnosis: results/eb_search/round1_2026-12-23/TESTS_DIAGNOSIS_2026-12-24.md.
+- Julien approved F-a (timing halves test), F-b (sub-multiple check), F-c (doubling needs independent detection +
+  within-sector odd/even), F-d (look-elsewhere secondary bar), F-e and fresh tests T1′/T2′/T3′ (1,200 flipped).
+- **F-e is a change made after seeing the round-1 test results.** Edge pile-up now counts binary-class detections
+  only. Physics reason: contact binaries and smooth variables are expected to fit the longest allowed box, so their
+  edge detections do not mean the search is stuck. The check stays on (25 % bar) for binary-class detections.
+- Eccentric binaries under F-c: still found by the secondary scan at P (design §12.6; synthetic check passed).

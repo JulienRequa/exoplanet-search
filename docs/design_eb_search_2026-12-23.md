@@ -236,3 +236,82 @@ changes the frozen v2/v3 code or pipeline.py.
    continue only the 10,000. Batch 2 is reported separately. Storage: batch-2 light curves are kept on the SSD
    while free space is ≥ 150 GB (50 GB above the 100 GB floor); below that, process-and-delete. The pixel-file
    rule is as for stage B.
+
+## 12. Round 2 after the failed tests (Julien 2026-12-24) — approved; lock pending two build findings (§12.9)
+Round 1 (T1, T2, T3 on 2026-12-23/24) failed T1 and T3. The diagnosis is in
+results/eb_search/round1_2026-12-23/TESTS_DIAGNOSIS_2026-12-24.md and the full proposal in docs/eb_fixes_2026-12-24.md.
+Julien approved F-a…F-e and the fresh tests on 2026-12-24. The code is switched by `fixes_r2` in
+docs/eb_search_config.json; round 1 stays reproducible with it off.
+
+1. **F-a (halves test for binaries).** A peak qualifies when, in each half (sector order; one sector = its two orbits,
+   §11.1), the eclipse is **detected** (≥ 3σ at the global ephemeris, ≥ 2 eclipses with data) and **on time** (local
+   centre, P fixed, within max(3σ_t, D/4) of the global ephemeris). There is no depth-equality condition, because
+   dilution changes between sectors (aperture, CROWDSAP, a neighbour's binary). The two depths, their difference
+   z and each sector's CROWDSAP are recorded. A difference > 3σ is flagged "depth changes between sectors": it sends
+   no-catalogue binaries to the pixel check (as all are) and is never evidence that the source is the target.
+   ≥ 3 eclipses in total is unchanged. The sibling search is unchanged.
+2. **F-b (sub-multiple periods).** After a detection, fold at k·P (k = 2 … PMAX/P) and measure the depth in each of
+   the k slots. A slot detected at ≥ 3σ together with an empty slot means P is a sub-multiple: adopt k·P (the
+   deepest slot gives t0), then the twin rule runs at the new period. *(The exact "empty" test and the repeat are in
+   §12.9.)*
+3. **F-c (twin rule).** Double the period only if (i) the odd and the even eclipses at 2P are **each independently
+   detected** (SNR ≥ the star's threshold T, or depth ≥ 1 % with SNR ≥ 13.2; ≥ 3 eclipses with data; F-a halves/timing
+   test), **and** (ii) their depths differ by ≥ 3σ **within sectors** (odd − even in each sector with both, combined with
+   inverse-variance weights; errors from each sector's event scatter, or photometric error if larger). The duration
+   difference and "secondary off phase 0.5 at 2P" are recorded but no longer double the period. Otherwise the period
+   is "P or 2P" (ambiguous; EB-T if deep or V-shaped). The same within-sector odd/even z is used wherever odd/even
+   appears (EW-like "unequal minima", EB-1 "odd/even").
+4. **F-d (secondary scan, look-elsewhere).** The scan's bar is z_crit = max(3, Φ⁻¹((1 − 0.00135)^(1/N_eff))) with
+   N_eff = 0.9·P/D independent positions (Šidák correction; one-sided 3σ over the whole scan). The scatter estimate
+   (MAD of the scan away from the peak) and the ≥ 2 secondary events are unchanged.
+5. **F-e (edge pile-up) — a change made after seeing the round-1 test results.** In round 1 almost every edge
+   detection was EW-like or "variable" (longest box), and binary-class edge detections were few: T1 12/147, T3 1/330.
+   *Physics reason:* contact binaries and smooth variables have dips lasting a large part of the period, so the
+   longest allowed box (q = 0.25) is their expected best fit, not a sign that the search is stuck at an edge. The
+   pile-up check (stage A after 500 stars, and the "anything off" check of the tests) therefore counts **binary-class
+   detections only** (EB-2/EB-T/EB-1). The 25 % bar is unchanged and the check stays on.
+6. **Eccentric binaries under F-c (Julien's item 3, checked before locking).** F-c only decides whether to *double* the
+   period. An eccentric binary has its two eclipses at different phases, so BLS folding at the true P stacks only the
+   primary. The twin rule then has nothing to double, and the **secondary scan at P** (phases 0.05–0.95) looks for the
+   secondary at any phase, with any duration (the scan box D is the primary's; a longer secondary is fully sampled, a
+   shorter one partly). A secondary found there makes the star EB-2, as in round 1. F-c cannot remove an eccentric
+   secondary: it never touches the scan at P. The one cost is F-d's higher bar (z_crit ≈ 3.6–4.5 instead of 3), which
+   drops secondaries that were 3–4.5σ in round 1. *Check with synthetic binaries (white + red noise, 3 sectors, the new
+   code end to end):* 2 % primary with a 0.8 % secondary at phase 0.35 that lasts 1.5× longer → EB-2, P and φ2 right;
+   3 %/1.5 % at φ2 = 0.62, secondary 0.6× shorter → EB-2, right; 2.5 % with a 0.4 % secondary at φ2 = 0.71 → EB-2,
+   right; circular 3 %/1.2 % at 0.5 → EB-2, right; equal 6 % twins → EB-T "P or 2P"; noise → no detection.
+   Eccentric secondaries outside phases 0.05–0.95 (|e·cosω| ≳ 0.7) were never covered and still are not.
+7. **Fresh tests (drawn after the lock, by scripts/eb_retest_draw.py; light curves unopened until the run).**
+   - T1′ (stage `T1p`): 200 TESS-EB-catalogue binaries (100 detached morph < 0.5, 100 others), seed 20261224, none of
+     the 200 T1 stars, none in stage A, B, batch 2 or the blind sets.
+   - T2′ (`T2p`): 200 VSX variables by T2's method, seed 20261224, none of the T2 stars or T1′. Re-run because F-a and
+     F-c change what variables are called.
+   - T3′ (`T3p`): 1,200 flipped light curves of the next stars of the stage-B fixed order after batch 2 (positions
+     50,031 onward; test stars skipped). They have never been searched and match the bulk of the run (~2.9 sectors each).
+   - Pass bars unchanged: T1′ detached ≥ 90 % and all ≥ 80 %; T2′ binary ≤ 2 %, EW-like ≤ 10 %; T3′ binary ≤ 1 %
+     (≤ 12 of 1,200; ±0.29 % at 1 %; a search with 2 % false alarms passes 0.5 % of the time, one with 1.5 % 9 %).
+     Errors ≤ 2 % and edge pile-up (F-e) as "anything off".
+   - All pass and nothing off → stage A, then stage B, then batch 2 as locked (§10, §11). Otherwise nothing starts.
+8. **Scorer unchanged** (½× or 2× only when the twin rule says "P or 2P"; 0.5 % otherwise).
+9. **Build findings (2026-12-24, before the lock) — waiting for Julien.** Found while building and checking with
+   synthetic light curves and the 24 dev stars, not test or run stars. Each is behind a switch in the code
+   (FB_LEE + FB_REPEAT, SCAN_CLEAR, TWIN_ONE). Nothing is locked until Julien decides.
+   a. **F-b as drafted changes correct periods.** "Empty" = < 1σ and < ⅓ of the deepest slot, tried for every k up to
+      PMAX/P. At large k each slot holds only a few eclipses, so by chance one slot is < 1σ and another ≥ 3σ. In a
+      simulation (white noise, 3 sectors, true-period signals at SNR 13–40, P 0.3–8 d), the drafted rule wrongly
+      multiplied **126 of 375** correct periods; at P = 0.5 d and SNR 15 it did so every time. It also stopped at
+      P/4 for a P/8 alias (smallest k), and its < 1σ test missed real empty slots about 16 % of the time.
+      **Corrected rule:** every slot needs ≥ 3 eclipses with data (the locked minimum for a detection). "Empty" =
+      not detected (< 3σ, the detection bar) **and** shallower than the deepest slot at the look-elsewhere z (Šidák
+      over every pair of slots tried, Σ k(k−1)/2, one-sided 3σ in all, the same method as F-d) **and** < ⅓ of the
+      deepest slot. The check is repeated until no slot is empty (P/8 → P/4 → P/2 → P). Simulation: **0 of 375**
+      correct periods changed; **175 of 180** sub-multiples (P/2, /3, /4, /5, /7, /8) brought to the true period.
+   b. **The secondary scan could measure the primary itself (in the locked round-1 code).** The scan starts at
+      phase 0.05 whatever the eclipse width. When D/P > 0.05, the scan box at the first phases overlaps the primary's
+      box, and the primary's edge is called a "secondary". Round-1 counts: 4 of 330 EB-2 calls in T3, 15 of 132 in T1.
+      A synthetic equal-twin binary came out EB-2 at half the period with φ2 = 0.05. **Fix:** the scan skips phases
+      whose box overlaps the primary's (min(φ, 1 − φ) < D/P). Synthetic twin → EB-T "P or 2P", as it should.
+   c. **F-c gap (optional).** If odd and even differ by ≥ 3σ and only one of them is detected on its own, the true
+      period is 2P with one eclipse. F-c as approved does not double then, and leaves P/2. **Fix:** double also when
+      exactly one parity is independently detected (full detection rule) and odd/even ≥ 3σ; t0 = the detected
+      parity. On the dev stars this changed nothing (the one such star fails the ≥ 2-eclipses-per-half rule).

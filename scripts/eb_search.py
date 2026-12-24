@@ -112,6 +112,13 @@ def grid(a, b, span, dmin):
 
 SPLIT_SINGLE = False      # PROPOSAL P1 (off unless approved): one sector → halves = its two orbits
 FLAT_MASK = False         # PROPOSAL P2 (off unless approved): classify on data flattened with the eclipses masked
+FIX_R2 = False            # §12 (Julien 2026-12-24): F-a timing halves, F-b empty slots, F-c twin, F-d look-elsewhere
+ALPHA_1S = 0.00135        # one-sided 3σ: the false-alarm level the locked 3σ tests stand for (F-d, F-b)
+FB_KMAX = None            # F-b: largest multiple tried (None = up to PMAX / P, as drafted)
+FB_LEE = False            # F-b corrected (needs Julien's OK): empty = shallower than the deepest slot at the look-elsewhere z
+FB_REPEAT = False         # F-b corrected (needs Julien's OK): repeat the check until no slot is empty
+SCAN_CLEAR = False        # build finding (needs Julien's OK): secondary scan skips phases whose box overlaps the primary
+TWIN_ONE = False          # build finding (needs Julien's OK): F-c also doubles when only one parity is detected
 
 
 def halves_labels(t, sec):
@@ -123,6 +130,168 @@ def halves_labels(t, sec):
 
 def measure(t, f, sec, P, t0, D):
     return S.measure(t, f, halves_labels(t, sec), P, t0, D)
+
+
+def zcrit(n_eff):
+    """F-d: Šidák threshold so that the chance of ≥ 1 false hit among n_eff independent tries is ALPHA_1S."""
+    from scipy.stats import norm
+    n = max(float(n_eff), 1.0)
+    return float(max(SIG2, norm.ppf((1.0 - ALPHA_1S) ** (1.0 / n))))
+
+
+def half_masks(t, sec):
+    """First half of the data, in time order of the halves labels (as sibling_search.measure)."""
+    lab = halves_labels(t, sec)
+    u = np.unique(lab)
+    order = u[np.argsort([t[lab == x].min() for x in u])]
+    return np.isin(lab, order[: len(order) // 2])
+
+
+def half_timing(t, f, P, t0, D, h, P_out=None):
+    """F-a for one half h: detected (≥ HALF_SIG σ, ≥ 2 eclipses with data) and on time (local centre, P fixed,
+    within max(3σ_t, D/4) of the global ephemeris; σ_t = half-width of the shifts whose box depth is within 1σ of
+    the best). Out-of-eclipse points are those away from every epoch of P_out (default P)."""
+    nan = float("nan")
+    Po = P_out or P
+    ph = (t - t0 + 0.5 * P) % P - 0.5 * P
+    pho = (t - t0 + 0.5 * Po) % Po - 0.5 * Po
+    inn = (np.abs(ph) < D / 2) & h
+    out = (np.abs(pho) > D) & h
+    bad = dict(ok=False, detected=False, on_time=False, depth=nan, err=nan, n_ecl=0, shift=nan, sig_t=nan)
+    if inn.sum() < 3 or out.sum() < 50:
+        return bad
+    ep = np.round((t[inn] - t0) / P)
+    _, c = np.unique(ep, return_counts=True)
+    n_ecl = int((c >= 3).sum())
+    base, sd = float(np.mean(f[out])), float(np.std(f[out]))
+    dep = base - float(np.mean(f[inn]))
+    err = sd / np.sqrt(inn.sum())
+    detected = bool(dep >= S.HALF_SIG * err and n_ecl >= 2)
+    sel = (np.abs(ph) < 1.5 * D) & h
+    tp, fp = ph[sel], f[sel]
+    shifts = np.linspace(-D, D, 41)
+    prof = np.full(shifts.size, np.nan)
+    for i, x in enumerate(shifts):
+        w = np.abs(tp - x) < D / 2
+        if w.sum() >= 3:
+            prof[i] = base - np.mean(fp[w])
+    if not np.isfinite(prof).any():
+        return dict(bad, depth=dep, err=err, n_ecl=n_ecl, detected=detected)
+    i = int(np.nanargmax(prof))
+    near = shifts[np.isfinite(prof) & (prof >= prof[i] - err)]
+    sig_t = float(max((near.max() - near.min()) / 2, shifts[1] - shifts[0]))
+    on_time = bool(abs(shifts[i]) <= max(3 * sig_t, D / 4))
+    return dict(ok=bool(detected and on_time), detected=detected, on_time=on_time, depth=float(dep), err=float(err),
+                n_ecl=n_ecl, shift=float(shifts[i]), sig_t=sig_t)
+
+
+def halves_eb(t, f, sec, P, t0, D, P_out=None):
+    """F-a: both halves detected and on time; depth difference recorded and flagged, never a reason to reject."""
+    h1 = half_masks(t, sec)
+    a = half_timing(t, f, P, t0, D, h1, P_out)
+    b = half_timing(t, f, P, t0, D, ~h1, P_out)
+    s = np.hypot(a["err"], b["err"])
+    dz = float(abs(a["depth"] - b["depth"]) / s) if np.isfinite(s) and s > 0 else float("nan")
+    return dict(ok=bool(a["ok"] and b["ok"]), h1=a, h2=b, depth_z=dz, depth_changes=bool(np.isfinite(dz) and dz > 3))
+
+
+def slot_depths(t, f, P, t0, D, k):
+    """F-b: depth, error and eclipses-with-data in each of the k slots of k·P (slot j = epochs ≡ j mod k).
+    Baseline from points away from every epoch of P."""
+    ph = (t - t0 + 0.5 * P) % P - 0.5 * P
+    inn = np.abs(ph) < D / 2
+    out = np.abs(ph) > D
+    base, sd = np.mean(f[out]), np.std(f[out])
+    ep = np.round((t[inn] - t0) / P).astype(np.int64)
+    j = np.mod(ep, k)
+    n = np.bincount(j, minlength=k).astype(float)
+    sm = np.bincount(j, weights=f[inn], minlength=k)
+    u, c = np.unique(ep, return_counts=True)
+    ne = np.bincount(np.mod(u[c >= 3], k), minlength=k)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        dep = base - sm / n
+        err = sd / np.sqrt(n)
+    return dep, err, ne
+
+
+def empty_slot(t, f, P, t0, D):
+    """F-b: smallest k (2 … PMAX/P) for which one slot is detected (≥ 3σ) and one is empty (< 1σ and below a
+    third of the deepest slot) → (k, t0 of the deepest slot, details) or None."""
+    kmax = int(PMAX // P) if FB_KMAX is None else min(FB_KMAX, int(PMAX // P))
+    ntried = 0
+    for k in range(2, kmax + 1):
+        dep, err, ne = slot_depths(t, f, P, t0, D, k)
+        ntried += k
+        if (ne < (S.MIN_TRANSITS if FB_LEE else 2)).any() or not np.isfinite(dep).all():
+            continue
+        jm = int(np.argmax(dep))
+        detected = bool(dep[jm] >= 3 * err[jm])
+        zd = (dep[jm] - dep) / np.hypot(err, err[jm])
+        if FB_LEE:      # corrected rule: not detected (< 3σ), significantly shallower than the deepest slot
+                        # (look-elsewhere z over every pair of slots tried, Σ k(k−1)/2) and < 1/3 of it; every slot
+                        # has ≥ 3 eclipses with data
+            empty = (dep < 3 * err) & (zd >= zcrit(sum(q * (q - 1) // 2 for q in range(2, kmax + 1)))) \
+                & (dep < dep[jm] / 3)
+        else:           # as drafted 2026-12-24
+            empty = (dep < err) & (dep < dep[jm] / 3)
+        if detected and empty.any():
+            return k, float(t0 + jm * P), dict(k=k, slot=jm, d_max=float(dep[jm]), d_empty=float(dep[empty].min()))
+    return None
+
+
+def odd_even_sector(t, f, sec, P, t0, D):
+    """F-c: odd − even eclipse depth measured within each sector (dilution is constant there), combined over
+    sectors with inverse-variance weights; each sector's error from its own event scatter (or photometric error
+    when it has a single event of a parity, whichever is larger)."""
+    ep = np.round((t - t0) / P)
+    per = {}
+    for e in np.unique(ep):
+        tc = t0 + e * P
+        inn = np.abs(t - tc) < D / 2
+        ring = (np.abs(t - tc) > D) & (np.abs(t - tc) < 3 * D)
+        if inn.sum() >= 3 and ring.sum() >= 10:
+            s_ = int(np.bincount(sec[inn].astype(np.int64)).argmax()) if sec[inn].min() >= 0 else int(sec[inn][0])
+            d = np.median(f[ring]) - np.mean(f[inn])
+            pe = np.std(f[ring]) * np.sqrt(1 / inn.sum() + 1 / ring.sum())
+            per.setdefault(s_, {0: [], 1: []})[int(e) % 2].append((d, pe))
+    num = den = 0.0
+    n_odd = n_even = 0
+    for s_, v in per.items():
+        o, e = v[1], v[0]
+        if not o or not e:
+            continue
+        n_odd += len(o); n_even += len(e)
+
+        def mv(x):
+            d = np.array([a for a, _ in x]); pe = np.array([b for _, b in x])
+            ph2 = np.mean(pe ** 2) / d.size
+            sc2 = (np.var(d, ddof=1) / d.size) if d.size >= 2 else 0.0
+            return d.mean(), max(ph2, sc2)
+        mo, vo = mv(o); me, ve = mv(e)
+        w = 1.0 / (vo + ve) if vo + ve > 0 else 0.0
+        num += w * (mo - me); den += w
+    if den <= 0:
+        return dict(z=np.nan, n_odd=n_odd, n_even=n_even, diff=np.nan)
+    diff = num / den
+    return dict(z=float(abs(diff) * np.sqrt(den)), n_odd=n_odd, n_even=n_even, diff=float(diff))
+
+
+def set_detected(t, f, sec, P2, t0x, D, P, T):
+    """F-c: the eclipses of one parity (period P2 = 2P, centre t0x) pass the detection rule on their own:
+    SNR ≥ T (or depth ≥ 1 % with SNR ≥ 13.2), ≥ 3 eclipses with data, and the F-a halves/timing test."""
+    ph = (t - t0x + 0.5 * P2) % P2 - 0.5 * P2
+    pho = (t - t0x + 0.5 * P) % P - 0.5 * P
+    inn, out = np.abs(ph) < D / 2, np.abs(pho) > D
+    if inn.sum() < 3 or out.sum() < 100:
+        return dict(ok=False, snr=np.nan, depth=np.nan, n=0)
+    dep = np.mean(f[out]) - np.mean(f[inn])
+    snr = dep / (np.std(f[out]) / np.sqrt(inn.sum()))
+    _, c = np.unique(np.round((t[inn] - t0x) / P2), return_counts=True)
+    n = int((c >= 3).sum())
+    hv = halves_eb(t, f, sec, P2, t0x, D, P_out=P)
+    det = bool(snr >= T or (dep >= DEEP and snr >= T_NORMAL))
+    return dict(ok=bool(det and n >= S.MIN_TRANSITS and hv["ok"]), snr=float(snr), depth=float(dep), n=n,
+                halves=bool(hv["ok"]))
 
 
 def refine(t, f, sec, m0):
@@ -168,6 +337,11 @@ def one_pass(secs, timing):
         if m:
             m = refine(t, f, sec, m)
             m["longest_box"] = bool(abs(m["D"] - dmax_all[i]) < 1e-9 and abs(m["P"] / P_all[i] - 1) < 1e-9)
+            if FIX_R2:                              # F-a replaces the depth-equality halves test
+                hv = halves_eb(t, f, sec, m["P"], m["t0"], m["D"])
+                m.update(halves_ok=hv["ok"], d1=hv["h1"]["depth"], d2=hv["h2"]["depth"],
+                         halves_depth_z=hv["depth_z"], depth_changes=hv["depth_changes"],
+                         halves_detail=dict(h1=hv["h1"], h2=hv["h2"]))
             peaks.append(m)
     qual = [p for p in peaks if p["n_transits"] >= S.MIN_TRANSITS and p["halves_ok"]]
     return peaks, (max(qual, key=lambda p: p["snr"]) if qual else None), t, f, sec
@@ -249,6 +423,8 @@ def secondary_scan(t, f, P, t0, D):
     cad = float(np.median(np.diff(t)))
     step = max(D / (4 * P), 0.002)
     phases = np.arange(0.05, 0.95 + 1e-9, step)
+    if SCAN_CLEAR:          # build finding (needs Julien's OK): the scan box must not overlap the primary's box
+        phases = phases[np.minimum(phases, 1 - phases) >= D / P]
     dep, nev = [], []
     for p in phases:
         d, n = _phase_depth(t, f, t0, P, p, D, cad)
@@ -264,8 +440,9 @@ def secondary_scan(t, f, P, t0, D):
                     note="null too small")
     sig = 1.4826 * np.median(np.abs(dep[away] - np.median(dep[away])))
     z = float((dep[i] - np.median(dep[away])) / sig) if sig > 0 else np.nan
-    return dict(found=bool(np.isfinite(z) and z >= SIG2 and nev[i] >= 2), z=z, phi2=float(phases[i]),
-                depth=float(dep[i]), n_events=int(nev[i]), sigma=float(sig))
+    zc = zcrit(0.9 * P / D) if FIX_R2 else SIG2          # F-d: look-elsewhere over the independent positions
+    return dict(found=bool(np.isfinite(z) and z >= zc and nev[i] >= 2), z=z, phi2=float(phases[i]),
+                depth=float(dep[i]), n_events=int(nev[i]), sigma=float(sig), z_crit=float(zc))
 
 
 def odd_even(t, f, P, t0, D):
@@ -368,12 +545,24 @@ def duration_bound(P, R, logg):
 def classify(t, f, sec, det, star):
     """§2.6 twin rule, §3 classes, §4 guards → dict (all numbers kept)."""
     P, t0, D = det["P"], det["t0"], det["D"]
-    oe = odd_even(t, f, P, t0, D)
+    oe = odd_even_sector(t, f, sec, P, t0, D) if FIX_R2 else odd_even(t, f, P, t0, D)
     P2 = 2 * P
     sec2 = secondary_scan(t, f, P2, t0, D) if P2 <= 2 * PMAX else dict(found=False)
     off_half = bool(sec2.get("found") and abs(sec2["phi2"] - 0.5) > 2 * D / P2)
     dz = dur_compare(t, f, P2, t0, D, det["depth"]) if P2 <= 2 * PMAX else np.nan
-    twin_resolved = bool((np.isfinite(oe["z"]) and oe["z"] >= OE_SIG) or (np.isfinite(dz) and dz >= DUR_SIG) or off_half)
+    sets = None
+    if FIX_R2:      # F-c: both parities independently detected AND unequal within sectors; duration / off-0.5 recorded only
+        T = det.get("T", T_NORMAL)
+        sets = dict(odd=set_detected(t, f, sec, P2, t0, D, P, T), even=set_detected(t, f, sec, P2, t0 + P, D, P, T))
+        unequal_ = bool(np.isfinite(oe["z"]) and oe["z"] >= OE_SIG)
+        twin_resolved = bool(P2 <= 2 * PMAX and sets["odd"]["ok"] and sets["even"]["ok"] and unequal_)
+        if TWIN_ONE and not twin_resolved and P2 <= 2 * PMAX and unequal_ and (sets["odd"]["ok"] != sets["even"]["ok"]):
+            twin_resolved = True                    # one eclipse per 2P: the detected parity carries it
+            if sets["even"]["ok"]:
+                t0 = t0 + P
+    else:
+        twin_resolved = bool((np.isfinite(oe["z"]) and oe["z"] >= OE_SIG) or (np.isfinite(dz) and dz >= DUR_SIG)
+                             or off_half)
     P_adopt = P2 if twin_resolved else P
     ambiguous = not twin_resolved
     sc = secondary_scan(t, f, P_adopt, t0, D)
@@ -386,7 +575,7 @@ def classify(t, f, sec, det, star):
     duty = duty_cycle(t, f, P_adopt, t0a, d1)
     big = bool(d1 >= DEEP_EB)
     v_deep = bool(v_shape and d1 >= V_DEPTH)
-    oe_a = odd_even(t, f, P_adopt, t0a, T1)
+    oe_a = odd_even_sector(t, f, sec, P_adopt, t0a, T1) if FIX_R2 else odd_even(t, f, P_adopt, t0a, T1)
     oe_sig = bool(np.isfinite(oe_a["z"]) and oe_a["z"] >= OE_SIG)
     eclipse_better = bool(np.isfinite(dbic) and dbic <= BIC_CUT)
     tmax = duration_bound(P_adopt, star.get("R", np.nan), star.get("logg", np.nan))
@@ -418,7 +607,8 @@ def classify(t, f, sec, det, star):
                                                                           if sc.get("found") else None),
                 ratio21=(float(sc["depth"] / d1) if sc.get("found") and d1 > 0 else None), oe_z=oe_a["z"],
                 dbic=dbic, duty=duty, ew=ew, tmax=tmax, edge_short=bool(P_adopt < SHORT_P_EDGE or P < SHORT_P_EDGE),
-                edge_long=bool(det.get("longest_box")))
+                edge_long=bool(det.get("longest_box")), twin_sets=sets,
+                sec_z_crit=sc.get("z_crit"))
 
 
 def search(raw, star, flip=False, timing=None):
@@ -441,7 +631,7 @@ def search(raw, star, flip=False, timing=None):
         if not det:
             break
         d = dict(best, deep_rule=deep_rule, low_confidence=bool(tier == "tier3" and not deep_rule
-                                                                    and best["depth"] < DEEP), iteration=it)
+                                                                    and best["depth"] < DEEP), iteration=it, T=T)
         if d["longest_box"]:                       # §2.4 long-duration refit with a 3× window
             sl = prepare(raw, masks, flip, window=WIN_LONG)
             if sl:
@@ -449,6 +639,19 @@ def search(raw, star, flip=False, timing=None):
                 r3 = measure(t3, f3, s3, d["P"], d["t0"], d["D"])
                 d["flattening_limited"] = bool(not r3 or abs(r3["depth"] / d["depth"] - 1) > 0.20)
                 d["depth_3x"] = r3["depth"] if r3 else None
+        if FIX_R2:                                  # F-b: an empty slot at k·P means P is a sub-multiple
+            P_in, steps = d["P"], []
+            while True:                              # repeat until no slot is empty (P/8 → P/4 → P/2 → P)
+                fb = empty_slot(t, f, d["P"], d["t0"], d["D"])
+                if not fb or not FB_REPEAT or len(steps) >= 10:
+                    if fb and not steps:
+                        k, t0k, info = fb
+                        d.update(P=k * d["P"], t0=t0k); steps.append(info)
+                    break
+                k, t0k, info = fb
+                d.update(P=k * d["P"], t0=t0k); steps.append(info)
+            if steps:
+                d.update(P_before_fb=P_in, fb=steps)
         if FLAT_MASK:
             sm = prepare(raw, masks + mask_of(dict(d, cls=None)), flip, keep_masked=True)
             tc, fc, _, sc_ = S.stitch(sm)

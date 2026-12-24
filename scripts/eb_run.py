@@ -1,6 +1,7 @@
 """EB search driver (docs/design_eb_search_2026-12-23.md, LOCKED with §10; docs/eb_search.lock).
 
-    python scripts/eb_run.py auto                 T1 → T2 → T3 → score; all pass → stage A → stage B (on its own)
+    python scripts/eb_run.py auto                 tests → score; all pass → stage A → stage B → batch 2 (on its own)
+                                                  (round 2, §12: tests are T1p, T2p, T3p = T1′, T2′, T3′)
     python scripts/eb_run.py run STAGE            one stage (T1, T2, T3, A, B), resumable
     python scripts/eb_run.py unit STAGE TIC       child process: one star (never run by hand)
     python scripts/eb_run.py score                tests → results/eb_search/TESTS.md (+ TESTS_PASS / TESTS_FAIL)
@@ -48,7 +49,11 @@ NET_MARKS = ("timed out", "timeout", "Timeout", "ConnectionError", "Connection r
              "Max retries", "Name or service not known", "nodename nor servname", "SSLError", "IncompleteRead")
 STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12-23.csv",
           "T3": "data/eb_stageA_targets_2026-12-23.csv", "A": "data/eb_stageA_targets_2026-12-23.csv",
-          "B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv"}
+          "B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv",
+          "T1p": "data/eb_retest_T1p_2026-12-24.csv", "T2p": "data/eb_retest_T2p_2026-12-24.csv",
+          "T3p": "data/eb_retest_T3p_2026-12-24.csv"}
+TEST_STAGES = ("T1", "T2", "T3", "T1p", "T2p", "T3p")
+FLIPPED = ("T3", "T3p")
 B2DIR = os.path.join(X.EXODATA, "eb_search_B2")
 B2_KEEP_GB = 150.0                                 # batch 2: keep light curves only while ≥ 150 GB free (§11.5)
 ROOTS = None
@@ -56,6 +61,24 @@ ROOTS = None
 
 def cfg():
     return json.load(open(CONFIG))
+
+
+def round2():
+    """§12 (Julien 2026-12-24): fixes F-a…F-e on; the tests are the fresh T1′/T2′/T3′."""
+    return bool(cfg().get("fixes_r2"))
+
+
+def tests():
+    return ("T1p", "T2p", "T3p") if round2() else ("T1", "T2", "T3")
+
+
+def set_flags(E):
+    c = cfg()
+    E.SPLIT_SINGLE, E.FLAT_MASK = bool(c.get("split_single")), bool(c.get("flat_mask"))
+    E.FIX_R2 = bool(c.get("fixes_r2"))
+    E.FB_LEE = E.FB_REPEAT = bool(c.get("fb_corrected"))
+    E.SCAN_CLEAR = bool(c.get("scan_clear"))
+    E.TWIN_ONE = bool(c.get("twin_one"))
 
 
 def md5(p):
@@ -200,7 +223,7 @@ def find_existing(fn):
 
 
 def dest_dir(stage):
-    if stage in ("T1", "T2"):
+    if stage in TEST_STAGES:
         return os.path.join(TESTDIR, stage)
     if free_gb(X.EXODATA) < (B2_KEEP_GB if stage == "B2" else SSD_KEEP_GB):
         return MACSTAGE                                # process-and-delete (§10.5, §11.5)
@@ -235,6 +258,19 @@ def header(path):
     h = fits.getheader(path, 0)
     g = lambda k: float(h[k]) if h.get(k) not in (None, "") else np.nan
     return dict(ra=g("RA_OBJ"), dec=g("DEC_OBJ"), R=g("RADIUS"), logg=g("LOGG"), teff=g("TEFF"), tmag=g("TESSMAG"))
+
+
+def crowdsap(files):
+    """F-a: each sector's crowding value (fraction of aperture flux from the target), recorded with the depths."""
+    from astropy.io import fits
+    out = {}
+    for sec, p in files:
+        try:
+            v = fits.getheader(p, 1).get("CROWDSAP")
+            out[str(sec)] = float(v) if v not in (None, "") else None
+        except Exception:
+            out[str(sec)] = None
+    return out
 
 
 def is_net(e):
@@ -283,8 +319,7 @@ def category(det, xm, pix):
 def unit(stage, tic):
     import eb_search as E
     import eb_xmatch as XM
-    c = cfg()
-    E.SPLIT_SINGLE, E.FLAT_MASK = bool(c.get("split_single")), bool(c.get("flat_mask"))
+    set_flags(E)
     tic = int(tic)
     row = next(r for r in rows(stage) if int(r["tic"]) == tic)
     out = os.path.join(PRIV, stage, "stars", f"{tic}.json")
@@ -301,7 +336,8 @@ def unit(stage, tic):
             raw = S.load(files)
             star = header(files[0][1])
             tm = {}
-            o = E.search(raw, star, flip=(stage == "T3"), timing=tm)
+            o = E.search(raw, star, flip=(stage in FLIPPED), timing=tm)
+            star["crowdsap"] = crowdsap(files)
             rec.update(status="ok" if o["status"] == "ok" else "no data", search=o, star=star, timing=tm,
                        n_files=len(files), process_and_delete=bool(staged))
             if stage in ("A", "B", "B2") and o["status"] == "ok":
@@ -384,7 +420,7 @@ class Prefetch:
 
 def run_units(stage, todo, retry_pass=False):
     c = cfg()
-    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "B", "B2") and c.get("prefetch")) else None
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "B", "B2") and c.get("prefetch")) else None
     byt = {int(r["tic"]): r for r in rows(stage)}
     running, attempts = {}, {}
     todo = list(todo)
@@ -478,16 +514,23 @@ def detections(stage):
     return out
 
 
+def edge_count(ds):
+    """§4.3 edge pile-up; F-e (§12, after seeing the round-1 tests): only binary-class detections count."""
+    if round2():
+        ds = [d for d in ds if d["cls"]["cls"] in BINARY]
+    return sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"]), len(ds)
+
+
 def pileup(stage):
     recs = [json.load(open(p)) for p in glob.glob(os.path.join(PRIV, stage, "stars", "*.json"))]
     if len(recs) < PILEUP_N or os.path.exists(os.path.join(PUB, f"PILEUP_CHECKED_{stage}")):
         return None
     ds = [d for r in recs if r.get("status") == "ok" for d in r["search"]["detections"]]
-    edge = sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"])
-    open(os.path.join(PUB, f"PILEUP_CHECKED_{stage}"), "w").write(f"{len(recs)} stars, {len(ds)} detections, "
+    edge, n = edge_count(ds)
+    open(os.path.join(PUB, f"PILEUP_CHECKED_{stage}"), "w").write(f"{len(recs)} stars, {n} counted detections, "
                                                                  f"{edge} at an edge\n")
-    if ds and edge / len(ds) > PILEUP_FRAC:
-        return f"{edge} of {len(ds)} detections at the shortest-period or longest-duration edge"
+    if n and edge / n > PILEUP_FRAC:
+        return f"{edge} of {n} counted detections at the shortest-period or longest-duration edge"
     return None
 
 
@@ -560,12 +603,14 @@ def best_det(r):
 
 
 def score():
-    """§6 pass bars → results/eb_search/TESTS.md; TESTS_PASS or TESTS_FAIL."""
-    res, ok_all, off = {}, True, []
-    t1 = pd.read_csv(os.path.join(ROOT, STAGES["T1"]))
+    """§6 pass bars (unchanged) on this round's tests → results/eb_search/TESTS.md; TESTS_PASS or TESTS_FAIL.
+    Round 2 (§12): T1′, T2′, T3′; edge pile-up counted over binary-class detections only (F-e)."""
+    s1, s2, s3 = tests()
+    res, off = {}, []
+    t1 = pd.read_csv(os.path.join(ROOT, STAGES[s1]))
     rec_det, rec_all = [], []
     for _, s in t1.iterrows():
-        r = record("T1", s["tic"])
+        r = record(s1, s["tic"])
         hit_bin = hit_any = False
         for d in best_det(r):
             c = d["cls"]
@@ -580,9 +625,9 @@ def score():
             rec_det.append(hit_bin)
         rec_all.append(hit_any)
     f_det, f_all = float(np.mean(rec_det)), float(np.mean(rec_all))
-    res["T1"] = dict(detached=f"{sum(rec_det)}/{len(rec_det)}", all=f"{sum(rec_all)}/{len(rec_all)}",
-                     passed=bool(f_det >= 0.90 and f_all >= 0.80))
-    for stage, binbar, ewbar in (("T2", 0.02, 0.10), ("T3", 0.01, None)):
+    res[s1] = dict(detached=f"{sum(rec_det)}/{len(rec_det)}", all=f"{sum(rec_all)}/{len(rec_all)}",
+                   passed=bool(f_det >= 0.90 and f_all >= 0.80))
+    for stage, binbar, ewbar in ((s2, 0.02, 0.10), (s3, 0.01, None)):
         allt = [int(r["tic"]) for r in rows(stage)]
         recs = [record(stage, t) for t in allt]
         n = sum(1 for r in recs if r and r["status"] == "ok")
@@ -590,7 +635,7 @@ def score():
         ne = sum(1 for r in recs if r and r["status"] == "ok" and any(d["cls"]["cls"] == "EW-like" for d in best_det(r)))
         p = bool(n > 0 and nb / n <= binbar and (ewbar is None or ne / n <= ewbar))
         res[stage] = dict(searched=n, binary_class=nb, ew_like=ne, passed=p)
-    for stage in ("T1", "T2", "T3"):
+    for stage in (s1, s2, s3):
         c = counts(stage)
         bad = c["status"].get("error", 0) + c["status"].get("network", 0)
         res[stage]["errors"] = bad
@@ -598,21 +643,21 @@ def score():
             off.append(f"{stage}: {bad} errors/network of {c['n']}")
         ds = [d for r in [record(stage, t) for t in [int(x["tic"]) for x in rows(stage)]] if r and r["status"] == "ok"
               for d in r["search"]["detections"]]
-        edge = sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"])
-        res[stage]["edge"] = f"{edge}/{len(ds)}"
-        if ds and edge / len(ds) > PILEUP_FRAC:
-            off.append(f"{stage}: edge pile-up {edge}/{len(ds)}")
-    ok_all = all(res[s]["passed"] for s in ("T1", "T2", "T3")) and not off
+        edge, n = edge_count(ds)
+        res[stage]["edge"] = f"{edge}/{n}" + (" binary-class" if round2() else "")
+        if n and edge / n > PILEUP_FRAC:
+            off.append(f"{stage}: edge pile-up {edge}/{n}")
+    ok_all = all(res[s]["passed"] for s in (s1, s2, s3)) and not off
     with open(os.path.join(PUB, "TESTS.md"), "w") as f:
         f.write(f"# EB search tests ({time.strftime('%Y-%m-%d %H:%M')}; counts only)\n\n")
-        f.write(f"- T1 catalogue binaries: detached recovered as a binary class {res['T1']['detached']} (bar ≥ 90%); "
-                f"all {res['T1']['all']} (bar ≥ 80%) → {'PASS' if res['T1']['passed'] else 'FAIL'}\n")
-        f.write(f"- T2 variables: binary class {res['T2']['binary_class']}/{res['T2']['searched']} (bar ≤ 2%), EW-like "
-                f"{res['T2']['ew_like']} (bar ≤ 10%) → {'PASS' if res['T2']['passed'] else 'FAIL'}\n")
-        f.write(f"- T3 flipped: binary class {res['T3']['binary_class']}/{res['T3']['searched']} (bar ≤ 1%); EW-like "
-                f"{res['T3']['ew_like']} (reported) → {'PASS' if res['T3']['passed'] else 'FAIL'}\n")
-        f.write(f"- errors: " + ", ".join(f"{s} {res[s]['errors']}" for s in ("T1", "T2", "T3")) + "; edge: "
-                + ", ".join(f"{s} {res[s]['edge']}" for s in ("T1", "T2", "T3")) + "\n")
+        f.write(f"- {s1} catalogue binaries: detached recovered as a binary class {res[s1]['detached']} (bar ≥ 90%); "
+                f"all {res[s1]['all']} (bar ≥ 80%) → {'PASS' if res[s1]['passed'] else 'FAIL'}\n")
+        f.write(f"- {s2} variables: binary class {res[s2]['binary_class']}/{res[s2]['searched']} (bar ≤ 2%), EW-like "
+                f"{res[s2]['ew_like']} (bar ≤ 10%) → {'PASS' if res[s2]['passed'] else 'FAIL'}\n")
+        f.write(f"- {s3} flipped: binary class {res[s3]['binary_class']}/{res[s3]['searched']} (bar ≤ 1%); EW-like "
+                f"{res[s3]['ew_like']} (reported) → {'PASS' if res[s3]['passed'] else 'FAIL'}\n")
+        f.write(f"- errors: " + ", ".join(f"{s} {res[s]['errors']}" for s in (s1, s2, s3)) + "; edge: "
+                + ", ".join(f"{s} {res[s]['edge']}" for s in (s1, s2, s3)) + "\n")
         f.write(f"- anything off: {off or 'nothing'}\n\n**{'ALL PASS' if ok_all else 'NOT ALL PASS: nothing starts'}**\n")
     dump(res, os.path.join(PUB, "tests.json"))
     open(os.path.join(PUB, "TESTS_PASS" if ok_all else "TESTS_FAIL"), "w").write(time.strftime("%Y-%m-%d %H:%M") + "\n")
@@ -621,7 +666,7 @@ def score():
 
 def auto():
     guards()
-    for s in ("T1", "T2", "T3"):
+    for s in tests():
         run(s)
     if not score():
         say("tests did not all pass (or something looked off): nothing starts; waiting for Julien"); sys.exit(10)

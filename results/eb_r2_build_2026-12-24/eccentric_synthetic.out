@@ -1,0 +1,12 @@
+eccentric: 2% primary, 0.8% secondary at phase 0.35, 1.5x longer | true P 4.3
+     EB-2 secondary P_adopt 4.2999 phi2 0.349 sec_z 101.0 zcrit 3.98 ambig True fb False
+eccentric: 3% primary, 1.5% secondary at phase 0.62, 0.6x shorter | true P 7.1
+     EB-2 secondary P_adopt 7.0997 phi2 0.617 sec_z 173.9 zcrit 4.03 ambig True fb False
+eccentric: shallow 0.4% secondary at phase 0.71 | true P 5.2
+     EB-2 secondary P_adopt 5.1999 phi2 0.709 sec_z 69.4 zcrit 4.02 ambig True fb False
+circular unequal: 3% and 1.2% at 0.5 | true P 3.3
+     EB-2 secondary P_adopt 3.3000 phi2 0.497 sec_z 155.3 zcrit 3.91 ambig False fb False
+circular equal 6% (twin) | true P 2.6
+     EB-T twin or P/2: P or 2P P_adopt 1.3000 phi2 0.265 sec_z 1.4 zcrit 3.74 ambig True fb False
+pure noise | true P 3.0
+     no detection
