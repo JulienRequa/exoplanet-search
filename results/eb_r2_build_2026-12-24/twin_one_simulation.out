@@ -1,0 +1,32 @@
+{
+ "benefit": {
+  "used": 144,
+  "right_off": 119,
+  "right_on": 119,
+  "broken_by_c": 0,
+  "fixed_by_c": 0,
+  "fb_missed": 25,
+  "fb_missed_fixed_by_c": 0
+ },
+ "safe_single": {
+  "used": 180,
+  "right_off": 180,
+  "right_on": 180,
+  "broken_by_c": 0,
+  "fixed_by_c": 0,
+  "fb_missed": 0,
+  "fb_missed_fixed_by_c": 0,
+  "not a detection at the handed period": 30
+ },
+ "safe_two": {
+  "used": 216,
+  "right_off": 216,
+  "right_on": 216,
+  "broken_by_c": 0,
+  "fixed_by_c": 0,
+  "fb_missed": 0,
+  "fb_missed_fixed_by_c": 0,
+  "not a detection at the handed period": 36
+ }
+}
+safety cases used 396, correct periods changed by c: 0; benefit cases F-b missed 25, fixed by c 0 → decision: LEAVE c OFF (future fix)

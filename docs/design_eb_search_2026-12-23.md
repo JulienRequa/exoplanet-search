@@ -237,7 +237,7 @@ changes the frozen v2/v3 code or pipeline.py.
    while free space is ≥ 150 GB (50 GB above the 100 GB floor); below that, process-and-delete. The pixel-file
    rule is as for stage B.
 
-## 12. Round 2 after the failed tests (Julien 2026-12-24) — approved; lock pending two build findings (§12.9)
+## 12. Round 2 after the failed tests (Julien 2026-12-24) — approved, with build fixes a and b (§12.9)
 Round 1 (T1, T2, T3 on 2026-12-23/24) failed T1 and T3. The diagnosis is in
 results/eb_search/round1_2026-12-23/TESTS_DIAGNOSIS_2026-12-24.md and the full proposal in docs/eb_fixes_2026-12-24.md.
 Julien approved F-a…F-e and the fresh tests on 2026-12-24. The code is switched by `fixes_r2` in
@@ -293,9 +293,11 @@ docs/eb_search_config.json; round 1 stays reproducible with it off.
      Errors ≤ 2 % and edge pile-up (F-e) as "anything off".
    - All pass and nothing off → stage A, then stage B, then batch 2 as locked (§10, §11). Otherwise nothing starts.
 8. **Scorer unchanged** (½× or 2× only when the twin rule says "P or 2P"; 0.5 % otherwise).
-9. **Build findings (2026-12-24, before the lock) — waiting for Julien.** Found while building and checking with
-   synthetic light curves and the 24 dev stars, not test or run stars. Each is behind a switch in the code
-   (FB_LEE + FB_REPEAT, SCAN_CLEAR, TWIN_ONE). Nothing is locked until Julien decides.
+9. **Build findings (2026-12-24) — changes found during the build, before any fresh test star was drawn.** Found
+   while building and checking with synthetic light curves and the 24 dev stars, not test or run stars. Each is
+   behind a switch in the code (FB_LEE + FB_REPEAT, SCAN_CLEAR, TWIN_ONE). **Julien approved a and b for the lock
+   (2026-12-24).** For c he fixed a decision rule before its simulation: include c only if it changes 0 correct
+   periods and fixes most of the benefit cases that F-b misses; otherwise leave it off as a future fix.
    a. **F-b as drafted changes correct periods.** "Empty" = < 1σ and < ⅓ of the deepest slot, tried for every k up to
       PMAX/P. At large k each slot holds only a few eclipses, so by chance one slot is < 1σ and another ≥ 3σ. In a
       simulation (white noise, 3 sectors, true-period signals at SNR 13–40, P 0.3–8 d), the drafted rule wrongly
@@ -306,12 +308,26 @@ docs/eb_search_config.json; round 1 stays reproducible with it off.
       over every pair of slots tried, Σ k(k−1)/2, one-sided 3σ in all, the same method as F-d) **and** < ⅓ of the
       deepest slot. The check is repeated until no slot is empty (P/8 → P/4 → P/2 → P). Simulation: **0 of 375**
       correct periods changed; **175 of 180** sub-multiples (P/2, /3, /4, /5, /7, /8) brought to the true period.
+   *Physics/statistics reason (a):* at the true period every slot holds an eclipse; a slot can be called empty only
+      if it is both undetected and significantly shallower than the eclipse after counting every comparison made.
    b. **The secondary scan could measure the primary itself (in the locked round-1 code).** The scan starts at
       phase 0.05 whatever the eclipse width. When D/P > 0.05, the scan box at the first phases overlaps the primary's
       box, and the primary's edge is called a "secondary". Round-1 counts: 4 of 330 EB-2 calls in T3, 15 of 132 in T1.
       A synthetic equal-twin binary came out EB-2 at half the period with φ2 = 0.05. **Fix:** the scan skips phases
       whose box overlaps the primary's (min(φ, 1 − φ) < D/P). Synthetic twin → EB-T "P or 2P", as it should.
+      *Physics reason (b):* a secondary eclipse is a separate event; a measuring box that contains points of the
+      primary eclipse measures the primary, not a secondary.
    c. **F-c gap (optional).** If odd and even differ by ≥ 3σ and only one of them is detected on its own, the true
       period is 2P with one eclipse. F-c as approved does not double then, and leaves P/2. **Fix:** double also when
       exactly one parity is independently detected (full detection rule) and odd/even ≥ 3σ; t0 = the detected
       parity. On the dev stars this changed nothing (the one such star fails the ≥ 2-eclipses-per-half rule).
+      **Decided by Julien's pre-set rule (2026-12-24): c is OFF and recorded as a future fix.** Simulation
+      (results/eb_r2_build_2026-12-24/twin_one_simulation.*; real code path F-b → classify, c off vs on, white + red
+      noise): safety 396 correct periods used (180 single-eclipse, 216 two unequal eclipses) → **0 changed by c**;
+      benefit 144 one-eclipse-per-orbit stars handed P/2 → F-b and F-c fixed 119 without c, **c fixed 0 of the 25
+      missed**. 24 of the 25 are one-sector stars at 9–12 d whose detected parity has one eclipse per orbit, so it
+      fails the F-a halves test (≥ 2 eclipses per half) that c also requires. Rule "0 changed AND most missed fixed"
+      → not met → off.
+      *Seen in passing (no change made):* in 1 benefit case, F-b correctly brought P/2 to P, and F-c then doubled the
+      true single-eclipse period because the within-sector odd/even z was 3.15 by chance (red noise, 4–6 eclipses per
+      parity). The safety cases had none (0 of 396).

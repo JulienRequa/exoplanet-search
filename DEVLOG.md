@@ -2035,3 +2035,15 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   only. Physics reason: contact binaries and smooth variables are expected to fit the longest allowed box, so their
   edge detections do not mean the search is stuck. The check stays on (25 % bar) for binary-class detections.
 - Eccentric binaries under F-c: still found by the secondary scan at P (design §12.6; synthetic check passed).
+- **Build fixes a and b (approved by Julien 2026-12-24) are changes found during the build, before any fresh test
+  star was drawn** (synthetic light curves and dev stars only):
+  a. Corrected F-b. As drafted it wrongly multiplied 126 of 375 correct periods in simulation. Corrected (every slot
+     ≥ 3 eclipses; empty = undetected, < ⅓ of the deepest slot and shallower at the look-elsewhere z over every pair of
+     slots; repeated until no slot is empty): 0 of 375 changed, 175 of 180 sub-multiples brought to the true period.
+     Reason: at the true period every slot holds an eclipse; "empty" must survive the number of comparisons made.
+  b. Secondary scan skips phases whose box overlaps the primary. Reason: a box containing primary-eclipse points
+     measures the primary. Round 1 had 15 of 132 T1 and 4 of 330 T3 EB-2 calls with this overlap.
+- Fix c (one-parity doubling) tested by Julien's pre-set rule: 0 of 396 correct periods changed, but 0 of the 25
+  benefit cases F-b missed were fixed (24 are one-sector 9–12 d stars that fail the halves test c also needs) → c is
+  OFF, recorded as a future fix. Seen in passing: one benefit case where F-c doubled a true single-eclipse period on a
+  chance 3.15σ odd/even (red noise, few eclipses); 0 such in the 396 safety cases. No change made.
