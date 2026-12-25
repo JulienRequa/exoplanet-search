@@ -422,3 +422,80 @@ not called binaries. Switch: `fixes_r3` in docs/eb_search_config.json (eb_search
    eccentric binaries EB-2 at the true period and phase, circular unequal EB-2, equal twin EB-T, noise nothing (same
    classes as round 2). 30 real stars in no list: 0 errors, detections identical to round 2, 19.8 s per star (round 2
    22.0 s). Dev stars (data/dev_v3.csv): planets called a binary class 0/12, false positives 3/9 (both as round 2); the only change is one false positive's period moved to its catalogue period (1.112 → 2.224 d). The simulation was run twice — on a scratch prototype and on the built code — with identical counts (period_cleanup_sim.out, period_cleanup_sim_built.out).
+
+## 15. Round 4 after the round-3 tests (Julien 2026-12-25) — LOCKED before T1‴/T2‴/T3‴ are drawn. No round 5.
+Round 3 (results/eb_search/round3_2026-12-25/TESTS.md): T1″ FAIL (detached 77/100, all 132/200), T2″ and T3″ PASS,
+fallback not met. **Everything here is a change made after seeing T1″.** T1″ was used to find the causes, so T1″ is
+not evidence that the fixes work; only the fresh T1‴/T2‴/T3‴ are. Switches in docs/eb_search_config.json:
+`period_cleanup` false, `round4`, `fix_r4b` and `fix_r4c2` true, `fix_r4c1` false. Everything in §1–14 not named here stays.
+
+**What rejected the 13 T1″ detached binaries never called a binary** (counts only):
+
+| kind | n | what rejected it |
+|---|---|---|
+| "eclipse-like, not confirmed" | 6 | binary evidence: every one passed detection, the halves test and the variability guard, but is < 5 % deep, not V-shaped, and has no second eclipse above the scan's cut (2 of the 6 have a scan peak at phase 0.5 at 2.6 and 3.9σ against cuts of 3.8 and 3.9) |
+| EW-like / variable | 2 | duty cycle ≥ 0.4: one has deep eclipses on a strong smooth wave; one was found only at wrong periods |
+| edge, not confirmed | 1 | BLS peak in the 0.2 d edge bin (§14.2): kept, a real limit |
+| no detection | 4 | nothing passed detection: recorded as a real limit, nothing changed |
+
+1. **(a) Period clean-up off.** §14.1 as a whole (Rule A, Rule B, fine grid) is off: it changed 19 correct periods on
+   real stars although its locked promise was none. F-c's deferral (§14.4) worked only through Rule B, so it is off
+   too, and F-c is again as in §12. The period-edge flag (§14.2) and the box-edge test (§14.3) stay. The cause of the
+   19 changes is not established (eclipse shapes unlike the model, or the fit itself).
+2. **Detection fixes.**
+   - **(b) Distinct eclipses on a smooth wave.** When the duty-cycle rule (≥ 0.4) would call a detection EW-like or
+     variable, two models are compared: E = 3 harmonics + a primary trapezoid + a second one at phase 0.5 with the
+     same duration (12 parameters), W = 6 harmonics only (13 parameters). Eclipses are "distinct" when
+     BIC_E − BIC_W ≤ −10 (the locked cut; χ² with robust variance × β(30 min)²), the duration is ≤ 0.25 P (locked
+     QMAX; two Roche-lobe-filling equal stars give 0.27) and the eclipse is deeper than the wave's full range. The
+     wave is then subtracted, the duty cycle must fall below 0.4, and the locked class rules run on the result.
+     Two physical limits, **added after the first build check showed 3 more flipped T3″ stars called binaries** (T3″
+     is used up; T3‴ is the test): an eclipse cannot be deeper than 100 %, and once the wave is gone only the eclipses
+     may be left, so the duty cycle must be ≤ 2T/P + 4 of the 50 phase bins (one partly covered bin per edge).
+     *Physics:* tides stretch stars in close detached pairs, and reflection and spots add to it, so the light changes
+     smoothly all orbit, but the eclipse itself has a fixed duration set by the stars' sizes. A rotating spotted star
+     has only the smooth part.
+   - **(c1) Second eclipse at phase 0.5 — tried, OFF.** It changed no star in the simulation or on used test stars, so
+     it is not used. As tried: one extra test at exactly phase 0.5, cut 3.21σ (one-sided 3σ, Šidák for two
+     tests), depth and noise as in the scan. The depth less 3σ must exceed the deepest second eclipse a planet can
+     have (frozen v3 planet_limit and D3 margin). *Physics:* tides make close orbits circular, which puts the second
+     eclipse at 0.5, so that place does not need the look-elsewhere price of the whole orbit; the planet limit is
+     there because hot planets have a faint second eclipse too. No R or log g → not run.
+   - **(c2) Too large for a planet.** Smallest radius of the eclipsing body R₂ = R*·√(depth/1.2) > 2.5 R_Jup counts as
+     size evidence (EB-T with ≥ 4 eclipses, else EB-1), only for depth ≥ 1 % (locked V_DEPTH) and a duration within
+     the locked §4.4 bound. *Physics:* the largest known transiting planets are about 2.1 R_Jup; 2.5 leaves ~20 % for
+     the catalogue radius. Extra light in the aperture makes the true body larger, not smaller. The locked 5 % rule is
+     this same argument for a Sun-size star; this uses the star's own size. No R → not run.
+   - **(d) No detection:** left as a real limit.
+   - **Safety** (results/eb_r4_build_2026-12-25/, before = round 3 with the clean-up off, after = + b, c1, c2):
+     | stars | n | called binary before | after |
+     |---|---|---|---|
+     | sim: spotted rotators | 200 | 2 | 2 |
+     | sim: pulsators, contact binaries, noise | 210 | 0 | 0 |
+     | sim: planets | 80 | 14 | 14 |
+     | sim: detached binaries on a smooth wave | 60 | 22 | 52 |
+     | sim: 1–5 % eclipses by a 0.2–0.45 R☉ body on a larger star | 50 | 18 | 32 |
+     | dev planets (data/dev_v3.csv, with files) | 97 | 4 | 4 |
+     | dev false positives (same) | 83 | 24 | 23 |
+     | used variable-star tests T2, T2′, T2″ (stars a fix could touch) | 54 | 3 | 3 |
+     | used flipped tests T3′, T3″ (stars a fix could touch) | 260 | 13 | 13 |
+
+     The simulation was run with (c1) on and before the two physical limits of (b); (c1) changed nothing in it and
+     every wave-fix detection in it meets both limits. Without the limits T3″ rose from 6 to 9. On the nine T1″ misses
+     with a detection (the stars the fixes were designed from) three are now called binaries: (b) 1, (c2) 2.
+3. **Pass bars unchanged (§6, §12). Fallback unchanged (§14.5):** ≥ 90 % of detached and ≥ 80 % of all called binaries
+   at any period, T2‴ and T3‴ pass, errors ≤ 2 %, edge check passes → the chain starts, periods "may be a harmonic".
+4. **If T1‴ fails and the fallback does not apply (set by Julien before any round-4 result): no round 5.** The search
+   runs with this round-4 configuration if T2‴ and T3‴ pass; otherwise with round 3, clean-up off. T1 is recorded as
+   **failing the pre-set bar**, with the measured completeness (exact and "P or 2P") in the DEVLOG and paper notes. The
+   choice is written once by the scoring to results/eb_search/RUN_CONFIG.json. Interpretations fixed now: a test with
+   more than 2 % errors has not passed; the edge check is recorded, and the locked stage-A pile-up stop (§4.3) still
+   applies; round 3 with the clean-up off has not itself been tested as a whole (T2″/T3″ passed with it on; the
+   clean-up never changes a class directly), and its completeness is then T1″ rescored on pre-clean-up periods
+   (detached 80/100, all 138/200).
+   EW-like and "eclipse-like, not confirmed" detections go to a separate private lower-tier list for review
+   (private/eb_search/list_lower_tier.csv); binary classes to list_binaries.csv. Neither is committed.
+5. **Fresh tests, drawn after this lock** by scripts/eb_retest4_draw.py (copy of the round-3 draw, seed 20261226), none
+   used before: T1‴ 200 catalogue binaries, T2‴ 200 VSX variables, T3‴ 1,200 flipped stars continuing the fixed order
+   after T3″ (refuses unless T3′ and T3″ are rebuilt exactly). Batch 3 drops them at run time. Then stage A → B → batch
+   2 → batch 3 as locked in §13.

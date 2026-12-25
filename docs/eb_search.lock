@@ -3,7 +3,7 @@
 # 2026-12-24 ROUND 2 (Julien): F-a…F-e, build fixes a + b, fix c off by pre-set rule (§12); scale-up: batch 3, school
 #   nights after Jan 2 18:00 PT, 150 GB storage line, 4th worker when the Mac is idle (§13). Locked before the fresh
 #   tests T1′/T2′/T3′ are drawn; their lists are added below after the draw, before any run.
-docs/design_eb_search_2026-12-23.md 5e85e4c9b69aac08b731e455848d015b
+docs/design_eb_search_2026-12-23.md 87596225ce29e3e4aba887df9e63c483
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
 scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
 data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
@@ -14,10 +14,10 @@ scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
-scripts/eb_run.py dd46c70383a0f17d9d674144bd78b3a6
-scripts/eb_search.py fb3cd474a1585571baab29ae9907805d
+scripts/eb_run.py 515ea47e1ca47ca4c2feddd21b92fff8
+scripts/eb_search.py 6fbe1724e8dc85cc9127c591f1159207
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
-docs/eb_search_config.json f9ba5f2fd3ab394e9fd9ddb1ca8f17d3
+docs/eb_search_config.json 9106a8a35a8c9a77587b85009b535435
 docs/eb_proposals_2026-12-23.md 5ba37468596ee58410ca51e94babfcf6
 data/eb_test_T1_2026-12-23.csv ba2c691db6d71eb885e43e2669dbd2f6
 data/eb_test_T2_2026-12-23.csv efec5751accf1bf6e621d18b6a6c36b1
@@ -52,3 +52,9 @@ results/eb_r3_build_2026-12-24/dev_stars_r3.py a14838444e239376ae11990d7a1bd026
 data/eb_retest_T1pp_r3.csv b5687def66b46e690910541f6181f2e8
 data/eb_retest_T2pp_r3.csv 395e2f7372fd89b7a71250a708022027
 data/eb_retest_T3pp_r3.csv 8098e0579c9e5641a5710b89a0b87da8
+# 2026-12-25 ROUND 4 LOCK (design §15, last round), committed before T1‴/T2‴/T3‴ are drawn and before any round-4 run:
+scripts/eb_retest4_draw.py 8f584d4e94ca181157d69fb4ab0d4d43
+results/eb_r4_build_2026-12-25/r4_common.py 5b2264cec2a2868eed6cc6b1d1f3542a
+results/eb_r4_build_2026-12-25/r4_sim.py bc2a91e309adb2fe74bc2c43e2595ae3
+results/eb_r4_build_2026-12-25/r4_real.py 269feb3887ba2d68091bc271a7a535be
+results/eb_r4_build_2026-12-25/score_rules_test.py 5e790735c0c5abd3dcd6b53cb02dbb94

@@ -2108,3 +2108,12 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   promise "never change a correct period" did not hold on real stars. Using the pre-clean-up periods would give
   detached 80/100, all 138/200 — still a fail; even perfect periods would cap at 87 and 151 (the any-period counts),
   below both bars. So the remaining gap is mostly stars never called a binary, not periods. Nothing was changed.
+- 2026-12-25 round 4 (Julien; last round, no round 5): design §15, all changes made after seeing T1″. Period clean-up and
+  F-c's deferral off. Causes of the 13 uncalled T1″ detached binaries: 6 lacked binary evidence (shallow, not V-shaped,
+  no second eclipse), 2 smooth-wave rule, 1 edge, 4 no detection. Fixes: (b) distinct eclipses on a smooth wave, (c2)
+  eclipsing body > 2.5 R_Jup. Tried and off: (c1) second-eclipse test at phase 0.5 (changed no star). First build of (b)
+  added 3 false calls on used T3″ stars; two physical limits (depth ≤ 100 %, only eclipses left after the wave is removed)
+  removed them. Final checks: nothing raised in simulation, dev stars or used T2/T3 sets; simulated detached binaries on a
+  wave 22 → 52 of 60. Scoring rules §15.3–4 tested on six cases. Rule set before results: if T1‴ fails without the
+  fallback, run round 4 if T2‴/T3‴ pass, else round 3 with the clean-up off. Round-3 results moved to
+  results/eb_search/round3_2026-12-25/.

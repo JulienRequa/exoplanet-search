@@ -124,6 +124,12 @@ R3_HARM = tuple(range(2, 11))      # (a) the harmonic family the locked refine s
 R3_ALPHA = 0.00135                 # (a) one-sided 3σ, Šidák-corrected over the harmonics tried
 EDGE_F = 1.1                       # (b) the locked §4.3 "shortest period bin" width (P < 1.1 · PMIN), used at both ends
 R3_BINARY = ("EB-2", "EB-T", "EB-1")
+PERIOD_CLEANUP = True     # round 4 (§15 a): off — round 3's harmonic clean-up, its Rule B and its fine grid
+FIX_R4B = False           # round 4 (§15 b): distinct eclipses on a smooth wave are not EW-like / variable
+FIX_R4C1 = False          # round 4 (§15 c1): one extra second-eclipse test at phase 0.5 exactly (circular orbit)
+FIX_R4C2 = False          # round 4 (§15 c2): eclipsing body too large to be a planet = size evidence
+RP_MAX_RSUN = 2.5 * 0.10276        # (c2) 2.5 R_Jup in R☉: largest known transiting planets ≈ 2.1 R_Jup, + ~20 % margin
+R4_NWAVE, R4_NWAVE_ALT = 3, 6      # (b) wave harmonics under the eclipses; wave-only model of equal freedom (13 vs 12)
 
 
 def halves_labels(t, sec):
@@ -447,7 +453,8 @@ def secondary_scan(t, f, P, t0, D):
     z = float((dep[i] - np.median(dep[away])) / sig) if sig > 0 else np.nan
     zc = zcrit(0.9 * P / D) if FIX_R2 else SIG2          # F-d: look-elsewhere over the independent positions
     return dict(found=bool(np.isfinite(z) and z >= zc and nev[i] >= 2), z=z, phi2=float(phases[i]),
-                depth=float(dep[i]), n_events=int(nev[i]), sigma=float(sig), z_crit=float(zc))
+                depth=float(dep[i]), n_events=int(nev[i]), sigma=float(sig), z_crit=float(zc),
+                null_med=float(np.median(dep[away])))
 
 
 def odd_even(t, f, P, t0, D):
@@ -642,11 +649,87 @@ def round3(t, f, sec, d):
         c.update(cls_before_edge=c["cls"], cls="edge, not confirmed",
                  why=f"BLS peak {P_peak:.3f} d in the period-range edge bin (§14 b)")
         return
+    if not PERIOD_CLEANUP:                          # §15 (a): off after it changed correct periods on real stars
+        return
     o = period_cleanup(t, f, sec, c["P_adopt"], c["t0"], d["D"], c["depth1"])
     Pf = refine_fine(t, f, sec, o["P"], o["t0"], d["D"])
     c.update(P_before_r3=c["P_adopt"], r3=o, P_adopt=Pf, t0=o["t0"])
     if o["rule"] == "B":
         c["twin_ambiguous"] = True
+
+
+# ------------------------------------------------------------------------------------------------ round 4 (§15)
+def distinct_eclipses(t, f, P, t0, D, depth):
+    """(b) Eclipses of fixed duration on top of a smooth wave, or only a wave? Model E = constant + 3 harmonics +
+    primary trapezoid + second trapezoid at phase 0.5 (same shape), 12 parameters; model W = constant + 6 harmonics,
+    13 parameters. χ² with the robust variance of W's residuals × β(30 min)². Distinct = BIC_E − BIC_W ≤ −10 (the
+    locked cut), eclipse duration ≤ 0.25 P (locked QMAX; two Roche-lobe-filling stars give 0.27), and the eclipse
+    deeper than the wave's full range and at most 100 %. The caller also requires that, once the wave is removed, only
+    the eclipses are left: duty cycle ≤ 2T/P + 4 of the 50 bins. Returns the wave to subtract."""
+    from scipy.optimize import least_squares
+    ph = fold(t, t0, P)
+    ang = 2 * np.pi * ph
+    A = np.vstack([np.ones_like(ph)] + [g(k * ang) for k in range(1, R4_NWAVE + 1) for g in (np.cos, np.sin)]).T
+
+    def shapes(q):
+        T, Tf, sh = q
+        d1 = (((ph - sh) + 0.5) % 1 - 0.5) * P
+        d2 = (((ph - sh - 0.5) + 0.5) % 1 - 0.5) * P
+        return np.column_stack([A, -trapezoid(d1, 1.0, T, Tf), -trapezoid(d2, 1.0, T, Tf)])
+
+    def solve(q):                                   # linear in wave and depths: solved exactly for each shape
+        M = shapes(q)                               # normal equations (9 columns of order 1): same answer, faster
+        x, *_ = np.linalg.lstsq(M.T @ M, M.T @ f, rcond=None)
+        return x, f - M @ x
+    lo, hi = np.array([0.2 * D, 0.0, -0.5 * D / P]), np.array([min(4 * D, 0.5 * P), min(4 * D, 0.5 * P), 0.5 * D / P])
+    q0 = np.clip([D, 0.5 * D, 0.0], lo + 1e-9, hi - 1e-9)
+    r = least_squares(lambda q: solve(q)[1], q0, bounds=(lo, hi), x_scale=np.maximum(hi - lo, 1e-9), diff_step=1e-3,
+                      max_nfev=60)
+    x, res_e = solve(r.x)
+    _, res_w, Aw = fit_sin(t, f, P, t0, nh=R4_NWAVE_ALT)
+    s2 = (1.4826 * np.median(np.abs(res_w - np.median(res_w))) * beta_30min(t, res_w)) ** 2
+    T, Tf, sh = r.x
+    g = 2 * np.pi * np.linspace(0, 1, 400, endpoint=False)
+    w = sum(x[2 * k - 1] * np.cos(k * g) + x[2 * k] * np.sin(k * g) for k in range(1, R4_NWAVE + 1))
+    p2p = float(w.max() - w.min())
+    n = f.size
+    dbic = float((np.sum(res_e ** 2) - np.sum(res_w ** 2)) / s2 + (12 - Aw.shape[1]) * np.log(n)) if s2 > 0 else np.nan
+    d1, d2 = float(x[-2]), float(x[-1])
+    ok = bool(np.isfinite(dbic) and dbic <= BIC_CUT and T <= QMAX * P and 0 < d1 <= 1 and d1 > p2p)
+    wave = A[:, 1:] @ x[1:A.shape[1]]
+    return dict(ok=ok, dbic=dbic, T=float(T), Tf=float(min(Tf, T)), shift=float(sh), d1=d1, d2=d2, wave_p2p=p2p), wave
+
+
+def second_at_half(t, f, P, t0, D, sc, d1, star):
+    """(c1) The second eclipse at phase 0.5 exactly — where a circular orbit puts it, so one position is tested, not
+    the whole orbit. Depth, noise and zero level as in the scan; cut = one-sided 3σ corrected for the two tests now
+    made (this one and the scan). A hot planet also has a faint second eclipse there, so the depth less 3σ must
+    exceed the deepest one a planet can have (the frozen v3 planet_limit and its D3 margin; a/R* from the header R
+    and log g; Teff missing → 10,000 K, as in v3). No R or log g → not run, class kept."""
+    from v3_lc_checks import _phase_depth, planet_limit, Z_STRONG
+    R, logg, teff = star.get("R", np.nan), star.get("logg", np.nan), star.get("teff", np.nan)
+    if not (np.isfinite(R) and np.isfinite(logg) and R > 0 and d1 > 0):
+        return dict(found=False, note="no R or log g")
+    aR = max(215.032 * (10 ** (logg - 4.438) * R ** 2 * (P / 365.25) ** 2) ** (1 / 3) / R, 1.0)
+    lim = planet_limit(np.sqrt(d1), aR, teff if np.isfinite(teff) else 10000.0) / 1e6
+    if not (sc.get("sigma") or 0) > 0 or 0.5 < 1.5 * D / P:
+        return dict(found=False)
+    d, n = _phase_depth(t, f, t0, P, 0.5, D, float(np.median(np.diff(t))))
+    z = float((d - sc["null_med"]) / sc["sigma"]) if np.isfinite(d) else np.nan
+    zc = zcrit(2)
+    big_ = bool(np.isfinite(d) and d - Z_STRONG * sc["sigma"] > lim)
+    return dict(found=bool(np.isfinite(z) and z >= zc and n >= 2 and big_), z=z, z_crit=zc, planet_limit=float(lim), depth=float(d), n_events=int(n))
+
+
+def too_big_for_planet(depth, T, tmax, star):
+    """(c2) Smallest radius of the eclipsing body = R* √(depth / 1.2) (1.2: largest limb-darkening boost of a central
+    transit; extra light in the aperture only makes the true body larger). Needs depth ≥ 1 % (locked V_DEPTH), a
+    catalogue radius, and a duration within the locked §4.4 bound."""
+    R = star.get("R", np.nan)
+    if not (np.isfinite(R) and R > 0 and depth > 0):
+        return dict(ok=False, r2=None)
+    r2 = float(R * np.sqrt(depth / 1.2))
+    return dict(ok=bool(r2 > RP_MAX_RSUN and depth >= V_DEPTH and np.isfinite(tmax) and T <= DUR_MARGIN * tmax), r2=r2)
 
 
 # ------------------------------------------------------------------------------------------------ classes
@@ -688,6 +771,27 @@ def classify(t, f, sec, det, star):
     eclipse_better = bool(np.isfinite(dbic) and dbic <= BIC_CUT)
     tmax = duration_bound(P_adopt, star.get("R", np.nan), star.get("logg", np.nan))
     ew = {}
+    r4 = {}
+    if FIX_R4B and np.isfinite(duty) and duty >= DUTY_EW and D <= QMAX * P_adopt:
+        de, wave = distinct_eclipses(t, f, P_adopt, t0a, D, d1)
+        r4["b"] = dict(de, duty_before=duty)
+        if de["ok"]:                                # §15 (b): wave removed, then every locked class rule as before
+            fw = f - wave
+            t0w = t0a + de["shift"] * P_adopt
+            duty_w = duty_cycle(t, fw, P_adopt, t0w, de["d1"])
+            r4["b"]["duty_after"] = duty_w
+            left = 2 * de["T"] / P_adopt + 4 / 50   # what two eclipses can cover, + one partly covered bin per edge
+            r4["b"]["duty_eclipses"] = left
+            if np.isfinite(duty_w) and duty_w < DUTY_EW and duty_w <= left + 1e-9:
+                r4["b"]["used"] = True
+                f, t0a, duty = fw, t0w, duty_w
+                d1, T1, Tf = de["d1"], de["T"], de["Tf"]
+                sc = secondary_scan(t, f, P_adopt, t0a, max(min(D, T1), 0.02))
+                v_shape = bool(T1 > 0 and Tf / T1 < V_FLAT)
+                big, v_deep = bool(d1 >= DEEP_EB), bool(v_shape and d1 >= V_DEPTH)
+                m = measure(t, f, sec, P_adopt, t0a, max(T1, 0.02)) or dict(n_transits=0)
+                n_prim = int(m.get("n_transits", 0))
+                eclipse_better = True               # model E beat the wave-only model
     cls, why = "eclipse-like, not confirmed", ""
     if np.isfinite(duty) and duty >= DUTY_EW:
         tmin = t0a
@@ -708,7 +812,19 @@ def classify(t, f, sec, det, star):
         why = ", ".join(w for w, ok in (("deep", big), ("V-shape", v_deep), ("odd/even", oe_sig)) if ok)
         if np.isfinite(tmax) and T1 > DUR_MARGIN * tmax:
             cls, why = "variable, not a binary", f"eclipse {T1:.3f} d > 1.3 × {tmax:.3f} d (§4.4)"
-    return dict(cls=cls, why=why, P_adopt=float(P_adopt), P_bls=float(P), t0=float(t0a), twin_ambiguous=ambiguous,
+    if cls == "eclipse-like, not confirmed" and FIX_R4C1:
+        h = second_at_half(t, f, P_adopt, t0a, D, sc, d1, star)
+        r4["c1"] = h
+        if h["found"] and n_prim >= 2:
+            cls, why = "EB-2", "secondary at phase 0.5 (§15 c1)"
+            sc = dict(sc, found=True, phi2=0.5, z=h["z"], z_crit=h["z_crit"], depth=h["depth"], n_events=h["n_events"])
+    if cls == "eclipse-like, not confirmed" and FIX_R4C2:
+        b_ = too_big_for_planet(d1, T1, tmax, star)
+        r4["c2"] = b_
+        if b_["ok"]:
+            cls = "EB-T" if ambiguous and n_prim >= 4 else "EB-1"
+            why = f"eclipsing body ≥ {b_['r2']:.2f} R☉, too large for a planet (§15 c2)"
+    return dict(r4=r4, cls=cls, why=why, P_adopt=float(P_adopt), P_bls=float(P), t0=float(t0a), twin_ambiguous=ambiguous,
                 twin_oe_z=oe["z"], twin_dur_z=dz, twin_off_half=off_half, depth1=d1, D1=T1, Tflat=Tf, v_shape=v_shape,
                 n_prim=n_prim, sec_found=bool(sc["found"]), sec_z=sc.get("z"), phi2=sc.get("phi2"),
                 depth2=sc.get("depth"), n_sec=sc.get("n_events"), ecosw=(float(np.pi / 2 * (sc["phi2"] - 0.5))

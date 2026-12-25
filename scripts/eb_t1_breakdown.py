@@ -4,14 +4,14 @@ match rule as eb_run.score(): |P_adopt / (m · P_cat) − 1| < 0.5 %, m = 1, or 
 A star counts as exact if any detection matches at m = 1; otherwise "P or 2P" if one matches at ½ or 2.
 Also: how many "P or 2P" matches got the flag from the period clean-up's Rule B. Counts only.
 
-    python scripts/eb_t1_breakdown.py [stage]      (default T1pp) → results/eb_search/T1_breakdown.md
+    python scripts/eb_t1_breakdown.py [stage]      (default T1ppp) → results/eb_search/T1_breakdown.md
 """
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 import pandas as pd
 import eb_run as R
 
-st = sys.argv[1] if len(sys.argv) > 1 else "T1pp"
+st = sys.argv[1] if len(sys.argv) > 1 else "T1ppp"
 t1 = pd.read_csv(os.path.join(R.ROOT, R.STAGES[st]))
 cnt = {g: dict(n=0, exact=0, por2=0, por2_ruleB=0) for g in ("detached", "all")}
 for _, s in t1.iterrows():

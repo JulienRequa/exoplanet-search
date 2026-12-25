@@ -1,0 +1,11 @@
+population            n  binary before  after  EW-like before  after  errors  detections changed by fix
+rotator_harm        100              0      0              61     61       0  {}
+rotator_spots       100              2      2              55     55       0  {}
+pulsator             30              0      0              30     30       0  {}
+noise               140              0      0               0      0       0  {}
+contact              40              0      0              39     39       0  {}
+planet               80             14     14               0      0       0  {}
+det_wave             60             22     52              45     27       0  {'b': 46}
+det_weak_second      50             15     15               0      0       0  {}
+det_big_shallow      50             18     32               0      0       0  {'c2': 14}
+1094 s

@@ -2,7 +2,7 @@
 clean-up (round 3) acted on real catalogue binaries: matches it made, and matches it broke (period right before the
 clean-up, wrong after). Same match rule as eb_run.score().
 
-    python scripts/eb_t1_misses.py [stage]      (default T1pp) → results/eb_search/T1_misses.md
+    python scripts/eb_t1_misses.py [stage]      (default T1ppp) → results/eb_search/T1_misses.md
 """
 import os, sys
 from collections import Counter
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 import pandas as pd
 import eb_run as R
 
-st = sys.argv[1] if len(sys.argv) > 1 else "T1pp"
+st = sys.argv[1] if len(sys.argv) > 1 else "T1ppp"
 t1 = pd.read_csv(os.path.join(R.ROOT, R.STAGES[st]))
 ok = lambda q, m: abs(q / m - 1) < 0.005
 def match(c, P):

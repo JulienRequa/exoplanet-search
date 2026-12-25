@@ -1,0 +1,6 @@
+as round 3 (T1 fails, T2/T3 pass): starts True, config 'round 4' (rule §15.4), markers ['TESTS_FAIL'], flags [('T2ppp', True, True, True, False), ('A', True, True, True, False), ('B3', True, True, True, False)]
+T2 fails: starts True, config 'round 3, clean-up off' (rule §15.4), markers ['TESTS_FAIL'], flags [('T2ppp', True, True, True, False), ('A', False, False, False, False), ('B3', False, False, False, False)]
+T3 fails: starts True, config 'round 3, clean-up off' (rule §15.4), markers ['TESTS_FAIL'], flags [('T2ppp', True, True, True, False), ('A', False, False, False, False), ('B3', False, False, False, False)]
+fallback: starts True, config 'round 4' (fallback), markers ['TESTS_FALLBACK', 'TESTS_PASS'], flags [('T2ppp', True, True, True, False), ('A', True, True, True, False), ('B3', True, True, True, False)]
+all pass: starts True, config 'round 4' (all pass), markers ['TESTS_PASS'], flags [('T2ppp', True, True, True, False), ('A', True, True, True, False), ('B3', True, True, True, False)]
+T3 > 2 % errors: starts True, config 'round 3, clean-up off' (rule §15.4), markers ['TESTS_FAIL'], flags [('T2ppp', True, True, True, False), ('A', False, False, False, False), ('B3', False, False, False, False)]
