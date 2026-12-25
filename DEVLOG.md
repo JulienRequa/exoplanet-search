@@ -2068,3 +2068,10 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   search output; 30/30 stage-A stars identical files (results/eb_r2_build_2026-12-24/speed_fix_*). Applied after T3'
   was scored, with one planned stop/restart (STOPPED file); stars running at the stop are redone. No rule, threshold,
   order, storage floor, download method, stream count or prefetch setting changed; the lock gets the new eb_run.py md5.
+- 2026-12-24 22:02 round-2 tests scored (counts only; results/eb_search/TESTS.md): T1′ FAIL — detached 75/100 at the
+  catalogue period (bar ≥ 90 %), all 137/200 (bar ≥ 80 %); round 1 was 62/100 and 124/200. T2′ PASS (1/200 binary,
+  10 EW-like). T3′ PASS (9/1,200 binary). Flagged as off: T3′ edge pile-up 4 of 10 binary-class detections. Nothing
+  started; waiting for Julien. Diagnosis of the 25 detached misses, counts only, nothing changed: 10 no binary call
+  (3 no detection, 3 EW-like, 3 "eclipse-like, not confirmed", 1 "variable"); 7 binary at 2× the catalogue period;
+  6 binary at another period (¼, ⅕, 0.55, 0.8, 9×); 2 binary at the right period but off by 0.8–1.9 % (bar 0.5 %).
+  The speed-only change (0024561) was applied after scoring, with no run going.

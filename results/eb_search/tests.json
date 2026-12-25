@@ -1,0 +1,1 @@
+{"T1p": {"detached": "75/100", "all": "137/200", "passed": false, "errors": 0, "edge": "15/177 binary-class"}, "T2p": {"searched": 200, "binary_class": 1, "ew_like": 10, "passed": true, "errors": 0, "edge": "0/1 binary-class"}, "T3p": {"searched": 1200, "binary_class": 9, "ew_like": 81, "passed": true, "errors": 0, "edge": "4/10 binary-class"}}
