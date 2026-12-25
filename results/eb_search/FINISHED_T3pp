@@ -1,0 +1,1 @@
+2026-12-25 04:28 {"stage": "T3pp", "n": 1200, "done": 1200, "status": {"ok": 1200}, "network_first_pass": 0, "network_still_failed": 0, "detections_by_class": {"variable, not a binary": 100, "EW-like": 85, "eclipse-like, not confirmed": 32, "EB-1": 5, "EB-T": 2, "edge, not confirmed": 2, "EB-2": 2}, "categories": {}, "low_confidence": 136, "mean_seconds": 11.9}

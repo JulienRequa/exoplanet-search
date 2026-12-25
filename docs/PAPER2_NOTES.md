@@ -80,3 +80,19 @@ to average out random scatter, and it can't remove a shift that repeats in every
 
 **For the paper.** Report as a negative methods result plus this open question: combining sectors does not help
 when the dominant error repeats in every sector. Diagnosing it would be new work and needs Julien's approval.
+
+## EB search: exact-period vs "P or 2P" matches in the catalogue-binary test (2026-12-25)
+Report only; no rule changed. Same match rule as the scoring (within 0.5 % at the catalogue period, or at ½ / 2× only
+when the search itself flagged "P or 2P").
+
+| test | group | matched | exact period | "P or 2P" | of which from the period clean-up's Rule B |
+|---|---|---|---|---|---|
+| T1′ (round 2) | detached | 75/100 | 64 | 11 | – |
+| T1′ (round 2) | all | 137/200 | 121 | 16 | – |
+| T1″ (round 3) | detached | 77/100 | 71 | 6 | 0 |
+| T1″ (round 3) | all | 132/200 | 125 | 7 | 0 |
+
+Called a binary at any period in T1″: detached 87/100, all 151/200. Round 3's period clean-up changed 19 correct
+periods to ½× on real near-twin, circular, deep EB-2 pairs (depth ratio 0.60–0.85), though the simulation changed
+0 of 519; it fixed 27. For the paper: a Δχ² harmonic test calibrated on simulated trapezoid eclipses is
+over-confident on real high-signal eclipses, where the shape model's misfit dominates χ².

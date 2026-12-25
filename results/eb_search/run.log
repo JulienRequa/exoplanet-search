@@ -18,3 +18,15 @@
 2026-12-24 22:02:07 T3p: network re-run pass: 0 stars
 2026-12-24 22:02:08 T3p FINISHED: 1200 stars done
 2026-12-24 22:02:08 tests did not all pass (or something looked off): nothing starts; waiting for Julien
+2026-12-25 00:44:30 T1pp: 200 stars to do
+2026-12-25 01:34:13 paused (power unplugged); running stars stopped, redone later; nothing reading the SSD
+2026-12-25 01:34:33 resumed
+2026-12-25 02:42:14 T1pp: network re-run pass: 0 stars
+2026-12-25 02:42:15 T1pp FINISHED: 200 stars done
+2026-12-25 02:42:37 T2pp: 200 stars to do
+2026-12-25 02:57:15 T2pp: network re-run pass: 0 stars
+2026-12-25 02:57:16 T2pp FINISHED: 200 stars done
+2026-12-25 02:57:40 T3pp: 1200 stars to do
+2026-12-25 04:28:19 T3pp: network re-run pass: 0 stars
+2026-12-25 04:28:20 T3pp FINISHED: 1200 stars done
+2026-12-25 04:28:20 tests did not all pass (or something looked off): nothing starts; waiting for Julien

@@ -2091,3 +2091,20 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   period vs "P or 2P", same match rule as scoring. It is a separate script, so the locked eb_run.py is untouched
   while round 3 runs. Check on round-2 T1′ reproduces the scored totals: detached 75/100 = 64 exact + 11 "P or 2P";
   all 137/200 = 121 exact + 16 "P or 2P".
+- 2026-12-25 04:28 round-3 tests scored (counts only; results/eb_search/TESTS.md): T1″ FAIL — detached 77/100 at the
+  catalogue period (bar ≥ 90 %), all 132/200 (bar ≥ 80 %). T2″ PASS (2/200 binary, 13 EW-like). T3″ PASS (8/1,200).
+  Errors 0/0/0; edge check fine (T1″ 1/160 binary-class). Fallback does NOT apply: binary at any period is detached
+  87/100 (needs ≥ 90) and all 151/200 (needs ≥ 160). Nothing started; waiting for Julien.
+  Breakdown (Julien's request, no rule change): detached 77 = 71 exact + 6 "P or 2P" (0 from Rule B); all 132 = 125
+  exact + 7 "P or 2P" (0 from Rule B). Round 2 for comparison: detached 75 = 64 + 11; all 137 = 121 + 16.
+  Misses (scripts/eb_t1_misses.py → results/eb_search/T1_misses.md, counts only): detached 23 = 7 binary at ½× the
+  catalogue period, 2 at 2×, 1 just off, 4 no detection, 9 no binary call (6 "eclipse-like, not confirmed", 1 EW-like,
+  1 edge, 1 variable). All 68: 23 EW-like, 17 "eclipse-like, not confirmed", 12 at ½×, 4 no detection, 4 variable,
+  others ≤ 3.
+  Finding: the period clean-up's Rule A changed 19 periods that were right before it to ½× (12 detached, 7 other),
+  and fixed 27. All 19 are EB-2 near-twin pairs (secondary/primary depth 0.60–0.85, circular: phase 0.49–0.51, deep
+  3–47 %); the Δχ² gains at ½× were 10²–2×10⁵ against a cut of ~14. The simulation said 0 of 519 — so on real, deep,
+  high-signal eclipses the trapezoid shape does not fit well enough and the χ² test is far too confident. The design
+  promise "never change a correct period" did not hold on real stars. Using the pre-clean-up periods would give
+  detached 80/100, all 138/200 — still a fail; even perfect periods would cap at 87 and 151 (the any-period counts),
+  below both bars. So the remaining gap is mostly stars never called a binary, not periods. Nothing was changed.

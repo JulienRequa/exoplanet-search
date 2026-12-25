@@ -1,0 +1,1 @@
+2026-12-25 02:57 {"stage": "T2pp", "n": 200, "done": 200, "status": {"ok": 200}, "network_first_pass": 0, "network_still_failed": 0, "detections_by_class": {"variable, not a binary": 27, "EW-like": 13, "eclipse-like, not confirmed": 2, "EB-2": 2}, "categories": {}, "low_confidence": 32, "mean_seconds": 11.2}
