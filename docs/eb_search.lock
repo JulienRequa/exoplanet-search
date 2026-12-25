@@ -48,3 +48,7 @@ results/eb_r3_build_2026-12-24/period_cleanup_proto.py 71fb6acf60e98da50d3448bd3
 results/eb_r3_build_2026-12-24/eccentric_synthetic_r3.py 7d678e06358aafaf660dc2e662220c2c
 results/eb_r3_build_2026-12-24/r3_realstar_test.py 3a130d0431960e923eb21f2f797eef0a
 results/eb_r3_build_2026-12-24/dev_stars_r3.py a14838444e239376ae11990d7a1bd026
+# 2026-12-25 round-3 fresh tests drawn AFTER the lock above (scripts/eb_retest3_draw.py, T1″ → T2″ → T3″), before any run:
+data/eb_retest_T1pp_r3.csv b5687def66b46e690910541f6181f2e8
+data/eb_retest_T2pp_r3.csv 395e2f7372fd89b7a71250a708022027
+data/eb_retest_T3pp_r3.csv 8098e0579c9e5641a5710b89a0b87da8

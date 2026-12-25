@@ -2083,3 +2083,7 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   Rule B (near-equal pairs at depth ratio 0.9 mostly become "P or 2P"). Fallback written into scoring. Checks:
   eccentric synthetics unchanged; 30 real stars 0 errors, identical; dev stars as round 2 except one false
   positive's period now at its catalogue value. Round-2 results moved to results/eb_search/round2_2026-12-24/.
+- 2026-12-25 round-3 fresh tests drawn after the lock (d746c84): T1″ 200 binaries (eligible 1,238 detached, 1,638
+  other); T2″ 200 VSX variables (650 tried; 173 ROT, 9 DSCT, 7 ACV, 5 BY, 4 GDOR, 1 RRC, 1 RRAB); T3″ 1,200 stars at
+  positions 51,232–52,433 (2 test stars skipped; 2.94 sectors on average). No star used in any earlier test or stage A.
+  Batch 3 runs 47573 stars.
