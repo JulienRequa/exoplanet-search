@@ -2123,3 +2123,6 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   T2p: VSX candidates 41072, tried 673, kept 200; skipped {'no 2-min data': 356, 'no TIC within 2"': 38, "eclipsing type within 2'": 22, 'excluded': 57}
   types {'ROT': 180, 'DSCT': 6, 'ACV': 5, 'GDOR': 3, 'SPB': 3, 'RRC': 1, 'BY': 1, 'RRAB': 1}
   pool 588387; checks passed (stage B, batch 2, T3′ and T3″ match); T3‴: positions 52434–53633, 1200 stars, 0 test stars skipped; single-sector 600; mean sectors 2.88
+- 2026-12-25 worker rule (Julien; design §16): 4 workers at all times, 3 only below 0.8 GB available memory or ≥ 1 GB/min
+  of swap writes. Applied after the round-4 tests were scored, with one stop/restart at the start of stage A (stars
+  running at the stop are redone). Speed only.

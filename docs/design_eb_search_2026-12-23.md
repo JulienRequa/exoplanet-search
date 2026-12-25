@@ -499,3 +499,11 @@ not evidence that the fixes work; only the fresh T1‴/T2‴/T3‴ are. Switches
    used before: T1‴ 200 catalogue binaries, T2‴ 200 VSX variables, T3‴ 1,200 flipped stars continuing the fixed order
    after T3″ (refuses unless T3′ and T3″ are rebuilt exactly). Batch 3 drops them at run time. Then stage A → B → batch
    2 → batch 3 as locked in §13.
+
+## 16. Workers (Julien 2026-12-25) — replaces §13.5; speed only
+4 workers at all times, also while the Mac is in use. 3 only while available memory (free + inactive + speculative) is
+below 0.8 GB or the Mac swaps heavily, taken as ≥ 1 GB written to swap per minute (about 0.13 GB/min was measured with
+3 workers in normal running); back to 4 after 3 clear one-minute checks in a row. A running star is never stopped for
+this. Switches are logged in run.log and given in the daily report. Applied after the round-4 tests were scored, at the
+start of stage A. No search rule, threshold, star order or storage floor changes; §13's test found 3 and 4 workers give
+identical results.

@@ -173,42 +173,46 @@ def why_paused():
     return r
 
 
-_W = {"n": None, "t": 0.0}
-
-
-def user_idle_s():
-    try:
-        out = subprocess.run(["ioreg", "-c", "IOHIDSystem"], capture_output=True, text=True, timeout=20).stdout
-        v = [int(l.split("=")[-1]) for l in out.splitlines() if "HIDIdleTime" in l]
-        return v[0] / 1e9 if v else 1e9
-    except Exception:
-        return 0.0
+_W = {"n": None, "t": 0.0, "swap": None, "ok": 0}
 
 
 def mem_avail_gb():
+    return vm()[0]
+
+
+def vm():
+    """→ (available memory GB: free + inactive + speculative; total swapped out so far, GB), or (None, None)."""
     try:
         out = subprocess.run(["vm_stat"], capture_output=True, text=True, timeout=20).stdout
         page = int(out.split("page size of ")[1].split()[0])
         get = lambda k: int(next(l for l in out.splitlines() if l.startswith(k)).split(":")[1].strip(" ."))
-        return (get("Pages free") + get("Pages inactive") + get("Pages speculative")) * page / 1e9
+        return (get("Pages free") + get("Pages inactive") + get("Pages speculative")) * page / 1e9, get("Swapouts") * page / 1e9
     except Exception:
-        return 0.0
+        return None, None
 
 
 def n_workers():
-    """§13 (Julien 2026-12-24): 4 workers only while Julien is not using the Mac (no keyboard/mouse for 10 min) and
-    ≥ 3 GB memory stays available; otherwise 3 (≥ 4 of 8 cores free). Checked once a minute; running stars are never
-    stopped by this — it only decides whether a new star may start."""
+    """§16 (Julien 2026-12-25): 4 workers at all times, also while the Mac is in use. 3 when available memory is below
+    0.8 GB or the Mac swaps heavily (≥ 1 GB written to swap per minute); back to 4 after 3 clear checks in a row.
+    Checked once a minute; running stars are never stopped by this — it only decides whether a new star may start.
+    If memory cannot be read, 3. Every switch is written to run.log for the daily report."""
     c = cfg()
     w = int(c.get("workers", WORKERS))
     if w <= WORKERS:
         return w
-    if time.monotonic() - _W["t"] > 60 or _W["n"] is None:
-        busy = user_idle_s() < 600 or mem_avail_gb() < float(c.get("min_free_mem_gb", 3.0))
-        n = WORKERS if busy else w
-        if n != _W["n"] and _W["n"] is not None:
-            say(f"workers {_W['n']} → {n} ({'Mac in use or memory low' if busy else 'Mac idle, memory OK'})")
-        _W.update(n=n, t=time.monotonic())
+    now = time.monotonic()
+    if _W["n"] is None or now - _W["t"] > 60:
+        mem, sw = vm()
+        rate = (sw - _W["swap"]) * 60 / (now - _W["t"]) if sw is not None and _W["swap"] is not None else 0.0
+        low = mem is None or mem < float(c.get("min_free_mem_gb", 0.8))
+        heavy = rate >= float(c.get("max_swap_gb_per_min", 1.0))
+        _W["ok"] = 0 if low or heavy else _W["ok"] + 1
+        old = _W["n"]
+        n = WORKERS if low or heavy else w if old is None or _W["ok"] >= 3 else old
+        if n != old and (old is not None or n != w):
+            m = "unknown" if mem is None else f"{mem:.2f} GB"
+            say(f"workers {old or w} → {n} (memory available {m}, swap {rate:.2f} GB/min)")
+        _W.update(n=n, t=now, swap=sw)
     return _W["n"]
 
 

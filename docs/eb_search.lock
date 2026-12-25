@@ -3,7 +3,7 @@
 # 2026-12-24 ROUND 2 (Julien): F-a…F-e, build fixes a + b, fix c off by pre-set rule (§12); scale-up: batch 3, school
 #   nights after Jan 2 18:00 PT, 150 GB storage line, 4th worker when the Mac is idle (§13). Locked before the fresh
 #   tests T1′/T2′/T3′ are drawn; their lists are added below after the draw, before any run.
-docs/design_eb_search_2026-12-23.md 87596225ce29e3e4aba887df9e63c483
+docs/design_eb_search_2026-12-23.md f47a5cee4528da587c46d416c2f78a45
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
 scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
 data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
@@ -14,10 +14,10 @@ scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
-scripts/eb_run.py 515ea47e1ca47ca4c2feddd21b92fff8
+scripts/eb_run.py 0c7dcd19a3e0f5b386e1ac1a0efb6fab
 scripts/eb_search.py 6fbe1724e8dc85cc9127c591f1159207
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
-docs/eb_search_config.json 9106a8a35a8c9a77587b85009b535435
+docs/eb_search_config.json 81f57d09c6f2f80869b6c5d718ce6877
 docs/eb_proposals_2026-12-23.md 5ba37468596ee58410ca51e94babfcf6
 data/eb_test_T1_2026-12-23.csv ba2c691db6d71eb885e43e2669dbd2f6
 data/eb_test_T2_2026-12-23.csv efec5751accf1bf6e621d18b6a6c36b1
@@ -62,3 +62,5 @@ results/eb_r4_build_2026-12-25/score_rules_test.py 5e790735c0c5abd3dcd6b53cb02db
 data/eb_retest_T1ppp_r4.csv 84752eac7657e3dffba00e484d33e169
 data/eb_retest_T2ppp_r4.csv 081831d9d8f86db842256c29ec13005b
 data/eb_retest_T3ppp_r4.csv ba45bc02b3fd67da4d83d460e1033987
+# 2026-12-25 worker rule §16 (Julien): 4 workers always with a memory guard; speed only. Old eb_run.py md5 515ea47e1ca47ca4c2feddd21b92fff8
+#   ran T1‴/T2‴/T3‴.
