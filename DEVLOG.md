@@ -2087,3 +2087,7 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   other); T2″ 200 VSX variables (650 tried; 173 ROT, 9 DSCT, 7 ACV, 5 BY, 4 GDOR, 1 RRC, 1 RRAB); T3″ 1,200 stars at
   positions 51,232–52,433 (2 test stars skipped; 2.94 sectors on average). No star used in any earlier test or stage A.
   Batch 3 runs 47573 stars.
+- 2026-12-25 report-only breakdown (Julien; no rule change): scripts/eb_t1_breakdown.py splits T1 matches into exact
+  period vs "P or 2P", same match rule as scoring. It is a separate script, so the locked eb_run.py is untouched
+  while round 3 runs. Check on round-2 T1′ reproduces the scored totals: detached 75/100 = 64 exact + 11 "P or 2P";
+  all 137/200 = 121 exact + 16 "P or 2P".
