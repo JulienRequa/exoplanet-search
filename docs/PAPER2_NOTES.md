@@ -96,3 +96,18 @@ Called a binary at any period in T1″: detached 87/100, all 151/200. Round 3's 
 periods to ½× on real near-twin, circular, deep EB-2 pairs (depth ratio 0.60–0.85), though the simulation changed
 0 of 519; it fixed 27. For the paper: a Δχ² harmonic test calibrated on simulated trapezoid eclipses is
 over-confident on real high-signal eclipses, where the shape model's misfit dominates χ².
+
+## EB search limitation: some planets are called binaries (2026-12-25)
+The search looks for eclipses and does not try to separate planets from stars, so a planet can get a binary class.
+
+| planets | called a binary (EB-2, EB-T or EB-1) before round 4 | after round 4 |
+|---|---|---|
+| simulated | 14/80 (17.5 %) | 14/80 (17.5 %) |
+| dev confirmed/known planets (data/dev_v3.csv, the 97 of 100 with files) | 4/97 (4.1 %) | 4/97 (4.1 %) |
+
+"Before" is round 3 with the period clean-up off. Round 4's fixes neither caused nor cured this. The simulated planets
+are not a fair sample of real ones (0.6–2.1 R_Jup, 1–12 d orbits, many with a faint second eclipse), so 17.5 % is not an
+expected rate for the real search. Source: results/eb_r4_build_2026-12-25/ (r4_sim.out, r4_dev.out).
+
+**Rule for the paper and the lists (Julien 2026-12-25):** any binary call on a TOI or planet-candidate host goes to
+manual review before it is called a false positive. The binary class alone is not evidence against a planet.
