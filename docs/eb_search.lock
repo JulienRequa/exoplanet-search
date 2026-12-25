@@ -3,7 +3,7 @@
 # 2026-12-24 ROUND 2 (Julien): F-a…F-e, build fixes a + b, fix c off by pre-set rule (§12); scale-up: batch 3, school
 #   nights after Jan 2 18:00 PT, 150 GB storage line, 4th worker when the Mac is idle (§13). Locked before the fresh
 #   tests T1′/T2′/T3′ are drawn; their lists are added below after the draw, before any run.
-docs/design_eb_search_2026-12-23.md 665d93433936f6541674c5df36cf57db
+docs/design_eb_search_2026-12-23.md 5e85e4c9b69aac08b731e455848d015b
 data/eb_stageA_targets_2026-12-23.csv 7a4475e16c4368c94101956c4481743c
 scripts/eb_stageB_draw.py bc420d08f06d64229fc650ac76785291
 data/eb_stageB_sample_2026-12-23.csv 27d0c3bd5d9d785ff83c1b9771623d1a
@@ -14,10 +14,10 @@ scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
-scripts/eb_run.py 8db76c9071fd9631214d8d4001f08153
-scripts/eb_search.py 5143009b0766303cf324fe9479b397af
+scripts/eb_run.py dd46c70383a0f17d9d674144bd78b3a6
+scripts/eb_search.py fb3cd474a1585571baab29ae9907805d
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
-docs/eb_search_config.json 4730c804bf3513a3b17f32660ee4a5e0
+docs/eb_search_config.json f9ba5f2fd3ab394e9fd9ddb1ca8f17d3
 docs/eb_proposals_2026-12-23.md 5ba37468596ee58410ca51e94babfcf6
 data/eb_test_T1_2026-12-23.csv ba2c691db6d71eb885e43e2669dbd2f6
 data/eb_test_T2_2026-12-23.csv efec5751accf1bf6e621d18b6a6c36b1
@@ -40,3 +40,11 @@ data/eb_retest_T3p_2026-12-24.csv d208523bb8e5bd37c86454a33cb499b8
 # folder search runs once per stage, not once per star; no rule, threshold, order or storage line changed. Old md5
 # 7c7a591642feff3a8571b917daf92c31 (T1', T2', T3' and stage A up to the restart ran on it); identical-results test in
 # results/eb_r2_build_2026-12-24/speed_fix_test.out.
+# 2026-12-25 ROUND 3 LOCK (design §14), committed before T1″/T2″/T3″ are drawn and before any round-3 run:
+scripts/eb_retest3_draw.py 2fa92a0ffe1243216d427449160ae109
+results/eb_r3_build_2026-12-24/period_cleanup_sim.py 91b315deac862c376d67284ab3119115
+results/eb_r3_build_2026-12-24/period_cleanup_sim_lc.py 5171d7977a9a1afa7d5bc2fa63dd112b
+results/eb_r3_build_2026-12-24/period_cleanup_proto.py 71fb6acf60e98da50d3448bd36fd31d5
+results/eb_r3_build_2026-12-24/eccentric_synthetic_r3.py 7d678e06358aafaf660dc2e662220c2c
+results/eb_r3_build_2026-12-24/r3_realstar_test.py 3a130d0431960e923eb21f2f797eef0a
+results/eb_r3_build_2026-12-24/dev_stars_r3.py a14838444e239376ae11990d7a1bd026

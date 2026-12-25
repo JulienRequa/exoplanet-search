@@ -2075,3 +2075,11 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   (3 no detection, 3 EW-like, 3 "eclipse-like, not confirmed", 1 "variable"); 7 binary at 2× the catalogue period;
   6 binary at another period (¼, ⅕, 0.55, 0.8, 9×); 2 binary at the right period but off by 0.8–1.9 % (bar 0.5 %).
   The speed-only change (0024561) was applied after scoring, with no run going.
+- 2026-12-24/25 round 3 (Julien: period clean-up, edge fix, pre-set fallback; design §14). Asked one question before
+  locking: all round-2 edge flags were at the longest box, not the period edges; Julien chose the box-edge test (a
+  change made after seeing results, labelled in §14.3). Built behind fixes_r3: (a) period clean-up — simulation 0/519
+  correct periods changed, 304/320 wrong periods fixed (same counts on prototype and built code); (b) period-edge flag
+  with the locked 1.1 bin width at both ends; box-edge test for the pile-up check; (c) F-c defers to (a) through
+  Rule B (near-equal pairs at depth ratio 0.9 mostly become "P or 2P"). Fallback written into scoring. Checks:
+  eccentric synthetics unchanged; 30 real stars 0 errors, identical; dev stars as round 2 except one false
+  positive's period now at its catalogue value. Round-2 results moved to results/eb_search/round2_2026-12-24/.

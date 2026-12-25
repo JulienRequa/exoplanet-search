@@ -51,10 +51,12 @@ STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12
           "T3": "data/eb_stageA_targets_2026-12-23.csv", "A": "data/eb_stageA_targets_2026-12-23.csv",
           "B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv",
           "T1p": "data/eb_retest_T1p_2026-12-24.csv", "T2p": "data/eb_retest_T2p_2026-12-24.csv",
-          "T3p": "data/eb_retest_T3p_2026-12-24.csv", "B3": "data/eb_batch3_order_2026-12-24.csv"}
+          "T3p": "data/eb_retest_T3p_2026-12-24.csv", "B3": "data/eb_batch3_order_2026-12-24.csv",
+          "T1pp": "data/eb_retest_T1pp_r3.csv", "T2pp": "data/eb_retest_T2pp_r3.csv",
+          "T3pp": "data/eb_retest_T3pp_r3.csv"}
 RUN_LATE = ("B", "B2", "B3")                       # §13: cutoff Jan 2 18:00 PT, then school nights, in this order
-TEST_STAGES = ("T1", "T2", "T3", "T1p", "T2p", "T3p")
-FLIPPED = ("T3", "T3p")
+TEST_STAGES = ("T1", "T2", "T3", "T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp")
+FLIPPED = ("T3", "T3p", "T3pp")
 B2DIR = os.path.join(X.EXODATA, "eb_search_B2")
 B2_KEEP_GB = 150.0                                 # batch 2: keep light curves only while ≥ 150 GB free (§11.5)
 KEEP_GB = 150.0                                    # §13 (Julien 2026-12-24): B, B2, B3 keep files only while ≥ 150 GB free
@@ -71,7 +73,14 @@ def round2():
     return bool(cfg().get("fixes_r2"))
 
 
+def round3():
+    """§14 (Julien 2026-12-24): period clean-up, period-edge flag, box-edge test; tests are T1″/T2″/T3″."""
+    return bool(cfg().get("fixes_r3"))
+
+
 def tests():
+    if round3():
+        return ("T1pp", "T2pp", "T3pp")
     return ("T1p", "T2p", "T3p") if round2() else ("T1", "T2", "T3")
 
 
@@ -82,6 +91,7 @@ def set_flags(E):
     E.FB_LEE = E.FB_REPEAT = bool(c.get("fb_corrected"))
     E.SCAN_CLEAR = bool(c.get("scan_clear"))
     E.TWIN_ONE = bool(c.get("twin_one"))
+    E.FIX_R3 = bool(c.get("fixes_r3"))
 
 
 def md5(p):
@@ -237,7 +247,7 @@ def rows(stage):
         d = d.sort_values("order")
     if stage == "B3":                              # §13: T1′/T2′/T3′ stars (drawn after the lock) never run in batch 3
         tt = set()
-        for k in ("T1p", "T2p", "T3p"):
+        for k in ("T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp"):   # §14: round-3 test stars too
             f = os.path.join(ROOT, STAGES[k])
             if os.path.exists(f):
                 tt |= set(pd.read_csv(f)["tic"].astype(int))
@@ -482,7 +492,7 @@ class Prefetch:
 
 def run_units(stage, todo, retry_pass=False):
     c = cfg()
-    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "B", "B2", "B3") and c.get("prefetch")) else None
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp", "B", "B2", "B3") and c.get("prefetch")) else None
     byt = {int(r["tic"]): r for r in rows(stage)}
     running, attempts = {}, {}
     todo = list(todo)
@@ -582,6 +592,8 @@ def edge_count(ds):
     """§4.3 edge pile-up; F-e (§12, after seeing the round-1 tests): only binary-class detections count."""
     if round2():
         ds = [d for d in ds if d["cls"]["cls"] in BINARY]
+    if round3():        # §14 box-edge test (after seeing round 2): the longest box counts only if it cut the eclipse short
+        return sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"].get("box_cut")), len(ds)
     return sum(1 for d in ds if d["cls"]["edge_short"] or d["cls"]["edge_long"]), len(ds)
 
 
@@ -678,12 +690,17 @@ def score():
     s1, s2, s3 = tests()
     res, off = {}, []
     t1 = pd.read_csv(os.path.join(ROOT, STAGES[s1]))
-    rec_det, rec_all = [], []
+    rec_det, rec_all, any_det, any_all = [], [], [], []
     for _, s in t1.iterrows():
         r = record(s1, s["tic"])
+        anyp_bin = anyp_all = False
         hit_bin = hit_any = False
         for d in best_det(r):
             c = d["cls"]
+            if c["cls"] in BINARY:                              # §14 fallback: called a binary at any period
+                anyp_bin = True
+            if c["cls"] in BINARY or (c["cls"] == "EW-like" and s["morph"] >= 0.7):
+                anyp_all = True
             Pa, Pc = c["P_adopt"], s["P_cat"]
             ms = (1.0,) + ((0.5, 2.0) if c["twin_ambiguous"] else ())
             if any(abs(Pa / (m * Pc) - 1) < 0.005 for m in ms):
@@ -692,11 +709,13 @@ def score():
                 if c["cls"] in BINARY or (c["cls"] == "EW-like" and s["morph"] >= 0.7):
                     hit_any = True
         if s["group"] == "detached":
-            rec_det.append(hit_bin)
-        rec_all.append(hit_any)
+            rec_det.append(hit_bin); any_det.append(anyp_bin)
+        rec_all.append(hit_any); any_all.append(anyp_all)
     f_det, f_all = float(np.mean(rec_det)), float(np.mean(rec_all))
     res[s1] = dict(detached=f"{sum(rec_det)}/{len(rec_det)}", all=f"{sum(rec_all)}/{len(rec_all)}",
-                   passed=bool(f_det >= 0.90 and f_all >= 0.80))
+                   passed=bool(f_det >= 0.90 and f_all >= 0.80),
+                   detached_any_period=f"{sum(any_det)}/{len(any_det)}", all_any_period=f"{sum(any_all)}/{len(any_all)}",
+                   any_period_ok=bool(np.mean(any_det) >= 0.90 and np.mean(any_all) >= 0.80))
     for stage, binbar, ewbar in ((s2, 0.02, 0.10), (s3, 0.01, None)):
         allt = [int(r["tic"]) for r in rows(stage)]
         recs = [record(stage, t) for t in allt]
@@ -718,6 +737,10 @@ def score():
         if n and edge / n > PILEUP_FRAC:
             off.append(f"{stage}: edge pile-up {edge}/{n}")
     ok_all = all(res[s]["passed"] for s in (s1, s2, s3)) and not off
+    # §14 fallback (set by Julien 2026-12-24 before any round-3 result): T1 fails only on period accuracy, ≥ 90 % of
+    # detached and ≥ 80 % of all called binaries at any period, T2 and T3 pass, errors ≤ 2 %, edge check passes
+    fallback = bool(round3() and not ok_all and not res[s1]["passed"] and res[s1]["any_period_ok"]
+                    and res[s2]["passed"] and res[s3]["passed"] and not off)
     with open(os.path.join(PUB, "TESTS.md"), "w") as f:
         f.write(f"# EB search tests ({time.strftime('%Y-%m-%d %H:%M')}; counts only)\n\n")
         f.write(f"- {s1} catalogue binaries: detached recovered as a binary class {res[s1]['detached']} (bar ≥ 90%); "
@@ -728,10 +751,20 @@ def score():
                 f"{res[s3]['ew_like']} (reported) → {'PASS' if res[s3]['passed'] else 'FAIL'}\n")
         f.write(f"- errors: " + ", ".join(f"{s} {res[s]['errors']}" for s in (s1, s2, s3)) + "; edge: "
                 + ", ".join(f"{s} {res[s]['edge']}" for s in (s1, s2, s3)) + "\n")
-        f.write(f"- anything off: {off or 'nothing'}\n\n**{'ALL PASS' if ok_all else 'NOT ALL PASS: nothing starts'}**\n")
+        if round3():
+            f.write(f"- {s1} called a binary at any period: detached {res[s1]['detached_any_period']} (bar ≥ 90%), all "
+                    f"{res[s1]['all_any_period']} (bar ≥ 80%) (§14 fallback)\n")
+        f.write(f"- anything off: {off or 'nothing'}\n\n")
+        f.write("**ALL PASS**\n" if ok_all else "**FALLBACK APPLIES (§14): the chain starts; periods are reported as "
+                "\"may be a harmonic\"**\n" if fallback else "**NOT ALL PASS: nothing starts**\n")
+    res["fallback"] = fallback
     dump(res, os.path.join(PUB, "tests.json"))
-    open(os.path.join(PUB, "TESTS_PASS" if ok_all else "TESTS_FAIL"), "w").write(time.strftime("%Y-%m-%d %H:%M") + "\n")
-    return ok_all
+    if fallback:
+        open(os.path.join(PUB, "TESTS_FALLBACK"), "w").write(time.strftime("%Y-%m-%d %H:%M") + " periods may be a "
+                                                                  "harmonic; period accuracy in TESTS.md\n")
+    open(os.path.join(PUB, "TESTS_PASS" if (ok_all or fallback) else "TESTS_FAIL"), "w").write(
+        time.strftime("%Y-%m-%d %H:%M") + "\n")
+    return ok_all or fallback
 
 
 def auto():
@@ -740,7 +773,7 @@ def auto():
         run(s)
     if not score():
         say("tests did not all pass (or something looked off): nothing starts; waiting for Julien"); sys.exit(10)
-    say("all three tests passed: stage A starts")
+    say("tests passed" + (" by the §14 fallback (periods may be a harmonic)" if os.path.exists(os.path.join(PUB, "TESTS_FALLBACK")) else "") + ": stage A starts")
     run("A")
     if round2():                                   # §13: B, batch 2, batch 3 in order; each waits for its windows
         for s in RUN_LATE:

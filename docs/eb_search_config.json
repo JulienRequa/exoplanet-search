@@ -1,4 +1,4 @@
 {"download": "aws", "streams": 3, "prefetch": true, "split_single": true, "flat_mask": true,
- "fixes_r2": true, "fb_corrected": true, "scan_clear": true, "twin_one": false,
+ "fixes_r2": true, "fb_corrected": true, "scan_clear": true, "twin_one": false, "fixes_r3": true,
  "workers": 4, "min_free_mem_gb": 3.0,
- "_note": "Locked run settings. 2026-12-23: AWS, 3 streams, prefetch; P1 split_single and P2 flat_mask. 2026-12-24 (round 2, design §12–13): F-a…F-e on (fixes_r2), build fixes a (fb_corrected) and b (scan_clear) on, fix c (twin_one) off by the pre-set rule; 4 workers only while the Mac is idle with ≥ 3 GB memory free, else 3."}
+ "_note": "Locked run settings. 2026-12-23: AWS, 3 streams, prefetch; P1 split_single and P2 flat_mask. 2026-12-24 (round 2, design §12–13): F-a…F-e on (fixes_r2), build fixes a (fb_corrected) and b (scan_clear) on, fix c (twin_one) off by the pre-set rule; 4 workers only while the Mac is idle with ≥ 3 GB memory free, else 3. 2026-12-24 (round 3, design §14): fixes_r3 on — period clean-up (a), period-edge flag (b), box-edge test for the pile-up check; F-c defers to (a) through Rule B."}

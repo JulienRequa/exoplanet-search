@@ -1,0 +1,3 @@
+# dev stars (data/dev_v3.csv), round-2 switches + FIX_R3; per-star lines kept out (TOI names); counts:
+planets called a binary class: 0/12 (round 2: 0/12); false positives called a binary class: 3/9 (round 2: 3/9)
+only change vs round 2: one false positive's EB-1 period 1.112 d -> 2.2243 d (catalogue 2.2233 d), Rule B/A of the period clean-up

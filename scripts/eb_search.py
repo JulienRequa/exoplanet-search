@@ -119,6 +119,11 @@ FB_LEE = False            # F-b corrected (needs Julien's OK): empty = shallower
 FB_REPEAT = False         # F-b corrected (needs Julien's OK): repeat the check until no slot is empty
 SCAN_CLEAR = False        # build finding (needs Julien's OK): secondary scan skips phases whose box overlaps the primary
 TWIN_ONE = False          # build finding (needs Julien's OK): F-c also doubles when only one parity is detected
+FIX_R3 = False            # round 3 (§14, Julien 2026-12-24): period clean-up (a), period-edge flag (b), box-edge test
+R3_HARM = tuple(range(2, 11))      # (a) the harmonic family the locked refine step already uses: ×2…×10 and ÷2…÷10
+R3_ALPHA = 0.00135                 # (a) one-sided 3σ, Šidák-corrected over the harmonics tried
+EDGE_F = 1.1                       # (b) the locked §4.3 "shortest period bin" width (P < 1.1 · PMIN), used at both ends
+R3_BINARY = ("EB-2", "EB-T", "EB-1")
 
 
 def halves_labels(t, sec):
@@ -541,6 +546,109 @@ def duration_bound(P, R, logg):
     return float(P / np.pi * np.arcsin(min(1.0, (R + 1.0) / a)))
 
 
+# ------------------------------------------------------------------------------------------------ round 3 (§14)
+def n_events_at(t, P, t0, D):
+    ph = (t - t0 + 0.5 * P) % P - 0.5 * P
+    inn = np.abs(ph) < D / 2
+    _, c = np.unique(np.round((t[inn] - t0) / P), return_counts=True)
+    return int((c >= 3).sum())
+
+
+def chi2_model(t, f, P, t0, D, depth, phi2="scan"):
+    """(a) primary + one secondary (phase from the secondary scan at this period, or fixed, or none)."""
+    if phi2 == "scan":
+        sc = secondary_scan(t, f, P, t0, D)
+        phi2 = sc["phi2"] if np.isfinite(sc.get("phi2", np.nan)) else 0.5
+    tr = fit_trap(t, f, P, t0, D, depth, phi2=phi2)
+    return float(np.sum(tr["resid"] ** 2)), tr
+
+
+def period_cleanup(t, f, sec, P, t0, D, depth):
+    """(a) Changes only the reported period. Rule A: a harmonic m·P (m in ×2…×10, ÷2…÷10, in range, ≥ 2 eclipses
+    with data) fits the two-eclipse model significantly better: Δχ² ≥ z², z = Φ⁻¹(1 − 0.00135 / N), N = tries; χ²
+    scaled by the robust residual variance × β(30 min)². Rule B (nested): P/2 with one eclipse shape against P with the
+    second eclipse fixed at phase 0.5 — P is kept only if its extra depth freedom is significant (Δχ² ≥ z²);
+    otherwise P/2, flagged "P or 2P" (twin_ambiguous)."""
+    from scipy.stats import norm
+    c0, tr0 = chi2_model(t, f, P, t0, D, depth)
+    r0 = tr0["resid"]
+    s2 = (1.4826 * np.median(np.abs(r0 - np.median(r0))) * beta_30min(t, r0)) ** 2
+    cands = [(m, P * m) for m in R3_HARM if P * m <= 2 * PMAX] + [(1 / k, P / k) for k in R3_HARM if P / k >= PMIN]
+    cands = [(m, Pc) for m, Pc in cands if QMIN * Pc <= D <= 0.5 * Pc]
+    N = len(cands) + 1
+    zc = float(norm.isf(R3_ALPHA / N)); dcrit = zc ** 2
+    out = dict(P=float(P), t0=float(t0), changed=False, rule=None, z_crit=zc, n_tries=N, gains={})
+    if not s2 > 0:
+        return out
+    res = []
+    for m, Pc in cands:
+        t0c = t0
+        if m >= 2:
+            best = -np.inf
+            for j in range(int(round(m))):
+                r = measure(t, f, sec, Pc, t0 + j * P, D)
+                if r and r["depth"] > best:
+                    best, t0c = r["depth"], t0 + j * P
+        if n_events_at(t, Pc, t0c, D) < 2:
+            continue
+        cc, trc = chi2_model(t, f, Pc, t0c, D, depth)
+        res.append((m, Pc, t0c + trc["shift"] * Pc, (c0 - cc) / s2))
+    out["gains"] = {f"{m:.4g}": round(float(g), 1) for m, _, _, g in res}
+    better = [r for r in res if r[3] >= dcrit]
+    if better:
+        m, Pc, t0c, g = max(better, key=lambda r: r[3])
+        out.update(P=float(Pc), t0=float(t0c), changed=True, rule="A", m=float(m), gain=float(g))
+        return out
+    if P / 2 >= PMIN and n_events_at(t, P / 2, t0, D) >= 2 and D <= 0.5 * P / 2:
+        cP, _ = chi2_model(t, f, P, t0, D, depth, phi2=0.5)
+        cH, trH = chi2_model(t, f, P / 2, t0, D, depth, phi2=None)
+        lr = float((cH - cP) / s2)
+        out["lr_half"] = lr
+        if lr < dcrit:
+            out.update(P=float(P / 2), t0=float(t0 + trH["shift"] * P / 2), changed=True, rule="B", m=0.5, gain=-lr)
+    return out
+
+
+def refine_fine(t, f, sec, P, t0, D):
+    """(a) fine grid ±3 period-resolution steps (step D / span) in 121 trials; box SNR as in measure()."""
+    du = D / (t.max() - t.min())
+    best_s, best_P = (measure(t, f, sec, P, t0, D) or {}).get("snr", -np.inf), P
+    for u in np.linspace(-3 * du, 3 * du, 121):
+        r = measure(t, f, sec, P * (1 + u), t0, D)
+        if r and r["snr"] > best_s:
+            best_s, best_P = r["snr"], P * (1 + u)
+    return float(best_P)
+
+
+def box_cut(det, cls):
+    """Box-edge test (§14, a change made after seeing the round-2 tests): a longest-box detection is a grid edge only
+    if the eclipse's equivalent width (T + T_flat)/2 exceeds the box by more than one duration-grid step."""
+    if not det.get("longest_box"):
+        return False
+    D = det["D"]
+    i = int(np.argmin(np.abs(DURS - D)))
+    r = DURS[i] / DURS[i - 1] if i > 0 else DURS[1] / DURS[0]
+    return bool((cls["D1"] + cls["Tflat"]) / 2 > r * D)
+
+
+def round3(t, f, sec, d):
+    """(b) period-edge flag, box-edge test, then (a) on binary-class detections. Mutates d["cls"]."""
+    c = d["cls"]
+    c["box_cut"] = box_cut(d, c)
+    if c["cls"] not in R3_BINARY:
+        return
+    P_peak = d.get("P_before_fb", d["P"])
+    if P_peak < EDGE_F * PMIN or P_peak > PMAX / EDGE_F:
+        c.update(cls_before_edge=c["cls"], cls="edge, not confirmed",
+                 why=f"BLS peak {P_peak:.3f} d in the period-range edge bin (§14 b)")
+        return
+    o = period_cleanup(t, f, sec, c["P_adopt"], c["t0"], d["D"], c["depth1"])
+    Pf = refine_fine(t, f, sec, o["P"], o["t0"], d["D"])
+    c.update(P_before_r3=c["P_adopt"], r3=o, P_adopt=Pf, t0=o["t0"])
+    if o["rule"] == "B":
+        c["twin_ambiguous"] = True
+
+
 # ------------------------------------------------------------------------------------------------ classes
 def classify(t, f, sec, det, star):
     """§2.6 twin rule, §3 classes, §4 guards → dict (all numbers kept)."""
@@ -659,8 +767,12 @@ def search(raw, star, flip=False, timing=None):
             sm = prepare(raw, masks + mask_of(dict(d, cls=c1)), flip, keep_masked=True)
             tc, fc, _, sc_ = S.stitch(sm)
             d["cls"] = classify(tc, fc, sc_, d, star)
+            if FIX_R3:
+                round3(tc, fc, sc_, d)
         else:
             d["cls"] = classify(t, f, sec, d, star)
+            if FIX_R3:
+                round3(t, f, sec, d)
         same = [k for k, x in enumerate(found) if any(abs(d["cls"]["P_adopt"] / (m_ * x["cls"]["P_adopt"]) - 1) < 0.005
                                                        for m_ in (1, 0.5, 2, 1 / 3, 3))]
         d["same_system_as"] = same[0] if same else None

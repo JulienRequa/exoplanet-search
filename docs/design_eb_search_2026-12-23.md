@@ -359,3 +359,66 @@ docs/eb_search_config.json; round 1 stays reproducible with it off.
 6. **4th-worker test** (results/eb_r2_build_2026-12-24/worker4_test.*): see the result line there and in DEVLOG.
 7. **Reports.** Daily: each stage and batch separately (A, B, batch 2, batch 3), the running total, detections by
    class and category, errors/network, SSD free, stars per hour, and finish estimates for 50,000 and 100,000.
+
+## 14. Round 3 after the round-2 tests (Julien 2026-12-24) — LOCKED before T1″/T2″/T3″ are drawn
+Round 2 (results/eb_search/round2_2026-12-24/TESTS.md): T1′ FAIL (detached 75/100 at the catalogue period, all
+137/200), T2′ PASS, T3′ PASS (9/1,200), T3′ edge pile-up 4/10 flagged. Of the 25 detached misses (counts only),
+15 were binary calls at a wrong period (7 at 2×, 6 at another harmonic or alias, 2 off by 0.8–1.9 %) and 10 were
+not called binaries. Switch: `fixes_r3` in docs/eb_search_config.json (eb_search.FIX_R3). Everything in §1–13 stays.
+
+1. **(a) Period clean-up (changes only the reported period, never the class).** For each binary-class detection
+   (EB-2, EB-T, EB-1), after classification, on the same data the class was decided on:
+   - *Model.* The two-eclipse trapezoid model of §4.1 (primary + one secondary at the secondary scan's best phase,
+     same shape) is fitted at the adopted period P and at every harmonic m·P with m in ×2…×10 and ÷2…÷10 — the
+     harmonic family the locked refine step (§2) already searches, so no new free choice. A harmonic needs
+     0.2 d ≤ m·P ≤ 54 d, the box duration inside q ≤ 0.5, and ≥ 2 eclipses with data. For m ≥ 2 the epoch is the
+     deepest of the m possible ones.
+   - *Noise.* χ² uses the robust (MAD) residual variance at P times β(30 min)², the red-noise factor of §4.2.
+   - *Rule A (a harmonic is significantly better).* Switch to the best harmonic if Δχ² ≥ z², z = Φ⁻¹(1 − 0.00135/N),
+     N = harmonics tried + 1 (Šidák, one-sided 3σ as everywhere in this search). Physics: every harmonic has the
+     same number of free parameters, so a better fit at m·P means the eclipses really repeat at m·P.
+   - *Rule B (nested halving).* P/2 with one eclipse shape is a special case of P with a second eclipse fixed at
+     phase 0.5. If P's extra depth freedom is not significant (Δχ² < z²), P/2 is kept and the detection is flagged
+     "P or 2P" (twin_ambiguous, the §2.6 meaning). Physics: two eclipses that cannot be told apart at the
+     many-tries bar do not prove the longer period; this is the case F-c's 3σ (single-test) doubling got wrong.
+   - *Fine grid.* The period is then refined over ±3 resolution steps (step D/span) in 121 trials by box SNR.
+   - *Simulation* (results/eb_r3_build_2026-12-24/period_cleanup_sim.*; 3 sectors, gaps, white + red noise):
+     correct periods changed **0 of 519** (375 single-eclipse cases as in the F-b simulation, 144 two-eclipse
+     binaries with depth ratio 0.5: circular and eccentric at phases 0.35 and 0.62). Wrong periods brought to the
+     true period **304 of 320**: ×2 80/80, ×3 80/80, ×½ 68/80, ×⅓ 56/60, eccentric binary at ×2 20/20. Largest
+     fine-grid shift 0.006 %.
+2. **(b) Period-edge flag.** A binary-class detection whose BLS peak period (before F-b) lies in the edge bin of the
+   period range — P < 1.1 × 0.2 d or P > 27 d / 1.1 (24.55 d) — becomes "edge, not confirmed" instead of a binary
+   class. The bin width 1.1 is the locked §4.3 "shortest period bin", used at both ends; it was not chosen from T3′.
+   Physics: a peak in the edge bin may have its true maximum outside the searched range, so its period and shape are
+   not measured.
+3. **Box-edge test — a change made after seeing the round-2 test results (Julien chose it 2026-12-24).** All edge
+   flags in round 2 were at the longest box, not at the period edges: T3′ 4 of 10 binary-class, T1′ 15 of 15 (14 of
+   them binaries under 5 d). Short-period binaries have eclipses lasting a large fraction of the period, so the
+   longest box is often their best fit and does not mean the search is stuck. The pile-up check (tests and the stage-A
+   check after 500 stars) now counts a binary-class detection at the longest box as an edge only if its eclipse is
+   wider than the box allowed: equivalent width (T + T_flat)/2 of the fitted trapezoid > the box × one duration-grid
+   step (the ratio between that box and the next shorter one). Physics: only then did the box limit the measurement;
+   had the grid gone on, a longer box would have been chosen. The short-period edge (P < 0.22 d) still counts.
+4. **(c) F-c defers to (a).** Yes, through Rule B: when the period clean-up finds the two eclipses at P are not
+   significantly different, the doubling is undone and the period stated as "P or 2P". Simulation (same file):
+   true systems with a second eclipse at phase 0.5 at depth ratio 0.6 kept 20/20, 0.8 kept 18/20, 0.9 kept 2/20 (the
+   others become P/2 flagged "P or 2P", which still contains the true period); single-eclipse systems wrongly doubled
+   are all fixed (80/80). Effect on scoring, stated plainly: the §6 T1 rule (unchanged) accepts ×½ or ×2 when a
+   detection is flagged "P or 2P".
+5. **Pass bars unchanged (§6, §12).** **Fallback, set by Julien before any round-3 result:** if T1″ fails only on
+   period accuracy — at least 90 % of detached and 80 % of all catalogue binaries are called binaries at any period
+   (the "all" count includes EW-like with morph ≥ 0.7, as in §6) — and T2″ and T3″ pass, errors are ≤ 2 % and the
+   edge check passes, the chain starts anyway (TESTS_FALLBACK). Periods are then reported as "may be a harmonic",
+   and the measured period accuracy (T1″ at the catalogue period) goes in this design and the paper notes. If
+   anything else fails, nothing starts and Julien is told.
+6. **Fresh tests, drawn after this lock** by scripts/eb_retest3_draw.py (copy of the round-2 draw, seed 20261225),
+   none used before: T1″ 200 catalogue binaries (100 detached, 100 other; T1 and T1′ excluded), T2″ 200 VSX
+   variables (T2, T2′, T1″ excluded), T3″ 1,200 flipped stars continuing the fixed order after T3′'s last position
+   (refuses unless stage B, batch 2 and T3′ are rebuilt exactly). Batch 3 drops T1″/T2″/T3″ stars at run time.
+   Order after a pass (or the fallback): stage A → B → batch 2 → batch 3 as locked in §13, with the speed-only change
+   of 0024561 (one SSD folder search per stage).
+7. **Build checks** (results/eb_r3_build_2026-12-24/): eccentric synthetic cases with every switch on — the three
+   eccentric binaries EB-2 at the true period and phase, circular unequal EB-2, equal twin EB-T, noise nothing (same
+   classes as round 2). 30 real stars in no list: 0 errors, detections identical to round 2, 19.8 s per star (round 2
+   22.0 s). Dev stars (data/dev_v3.csv): planets called a binary class 0/12, false positives 3/9 (both as round 2); the only change is one false positive's period moved to its catalogue period (1.112 → 2.224 d). The simulation was run twice — on a scratch prototype and on the built code — with identical counts (period_cleanup_sim.out, period_cleanup_sim_built.out).
