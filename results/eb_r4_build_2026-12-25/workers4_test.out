@@ -1,0 +1,6 @@
+OK  normal [4, 4, 4, 4, 4] []
+OK  low memory then recovers [4, 3, 3, 3, 4, 4] ['workers 4 → 3 (memory available 0.70 GB, swap 0.10 GB/min)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min)']
+OK  heavy swap then recovers [4, 3, 3, 3, 4] ['workers 4 → 3 (memory available 1.20 GB, swap 1.50 GB/min)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min)']
+OK  flapping [4, 3, 3, 3, 3, 3, 4] ['workers 4 → 3 (memory available 0.70 GB, swap 0.10 GB/min)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min)']
+OK  low at start [3, 3, 3, 4] ['workers 4 → 3 (memory available 0.50 GB, swap 0.00 GB/min)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min)']
+OK  cannot read [4, 3, 3, 3, 4] ['workers 4 → 3 (memory available unknown, swap 0.00 GB/min)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min)']
