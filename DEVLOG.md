@@ -2126,3 +2126,14 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - 2026-12-25 worker rule (Julien; design §16): 4 workers at all times, 3 only below 0.8 GB available memory or ≥ 1 GB/min
   of swap writes. Applied after the round-4 tests were scored, with one stop/restart at the start of stage A (stars
   running at the stop are redone). Speed only.
+- 2026-12-25 13:39 round-4 tests scored (counts only; results/eb_search/TESTS.md): **T1‴ FAILS the pre-set bar** — detached
+  81/100 (bar ≥ 90 %); all 160/200 (bar ≥ 80 %, met exactly). T2‴ PASS (2/200 binary, exactly at the 2 % bar; 15 EW-like).
+  T3‴ PASS (8/1,200 binary; 80 EW-like, reported). Errors 0/0/0; edge check fine. Fallback does NOT apply: binary at any
+  period is detached 89/100 (needs ≥ 90, missed by one star); all 179/200 (needs ≥ 160, met). So §15.4 applies as set
+  before the results: the search runs with the round-4 configuration, T1 recorded as failed, no round 5.
+  Measured completeness: detached 81 = 76 exact + 5 "P or 2P"; all 160 = 152 exact + 8 "P or 2P".
+  Misses: detached 19 = 6 binary at 2× the catalogue period, 2 at an unrelated period, 4 no detection, 7 no binary call
+  (3 "eclipse-like, not confirmed", 2 EW-like, 1 variable, 1 edge). All 40: 11 at 2×, 8 other wrong periods, 6 no
+  detection, 15 no binary call (9 EW-like). Periods in the lists may be a harmonic of the true one.
+  Round 3 → 4 used different stars, so part of any difference is chance.
+- 2026-12-25 13:39 worker rule §16 applied (5fffb0d) with one planned stop/restart; stage A started 13:40, 3,341 stars.

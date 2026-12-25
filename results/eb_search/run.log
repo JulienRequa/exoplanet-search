@@ -30,3 +30,20 @@
 2026-12-25 04:28:19 T3pp: network re-run pass: 0 stars
 2026-12-25 04:28:20 T3pp FINISHED: 1200 stars done
 2026-12-25 04:28:20 tests did not all pass (or something looked off): nothing starts; waiting for Julien
+2026-12-25 09:58:33 T1ppp: 200 stars to do
+2026-12-25 11:49:30 T1ppp: network re-run pass: 0 stars
+2026-12-25 11:49:32 T1ppp FINISHED: 200 stars done
+2026-12-25 11:49:56 T2ppp: 200 stars to do
+2026-12-25 12:05:08 T2ppp: network re-run pass: 0 stars
+2026-12-25 12:05:09 T2ppp FINISHED: 200 stars done
+2026-12-25 12:05:38 T3ppp: 1200 stars to do
+2026-12-25 13:39:05 T3ppp: network re-run pass: 0 stars
+2026-12-25 13:39:06 T3ppp FINISHED: 1200 stars done
+2026-12-25 13:39:07 tests scored: {"config": "round 4", "reason": "rule \u00a715.4", "time": "2026-12-25 13:39"}: stage A starts
+2026-12-25 13:39:29 A: 3347 stars to do
+2026-12-25 13:39:38 STOPPED file found: run stops
+2026-12-25 13:39:42 T1ppp already finished
+2026-12-25 13:39:42 T2ppp already finished
+2026-12-25 13:39:42 T3ppp already finished
+2026-12-25 13:39:42 tests scored: {"config": "round 4", "reason": "rule \u00a715.4", "time": "2026-12-25 13:39"}: stage A starts
+2026-12-25 13:40:12 A: 3341 stars to do

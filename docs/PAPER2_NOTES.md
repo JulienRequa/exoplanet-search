@@ -91,11 +91,21 @@ when the search itself flagged "P or 2P").
 | T1′ (round 2) | all | 137/200 | 121 | 16 | – |
 | T1″ (round 3) | detached | 77/100 | 71 | 6 | 0 |
 | T1″ (round 3) | all | 132/200 | 125 | 7 | 0 |
+| T1‴ (round 4) | detached | 81/100 | 76 | 5 | – |
+| T1‴ (round 4) | all | 160/200 | 152 | 8 | – |
 
 Called a binary at any period in T1″: detached 87/100, all 151/200. Round 3's period clean-up changed 19 correct
 periods to ½× on real near-twin, circular, deep EB-2 pairs (depth ratio 0.60–0.85), though the simulation changed
 0 of 519; it fixed 27. For the paper: a Δχ² harmonic test calibrated on simulated trapezoid eclipses is
 over-confident on real high-signal eclipses, where the shape model's misfit dominates χ².
+
+**Completeness to report (round 4, the configuration the search uses).** The test failed its pre-set bar: detached 81/100
+against ≥ 90 %. All binaries, 160/200, met ≥ 80 %. Called a binary at any period: detached 89/100, all 179/200; the pre-set
+fallback needed 90 detached and was missed by one star. 95 % Wilson intervals: detached 72–88 % at the right period and
+81–94 % at any period; all 74–85 % and 84–93 %. The search was run anyway under a rule fixed before the results (design
+§15.4). False calls: 2/200 known non-eclipsing variables, 8/1,200 flipped light curves. The most common period error is
+2× the catalogue period (11 of 200), so listed periods may be a harmonic. Each round used new stars, so differences
+between rounds are partly chance.
 
 ## EB search limitation: some planets are called binaries (2026-12-25)
 The search looks for eclipses and does not try to separate planets from stars, so a planet can get a binary class.
