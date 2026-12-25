@@ -2060,3 +2060,11 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - Fresh tests drawn after the lock (344b5b7): T1′ 200 binaries (eligible 1,338 detached, 1,738 others); T2′ 200
   VSX variables (618 tried; 177 ROT, 11 ACV, 4 DSCT, 3 BY, 3 RRAB, 1 GDOR, 1 RRC); T3′ 1,200 stars at positions
   50,031–51,231 (2.81 sectors on average; dropped from batch 3 at run time → batch 3 runs 48,773 stars).
+- 2026-12-24 evening, speed-only change (Julien: "find out why downloads are slow and speed them up without changing
+  results"). Cause: not downloads. Every star's process searched the whole SSD for light-curve folders before starting
+  (19–40 s of a ~38 s star); round-1 T3, with no downloads at all, ran at the same ~280 stars/h. Downloads use AWS,
+  prefetch runs 6 stars ahead with 3 streams. Fix: the driver does the folder search once per stage and passes the list
+  to each star; a star re-checks the stage's own download folders. Test: same folder list; 30/30 T3' stars identical
+  search output; 30/30 stage-A stars identical files (results/eb_r2_build_2026-12-24/speed_fix_*). Applied after T3'
+  was scored, with one planned stop/restart (STOPPED file); stars running at the stop are redone. No rule, threshold,
+  order, storage floor, download method, stream count or prefetch setting changed; the lock gets the new eb_run.py md5.

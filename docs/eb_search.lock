@@ -14,7 +14,7 @@ scripts/eb_xmatch.py 211131b4f85d6378886b193eaa6760d5
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
-scripts/eb_run.py 7c7a591642feff3a8571b917daf92c31
+scripts/eb_run.py 8db76c9071fd9631214d8d4001f08153
 scripts/eb_search.py 5143009b0766303cf324fe9479b397af
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
 docs/eb_search_config.json 4730c804bf3513a3b17f32660ee4a5e0
@@ -36,3 +36,7 @@ results/eb_r2_build_2026-12-24/worker4_test.py 72ce3e570f5dd0c4133ca3a0ae02d265
 data/eb_retest_T1p_2026-12-24.csv d10d849659e929d1516bcd5853c50032
 data/eb_retest_T2p_2026-12-24.csv 70804cc2d14db4356bc27e78ef368a5d
 data/eb_retest_T3p_2026-12-24.csv d208523bb8e5bd37c86454a33cb499b8
+# 2026-12-24 speed-only change to scripts/eb_run.py (Julien 2026-12-24 'speed it up without changing results'): the SSD
+# folder search runs once per stage, not once per star; no rule, threshold, order or storage line changed. Old md5
+# 7c7a591642feff3a8571b917daf92c31 (T1', T2', T3' and stage A up to the restart ran on it); identical-results test in
+# results/eb_r2_build_2026-12-24/speed_fix_test.out.

@@ -1,0 +1,8 @@
+Speed-only fix (2026-12-24, during T3'): each star's process searched the whole SSD (recursive glob of ExoData for
+mastDownload/TESS folders) before doing anything: 19–40 s of a ~38 s star. Fix: the driver searches once per stage and
+hands the folder list to every star (the stage's own download folders are re-checked by each star).
+Checks (patched copy run beside the live run, which slowed both):
+(1) folder list same as full search: True (15 folders; full search took 19 s)
+(2) T3' stars with identical search output: 30/30; new time per star 20.7 s (stored records: 42.2 s)
+(3) stage-A stars with identical files: 30/30
+Rules, thresholds, star order, storage floors, download method, streams and prefetch are unchanged.

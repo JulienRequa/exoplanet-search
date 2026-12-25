@@ -216,7 +216,16 @@ def b_window():
 def roots():
     global ROOTS
     if ROOTS is None:
-        ROOTS = sorted(glob.glob(os.path.join(X.EXODATA, "**", "mastDownload", "TESS"), recursive=True))
+        env = os.environ.get("EB_ROOTS")
+        if env:                                    # speed only (2026-12-24): the driver searches the SSD once per stage
+            have = set(json.loads(env))            # and hands the folder list to every star; the stage's own download
+            for d in (BDIR, B2DIR, B3DIR) + tuple(os.path.join(TESTDIR, s) for s in TEST_STAGES):   # folders are
+                p = os.path.join(d, "mastDownload", "TESS")                                          # re-checked so a
+                if os.path.isdir(p):                                                                 # folder made later
+                    have.add(p)                                                                      # is never missed
+            ROOTS = sorted(have)
+        else:
+            ROOTS = sorted(glob.glob(os.path.join(X.EXODATA, "**", "mastDownload", "TESS"), recursive=True))
     return ROOTS
 
 
@@ -601,6 +610,9 @@ def run(stage):
     open(os.path.join(PUB, "RUN_STARTED"), "a").write(f"{time.strftime('%Y-%m-%d %H:%M')} {stage} {me}\n")
     while why_paused():
         time.sleep(10)
+    global ROOTS                                   # speed only: one SSD folder search per stage, shared with the stars
+    os.environ.pop("EB_ROOTS", None); ROOTS = None
+    os.environ["EB_ROOTS"] = json.dumps(roots())
     allt = [int(r["tic"]) for r in rows(stage)]
     run_units(stage, [t for t in allt if not finished(stage, t)])
     redo = [t for t in allt if (record(stage, t) or {}).get("status") == "network"]
