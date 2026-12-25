@@ -2117,3 +2117,9 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   wave 22 → 52 of 60. Scoring rules §15.3–4 tested on six cases. Rule set before results: if T1‴ fails without the
   fallback, run round 4 if T2‴/T3‴ pass, else round 3 with the clean-up off. Round-3 results moved to
   results/eb_search/round3_2026-12-25/.
+- 2026-12-25 round-4 fresh tests drawn after the lock (1175474), counts only; no star used in any earlier test, stage A, B or
+  batch 2, and no overlap between the three (checked):
+  T1p: eligible detached 1137, other 1538; drawn 200
+  T2p: VSX candidates 41072, tried 673, kept 200; skipped {'no 2-min data': 356, 'no TIC within 2"': 38, "eclipsing type within 2'": 22, 'excluded': 57}
+  types {'ROT': 180, 'DSCT': 6, 'ACV': 5, 'GDOR': 3, 'SPB': 3, 'RRC': 1, 'BY': 1, 'RRAB': 1}
+  pool 588387; checks passed (stage B, batch 2, T3′ and T3″ match); T3‴: positions 52434–53633, 1200 stars, 0 test stars skipped; single-sector 600; mean sectors 2.88

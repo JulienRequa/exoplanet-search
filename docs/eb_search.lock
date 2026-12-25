@@ -58,3 +58,7 @@ results/eb_r4_build_2026-12-25/r4_common.py 5b2264cec2a2868eed6cc6b1d1f3542a
 results/eb_r4_build_2026-12-25/r4_sim.py bc2a91e309adb2fe74bc2c43e2595ae3
 results/eb_r4_build_2026-12-25/r4_real.py 269feb3887ba2d68091bc271a7a535be
 results/eb_r4_build_2026-12-25/score_rules_test.py 5e790735c0c5abd3dcd6b53cb02dbb94
+# 2026-12-25 round-4 fresh tests drawn AFTER the lock above (scripts/eb_retest4_draw.py, T1‴ → T2‴ → T3‴), before any run:
+data/eb_retest_T1ppp_r4.csv 84752eac7657e3dffba00e484d33e169
+data/eb_retest_T2ppp_r4.csv 081831d9d8f86db842256c29ec13005b
+data/eb_retest_T3ppp_r4.csv ba45bc02b3fd67da4d83d460e1033987
