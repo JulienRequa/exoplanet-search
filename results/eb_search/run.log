@@ -82,3 +82,18 @@
 2026-12-26 00:48:49 A: network re-run pass: 0 stars
 2026-12-26 00:48:51 A FINISHED: 3347 stars done
 2026-12-26 00:49:19 B: 10000 stars to do
+2026-12-26 00:50:19 workers 4 → 5 (memory available 2.48 GB, swap 0.00 GB/min, away)
+2026-12-26 00:53:22 workers 5 → 6 (memory available 2.35 GB, swap 0.00 GB/min, away)
+2026-12-26 08:53:17 workers 6 → 4 (memory available 1.52 GB, swap 0.00 GB/min, in use)
+2026-12-26 09:37:58 workers 4 → 5 (memory available 2.59 GB, swap 0.00 GB/min, away)
+2026-12-26 09:41:00 workers 5 → 6 (memory available 2.58 GB, swap 0.00 GB/min, away)
+2026-12-26 10:13:27 workers 6 → 4 (memory available 2.24 GB, swap 0.00 GB/min, in use)
+2026-12-26 10:23:33 workers 4 → 5 (memory available 2.50 GB, swap 0.00 GB/min, away)
+2026-12-26 10:26:36 workers 5 → 6 (memory available 2.73 GB, swap 0.00 GB/min, away)
+2026-12-26 12:03:37 B: network re-run pass: 22 stars
+2026-12-26 12:03:37 B: 22 stars to do (network re-run pass)
+2026-12-26 12:03:37 workers 6 → 4 (memory available 2.78 GB, swap 0.00 GB/min, in use)
+2026-12-26 12:13:42 workers 4 → 5 (memory available 2.17 GB, swap 0.00 GB/min, away)
+2026-12-26 12:16:44 workers 5 → 6 (memory available 2.12 GB, swap 0.00 GB/min, away)
+2026-12-26 12:30:44 B FINISHED: 10000 stars done
+2026-12-26 12:31:14 B2: 39978 stars to do

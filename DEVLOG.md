@@ -2177,3 +2177,7 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   Checked after it: every star with a detection and all 200 kept stars still have all their files; no star with a detection or a
   failure was cleaned. New rounds start when 1,500 stars are waiting. (File sizes sum to 27 GB; the drive's large blocks make
   them take 74 GB, so the free-space change is the figure to report.)
+- 2026-12-26 12:30 **stage B finished**: 10,000 of 10,000 stars searched, 0 errors. 22 stars failed on the network the first time; all 22
+  worked on their one re-run. Detections by class: 120 EB-2, 47 EB-T, 42 EB-1, 801 EW-like, 200 eclipse-like not confirmed,
+  840 variable not a binary, 11 edge. By category: 24 new binary candidate, 70 new with the source not checked, 229 at a known
+  binary (140 recovered, 89 with new period info). Candidates are not confirmed. Batch 2 started 12:31 (39,978 stars to do).

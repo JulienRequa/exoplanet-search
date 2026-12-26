@@ -1,8 +1,8 @@
-# EB search counts (2026-12-26 00:48; counts only)
+# EB search counts (2026-12-26 12:30; counts only)
 
-SSD free: 499.6 GB
+SSD free: 458.8 GB
 
-Running total searched (A + B + batch 2 + batch 3): 3347 (goal 50,000; stretch 100,000)
+Running total searched (A + B + batch 2 + batch 3): 13347 (goal 50,000; stretch 100,000)
 
 ## T1: 199 of 200 done
 - status: {'ok': 199, 'error': 1}
@@ -35,6 +35,14 @@ Running total searched (A + B + batch 2 + batch 3): 3347 (goal 50,000; stretch 1
 - categories: {'at a known TOI': 288, 'EW-like, no catalogue match': 53, 'known binary, new period info': 47, 'known binary, recovered': 32, 'new, source not checked': 20, 'new binary candidate': 3, "neighbour's binary": 3}
 - low confidence: 196
 - mean seconds per star: 44.7
+
+## B: 10000 of 10000 done
+- status: {'ok': 10000}
+- network: first pass 22, still failed 0
+- classes: {'variable, not a binary': 840, 'EW-like': 801, 'eclipse-like, not confirmed': 200, 'EB-2': 120, 'EB-T': 47, 'EB-1': 42, 'edge, not confirmed': 11}
+- categories: {'EW-like, no catalogue match': 641, 'known binary, recovered': 140, 'known binary, new period info': 89, 'new, source not checked': 70, "neighbour's binary": 40, 'new binary candidate': 24, 'neighbour, new': 6}
+- low confidence: 1428
+- mean seconds per star: 19.2
 
 ## T1p: 200 of 200 done
 - status: {'ok': 200}
