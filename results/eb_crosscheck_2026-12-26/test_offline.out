@@ -1,0 +1,25 @@
+== offline
+OK   saved VizieR error page → look-up incomplete
+OK   answer without a header → look-up incomplete
+OK   answer cut off → look-up incomplete
+OK   time-out → look-up incomplete
+OK   more rows than the limit → look-up incomplete
+OK   complete answer with no rows is accepted as empty
+OK   empty control position → look-up incomplete
+OK   no match → outcome 8
+OK   any failed catalogue → outcome 1
+OK   order: TOI before binary → 2
+OK   order: planet type → 2
+OK   order: same period → 3
+OK   order: other period → 4
+OK   order: nearby binary → 5
+OK   order: nearby, period differs → 8
+OK   order: variable → 6
+OK   order: nearby binary beats variable → 5
+OK   order: nearby variable → 7
+OK   order: beyond 2 arcmin → 8
+OK   19 VSX types → ecl 
+OK   19 VSX types → var 
+OK   6 VSX types → planet 
+OK   separation and motion
+ALL OK

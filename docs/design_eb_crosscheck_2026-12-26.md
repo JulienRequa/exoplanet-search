@@ -112,3 +112,17 @@ Nothing goes to ExoFOP or VSX.
 2. Include groups 2 and 3, the repairs? Recommended.
 3. Separate small fix to the locked look-up code, so that later outages count as network failures and get the one re-run.
    It changes no search rule, threshold or star order. Without it, this step still catches the failures afterwards. Recommended.
+
+## 10. Details fixed while building (2026-12-26, before any candidate was looked up)
+
+- Approved by Julien: all three points of §9. Groups 1, 2 and 3 cover stage A, stage B and batch 2 so far.
+- 60 positions per request, plus one control position known to hold an entry; if the control comes back empty, the whole answer
+  is not trusted. Row limit 20,000.
+- Proper motions come from TIC 8.2. Gaia positions are compared at 2016. The ground surveys and tables give no epoch, so
+  the smaller of the separations at 2000 and 2016 is used.
+- Tables: Kostov+ 2025 tables 3 and 4 (not table 2, about 900,000 unvetted targets); IJspeert+ `eb-cat` (eclPer); Kirk+ `catalog`; Chen+ table 2.
+- Class maps. ASAS-SN: as VSX. ZTF: EA, EW eclipsing. ATLAS: CBF, CBH, DBF, DBH eclipsing, "dubious" ignored. Gaia: ECL eclipsing, EP
+  planet, GALAXY and AGN ignored. Every other class: variable.
+- The second VizieR address (CDS) did not answer on Dec 26. It stays in the code; without it a failed answer is "look-up incomplete".
+- Known-binary test: TIC join 200/200, position join 200/200, every catalogue answered. 120 of the 200 would also be found, with a
+  matching period, without the TESS EB catalogue.

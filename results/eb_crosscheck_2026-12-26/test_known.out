@@ -1,0 +1,21 @@
+== known
+failed catalogues: [] | 532 s
+OK   every catalogue answered
+outcomes: {'known binary, same period': 200}
+OK   TIC join 200/200 (bar 196)
+OK   position join 200/200 (bar 196)
+  TESS EB: on target 200, period match 200, classes {'ecl': 403}
+  T10K new: on target 0, period match 0, classes {}
+  T10K known: on target 2, period match 2, classes {'ecl': 4}
+  Shi EA: on target 41, period match 40, classes {'ecl': 82}
+  OBA EB: on target 9, period match 9, classes {'ecl': 19}
+  Kepler EB: on target 11, period match 11, classes {'ecl': 11}
+  Gaia EB: on target 70, period match 59, classes {'ecl': 70}
+  Gaia orbit: on target 9, period match 9, classes {'ecl': 9}
+  VSX: on target 140, period match 121, classes {'EA=ecl': 41, 'ROT=var': 18, 'EW=ecl': 16, 'E=ecl': 10, 'EB=ecl': 5, 'ED=ecl': 4, 'EA/D=ecl': 3, 'VAR=var': 3, 'ACV=var': 3}
+  Gaia class: on target 90, period match 0, classes {'ECL=ecl': 70, 'SOLAR_LIKE=var': 14, 'DSCT|GDOR|SXPHE=var': 6, 'ACV|CP|MCP|ROAM|ROAP|SXARI=var': 4, 'LPV=var': 2, 'SPB=var': 1, 'RS=var': 1}
+  ASAS-SN: on target 101, period match 39, classes {'VAR=var': 39, 'EA=ecl': 22, 'ROT:=var': 16, 'EW=ecl': 13, 'EB=ecl': 6, 'GCAS=var': 3, 'ROT=var': 3, 'GCAS:=var': 1, 'RRC=var': 1}
+  ZTF: on target 7, period match 7, classes {'EA=ecl': 3, 'EW=ecl': 3, 'BYDra=var': 1}
+  ATLAS: on target 20, period match 16, classes {'CBF=ecl': 8, 'IRR=var': 5, 'DBH=ecl': 3, 'MSINE=var': 1, 'NSINE=var': 1, 'DBF=ecl': 1, 'PULSE=var': 1}
+  found with a matching period without the TESS EB catalogue: 120/200
+ALL OK
