@@ -2163,3 +2163,12 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - 2026-12-26 same results at 6 at once: 40 finished stars re-run with 6 going at once (4 from the live run + 2) gave exactly the
   stored search output: 20/20 T3‴ stars stored with 3 workers, 20/20 stage-B stars stored with 6 (10 detections among them;
   most stars have none). Search output only, not the catalogue look-up. Whether 6 is faster than 4 is not yet measured.
+- 2026-12-26 **change to the storage rule of §13** (Julien): from now on the light curves of stage B, batch 2 and batch 3 stars that
+  were searched without errors and have no detection of any kind are deleted for good, now and as the run goes
+  (scripts/eb_cleanup.py, separate from the locked search code). Reason: at the 150 GB floor the locked mode stores files
+  on the Mac, where files fetched ahead are not found and would be downloaded twice; cleaning keeps the run off the floor.
+  The 150 GB floor stays as a backstop. Kept: any star with a detection of any class, failures, unfinished stars, stars
+  in stage A or a test list, and a fixed random sample of 200 no-detection stars (seed 20261226, drawn before any deletion).
+  Before every round all error-free stars and their sectors go into the committed re-download manifest. It lists every
+  searched star, not only the cleaned ones, because naming those would publish per-star results; the exact list of
+  deleted files is private. Safety test on a made-up folder: all checks right (results/eb_cleanup_2026-12-26/).

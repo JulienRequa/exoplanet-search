@@ -1,0 +1,27 @@
+OK  manifest cannot be committed: nothing deleted
+stopped early: run paused
+OK  run paused: nothing deleted
+    {'stars': 2, 'files': 3, 'gb': 0.0, 'left_alone': 5}
+OK  no signal: deleted
+OK  detection: kept
+OK  network: kept
+OK  error: kept
+OK  being searched: kept
+OK  finished just now: kept
+OK  kept sample: kept
+OK  .part next to it: kept
+OK  file just written: kept
+OK  also in a test list: kept
+OK  link to a file elsewhere: kept
+OK  no record: kept
+OK  search status not ok: kept
+OK  no signal, 2 files: deleted
+OK  unexpected extra file: kept
+OK  empty folder removed too
+OK  same star in another ExoData folder: kept
+OK  files outside ExoData: kept
+OK  manifest: every error-free star with its sectors, no verdicts
+OK  manifest committed
+OK  deleted list not committed
+OK  second round: nothing more to delete
+OK  no ExoData marker: refuses

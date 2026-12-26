@@ -1,0 +1,2 @@
+# Kept sample of no-detection stars
+200 stars, drawn 2026-12-26 09:31 before any deletion: stage-B stars finished without errors and without any detection at that time (6771), sorted by TIC, numpy default_rng(20261226).choice, no replacement. Their files are never cleaned. The list itself is private (it would publish per-star results): private/eb_search/cleanup_kept_sample.csv, md5 29b82c80a15fcf134b0839cb988d5d7a
