@@ -1,0 +1,13 @@
+{'error': 242, 'short': 53, 'good': 2295}
+OK   every saved error page is refused
+OK   every header-less answer is refused
+OK   every good answer is accepted
+OK   good answers read the same
+OK   answer cut off inside a row is refused
+OK   error page → filed as network, nothing saved
+OK   error page already saved → asked again
+OK   header-less answer → filed as network, nothing saved
+OK   header-less answer already saved → asked again
+OK   same result on finished signals: 150/150
+ALL OK
+fix on 2026-12-26 15:11:57

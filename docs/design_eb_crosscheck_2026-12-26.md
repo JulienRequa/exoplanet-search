@@ -1,4 +1,4 @@
-# EB catalogue cross-check: design (DRAFT 2026-12-26, not approved, nothing run)
+# EB catalogue cross-check: design (approved by Julien 2026-12-26, all three decisions in §9)
 
 A separate step after the search. It reads finished results and catalogues. It does not change the search, its locked files,
 its star order or any saved record, and it does not stop or slow the run. No candidate has been compared with any new

@@ -2186,3 +2186,8 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   candidates, 20 of 70 not source-checked) and 166 of 641 EW-like "no match" had a failed or incomplete look-up. So "0 errors" for
   stage B holds for the search, not for the catalogue look-up. (2) The VSX rule "type contains E" also accepts non-eclipsing types and planet
   hosts (EP): 46 of stage B's 229 "known binary" labels rest only on those. Labels are provisional until the cross-check. The run was not changed.
+- 2026-12-26 15:11 **change to locked code** (scripts/eb_xmatch.py; Julien approved): a VizieR error page or an answer without its column
+  header is now a network failure, so the star gets the stage's one re-run; a bad saved answer is asked for again. Before, both were
+  read as "no catalogue match". It changes no search rule, threshold or star order. Applied without stopping the run; lock md5
+  updated. Test: 295 saved bad answers refused, 2,295 good ones accepted and read the same, 150/150 finished signals keep their label
+  (results/eb_crosscheck_2026-12-26/lookup_test.out). 24 of the header-less answers asked again: all complete now, 15 with entries.

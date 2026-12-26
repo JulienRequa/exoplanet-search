@@ -86,13 +86,24 @@ def pmatch(P, Pc):
     return bool(np.isfinite(Pc) and Pc > 0 and any(abs(P / (m * Pc) - 1) < PTOL for m in HARM))
 
 
+def complete(t):
+    """A whole VizieR answer? Outages return HTTP 200 with an error page, or a reply without the column header
+    (2026-12-26: both were read as "no rows"). Every row must have as many fields as the header."""
+    if "QUERY_STATUS=ERROR" in t or "#Column" not in t:
+        return False
+    L = [l for l in t.splitlines() if l and not l.startswith("#")]
+    return not L or (len(L) >= 3 and all(l.count("\t") == L[0].count("\t") for l in L[3:]))
+
+
 def cone(source, ra, dec, cols, cache):
     key = os.path.join(cache, f"{source.replace('/', '_')}_{ra:.5f}_{dec:.5f}.tsv")
-    if os.path.exists(key):
+    if os.path.exists(key) and complete(open(key).read()):
         return read_tsv(open(key).read())
     q = urllib.parse.urlencode({"-source": source, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rm": NEIGH_ARCMIN,
                                 "-out": cols, "-out.add": "_r", "-out.max": 500})
     t = fetch(f"{VIZ}?{q}")
+    if not complete(t):
+        raise NetworkError(f"VizieR error or incomplete answer ({source})")
     os.makedirs(cache, exist_ok=True)
     open(key, "w").write(t)
     return read_tsv(t)
