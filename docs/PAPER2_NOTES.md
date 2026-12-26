@@ -121,3 +121,21 @@ expected rate for the real search. Source: results/eb_r4_build_2026-12-25/ (r4_s
 
 **Rule for the paper and the lists (Julien 2026-12-25):** any binary call on a TOI or planet-candidate host goes to
 manual review before it is called a false positive. The binary class alone is not evidence against a planet.
+
+## EB search: catalogue labels corrected (2026-12-26)
+Two faults in the first catalogue look-up. (1) VizieR outages returned error pages as normal replies, read as "no match". (2) Any VSX type
+containing "E" counted as eclipsing, including pulsating and Be stars and EP (planet host). A separate step with rules fixed beforehand
+(12 star catalogues, 21″ on target, 2′ nearby, periods within 0.5 % of P, ½, 2, ⅓ or 3×) rechecked every affected and every "new" signal.
+
+| | stage A before → after | stage B before → after |
+|---|---|---|
+| new binary candidate | 3 → 0 | 24 → 9 |
+| new, source not checked | 20 → 0 | 70 → 33 |
+| known binary | 79 → 50 | 229 → 215 |
+| known variable, not listed as eclipsing | 0 → 0 | 0 → 128 |
+| TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 |
+
+**For the paper.** Use the "after" numbers. All 23 "new" signals of stage A are at TOI or CTOI hosts, so none is called a new binary before
+manual review. "No match" means in these catalogues only; candidates are not confirmed. Chance rate of a binary match, measured by moving 200 known
+binaries 10′: 1/200. Known binaries found again: 200/200 (120/200 without the TESS EB catalogue they were drawn from).
+Batch 2 numbers wait until it ends.

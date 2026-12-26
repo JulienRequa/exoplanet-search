@@ -2191,3 +2191,22 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   read as "no catalogue match". It changes no search rule, threshold or star order. Applied without stopping the run; lock md5
   updated. Test: 295 saved bad answers refused, 2,295 good ones accepted and read the same, 150/150 finished signals keep their label
   (results/eb_crosscheck_2026-12-26/lookup_test.out). 24 of the header-less answers asked again: all complete now, 15 with entries.
+- 2026-12-26 15:48 **catalogue cross-check, first round; corrected counts** (docs/design_eb_crosscheck_2026-12-26.md). All tests passed first: failures
+  handled, known binaries 200/200 by TIC and by position, chance binary matches 1/200 (bar 10). 421 signals (A 55, B 337, batch 2 so far 29); every
+  catalogue answered. All 22 "recovered" binaries with an incomplete first look-up came back as known, same period. Before → after:
+
+  | | stage A | stage B | batch 2 to 15:33 |
+  |---|---|---|---|
+  | new binary candidate | 3 → 0 | 24 → 9 | 3 → 2 |
+  | new, source not checked | 20 → 0 | 70 → 33 | 15 → 12 |
+  | known binary | 79 → 50 | 229 → 215 | 67 → 58 |
+  | nearby binary | 3 → 3 | 40 → 48 | 9 → 9 |
+  | known variable, not listed as eclipsing | 0 → 0 | 0 → 128 | 0 → 13 |
+  | nearby variable | 0 → 0 | 0 → 2 | 0 → 0 |
+  | TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 | 0 → 0 |
+  | EW-like, no catalogue match | 53 → 52 | 641 → 566 | 111 → 111 |
+
+  These replace the stage A counts logged at 00:48 and the stage B counts at 12:30. Stage B known binaries: 185 of 229 kept, 44 removed, 30 added.
+  "Known variable" is not a verdict: none of the 43 "new" signals moved there has a matching period, so some may still be
+  new binaries; they are looked at by hand. Signals not in the round, such as EW-like with a complete first look-up, were checked in the first three
+  catalogues only. The search still writes its own first labels; this step corrects them daily.

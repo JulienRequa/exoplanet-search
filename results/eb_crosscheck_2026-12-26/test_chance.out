@@ -1,0 +1,6 @@
+== chance
+failed catalogues: [] | 462 s
+OK   every catalogue answered
+outcomes: {'known binary, other period': 1, 'nearby binary': 1, 'known variable, not listed as eclipsing': 7, 'no match in any catalogue': 191}
+OK   chance binary matches 1/200 (bar 10)
+ALL OK

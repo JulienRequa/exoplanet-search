@@ -1,0 +1,29 @@
+## A: 446 labelled signals
+  EW-like, no catalogue match: 53 → 52
+  TOI or planet host: 288 → 341
+  known binary: 79 → 50
+  nearby binary: 3 → 3
+  new binary candidate: 3 → 0
+  new, source not checked: 20 → 0
+  known binaries kept / added: 50 0
+## B: 1010 labelled signals
+  EW-like, no catalogue match: 641 → 566
+  TOI or planet host: 0 → 3
+  known binary: 229 → 215
+  known variable, not listed as eclipsing: 0 → 128
+  nearby binary: 40 → 48
+  nearby variable: 0 → 2
+  neighbour, new: 6 → 6
+  new binary candidate: 24 → 9
+  new, source not checked: 70 → 33
+  known binaries kept / added: 185 30
+## B2: 206 labelled signals
+  EW-like, no catalogue match: 111 → 111
+  known binary: 67 → 58
+  known variable, not listed as eclipsing: 0 → 13
+  nearby binary: 9 → 9
+  neighbour, new: 1 → 1
+  new binary candidate: 3 → 2
+  new, source not checked: 15 → 12
+  known binaries kept / added: 57 1
+known variable, period matches: {('B', 1): {'sum': 0, 'count': 40}, ('B', 2): {'sum': 13, 'count': 51}, ('B', 3): {'sum': 8, 'count': 37}, ('B2', 1): {'sum': 0, 'count': 3}, ('B2', 3): {'sum': 2, 'count': 10}}
