@@ -1,0 +1,26 @@
+OK  network (before: error) RemoteServiceError Request failed.  If this problem persists, pl
+OK  network (before: network) TimeoutError Timeout limit of 600 exceeded.
+OK  network (before: network) ReadTimeout read
+OK  network (before: error) ChunkedEncodingError broken
+OK  network (before: network) ConnectionError Connection aborted.
+OK  network (before: error) HTTPError 500 reply
+OK  network (before: network) HTTPError 503 reply
+OK  network (before: network) HTTPError 429 reply
+OK  network (before: network) URLError <urlopen error no route>
+OK  network (before: error) HTTPError HTTP Error 500: Server Error
+OK  network (before: network) RemoteDisconnected closed
+OK  network (before: error) ConnectionResetError reset
+OK  network (before: network) TimeoutError t
+OK  network (before: error) gaierror name
+OK  network (before: network) SSLError ('eof',)
+OK  network (before: error) ValueError no table
+OK  error   (before: error) ValueError bad shape
+OK  error   (before: error) KeyError 'RA_OBJ'
+OK  error   (before: error) ZeroDivisionError x
+OK  error   (before: error) IndexError i
+OK  error   (before: error) FileNotFoundError f
+OK  error   (before: error) MemoryError 
+OK  error   (before: error) OSError Empty or corrupt FITS file
+OK  error   (before: error) JSONDecodeError Expecting value: line 1 column 1 (char 0)
+OK  error   (before: error) HTTPError 404 reply
+OK  error   (before: error) HTTPError HTTP Error 404: Not Found

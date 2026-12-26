@@ -387,9 +387,25 @@ def crowdsap(files):
     return out
 
 
+NET_TYPES = ("RemoteServiceError", "RequestException", "URLError", "HTTPException", "ConnectionError", "TimeoutError",
+             "SSLError", "gaierror", "ProtocolError", "HTTPError")
+
+
 def is_net(e):
-    s = f"{type(e).__name__}: {e}"
-    return any(m in s for m in NET_MARKS)
+    """Server or connection failure? By message (NET_MARKS) or by type, also for an error raised while handling one
+    (2026-12-26: MAST's RemoteServiceError was filed as "error" and so never retried). A 4xx reply other than 408 or 429
+    means the request itself was refused: not a network failure."""
+    seen = 0
+    while e is not None and seen < 10:
+        code = getattr(e, "code", None) or getattr(getattr(e, "response", None), "status_code", None)
+        refused = isinstance(code, int) and 400 <= code < 500 and code not in (408, 429)
+        if not refused:
+            if any(m in f"{type(e).__name__}: {e}" for m in NET_MARKS):
+                return True
+            if any(k.__name__ in NET_TYPES for k in type(e).__mro__):
+                return True
+        e, seen = e.__cause__ or e.__context__, seen + 1
+    return False
 
 
 # ------------------------------------------------------------------------------------------------ one star

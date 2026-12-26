@@ -2145,3 +2145,21 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   85 EW-like, 83 "variable, not a binary", 2,013 "eclipse-like, not confirmed", 8 "edge, not confirmed". Pile-up check passed
   (501 stars, 45 counted, 0 at an edge). Counts only, nothing vetted; binary calls on planet or candidate hosts need manual
   review. Stage B (10,000 stars) started 00:49.
+- 2026-12-26 **change to the approved worker rule** (Julien). The rule approved on 2026-12-25 morning (§16) was 4 workers, 3 when
+  memory is low. That night Julien asked for 5 or "as much as possible" while away from the Mac; Claude chose the cap of 6
+  (§17). Confirmed 2026-12-26: 6 is OK while Julien is away, if results are identical and available memory stays above the
+  0.8 GB guard; 4 or fewer whenever the Mac is in use. First night: 4 → 5 at 00:50, 6 at 00:53, back to 4 at 08:53, the first
+  check after the Mac was used; the 0.8 GB and swap guards did not trip while at 5–6.
+- 2026-12-26 error filing fixed (Julien): MAST's "RemoteServiceError: Request failed" was filed as "error", which is never
+  retried. Server and connection failures are now always filed as "network", by type as well as message, and get the stage's
+  one re-run; 26 test cases right (results/eb_worker_away_2026-12-25/net_test.out). Applied 08:58 without stopping the run:
+  each star starts from the file on disk; lock md5 updated. The 9 stage-B stars approved for a retry, plus a tenth with the same failure
+  after the report, are refiled as "network" (old filing noted in each record) and retried once when stage B ends. Filing
+  only; no search rule, threshold or star order changed.
+- 2026-12-26 files per star checked (Julien): nothing is missing. The "2.9 sectors per star" figure counts every sector MAST lists;
+  the locked rule (§10.3) uses at most the 6 earliest, which makes the average 2.24 for stage B and 2.23 for batches 2 and 3. All
+  7,457 finished stage-B stars checked used exactly min(6, listed) files, and all of those were searched. 565 (7.6 %) have more than
+  6 sectors; the rule leaves out 4,660 of 21,267 listed files.
+- 2026-12-26 same results at 6 at once: 40 finished stars re-run with 6 going at once (4 from the live run + 2) gave exactly the
+  stored search output: 20/20 T3‴ stars stored with 3 workers, 20/20 stage-B stars stored with 6 (10 detections among them;
+  most stars have none). Search output only, not the catalogue look-up. Whether 6 is faster than 4 is not yet measured.
