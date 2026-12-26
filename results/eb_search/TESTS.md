@@ -1,4 +1,4 @@
-# EB search tests (2026-12-25 13:39; counts only)
+# EB search tests (2026-12-25 22:36; counts only)
 
 - T1ppp catalogue binaries: detached recovered as a binary class 81/100 (bar ≥ 90%); all 160/200 (bar ≥ 80%) → FAIL
 - T2ppp variables: binary class 2/200 (bar ≤ 2%), EW-like 15 (bar ≤ 10%) → PASS

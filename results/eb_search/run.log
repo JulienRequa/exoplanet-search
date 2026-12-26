@@ -47,3 +47,38 @@
 2026-12-25 13:39:42 T3ppp already finished
 2026-12-25 13:39:42 tests scored: {"config": "round 4", "reason": "rule \u00a715.4", "time": "2026-12-25 13:39"}: stage A starts
 2026-12-25 13:40:12 A: 3341 stars to do
+2026-12-25 17:58:16 workers 4 → 3 (memory available 1.10 GB, swap 2.13 GB/min)
+2026-12-25 18:01:19 workers 3 → 4 (memory available 1.11 GB, swap 0.23 GB/min)
+2026-12-25 18:09:32 workers 4 → 3 (memory available 1.08 GB, swap 1.26 GB/min)
+2026-12-25 18:12:36 workers 3 → 4 (memory available 1.02 GB, swap 0.44 GB/min)
+2026-12-25 18:40:06 workers 4 → 3 (memory available 1.08 GB, swap 1.27 GB/min)
+2026-12-25 18:44:14 workers 3 → 4 (memory available 1.17 GB, swap 0.07 GB/min)
+2026-12-25 19:03:39 workers 4 → 3 (memory available 1.39 GB, swap 1.11 GB/min)
+2026-12-25 19:06:45 workers 3 → 4 (memory available 1.43 GB, swap 0.00 GB/min)
+2026-12-25 19:11:51 workers 4 → 3 (memory available 1.04 GB, swap 1.86 GB/min)
+2026-12-25 19:14:54 workers 3 → 4 (memory available 1.44 GB, swap 0.38 GB/min)
+2026-12-25 20:07:13 workers 4 → 3 (memory available 1.18 GB, swap 1.01 GB/min)
+2026-12-25 20:10:19 workers 3 → 4 (memory available 1.14 GB, swap 0.07 GB/min)
+2026-12-25 20:11:20 workers 4 → 3 (memory available 1.23 GB, swap 1.01 GB/min)
+2026-12-25 20:16:30 workers 3 → 4 (memory available 1.47 GB, swap 0.55 GB/min)
+2026-12-25 22:22:45 workers 4 → 3 (memory available 1.06 GB, swap 2.71 GB/min)
+2026-12-25 22:25:48 workers 3 → 4 (memory available 1.03 GB, swap 0.40 GB/min)
+2026-12-25 22:28:53 workers 4 → 3 (memory available 1.38 GB, swap 1.20 GB/min)
+2026-12-25 22:36:04 workers 3 → 4 (memory available 1.65 GB, swap 0.58 GB/min)
+2026-12-25 22:36:23 STOPPED file found: run stops
+2026-12-25 22:36:27 T1ppp already finished
+2026-12-25 22:36:27 T2ppp already finished
+2026-12-25 22:36:27 T3ppp already finished
+2026-12-25 22:36:27 tests scored: {"config": "round 4", "reason": "rule \u00a715.4", "time": "2026-12-25 22:36"}: stage A starts
+2026-12-25 22:36:46 A: 444 stars to do
+2026-12-25 23:08:30 workers 4 → 3 (memory available 1.64 GB, swap 1.45 GB/min, in use)
+2026-12-25 23:11:31 workers 3 → 4 (memory available 1.48 GB, swap 0.02 GB/min, in use)
+2026-12-25 23:28:55 workers 4 → 3 (memory available 1.01 GB, swap 1.33 GB/min, in use)
+2026-12-25 23:31:57 workers 3 → 4 (memory available 1.10 GB, swap 0.02 GB/min, in use)
+2026-12-25 23:33:01 workers 4 → 3 (memory available 0.97 GB, swap 1.79 GB/min, in use)
+2026-12-25 23:36:05 workers 3 → 4 (memory available 1.15 GB, swap 0.02 GB/min, in use)
+2026-12-25 23:59:51 workers 4 → 3 (memory available 1.01 GB, swap 1.67 GB/min, in use)
+2026-12-26 00:02:58 workers 3 → 4 (memory available 1.21 GB, swap 0.36 GB/min, in use)
+2026-12-26 00:48:49 A: network re-run pass: 0 stars
+2026-12-26 00:48:51 A FINISHED: 3347 stars done
+2026-12-26 00:49:19 B: 10000 stars to do

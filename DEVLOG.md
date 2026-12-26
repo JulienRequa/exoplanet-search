@@ -2141,3 +2141,7 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   Applied during stage A with one stop/restart (stars running at the stop are redone). Speed only.
 - 2026-12-25 23:32 false idle alarm: the watcher's star counter (`ls` on a wildcard) failed once there were too many files
   and read 0. Now uses `find`. Alarm script only; the search kept running and is unchanged. Lock md5 updated.
+- 2026-12-26 00:48 stage A finished: 3,347 stars, 0 errors, 0 network failures. Detections by class: 262 EB-2, 61 EB-1, 38 EB-T,
+  85 EW-like, 83 "variable, not a binary", 2,013 "eclipse-like, not confirmed", 8 "edge, not confirmed". Pile-up check passed
+  (501 stars, 45 counted, 0 at an edge). Counts only, nothing vetted; binary calls on planet or candidate hosts need manual
+  review. Stage B (10,000 stars) started 00:49.
