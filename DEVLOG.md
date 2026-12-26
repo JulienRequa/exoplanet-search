@@ -2181,3 +2181,8 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   worked on their one re-run. Detections by class: 120 EB-2, 47 EB-T, 42 EB-1, 801 EW-like, 200 eclipse-like not confirmed,
   840 variable not a binary, 11 edge. By category: 24 new binary candidate, 70 new with the source not checked, 229 at a known
   binary (140 recovered, 89 with new period info). Candidates are not confirmed. Batch 2 started 12:31 (39,978 stars to do).
+- 2026-12-26 catalogue look-up faults found while designing a separate cross-check (docs/design_eb_crosscheck_2026-12-26.md, draft, not
+  run). (1) VizieR outages were saved as normal answers and read as "no catalogue match": 30 of stage B's 94 "new" signals (10 of 24
+  candidates, 20 of 70 not source-checked) and 166 of 641 EW-like "no match" had a failed or incomplete look-up. So "0 errors" for
+  stage B holds for the search, not for the catalogue look-up. (2) The VSX rule "type contains E" also accepts non-eclipsing types and planet
+  hosts (EP): 46 of stage B's 229 "known binary" labels rest only on those. Labels are provisional until the cross-check. The run was not changed.
