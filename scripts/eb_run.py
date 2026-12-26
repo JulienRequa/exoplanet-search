@@ -191,11 +191,21 @@ def vm():
         return None, None
 
 
+def user_idle_s():
+    """Seconds since the last keyboard, mouse or trackpad input; 0 (= in use) if it cannot be read."""
+    try:
+        out = subprocess.run(["ioreg", "-c", "IOHIDSystem", "-d", "4"], capture_output=True, text=True, timeout=20).stdout
+        return int(next(l for l in out.splitlines() if '"HIDIdleTime"' in l).split("=")[1]) / 1e9
+    except Exception:
+        return 0.0
+
+
 def n_workers():
-    """§16 (Julien 2026-12-25): 4 workers at all times, also while the Mac is in use. 3 when available memory is below
-    0.8 GB or the Mac swaps heavily (≥ 1 GB written to swap per minute); back to 4 after 3 clear checks in a row.
+    """§16 + §17 (Julien 2026-12-25). In use: 4 workers. Away (no input for 10 min): one more after every 3 clear checks
+    in a row, up to 6, only with ≥ 1.1 GB of memory available. Back in use: 4. Guard, always: straight to 3 below 0.8 GB
+    available (or if memory cannot be read); one fewer per check, down to 3, while ≥ 1 GB/min is written to swap.
     Checked once a minute; running stars are never stopped by this — it only decides whether a new star may start.
-    If memory cannot be read, 3. Every switch is written to run.log for the daily report."""
+    Every switch is written to run.log for the daily report."""
     c = cfg()
     w = int(c.get("workers", WORKERS))
     if w <= WORKERS:
@@ -203,16 +213,25 @@ def n_workers():
     now = time.monotonic()
     if _W["n"] is None or now - _W["t"] > 60:
         mem, sw = vm()
+        idle = user_idle_s()
+        away = idle >= float(c.get("away_after_s", 600))
+        cap = max(w, int(c.get("workers_away", w))) if away else w
         rate = (sw - _W["swap"]) * 60 / (now - _W["t"]) if sw is not None and _W["swap"] is not None else 0.0
         low = mem is None or mem < float(c.get("min_free_mem_gb", 0.8))
         heavy = rate >= float(c.get("max_swap_gb_per_min", 1.0))
-        _W["ok"] = 0 if low or heavy else _W["ok"] + 1
         old = _W["n"]
-        n = WORKERS if low or heavy else w if old is None or _W["ok"] >= 3 else old
+        ok = 0 if low or heavy else _W["ok"] + 1
+        n = w if old is None else min(old, cap)
+        if low:
+            n = WORKERS
+        elif heavy:
+            n = max(WORKERS, n - 1)
+        elif ok >= 3 and n < cap and (n < w or mem >= float(c.get("min_mem_extra_gb", 1.1))):
+            n, ok = n + 1, 0
         if n != old and (old is not None or n != w):
             m = "unknown" if mem is None else f"{mem:.2f} GB"
-            say(f"workers {old or w} → {n} (memory available {m}, swap {rate:.2f} GB/min)")
-        _W.update(n=n, t=now, swap=sw)
+            say(f"workers {old or w} → {n} (memory available {m}, swap {rate:.2f} GB/min, {'away' if away else 'in use'})")
+        _W.update(n=n, t=now, swap=sw, ok=ok)
     return _W["n"]
 
 

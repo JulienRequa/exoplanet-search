@@ -17,5 +17,8 @@
  "fix_r4c1": false,
  "fix_r4c2": true,
  "max_swap_gb_per_min": 1.0,
- "_note": "Locked run settings. 2026-12-23: AWS, 3 streams, prefetch; P1 split_single and P2 flat_mask. 2026-12-24 (round 2, design §12–13): F-a…F-e on (fixes_r2), build fixes a (fb_corrected) and b (scan_clear) on, fix c (twin_one) off by the pre-set rule; 4 workers only while the Mac is idle with ≥ 3 GB memory free, else 3. 2026-12-24 (round 3, design §14): fixes_r3 on — period clean-up (a), period-edge flag (b), box-edge test for the pile-up check; F-c defers to (a) through Rule B. 2026-12-25 (round 4, design §15): period clean-up off (period_cleanup false; its Rule B and fine grid too); fixes b and c2 on, c1 off (it helped no star in the build checks); if T1 fails, §15.4 picks the configuration. 2026-12-25 (Julien, §16): 4 workers always; 3 only below 0.8 GB available memory or ≥ 1 GB/min of swap writes."
+ "workers_away": 6,
+ "away_after_s": 600,
+ "min_mem_extra_gb": 1.1,
+ "_note": "Locked run settings. 2026-12-23: AWS, 3 streams, prefetch; P1 split_single and P2 flat_mask. 2026-12-24 (round 2, design §12–13): F-a…F-e on (fixes_r2), build fixes a (fb_corrected) and b (scan_clear) on, fix c (twin_one) off by the pre-set rule; 4 workers only while the Mac is idle with ≥ 3 GB memory free, else 3. 2026-12-24 (round 3, design §14): fixes_r3 on — period clean-up (a), period-edge flag (b), box-edge test for the pile-up check; F-c defers to (a) through Rule B. 2026-12-25 (round 4, design §15): period clean-up off (period_cleanup false; its Rule B and fine grid too); fixes b and c2 on, c1 off (it helped no star in the build checks); if T1 fails, §15.4 picks the configuration. 2026-12-25 (Julien, §16): 4 workers always; 3 only below 0.8 GB available memory or ≥ 1 GB/min of swap writes. 2026-12-25 (Julien, §17): up to 6 workers after 10 min without input, one at a time, with the §16 memory guard."
 }

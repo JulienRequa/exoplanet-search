@@ -507,3 +507,11 @@ below 0.8 GB or the Mac swaps heavily, taken as ≥ 1 GB written to swap per min
 this. Switches are logged in run.log and given in the daily report. Applied after the round-4 tests were scored, at the
 start of stage A. No search rule, threshold, star order or storage floor changes; §13's test found 3 and 4 workers give
 identical results.
+
+## 17. More workers while the Mac is not in use (Julien 2026-12-25) — extends §16; speed only
+In use: 4 workers, as §16. Away (no keyboard, mouse or trackpad input for 10 minutes): one more worker after every 3
+clear one-minute checks in a row, up to 6, and only with ≥ 1.1 GB of memory available. Input again: back to 4 at the next
+check. Guard at all times: straight to 3 below 0.8 GB available; one fewer per check, down to 3, while ≥ 1 GB/min is
+written to swap. A running star is never stopped for this. The cap is 6 because the Mac (M3) has 4 fast and 4 slow cores
+and 8 GB of memory; whether 5–6 are faster than 4 was not measured beforehand and is read from the run log. Switches are
+logged and reported daily. No search rule, threshold, star order or storage floor changes; each star is a separate process.

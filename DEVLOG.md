@@ -2137,3 +2137,5 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   detection, 15 no binary call (9 EW-like). Periods in the lists may be a harmonic of the true one.
   Round 3 → 4 used different stars, so part of any difference is chance.
 - 2026-12-25 13:39 worker rule §16 applied (5fffb0d) with one planned stop/restart; stage A started 13:40, 3,341 stars.
+- 2026-12-25 worker rule (Julien; design §17): up to 6 workers after 10 min without input, 4 while in use, same memory guard.
+  Applied during stage A with one stop/restart (stars running at the stop are redone). Speed only.

@@ -1,0 +1,11 @@
+real readings: memory (1.267941376, 1326.852800512) idle s 0.1
+OK  in use: stays 4 [4, 4, 4, 4, 4, 4, 4, 4] []
+OK  in use: heavy swap then recovers (§16) [4, 3, 3, 3, 4] ['workers 4 → 3 (memory available 1.20 GB, swap 1.50 GB/min, in use)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min, in use)']
+OK  in use: low memory then recovers (§16) [4, 3, 3, 3, 4, 4] ['workers 4 → 3 (memory available 0.70 GB, swap 0.10 GB/min, in use)', 'workers 3 → 4 (memory available 1.20 GB, swap 0.10 GB/min, in use)']
+OK  away: climbs to 6 and stops [4, 4, 5, 5, 5, 6, 6, 6, 6, 6, 6] ['workers 4 → 5 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 5 → 6 (memory available 1.30 GB, swap 0.10 GB/min, away)']
+OK  user comes back [4, 4, 5, 5, 5, 6, 4, 4] ['workers 4 → 5 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 5 → 6 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 6 → 4 (memory available 1.20 GB, swap 0.10 GB/min, in use)']
+OK  away: heavy swap steps down one at a time [4, 4, 5, 5, 5, 6, 5, 4, 3, 3, 3, 3, 4] ['workers 4 → 5 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 5 → 6 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 6 → 5 (memory available 1.20 GB, swap 1.50 GB/min, away)', 'workers 5 → 4 (memory available 1.20 GB, swap 1.50 GB/min, away)', 'workers 4 → 3 (memory available 1.20 GB, swap 1.50 GB/min, away)', 'workers 3 → 4 (memory available 1.30 GB, swap 0.10 GB/min, away)']
+OK  away: low memory goes straight to 3 [4, 4, 5, 5, 5, 6, 3, 3, 3, 4] ['workers 4 → 5 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 5 → 6 (memory available 1.30 GB, swap 0.10 GB/min, away)', 'workers 6 → 3 (memory available 0.70 GB, swap 0.10 GB/min, away)', 'workers 3 → 4 (memory available 1.30 GB, swap 0.10 GB/min, away)']
+OK  away: not enough memory for a 5th [4, 4, 4, 4, 4, 4] []
+OK  cannot read memory [4, 3, 3, 3, 4] ['workers 4 → 3 (memory available unknown, swap 0.00 GB/min, away)', 'workers 3 → 4 (memory available 1.30 GB, swap 0.10 GB/min, away)']
+OK  cannot read input: counts as in use [4, 4, 4, 4, 4, 4] []
