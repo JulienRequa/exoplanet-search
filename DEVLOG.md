@@ -2139,3 +2139,5 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 - 2026-12-25 13:39 worker rule §16 applied (5fffb0d) with one planned stop/restart; stage A started 13:40, 3,341 stars.
 - 2026-12-25 worker rule (Julien; design §17): up to 6 workers after 10 min without input, 4 while in use, same memory guard.
   Applied during stage A with one stop/restart (stars running at the stop are redone). Speed only.
+- 2026-12-25 23:32 false idle alarm: the watcher's star counter (`ls` on a wildcard) failed once there were too many files
+  and read 0. Now uses `find`. Alarm script only; the search kept running and is unchanged. Lock md5 updated.

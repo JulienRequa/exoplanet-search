@@ -23,7 +23,7 @@ data/eb_test_T1_2026-12-23.csv ba2c691db6d71eb885e43e2669dbd2f6
 data/eb_test_T2_2026-12-23.csv efec5751accf1bf6e621d18b6a6c36b1
 scripts/eb_batch2_draw.py 99a54f42b3a01bd6f31787e8e16a5834
 data/eb_batch2_order_2026-12-23.csv dbacf6d67c75a3fba17ad1b99fd1b804
-scripts/eb_watch.sh 3c2843e1f37dfc278c042d6728718dcc
+scripts/eb_watch.sh 437f6ab6dda3e3d42837dd3bf1ff15c5
 scripts/eb_speedup_test.py 1a5fda708abd5ba5d416e88fa47dc75e
 scripts/eb_retest_draw.py b77716307d116309f651855b3e80446e
 scripts/eb_batch3_draw.py e2090b72b32245e353bc034544e186fa
@@ -65,3 +65,5 @@ data/eb_retest_T3ppp_r4.csv ba45bc02b3fd67da4d83d460e1033987
 # 2026-12-25 worker rule §16 (Julien): 4 workers always with a memory guard; speed only. Old eb_run.py md5 515ea47e1ca47ca4c2feddd21b92fff8
 #   ran T1‴/T2‴/T3‴.
 # 2026-12-25 worker rule §17 (Julien): up to 6 workers while the Mac is not in use; speed only. Old eb_run.py md5 0c7dcd19a3e0f5b386e1ac1a0efb6fab.
+# 2026-12-25 eb_watch.sh (alarm only, not the search): star counter used ls, which fails on too many files and gave a
+#   false idle alarm; now find. Old md5 3c2843e1f37dfc278c042d6728718dcc.

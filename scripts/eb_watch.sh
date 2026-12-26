@@ -7,7 +7,7 @@
 #  EVENT    a new marker file: TESTS_PASS, TESTS_FAIL, FINISHED_*, PILEUP_PAUSE, STORAGE_PROCESS_AND_DELETE,
 #           B_CUTOFF_REPORT, B_WAITING, STOPPED
 R=/Users/julienrequa/code/exoplanet-search; P=$R/private/eb_search; O=$R/results/eb_search
-n(){ ls $P/*/stars/*.json 2>/dev/null | wc -l | tr -d ' '; }
+n(){ find $P -path "*/stars/*.json" 2>/dev/null | wc -l | tr -d " "; }   # find, not ls: ls fails on too many files
 markers(){ ls $O 2>/dev/null | grep -E '^(TESTS_PASS|TESTS_FAIL|FINISHED_|PILEUP_PAUSE|STORAGE_PROCESS_AND_DELETE|B_CUTOFF_REPORT|B_WAITING|STOPPED)' | sort | tr '\n' ' '; }
 allowed(){ pmset -g ps | grep -q "AC Power" && [ -f "/Volumes/Extreme SSD/ExoData/.exodata_marker" ] && [ ! -e $O/B_WAITING ]; }
 last=$(n); m0=$(markers); idle=0; dead=0; paused=${1:-0}   # restart during a pause with 1: next alert in 1 h
