@@ -2172,3 +2172,8 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   Before every round all error-free stars and their sectors go into the committed re-download manifest. It lists every
   searched star, not only the cleaned ones, because naming those would publish per-star results; the exact list of
   deleted files is private. Safety test on a made-up folder: all checks right (results/eb_cleanup_2026-12-26/).
+- 2026-12-26 09:33 cleanup on. Test on 5 real stars: 12 files deleted, downloaded again byte for byte the same, re-searched with
+  identical results, 19,659 other finished records unchanged. First round: 6,590 stars, 14,003 files, SSD 399.1 → 473.1 GB free.
+  Checked after it: every star with a detection and all 200 kept stars still have all their files; no star with a detection or a
+  failure was cleaned. New rounds start when 1,500 stars are waiting. (File sizes sum to 27 GB; the drive's large blocks make
+  them take 74 GB, so the free-space change is the figure to report.)
