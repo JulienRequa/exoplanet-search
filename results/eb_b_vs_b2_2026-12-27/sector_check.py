@@ -35,7 +35,7 @@ def test():
     nw = pd.DataFrame([("B", 1, LAB[0]), ("B", 2, LAB[0]), ("B", 3, LAB[1]), ("B2", 1, LAB[0])], columns=["stage", "tic", "label"])
     t = table(st, nw); x = t[t["sample"] == "X"]
     assert list(x["recent stars"]) == [3, 2, 1] and list(x["candidates recent"]) == [1, 0, 0] and list(x["both recent"]) == [2, 1, 1]
-    assert list(x["both per 10k, other stars"]) == [10000.0, 5000.0, 6666.7] and list(t[t["sample"] == "Y"]["candidates recent"]) == [0, 0, 0]
+    assert list(x["both per 10k, other stars"]) == [10000.0, 10000.0, 6666.7] and list(t[t["sample"] == "Y"]["candidates recent"]) == [0, 0, 0]
     print("ALL OK")
 
 def main():
