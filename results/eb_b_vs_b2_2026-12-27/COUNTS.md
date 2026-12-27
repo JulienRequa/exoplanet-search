@@ -23,4 +23,4 @@ Stars finished since 07:15 (4,008), first labels only: 79.8 "new" per 10,000 aga
 
 **Reading:** no processing cause found. The candidate gap alone (9 against 28) is borderline for chance; the gap for both labels together is
 larger than chance usually gives and stays unexplained. Fixed now, before seeing them: when batch 2 ends, repeat the "both" comparison
-once, using only batch 2 stars finished after 07:15 Dec 27, against stage B, with the same cross-check and Fisher test (p < 0.05).
+once, using only batch 2 stars finished after 11:15 Dec 27 (the first labels of 4,008 stars finished 07:15-11:10 were already seen), against stage B, with the same cross-check and Fisher test (p < 0.05).
