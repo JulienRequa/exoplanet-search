@@ -2229,3 +2229,9 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-27 07:29 catalogue cross-check, second round: 189 more batch 2 signals, every catalogue answered. Batch 2 so far, before → after:
   new binary candidate 34 → 28 (4 known binaries, 2 known variables); new, source not checked 119 → 82 (37 known variables). Provisional
   until batch 2 ends (results/eb_crosscheck_2026-12-26/COUNTS.md).
+
+- 2026-12-27 11:15 **why batch 2 has more new candidates than stage B** (Julien asked; counts only; results/eb_b_vs_b2_2026-12-27/COUNTS.md).
+  Unmatched signals per 10,000 stars: 42 in stage B, 75 in batch 2 (candidates alone 9 and 19). No processing cause found: repeat look-ups
+  152 of 152 unchanged, same data per star, same total binary signals (209 per 10,000 in both), no step at either fix. Candidates alone are
+  borderline for chance (p 0.045); both labels together are not well explained by chance (p 0.001; per star 0.004). Open; one repeat on
+  stars not yet seen when batch 2 ends, test fixed in COUNTS.md. No rule changed.
