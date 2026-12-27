@@ -2210,3 +2210,8 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
   "Known variable" is not a verdict: none of the 43 "new" signals moved there has a matching period, so some may still be
   new binaries; they are looked at by hand. Signals not in the round, such as EW-like with a complete first look-up, were checked in the first three
   catalogues only. The search still writes its own first labels; this step corrects them daily.
+
+**2026-12-26 18:06, two hung workers ended by hand (batch 2).** Two of the workers had waited about 21 min on silent
+MAST connections (0% CPU). They were killed with the same signal the run itself sends at its 45-min limit, so the run
+puts both stars back in the queue and searches them again; it counts as one of each star's 3 attempts. No code, rule,
+threshold or star list changed; the two stars are searched later than their place in the order.
