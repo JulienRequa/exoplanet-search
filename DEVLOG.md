@@ -2235,3 +2235,7 @@ threshold or star list changed; the two stars are searched later than their plac
   152 of 152 unchanged, same data per star, same total binary signals (209 per 10,000 in both), no step at either fix. Candidates alone are
   borderline for chance (p 0.045); both labels together are not well explained by chance (p 0.001; per star 0.004). Open; one repeat on
   stars not yet seen when batch 2 ends, test fixed in COUNTS.md. No rule changed.
+
+- 2026-12-27 13:00 **added diagnostic for the stage B / batch 2 repeat test** (Julien asked; decided before the repeat test runs): counts of
+  stars and new candidates whose 2-minute data are all later than the TESS catalogues' last sector (26, 45, 82). The repeat test itself is
+  unchanged. Definitions and script fixed in results/eb_b_vs_b2_2026-12-27/; tested on made-up labels only; no real split looked at.

@@ -24,3 +24,25 @@ Stars finished since 07:15 (4,008), first labels only: 79.8 "new" per 10,000 aga
 **Reading:** no processing cause found. The candidate gap alone (9 against 28) is borderline for chance; the gap for both labels together is
 larger than chance usually gives and stays unexplained. Fixed now, before seeing them: when batch 2 ends, repeat the "both" comparison
 once, using only batch 2 stars finished after 11:15 Dec 27 (the first labels of 4,008 stars finished 07:15-11:10 were already seen), against stage B, with the same cross-check and Fisher test (p < 0.05).
+
+## Added diagnostic: observing sectors (asked for by Julien, written 2026-12-27, before the repeat test runs)
+Not part of the test fixed above, which stays exactly as written. No pass/fail and no p-value; it can only suggest a reason. No sector split of
+stars or candidates had been looked at when this was written. Run once, right after the repeat test: `sector_check.py` (counts only).
+
+**Question:** what share of each sample's stars, and of its new candidates, has 2-minute TESS data only from after a catalogue's last sector?
+
+| TESS catalogue | sectors covered | data |
+|---|---|---|
+| TESS EB catalogue (Prša+ 2022) | 1-26 | 2-minute |
+| OBA binaries (IJspeert+ 2021) | 1-26 | full-frame images |
+| EA-type binaries (Shi+ 2022) | 1-45 | 2-minute |
+| TESS Ten Thousand (Kostov+ 2025) | 1-82 | full-frame images |
+
+- "Recent only" = the star's first 2-minute sector is after 26 (main line), after 45, or after 82 (past all four).
+- Samples: stage B; batch 2 to 07:15 Dec 27; batch 2 after 11:15 Dec 27 (the repeat-test stars).
+- For each: share of all stars; share of new binary candidates, of "new, source not checked", and of both, after the cross-check; and
+  both labels per 10,000 stars among recent-only stars and among the others.
+- Reading: sectors could help explain the gap only if batch 2 has clearly more recent-only stars than stage B, or if the gap sits in them.
+  If recent-only stars have a higher rate in both samples alike, that explains why candidates are new, not why the batches differ.
+- Limits: the other catalogues (Gaia, VSX, ASAS-SN, ZTF, ATLAS, Kepler) have no TESS sector limit, so they are outside this split. A star with
+  recent 2-minute data only may still have been in earlier full-frame images, so for IJspeert+ and Kostov+ "past coverage" is an upper limit.
