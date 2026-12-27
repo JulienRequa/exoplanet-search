@@ -2215,3 +2215,13 @@ Diagnostic only: no verdict, number, flag or locked rule changed.
 MAST connections (0% CPU). They were killed with the same signal the run itself sends at its 45-min limit, so the run
 puts both stars back in the queue and searches them again; it counts as one of each star's 3 attempts. No code, rule,
 threshold or star list changed; the two stars are searched later than their place in the order.
+
+- 2026-12-26 18:42 **change to locked code** (scripts/eb_run.py; Julien approved): downloads. Light curves already came from AWS; the hangs were in the
+  pixel check, which searched and downloaded from MAST with a 10-min limit per silent connection. Now (1) a connection with no data for 30 s
+  (AWS) or 90 s (MAST) is given up, tried once more, then filed as network (the stage's one re-run); other failures keep their old tries;
+  (2) pixel files come from AWS, sizes checked, with MAST as the fallback; the neighbour list still comes from MAST. It changes no search rule,
+  threshold or star list. Applied without stopping the run; lock md5 updated; new pixel results carry "tp_from". Tests, all passed
+  (results/eb_download_fix_2026-12-26/): fake server that goes silent; AWS names and sizes = MAST's for 140 of 140 stored stars; 18 stars'
+  files byte-identical and pixel results identical; 4 whole stars identical (42, 8, 156, 102 s; first run 157, 542, 970, 466 s); MAST
+  fallback 2 of 2 identical. The MAST limit was first 60 s and was raised to 90 s before the switch: MAST was overloaded from about 18:20
+  to 18:36 and still gave good answers after 66 s. The file and whole-star tests ran with 60 s; only that number changed after them.

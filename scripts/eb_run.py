@@ -14,7 +14,7 @@ Pauses (power unplugged, SSD missing) stop the running stars, which are redone f
 are retried once at the end of each stage. Stage B: no new star after 2027-01-02 18:00 Pacific; then school nights
 (Sun–Thu 18:00–07:00; no start after 06:45; a star running at 07:00 is stopped and redone).
 """
-import os, sys, json, time, glob, shutil, signal, hashlib, subprocess, datetime as dt, threading
+import os, sys, re, json, time, glob, shutil, signal, hashlib, subprocess, datetime as dt, threading
 from concurrent.futures import ThreadPoolExecutor
 import urllib.request, urllib.error
 
@@ -302,11 +302,118 @@ def aws_url(fn):
     return f"{AWS}{sec}/{tic[0:4]}/{tic[4:8]}/{tic[8:12]}/{tic[12:16]}/{fn}"
 
 
+STALL_S = {"aws": 30, "mast": 90}                  # 2026-12-26 (Julien): no data for this long = stalled
+
+
+def stalled(e):
+    """Did the connection go silent (a timeout), also when wrapped in another error?"""
+    seen = 0
+    while e is not None and seen < 10:
+        if isinstance(e, TimeoutError) or "timed out" in str(e) or "Timeout" in type(e).__name__:
+            return True
+        e, seen = getattr(e, "reason", None) if isinstance(getattr(e, "reason", None), BaseException) \
+            else (e.__cause__ or e.__context__), seen + 1
+    return False
+
+
+def patient(fn, attempts=3, waits=(30, 90)):
+    """The frozen retry (3 tries, 30 s and 90 s waits), except that a stalled connection is tried once more only."""
+    stalls = 0
+    for a in range(attempts + 1):
+        try:
+            return fn()
+        except Exception as e:
+            s = stalled(e)
+            stalls += s
+            if stalls >= 2 or (not s and a - stalls >= attempts - 1):
+                raise
+            time.sleep(5 if s else waits[min(a, len(waits) - 1)])
+
+
+class stall_limit:
+    """Inside this block every requests call (astroquery, lightkurve: 600 s by default) gives up after STALL_S without data."""
+    def __enter__(self):
+        import requests.adapters as ra
+        self.ra, self.send = ra, ra.HTTPAdapter.send
+        send = self.send
+
+        def quick(a, request, stream=False, timeout=None, **k):
+            return send(a, request, stream=stream, timeout=STALL_S["mast"], **k)
+        ra.HTTPAdapter.send = quick
+
+    def __exit__(self, *x):
+        self.ra.HTTPAdapter.send = self.send
+
+
+def tp_list_aws(tic):
+    """AWS's own list of a star's 2-min pixel files → [(sector, file name, bytes)] in sector order."""
+    T = f"{int(tic):016d}"
+
+    def one(s):
+        q = (f"{AWS[:AWS.index('/tess/')]}/?list-type=2&prefix=tess/public/tid/s{s:04d}/"
+             f"{T[:4]}/{T[4:8]}/{T[8:12]}/{T[12:]}/")
+
+        def ask():
+            with urllib.request.urlopen(q, timeout=STALL_S["aws"]) as r:
+                return r.read().decode()
+        x = patient(ask, attempts=2, waits=(5,))
+        if "<ListBucketResult" not in x or "<IsTruncated>false" not in x:
+            raise ConnectionError("network: incomplete AWS file list")
+        return [(s, k.split("/")[-1], int(z)) for k, z in
+                re.findall(r"<Key>([^<]+_tp\.fits)</Key>.*?<Size>(\d+)</Size>", x)]
+    with ThreadPoolExecutor(12) as ex:
+        return [y for r in ex.map(one, range(1, 131)) for y in r]
+
+
+def tp_fetch_aws(tic, tpdir):
+    """Same files as the frozen fetch (first F.N_PIX sectors, one per sector, same folder), from AWS. Sizes are checked."""
+    import v3_frozen as F
+    first = {}
+    for s, fn, z in tp_list_aws(tic):
+        first.setdefault(s, (fn, z))
+    out = []
+    for s, (fn, z) in list(first.items())[:F.N_PIX]:
+        d = os.path.join(tpdir, "mastDownload", "TESS", fn[:-len("_tp.fits")])
+        p = os.path.join(d, fn)
+        if not (os.path.exists(p) and os.path.getsize(p) == z):
+            os.makedirs(d, exist_ok=True)
+            get(aws_url(fn), p)
+            if os.path.getsize(p) != z:
+                os.remove(p)
+                raise ConnectionError(f"network: {fn} incomplete")
+        out.append((s, p))
+    return out
+
+
+def tp_get(tic, tpdir):
+    """→ (files, source). AWS first; MAST (the frozen fetch) when AWS fails or lists nothing."""
+    import v3_blind_run as B
+    from sibling_vet_real import tp_fetch
+    try:
+        got = tp_fetch_aws(tic, tpdir)
+        if got:
+            return got, "aws"
+    except Exception as e:
+        print(f"TIC {tic}: pixel files from MAST, AWS failed: {type(e).__name__}: {e}"[:200], flush=True)
+    pat = os.path.join(tpdir, "mastDownload", "TESS", f"*-{int(tic):016d}-*", "*")
+    had, frozen = set(glob.glob(pat)), B._retry
+    B._retry = patient
+    try:
+        with stall_limit():
+            return tp_fetch(tic, tpdir), "mast"
+    except Exception:
+        for p in set(glob.glob(pat)) - had:         # never leave a half-written file for a later run to trust
+            os.remove(p)
+        raise
+    finally:
+        B._retry = frozen
+
+
 def get(url, dest):
-    last = None
+    last, stalls = None, 0
     for k in range(3):
         try:
-            with urllib.request.urlopen(url, timeout=120) as r, open(dest + ".part", "wb") as f:
+            with urllib.request.urlopen(url, timeout=STALL_S["aws" if url.startswith(AWS) else "mast"]) as r, open(dest + ".part", "wb") as f:
                 shutil.copyfileobj(r, f, 1 << 20)
             os.replace(dest + ".part", dest)
             return
@@ -319,6 +426,9 @@ def get(url, dest):
             time.sleep(10)
         except Exception as e:
             last = f"{type(e).__name__}: {e}"
+            stalls += stalled(e)
+            if stalls >= 2:
+                break
             time.sleep(10)
     raise ConnectionError(f"network: {last}")
 
@@ -412,21 +522,21 @@ def is_net(e):
 def pixel_check(tic, c):
     import lightkurve as lk
     import v3_frozen as F
-    from sibling_vet_real import tp_fetch
     from v3_pixel_check import pixel_v3
     from v3_pixel_dev import neighbours
     tpdir = X.subdir(TPDIR) if free_gb(X.EXODATA) >= (KEEP_GB if round2() else SSD_KEEP_GB) else os.path.join(MACSTAGE, "tp")
     os.makedirs(tpdir, exist_ok=True)
-    got = tp_fetch(tic, tpdir)
+    got, src = tp_get(tic, tpdir)
     tpfs = [lk.read(p) for _, p in got]
     if not tpfs:
         return dict(status="CANNOT_RUN", detail="no pixel files")
-    nb = neighbours(tpfs[0])
+    with stall_limit():
+        nb = patient(lambda: neighbours(tpfs[0]), attempts=1)
     r = pixel_v3(tpfs, int(tic), c["t0"], c["P_adopt"], c["D1"], c["depth1"], nb, version=F.PIX_VERSION)
     if tpdir.startswith(MACSTAGE):
         for _, p in got:
             os.remove(p)
-    return dict(status=r["status"], detail=r["detail"])
+    return dict(status=r["status"], detail=r["detail"], tp_from=src)
 
 
 def category(det, xm, pix):

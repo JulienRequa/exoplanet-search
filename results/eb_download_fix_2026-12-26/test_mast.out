@@ -1,2 +1,7 @@
 OK   star 0: MAST down → network, nothing left behind ReadTimeout 253 s
 OK   star 0: MAST down → network, nothing left behind ReadTimeout 186 s
+OK   star 0: files byte-identical, from mast 50 s
+OK   star 0: pixel result identical (FAIL) 
+OK   star 1: files byte-identical, from mast 238 s
+OK   star 1: pixel result identical (PASS) 
+ALL OK
