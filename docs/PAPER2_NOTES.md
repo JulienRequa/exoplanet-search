@@ -127,15 +127,15 @@ Two faults in the first catalogue look-up. (1) VizieR outages returned error pag
 containing "E" counted as eclipsing, including pulsating and Be stars and EP (planet host). A separate step with rules fixed beforehand
 (12 star catalogues, 21″ on target, 2′ nearby, periods within 0.5 % of P, ½, 2, ⅓ or 3×) rechecked every affected and every "new" signal.
 
-| | stage A before → after | stage B before → after |
-|---|---|---|
-| new binary candidate | 3 → 0 | 24 → 9 |
-| new, source not checked | 20 → 0 | 70 → 33 |
-| known binary | 79 → 50 | 229 → 215 |
-| known variable, not listed as eclipsing | 0 → 0 | 0 → 128 |
-| TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 |
+| | stage A before → after | stage B before → after | batch 2, first 29 signals (to 15:33 Dec 26) |
+|---|---|---|---|
+| new binary candidate | 3 → 0 | 24 → 9 | 3 → 2 |
+| new, source not checked | 20 → 0 | 70 → 33 | 15 → 12 |
+| known binary | 79 → 50 | 229 → 215 | 67 → 58 |
+| known variable, not listed as eclipsing | 0 → 0 | 0 → 128 | 0 → 13 |
+| TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 | 0 → 0 |
 
 **For the paper.** Use the "after" numbers. All 23 "new" signals of stage A are at TOI or CTOI hosts, so none is called a new binary before
 manual review. "No match" means in these catalogues only; candidates are not confirmed. Chance rate of a binary match, measured by moving 200 known
 binaries 10′: 1/200. Known binaries found again: 200/200 (120/200 without the TESS EB catalogue they were drawn from).
-Batch 2 numbers wait until it ends.
+Batch 2's column is provisional; its final numbers wait until it ends.

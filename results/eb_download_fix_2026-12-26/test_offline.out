@@ -1,0 +1,17 @@
+OK   limits are 30 s (AWS) and 90 s (MAST) 
+OK   silent: given up after one retry, filed as network, no file left 2 tries 4.0 s
+OK   half: given up after one retry, filed as network, no file left 2 tries 4.0 s
+OK   silent1: one stall then fine → whole file 
+OK   half1: one stall then fine → whole file 
+OK   slow but moving (6 s, limit 2 s) is not given up 5.5 s
+OK   404: refused at once, not network (as before) 
+OK   500 twice then fine: still 3 tries (as before) 
+OK   astroquery/lightkurve route (600 s limit) gives up too 4.0 s
+OK   limit removed afterwards 
+OK   other failures keep 3 tries 
+OK   other failures keep 1 tries 
+TIC 5: pixel files from MAST, AWS failed: ConnectionError: network: x
+OK   AWS fails → MAST used 
+OK   AWS lists nothing → MAST asked 
+OK   both fail → network, half-written file removed 
+ALL OK

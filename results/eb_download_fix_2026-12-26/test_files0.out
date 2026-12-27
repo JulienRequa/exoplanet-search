@@ -1,0 +1,19 @@
+OK   star 0: files byte-identical, from aws 11 s
+OK   star 0: pixel result identical (FAIL) 
+OK   star 2: files byte-identical, from aws 8 s
+OK   star 2: pixel result identical (FAIL) 
+OK   star 4: files byte-identical, from aws 8 s
+OK   star 4: pixel result identical (PASS) 
+OK   star 6: files byte-identical, from aws 6 s
+OK   star 6: pixel result identical (PASS) 
+OK   star 8: files byte-identical, from aws 8 s
+OK   star 8: pixel result identical (PASS) 
+OK   star 10: files byte-identical, from aws 9 s
+OK   star 10: pixel result identical (WEAK) 
+OK   star 12: files byte-identical, from aws 6 s
+OK   star 12: pixel result identical (WEAK) 
+OK   star 14: files byte-identical, from aws 9 s
+OK   star 14: pixel result identical (CANNOT_RUN) 
+OK   star 16: files byte-identical, from aws 17 s
+OK   star 16: pixel result identical (CANNOT_RUN) 
+ALL OK
