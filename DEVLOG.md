@@ -2225,3 +2225,7 @@ threshold or star list changed; the two stars are searched later than their plac
   files byte-identical and pixel results identical; 4 whole stars identical (42, 8, 156, 102 s; first run 157, 542, 970, 466 s); MAST
   fallback 2 of 2 identical. The MAST limit was first 60 s and was raised to 90 s before the switch: MAST was overloaded from about 18:20
   to 18:36 and still gave good answers after 66 s. The file and whole-star tests ran with 60 s; only that number changed after them.
+
+- 2026-12-27 07:29 catalogue cross-check, second round: 189 more batch 2 signals, every catalogue answered. Batch 2 so far, before → after:
+  new binary candidate 34 → 28 (4 known binaries, 2 known variables); new, source not checked 119 → 82 (37 known variables). Provisional
+  until batch 2 ends (results/eb_crosscheck_2026-12-26/COUNTS.md).
