@@ -11,8 +11,9 @@ cards, extra sectors, difference images) may be quoted if labelled as diagnostic
 sibling search and the eclipsing-binary search are paper 2); where they appear in this file they are marked v3 and must not be
 quoted in paper 1.
 
-**Names (rule, Julien, 2026-12-27).** In any public file the four strong candidates are called Candidate A, B, C and D only, with
-no TOI or TIC number, until the expert check. The key is in private/.
+**Names (rule, Julien, 2026-12-27; replaces the labels-only rule of earlier that evening).** TOI numbers may appear in repo files. Until the
+expert check there is still no ExoFOP posting and no public announcement of the four candidates. This file keeps the labels Candidate
+A, B, C and D for now (key in private/); other files need no scrubbing.
 
 ---
 

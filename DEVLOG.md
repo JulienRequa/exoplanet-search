@@ -2245,3 +2245,7 @@ threshold or star list changed; the two stars are searched later than their plac
   public comment calls any a false positive" is wrong for Candidate B (a user entry on ExoFOP). "None is in VSX" is wrong for one
   (rotational variable, no period; re-checked today). New rules at the top of the file: paper 1 quotes v2 hunt numbers only, and public
   files use Candidate A-D, never TOI or TIC numbers. No verdict or result changed. Git history is not rewritten.
+
+- 2026-12-27 **names rule relaxed (Julien).** TOI numbers may appear in repo files; this replaces the labels-only rule recorded in the
+  entry above. Still no ExoFOP posting and no public announcement of the four candidates until after the expert check.
+  docs/PAPER_NOTES.md keeps the Candidate A-D labels for now; no other file is scrubbed and git history is not rewritten.
