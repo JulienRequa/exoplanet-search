@@ -4,6 +4,8 @@ Counts only. Written before the repeat test and before any sector split was look
   sector_check.py          real run, once, right after the repeat test"""
 import glob, json, os, re, sys, time
 import pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from repeat_test import first_finish
 CUTS = ((26, "after sector 26 (past the TESS EB catalogue and IJspeert+ 2021)"), (45, "after sector 45 (also past Shi+ 2022)"),
         (82, "after sector 82 (past all TESS catalogues used, Kostov+ 2025 included)"))
 LAB = ("new binary candidate", "new, source not checked")
@@ -44,7 +46,7 @@ def main():
     for s in LISTS:
         for f in glob.glob(f"private/eb_search/{s}/stars/*.json"):
             if f.endswith("first_network.json"): continue
-            d = json.load(open(f)); m = os.path.getmtime(f)
+            d = json.load(open(f)); m = first_finish(f)      # re-run stars grouped by their first try
             if d["status"] != "ok": continue
             g = "stage B" if s == "B" else "batch 2 to 07:15 Dec 27" if m < SEEN else "batch 2 after 11:15 Dec 27 (repeat test)" if m > FRESH else None
             if g: S.append((g, s, d["tic"], first[s][d["tic"]]))

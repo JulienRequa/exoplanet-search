@@ -46,3 +46,9 @@ stars or candidates had been looked at when this was written. Run once, right af
   If recent-only stars have a higher rate in both samples alike, that explains why candidates are new, not why the batches differ.
 - Limits: the other catalogues (Gaia, VSX, ASAS-SN, ZTF, ATLAS, Kepler) have no TESS sector limit, so they are outside this split. A star with
   recent 2-minute data only may still have been in earlier full-frame images, so for IJspeert+ and Kostov+ "past coverage" is an upper limit.
+
+## Fixed before the repeat test ran (2026-12-28, batch 2 not yet ended, no result looked at)
+The network re-run at the end of batch 2 gives 307 stars a new record time. 144 of them were first tried before 11:15 Dec 27, and stars only
+get a re-run if they already have a signal, so counting them as "finished after 11:15" would raise batch 2's rate by itself. The test is
+therefore reported twice (`repeat_test.py`): as written (record time) and with re-run stars placed by their first try. The gap counts as
+repeated only if both give p < 0.05. The sector check places re-run stars by their first try.
