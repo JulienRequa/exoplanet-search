@@ -52,3 +52,27 @@ The network re-run at the end of batch 2 gives 307 stars a new record time. 144 
 get a re-run if they already have a signal, so counting them as "finished after 11:15" would raise batch 2's rate by itself. The test is
 therefore reported twice (`repeat_test.py`): as written (record time) and with re-run stars placed by their first try. The gap counts as
 repeated only if both give p < 0.05. The sector check places re-run stars by their first try.
+
+## Results, run once 2026-12-28 12:11 (repeat_output.txt, sector_output.txt)
+All 535 "new" signals had a cross-check outcome and every catalogue answered.
+
+| both labels, after the cross-check | stage B | batch 2, fresh stars | p (Fisher) |
+|---|---|---|---|
+| as written (record time) | 42 of 10,000 (42.0 per 10,000) | 154 of 21,271 (72.4) | 0.0012 |
+| re-run stars by first try | 42 of 10,000 (42.0) | 143 of 21,127 (67.7) | 0.0056 |
+
+**The gap repeated: p < 0.05 both ways, so it counts as repeated under the fixed rule.** Limit: both tests use the same 10,000 stage B stars. If stage B
+drew few such signals by chance, the repeat would show the gap again. It shows that batch 2's rate holds (75, then 68), not that the two
+samples differ in kind. Only stars outside both can tell. No cause found.
+
+Sector check (no pass/fail), first seen after sector 26: 61.0 % of stage B stars, 61.1 % of the fresh batch 2 stars (after 45: 36.3 and 36.0 %; after 82:
+13.0 and 13.2 %).
+
+| | stage B | batch 2 fresh |
+|---|---|---|
+| new binary candidates first seen after sector 26 | 8 of 9 | 32 of 36 |
+| both labels per 10,000, stars first seen after sector 26 | 47.6 | 57.3 |
+| both labels per 10,000, other stars | 33.3 | 84.0 |
+
+Sectors do not explain the gap: the shares of recent stars are the same, and the gap is mostly in the older stars. They do suggest why the candidates
+are new: about 9 in 10 were first seen after the TESS EB catalogue's last sector.

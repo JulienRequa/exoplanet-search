@@ -127,15 +127,19 @@ Two faults in the first catalogue look-up. (1) VizieR outages returned error pag
 containing "E" counted as eclipsing, including pulsating and Be stars and EP (planet host). A separate step with rules fixed beforehand
 (12 star catalogues, 21″ on target, 2′ nearby, periods within 0.5 % of P, ½, 2, ⅓ or 3×) rechecked every affected and every "new" signal.
 
-| | stage A before → after | stage B before → after | batch 2, first 29 signals (to 15:33 Dec 26) |
+| | stage A before → after | stage B before → after | batch 2 before → after (final, 39,978 stars) |
 |---|---|---|---|
-| new binary candidate | 3 → 0 | 24 → 9 | 3 → 2 |
-| new, source not checked | 20 → 0 | 70 → 33 | 15 → 12 |
-| known binary | 79 → 50 | 229 → 215 | 67 → 58 |
-| known variable, not listed as eclipsing | 0 → 0 | 0 → 128 | 0 → 13 |
-| TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 | 0 → 0 |
+| new binary candidate | 3 → 0 | 24 → 9 | 107 → 74 |
+| new, source not checked | 20 → 0 | 70 → 33 | 334 → 207 |
+| known binary | 79 → 50 | 229 → 215 | 1,058 → 868 |
+| known variable, not listed as eclipsing | 0 → 0 | 0 → 128 | 0 → 339 |
+| TOI/CTOI or planet host, manual review | 288 → 341 | 0 → 3 | 0 → 4 |
 
 **For the paper.** Use the "after" numbers. All 23 "new" signals of stage A are at TOI or CTOI hosts, so none is called a new binary before
 manual review. "No match" means in these catalogues only; candidates are not confirmed. Chance rate of a binary match, measured by moving 200 known
 binaries 10′: 1/200. Known binaries found again: 200/200 (120/200 without the TESS EB catalogue they were drawn from).
-Batch 2's column is provisional; its final numbers wait until it ends.
+Batch 2 ended 2026-12-28 (all stars ok; 307 network failures all recovered on the re-run).
+
+**Stage B and batch 2 differ, unexplained.** Unmatched signals (both "new" labels) per 10,000 stars: 42 in stage B, 70 in all of batch 2. A test fixed
+beforehand on fresh batch 2 stars gave the gap again (p 0.0012 as written, 0.0056 with re-run stars placed by first try), but against the same stage B
+stars, so a chance low in stage B is not ruled out. Quote both rates. Observing sectors do not explain it (results/eb_b_vs_b2_2026-12-27/COUNTS.md).

@@ -1,4 +1,4 @@
-# Cross-check counts 2026-12-28 07:36 (counts only)
+# Cross-check counts 2026-12-28 12:11 (counts only)
 
 ## A: 55 signals
 
@@ -22,12 +22,12 @@
 | new binary candidate | 0 | 10 | 4 | 1 | 0 | 9 | 0 |
 | new, source not checked | 0 | 1 | 36 | 0 | 0 | 33 | 0 |
 
-## B2: 511 signals
+## B2: 647 signals
 
-| before | known binary, other period | known binary, same period | known variable, not listed as eclipsing | nearby binary | no match in any catalogue |
-|---|---|---|---|---|---|
-| known binary, new period info | 1 | 0 | 135 | 2 | 0 |
-| known binary, recovered | 2 | 0 | 25 | 0 | 0 |
-| new binary candidate | 0 | 9 | 12 | 1 | 60 |
-| new, source not checked | 0 | 1 | 93 | 1 | 169 |
+| before | known binary, other period | known binary, same period | known variable, not listed as eclipsing | nearby binary | no match in any catalogue | planet host or TOI/CTOI |
+|---|---|---|---|---|---|---|
+| known binary, new period info | 1 | 0 | 163 | 3 | 0 | 3 |
+| known binary, recovered | 2 | 0 | 33 | 0 | 0 | 1 |
+| new binary candidate | 0 | 11 | 20 | 2 | 74 | 0 |
+| new, source not checked | 1 | 1 | 123 | 2 | 207 | 0 |
 

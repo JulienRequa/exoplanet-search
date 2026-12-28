@@ -2253,3 +2253,9 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-28 07:36 catalogue cross-check, third round: 293 more batch 2 signals, every catalogue answered. Batch 2 so far, before → after:
   new binary candidate 82 → 60 (9 known binaries, 12 known variables, 1 nearby binary); new, source not checked 264 → 169 (1 known binary,
   93 known variables, 1 nearby binary). Provisional until batch 2 ends (results/eb_crosscheck_2026-12-26/COUNTS.md).
+
+- 2026-12-28 12:15 **batch 2 finished; repeat test and sector check run once** (counts only). 39,978 stars ok, 0 errors, 307 of 307 network failures
+  recovered. Final cross-check, before → after: new binary candidate 107 → 74; new, source not checked 334 → 207. Repeat test: unmatched
+  signals 42 per 10,000 in stage B against 72 (as written, p 0.0012) and 68 (re-run stars by first try, p 0.0056): the gap repeated, but both
+  tests share the stage B stars, so chance in stage B stays possible. Sectors do not explain it (61.0 and 61.1 % of stars first seen after sector
+  26). Batch 3 started 12:03 with 46,373 stars: the total will be 99,698, as test stars are dropped (design §13). No rule changed.

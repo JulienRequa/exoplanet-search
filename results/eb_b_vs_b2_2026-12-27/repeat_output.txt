@@ -1,0 +1,3 @@
+new-labelled signals 535 | without a cross-check outcome: 0 | old rows no longer labelled new: 0
+as written (record time): stage B [9, 33] of 10000 = 42.0/10k | batch 2 [39, 115] of 21271 = 72.4/10k | p = 0.001212
+by first try: stage B [9, 33] of 10000 = 42.0/10k | batch 2 [36, 107] of 21127 = 67.7/10k | p = 0.005595
