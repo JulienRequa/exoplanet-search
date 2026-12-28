@@ -5,6 +5,15 @@ where the evidence lives, and the paper section it fits. Newest at the bottom of
 section. Numbers from the **development sets are for method development only**; the
 headline performance numbers will come from the frozen v2 blind test (blind_v2).
 
+**Paper 1 uses v2 hunt numbers only (rule, Julien, 2026-12-27).** Every candidate significance, depth, ratio, verdict and count
+quoted in paper 1 comes from the frozen v2 hunt (results/hunt_v2_2026-11-25.csv). Follow-up checks on v2's flagged candidates (report
+cards, extra sectors, difference images) may be quoted if labelled as diagnostics. **v3 numbers belong elsewhere** (v3, the
+sibling search and the eclipsing-binary search are paper 2); where they appear in this file they are marked v3 and must not be
+quoted in paper 1.
+
+**Names (rule, Julien, 2026-12-27).** In any public file the four strong candidates are called Candidate A, B, C and D only, with
+no TOI or TIC number, until the expert check. The key is in private/.
+
 ---
 
 ## Methods
@@ -201,8 +210,20 @@ Dropped: 4273.01 (radius straddles 2.5 R_Jup with Gaia vs TIC radii; hot star; n
 **Key evidence (independent sectors, not used by v2; local baseline, red-noise null).**
 Secondary eclipse: Candidate A 1,693 ± 238 ppm (7.1σ, 6/6 sectors positive); Candidate B 767 ± 203
 (3.8σ, 4/4); Candidate C 487 ± 171 (2.8σ, 4/4; all sectors 690 ± 135, 5.1σ); Candidate D 1,481 ± 801
-(1.8σ; all 2,447 ± 576, 4.3σ). Every depth is far above the largest secondary a planet could
-make (albedo 1 + dayside thermal: ~6–75 ppm; Candidate D ≤ 1,112 ppm even at the grazing bound).
+(1.8σ; all 2,447 ± 576, 4.3σ).
+**Against the largest secondary a planet could make (corrected 2026-12-27; it said every depth is "far above" the limit).**
+Limit = albedo 1 plus dayside-only thermal emission, 600–1000 nm. The fits barely measure a/Rs, so two versions are given:
+
+| | v2 secondary (ppm) | Limit, fitted a/Rs | Limit, a/Rs from stellar density | v2 depth ÷ limit |
+|---|---|---|---|---|
+| Candidate A | 1,297 ± 270 | 74 | 158 (density assumed) | 8–18 |
+| Candidate B | 936 ± 187 | 19 | 77 | 12–50 |
+| Candidate C | 913 ± 212 | 6 | 83 | 11–165 |
+| Candidate D | 3,034 ± 555 | 1,072 | 1,618 | **1.9–2.8** |
+
+For A, B and C the secondary is about 10 times or more deeper than a planet could make (A: at least 8); quote the low end. **For
+Candidate D it is only 2–3 times the limit** (1.5 times for the all-sector depth), because the fit sits at the grazing bound with
+Rp/Rs = 0.36. Do not call D "far deeper than a planet allows". D is also not confirmed in independent sectors (1.8σ).
 **Caveats.** Close speckle companions (ExoFOP): Candidate A 0.18″ Δ0; Candidate B 0.18″ Δ2.2; 3395.01
 0.09″; 3709.01 0.52″ — the eclipsing star may be the companion (still not a planet on the
 target). Candidate C: depth in QLP sectors ~half of SPOC's. "On target" results pending the
@@ -223,20 +244,35 @@ results/extra_sectors_2026-11-26_r2/, results/caveat_checks_2026-11-26/; DEVLOG.
 Names are withheld here until the expert check (Julien, 2026-12-21); the per-candidate version is in private/.
 **Status.** All four strong candidates are still PC in the TESS and TFOPWG dispositions (ExoFOP TOI table of
 2026-12-21) and in the NASA Exoplanet Archive; none changed since the 2026-11-26 snapshot, and none has a new
-ExoFOP observing note. No public comment calls any of them an eclipsing binary or a false positive (one 2026-05-31
-note on one candidate leans to "brown dwarf or stellar remnant").
+ExoFOP observing note.
+**Public doubts (corrected 2026-12-27; it said no public comment calls any of them a false positive).** Candidate B has two public
+ExoFOP entries by one user, both from 2026-05-31: an observing note leaning to "brown dwarf or stellar remnant" (a temperature argument),
+and uploaded planet parameters with the disposition **FP**. Neither mentions a secondary eclipse, and the TFOPWG disposition is
+still PC. Paper 1 must not claim that nobody has publicly doubted B. We found no such entry for A, C or D.
 **Follow-up on record.** Ground-based time series on ExoFOP: 4, 3, 2 and 0 observations (the newest, a 2026 multi-colour
-transit and a 2026 single-band transit, have no public result summary). One candidate has no ground follow-up at all.
+transit and a 2026 single-band transit, have no public result summary). One candidate has no ground-based light curves or spectra
+(it does have one speckle image, with no companion listed).
 **Speckle companions.** One candidate: 0.18″, ΔI = 0.0 (near-equal brightness); another: 0.19″, Δmag 2.2.
-**Catalogues.** None of the four targets is in VSX, the Gaia DR3 eclipsing-binary table or the TESS EB catalogue.
-One target is a VSX rotational variable (Gaia DR3); read-only check: 300–700 ppm half-amplitude, period changing by
+**Catalogues.** None of the four targets is listed as an eclipsing binary in VSX, the Gaia DR3 eclipsing-binary table or the TESS EB
+catalogue (corrected 2026-12-27; it said none is in VSX). One target is in VSX as a rotational variable (from Gaia DR3), with no period
+in VSX or in Gaia's rotation table (re-checked 2026-12-27), so no rotation period should be quoted. Read-only check: 300–700 ppm half-amplitude, period changing by
 sector (2.7–9.0 d), never at P or P/2, on day timescales much longer than the eclipse, so it cannot create the
 phase-0.5 signal. One candidate has a catalogued eclipsing binary 53″ away (P = 0.379 d; no period match with the
 candidate's period, ratio 14.08); it is ≈ 2.5 TESS pixels away, outside the 0.19 px difference-image floor (M9).
 **Ephemeris.** For one candidate the SPOC 2-min transits of its last sector arrive ≈ 18 h before the ExoFOP
 ephemeris; one period fits the QLP and SPOC transits, so the catalogue period appears slightly too long.
-**Secondary-eclipse strength (stored v3 fits, local fit).** Significance 6.7σ, 6.3σ, 6.2σ, 5.5σ; secondary-to-primary
-depth ratio 0.34, 0.26, 0.21, 0.13 (the two orderings differ; the ratio does not depend on dilution).
+**Secondary-eclipse strength (corrected 2026-12-27: the frozen v2 hunt's values, for paper 1).**
+
+| | Significance | Secondary (ppm) | Transit (ppm) | Ratio |
+|---|---|---|---|---|
+| Candidate D | 5.5σ | 3,034 ± 555 | 15,015 | 0.20 |
+| Candidate B | 5.0σ | 936 ± 187 | 8,057 | 0.12 |
+| Candidate A | 4.8σ | 1,297 ± 270 | 6,814 | 0.19 |
+| Candidate C | 4.3σ | 913 ± 212 | 3,193 | 0.29 |
+
+The order depends on the method: with all sectors combined (R5) it is A 8.0σ, B 5.3σ, C 5.1σ, D 4.3σ. State the method with any ranking.
+v2's errors assume white noise. The ratio does not depend on dilution. The values that stood here before (6.7σ, 6.3σ, 6.2σ, 5.5σ;
+ratios 0.34, 0.26, 0.21, 0.13) are v3 fits: **not for paper 1.**
 **Evidence.** private/catalog_check_2026-12-21/ (TOI table, ExoFOP target records, notes);
 private/evidence_2026-11-26/onepagers/strong_candidates_review_v4.pdf.
 **Section.** 6 (flagged candidates).

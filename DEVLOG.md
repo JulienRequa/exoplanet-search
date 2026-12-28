@@ -2239,3 +2239,9 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-27 13:00 **added diagnostic for the stage B / batch 2 repeat test** (Julien asked; decided before the repeat test runs): counts of
   stars and new candidates whose 2-minute data are all later than the TESS catalogues' last sector (26, 45, 82). The repeat test itself is
   unchanged. Definitions and script fixed in results/eb_b_vs_b2_2026-12-27/; tested on made-up labels only; no real split looked at.
+
+- 2026-12-27 23:40 **paper notes corrected (docs/PAPER_NOTES.md, R5 and R6; Julien asked).** The candidate significances and ratios there were v3
+  fits; replaced by the frozen v2 values. "Every depth is far above the planet limit" is wrong for Candidate D (1.9-2.8 times). "No
+  public comment calls any a false positive" is wrong for Candidate B (a user entry on ExoFOP). "None is in VSX" is wrong for one
+  (rotational variable, no period; re-checked today). New rules at the top of the file: paper 1 quotes v2 hunt numbers only, and public
+  files use Candidate A-D, never TOI or TIC numbers. No verdict or result changed. Git history is not rewritten.
