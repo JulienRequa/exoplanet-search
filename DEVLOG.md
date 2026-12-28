@@ -2249,3 +2249,7 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-27 **names rule relaxed (Julien).** TOI numbers may appear in repo files; this replaces the labels-only rule recorded in the
   entry above. Still no ExoFOP posting and no public announcement of the four candidates until after the expert check.
   docs/PAPER_NOTES.md keeps the Candidate A-D labels for now; no other file is scrubbed and git history is not rewritten.
+
+- 2026-12-28 07:36 catalogue cross-check, third round: 293 more batch 2 signals, every catalogue answered. Batch 2 so far, before → after:
+  new binary candidate 82 → 60 (9 known binaries, 12 known variables, 1 nearby binary); new, source not checked 264 → 169 (1 known binary,
+  93 known variables, 1 nearby binary). Provisional until batch 2 ends (results/eb_crosscheck_2026-12-26/COUNTS.md).
