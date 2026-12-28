@@ -2263,3 +2263,7 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-28 13:30 **batch 3 comparison test fixed (Julien asked), before any batch 3 label was looked at**: unmatched signals per 10,000 against stage B
   (42) and batch 2 (70); readings fixed in results/eb_b_vs_b2_2026-12-27/COUNTS.md. Batch 3 was at 1,457 stars, past the 1,000 aimed for, so only
   stars first tried after 14:00 count. Run once when batch 3 ends.
+
+- 2026-12-28 13:27 **top-up to 100,000 fixed (Julien asked), before any batch 3 result was looked at**: the next 302 stars of the same order, positions
+  100,031-100,334, drawn by scripts/eb_topup_draw.py after it rebuilt positions 1-100,030 exactly. Run after batch 3 with the same rules
+  (docs/design_eb_topup_2026-12-28.md). The running search is not touched.
