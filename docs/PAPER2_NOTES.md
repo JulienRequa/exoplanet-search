@@ -143,3 +143,10 @@ Batch 2 ended 2026-12-28 (all stars ok; 307 network failures all recovered on th
 **Stage B and batch 2 differ, unexplained.** Unmatched signals (both "new" labels) per 10,000 stars: 42 in stage B, 70 in all of batch 2. A test fixed
 beforehand on fresh batch 2 stars gave the gap again (p 0.0012 as written, 0.0056 with re-run stars placed by first try), but against the same stage B
 stars, so a chance low in stage B is not ruled out. Quote both rates. Observing sectors do not explain it (results/eb_b_vs_b2_2026-12-27/COUNTS.md).
+
+**Batch 3 decides how to read the gap (rule fixed 2026-12-28, before any batch 3 label was looked at).** Unmatched signals per 10,000 in batch 3,
+against stage B (42) and batch 2 (70), Fisher p < 0.05 each. Possible outcomes:
+- 63 or more, different from stage B and not from batch 2: stage B was probably a low draw.
+- 49 or less, different from batch 2 and not from stage B: batch 2 is the odd one, and its extra signals need a reason before they are used.
+- Anything else: unresolved; quote all three rates.
+Full rule: results/eb_b_vs_b2_2026-12-27/COUNTS.md.

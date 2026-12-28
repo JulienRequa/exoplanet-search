@@ -76,3 +76,21 @@ Sector check (no pass/fail), first seen after sector 26: 61.0 % of stage B stars
 
 Sectors do not explain the gap: the shares of recent stars are the same, and the gap is mostly in the older stars. They do suggest why the candidates
 are new: about 9 in 10 were first seen after the TESS EB catalogue's last sector.
+
+## Batch 3 comparison test (Julien asked; fixed 2026-12-28 13:30, before any batch 3 label was looked at)
+Batch 3 shares no star with stage B or batch 2, so it can tell which of the two is unusual. Script: `batch3_test.py`, tested on made-up numbers only.
+- **What counts:** "unmatched" = either "new" label with no match after the same catalogue cross-check, as in the repeat test.
+- **Stars:** batch 3 stars whose first try ended after 14:00 Dec 28 (re-run stars placed by first try). Batch 3 already had 1,457 stars done when
+  this was written, past the 1,000 aimed for; leaving out everything before the commit keeps the test clean. Seen so far: only that the first
+  3 stars had no detections. The 302 top-up stars are not included.
+- **Test:** two Fisher tests, two-sided, p < 0.05 each: against stage B (42 of 10,000) and against all of batch 2 (281 of 39,978 = 70.3).
+- **When:** once, after batch 3 and its network re-run end and a cross-check round has run with every catalogue answering.
+
+| batch 3 rate per 10,000 | and the tests | reading, fixed now |
+|---|---|---|
+| near 70: 63 or more | differs from stage B, not from batch 2 | stage B was probably a low draw |
+| near 42: 49 or less | differs from batch 2, not from stage B | batch 2 is the odd one |
+| anything else, such as 49-63, or different from both (above about 82, below about 30) | – | unresolved |
+
+49 and 63 are the outer quarters of the range from 42 to 70. Daily reports may show batch 3's provisional counts; the rule does not change with them.
+No reading explains a cause, and none changes a label or the search.

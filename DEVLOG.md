@@ -2259,3 +2259,7 @@ threshold or star list changed; the two stars are searched later than their plac
   signals 42 per 10,000 in stage B against 72 (as written, p 0.0012) and 68 (re-run stars by first try, p 0.0056): the gap repeated, but both
   tests share the stage B stars, so chance in stage B stays possible. Sectors do not explain it (61.0 and 61.1 % of stars first seen after sector
   26). Batch 3 started 12:03 with 46,373 stars: the total will be 99,698, as test stars are dropped (design §13). No rule changed.
+
+- 2026-12-28 13:30 **batch 3 comparison test fixed (Julien asked), before any batch 3 label was looked at**: unmatched signals per 10,000 against stage B
+  (42) and batch 2 (70); readings fixed in results/eb_b_vs_b2_2026-12-27/COUNTS.md. Batch 3 was at 1,457 stars, past the 1,000 aimed for, so only
+  stars first tried after 14:00 count. Run once when batch 3 ends.
