@@ -2267,3 +2267,6 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-28 13:27 **top-up to 100,000 fixed (Julien asked), before any batch 3 result was looked at**: the next 302 stars of the same order, positions
   100,031-100,334, drawn by scripts/eb_topup_draw.py after it rebuilt positions 1-100,030 exactly. Run after batch 3 with the same rules
   (docs/design_eb_topup_2026-12-28.md). The running search is not touched.
+
+- 2026-12-29 07:25 catalogue cross-check, daily round: 208 batch 3 signals, every catalogue answered. Batch 3 so far, before → after: new binary
+  candidate 39 → 20; new, source not checked 110 → 63. Provisional; the batch 3 comparison test waits until batch 3 ends, as fixed.
