@@ -2270,3 +2270,6 @@ threshold or star list changed; the two stars are searched later than their plac
 
 - 2026-12-29 07:25 catalogue cross-check, daily round: 208 batch 3 signals, every catalogue answered. Batch 3 so far, before → after: new binary
   candidate 39 → 20; new, source not checked 110 → 63. Provisional; the batch 3 comparison test waits until batch 3 ends, as fixed.
+- 2026-12-30 07:20 catalogue cross-check, daily round: **incomplete**. 289 new batch 3 signals, all "look-up incomplete": both VizieR servers failed (the Harvard
+  mirror redirects to itself since about 06:00; the Strasbourg site is degraded). The 208 signals of 2026-12-29 keep their outcomes. The 289 are asked again when
+  VizieR answers.
