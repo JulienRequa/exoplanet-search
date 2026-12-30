@@ -2286,3 +2286,4 @@ threshold or star list changed; the two stars are searched later than their plac
   eb_retry.py stops the driver with its own STOPPED file and does the retries itself, whether or not VizieR is up, because the driver would retry once only.
   No locked file changed. scripts/eb_watch.sh, which is locked, was edited by mistake for under a minute and restored to its committed, locked version (lock check OK);
   the running watcher used its old copy throughout and no search code was involved.
+- 2026-12-30 10:10 eb_retry.py started and waiting for the first pass to end (the two entries above were written at 10:06 and 10:08; their times were rounded up).
