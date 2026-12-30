@@ -150,3 +150,9 @@ against stage B (42) and batch 2 (70), Fisher p < 0.05 each. Possible outcomes:
 - 49 or less, different from batch 2 and not from stage B: batch 2 is the odd one, and its extra signals need a reason before they are used.
 - Anything else: unresolved; quote all three rates.
 Full rule: results/eb_b_vs_b2_2026-12-27/COUNTS.md.
+
+**Failed stars in batch 3: retry rule (Julien, 2026-12-30, before the first pass ended and before the comparison test).** VizieR failed on 2026-12-30 from about 06:00.
+Stars that failed only through network or catalogue look-up errors may be retried up to 5 times (before: once), only while the services answer. No detection rule or
+threshold changed. Reason: only stars with a detection are looked up, so the unrecovered stars are mostly ones with detections and would bias the batch 3 test. The test
+runs only after every recoverable star is done. Report the number never recovered next to the batch 3 rate. When this was decided, batch 3's daily class counts and one
+provisional cross-check round had been seen; the comparison test had not been run.

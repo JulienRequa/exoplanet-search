@@ -2273,3 +2273,11 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-30 07:20 catalogue cross-check, daily round: **incomplete**. 289 new batch 3 signals, all "look-up incomplete": both VizieR servers failed (the Harvard
   mirror redirects to itself since about 06:00; the Strasbourg site is degraded). The 208 signals of 2026-12-29 keep their outcomes. The 289 are asked again when
   VizieR answers.
+- 2026-12-30 10:10 **retry rule changed (Julien), before batch 3's first pass ended, before any batch 3 retry and before the batch 3 comparison test.** A star that failed
+  only because of a network or catalogue look-up error (status "network") may be retried up to 5 times (was: once), and only while the services are answering.
+  Every try counts, also one lost to a new outage. Same code, settings, detection rules and thresholds for every try. It applies to batch 3 and the top-up; no other
+  stage has failed stars. Until VizieR answers properly the retries and the top-up are held (batch 3's first pass goes on).
+  Reason: only stars with a detection are looked up in the catalogues, so stars lost to the VizieR outage are mostly stars with detections; leaving them out would bias
+  the batch 3 test low. The comparison test runs only after every recoverable star is done, and the number never recovered is reported with it.
+  Already seen when this was decided: batch 3's daily class counts and one provisional cross-check round (2026-12-29). Not seen: the comparison test, or any rate after
+  the outage. The rule does not look at a star's result, only at its status.
