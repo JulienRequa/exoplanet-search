@@ -2287,3 +2287,11 @@ threshold or star list changed; the two stars are searched later than their plac
   No locked file changed. scripts/eb_watch.sh, which is locked, was edited by mistake for under a minute and restored to its committed, locked version (lock check OK);
   the running watcher used its old copy throughout and no search code was involved.
 - 2026-12-30 10:10 eb_retry.py started and waiting for the first pass to end (the two entries above were written at 10:06 and 10:08; their times were rounded up).
+- 2026-12-30 12:41 **crash and restart.** The Mac froze and was force-restarted (boot 12:15); the SSD was unplugged suddenly. Batch 3's first pass was 46,280 of 46,373 stars
+  in; the last record is from 12:13:12. The Mac's log shows short charger drop-outs at 10:59 and around 12:11; the battery was full, so the cause of the freeze is not known.
+  Checked before restarting: all 99,605 star records (A, B, batch 2, batch 3) open, none empty or cut off; shared lists and logs end on whole lines; the 1,455 batch 3 files
+  written since 11:30 and 400 older ones, drawn at random, pass their FITS checksums (computed from the raw bytes; astropy's own check also fails on files that
+  are intact, so it was not used); lock check OK; git intact. Not checked: the contents of older ExoData files outside batch 3, and the disk itself.
+  2-4 stars were mid-run; they left no record and start again from scratch. No network retry had been used. All seven jobs were restarted at 12:40 with the same rules and
+  settings (Julien's OK); retries and the top-up stay held until VizieR answers. A read-only verify of the SSD, without repairs, follows after the 100,000 stars and the
+  batch 3 test (Julien).
