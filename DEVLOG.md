@@ -2281,3 +2281,8 @@ threshold or star list changed; the two stars are searched later than their plac
   the batch 3 test low. The comparison test runs only after every recoverable star is done, and the number never recovered is reported with it.
   Already seen when this was decided: batch 3's daily class counts and one provisional cross-check round (2026-12-29). Not seen: the comparison test, or any rate after
   the outage. The rule does not look at a star's result, only at its status.
+- 2026-12-30 10:15 built for the retry rule: scripts/eb_retry.py (holds and retries; uses the locked run_units() for every try, 60 stars at a time, services asked
+  before each batch; self-test 9/9) and scripts/eb_watch_retry.sh (the watcher, which also accepts eb_retry.py as the running driver). When batch 3's first pass ends,
+  eb_retry.py stops the driver with its own STOPPED file and does the retries itself, whether or not VizieR is up, because the driver would retry once only.
+  No locked file changed. scripts/eb_watch.sh, which is locked, was edited by mistake for under a minute and restored to its committed, locked version (lock check OK);
+  the running watcher used its old copy throughout and no search code was involved.
