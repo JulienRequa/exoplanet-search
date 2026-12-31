@@ -1,5 +1,5 @@
 """python mirror_test.py cross|own   (rule: RULE.md). Per-star differences go to private/, counts to stdout."""
-import os, sys, json, time, glob, shutil, tempfile, collections, urllib.parse
+import os, re, sys, json, time, glob, shutil, tempfile, collections, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -81,7 +81,7 @@ def cross():
 
 
 def own():
-    ok, out = True, []
+    ok, out, vers = True, [], collections.Counter()
     for src, cols in (("I/358/veb", "Source,Freq,RA_ICRS,DE_ICRS"), ("B/vsx/vsx", "Name,Type,Period")):
         pre = src.replace("/", "_") + "_"
         fs = sorted(f for s in ("A", "B", "B2", "B3") for f in glob.glob(os.path.join(C.PRIV, s, "xmatch_cache", pre + "*.tsv")))
@@ -95,8 +95,8 @@ def own():
         use = full[:100]; use += empty[:200 - len(use)]
 
         def one(f):
-            ra, dec = map(float, os.path.basename(f)[len(pre):-4].split("_"))
-            q = urllib.parse.urlencode({"-source": src, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rm": XM.NEIGH_ARCMIN, "-out": cols, "-out.add": "_r", "-out.max": 500})
+            q = re.search(r"request=https://[^?\s]+\?(\S+)", open(f).read()).group(1)      # the saved request, word for word
+            assert q.startswith("-source=" + urllib.parse.quote(src, safe="")), q[:40]
             for k in range(3):
                 try:
                     t = XM.fetch(f"{ZA}?{q}", 60)
@@ -108,12 +108,15 @@ def own():
             else:
                 return f, None, None
             a, b = XM.read_tsv(open(f).read()), XM.read_tsv(t)
+            for w, z in (("saved", open(f).read()), ("copy", t)):
+                v = re.search(r"#Title: (Variable Star indeX, Version \S+)", z); vers[w, v.group(1) if v else "-"] += 1
             return f, list(a.columns) == list(b.columns) and sorted(map(tuple, a.values)) == sorted(map(tuple, b.values)), (a.to_dict("records"), b.to_dict("records"))
         with ThreadPoolExecutor(4) as ex:
             R = list(ex.map(one, use))
         no, dif = sum(r[1] is None for r in R), [r for r in R if r[1] is False]
         print(f"{src}: {len(R)} positions ({min(len(full), 100)} with entries): no answer {no}, different {len(dif)}", flush=True)
         out += [dict(src=src, file=os.path.basename(r[0]), old=r[2][0], new=r[2][1]) for r in dif]; ok &= not (no or dif) and len(R) == 200
+    print("versions:", dict(vers))
     json.dump(out, open(os.path.join(PRIV, "own_differences.json"), "w"), indent=1)
     print("PASS own look-up" if ok else "FAIL own look-up"); sys.exit(not ok)
 

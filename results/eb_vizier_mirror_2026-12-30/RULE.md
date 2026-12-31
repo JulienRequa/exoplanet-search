@@ -10,3 +10,5 @@ Asked by Julien. Copy: https://vizier.idia.ac.za/viz-bin/asu-tsv. Its answers ar
 **Pass:** every catalogue answers, and every star has the same matches (catalogue, class, type, period, separation, period match) and the same final label; the six
 tables and the saved look-ups have the same rows. Numbers count as the same within rounding: 1e-6 of a period, 0.01 arcsec. Row order does not count.
 **Any other difference, whatever its cause: no switch.** The hold stays and the differences are reported.
+
+Correction before the first run (no answer seen): test 2 replays the request saved in each file word for word. The file names hold rounded positions.
