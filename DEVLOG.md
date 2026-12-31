@@ -2312,3 +2312,5 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-31 01:22 **100,000 stars searched (stage A 3,347, B 10,000, batch 2 39,978, batch 3 46,373, top-up 302).** The top-up ran 00:55-01:19: 302 of 302 ok, 1 network failure,
   recovered on its first retry. Its cross-check (3 signals, every catalogue answered) left no unmatched signal. It is not part of the batch 3 test. The read-only check of the SSD
   (Julien, after the crash) started afterwards; the cleanup loop was stopped for it.
+- 2026-12-31 01:25 **SSD check after the crash: OK.** Read-only file-system check of the whole volume (`diskutil verifyVolume`, no repairs), 01:22-01:25: "appears to be OK", exit code 0;
+  drive mounted again, ExoData in place. It checks the drive's file index, not the contents of each file. The cleanup loop stays off: the search is over and 170 GB is free.
