@@ -14,7 +14,7 @@ scripts/eb_xmatch.py 404ba49bfc1b2a37e7bb1e65ca13ca15
 data/eb_catalogs_2026-12-23/exofop_ctoi.csv 81e9501b37b26000f69c198eb9932102
 data/eb_catalogs_2026-12-23/exofop_toi.csv 1a38e1d94cd664ec7188af082ae49328
 data/eb_catalogs_2026-12-23/tess_eb_catalogue.tsv 37eee0780767a9d899f2c3163f40bcb5
-scripts/eb_run.py 5139e6911dc78bada38324704abdc122
+scripts/eb_run.py 2f4b9e5bcd0f251b211a5e95d467eb4a
 scripts/eb_search.py 6fbe1724e8dc85cc9127c591f1159207
 scripts/sibling_search.py 44242eb5a5982b393f87ae840fd7b87f
 docs/eb_search_config.json 4fb3b127f78c280d2213a86bc5028e45
@@ -76,3 +76,7 @@ data/eb_retest_T3ppp_r4.csv ba45bc02b3fd67da4d83d460e1033987
 #   changed. Old eb_run.py md5 64297cdb42bcb6e3a20fa6dc5c9fdb12.
 # 2026-12-30 catalogue server (Julien): eb_xmatch.py asks VizieR's South Africa copy, because the Harvard one is down. Only the
 #   address changed; same answers on 400 saved look-ups (results/eb_vizier_mirror_2026-12-30). Old eb_xmatch.py md5 ff5726427a1c6cfb28b46f8c65da4fa6.
+# 2026-12-31 top-up stage B4 (docs/design_eb_topup_2026-12-28.md), added after batch 3 ended: stage name, list and folder only. No search
+#   rule or threshold changed; the star lists of all earlier stages are the same. Old eb_run.py md5 5139e6911dc78bada38324704abdc122.
+scripts/eb_topup_draw.py 34489ba492e6b559c035ce1d2c58a210
+data/eb_topup_order_2026-12-28.csv efe8983bde20b1aa46f585c5611a14a4

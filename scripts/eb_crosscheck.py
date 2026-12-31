@@ -256,7 +256,7 @@ def loose_type(cat, matches):
 
 def signals():
     rows = []
-    for stage in ("A", "B", "B2", "B3"):
+    for stage in ("A", "B", "B2", "B3", "B4"):
         for f in sorted(glob.glob(os.path.join(PRIV, stage, "stars", "*.json"))):
             if "first_network" in f:
                 continue
@@ -302,7 +302,7 @@ def round_():
 
 def counts(S):
     L = ["# Cross-check counts " + time.strftime("%Y-%m-%d %H:%M") + " (counts only)", ""]
-    for s in ("A", "B", "B2", "B3"):
+    for s in ("A", "B", "B2", "B3", "B4"):
         d = S[S["stage"] == s]
         if len(d):
             t = pd.crosstab(d["before"], d["outcome"])

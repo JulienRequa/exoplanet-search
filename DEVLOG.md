@@ -2301,3 +2301,8 @@ threshold or star list changed; the two stars are searched later than their plac
   Changed: the address in eb_xmatch.py (locked: lock updated, old md5 noted there); in eb_crosscheck.py the copy is asked first, then the two usual servers; the
   service check in eb_retry.py waits 100 s instead of 40 s, because the copy is slow. No detection rule, threshold, catalogue or matching rule changed.
   Held since 12:47 for 909 stars; no try had been used.
+- 2026-12-31 00:20 **batch 3 finished: all 46,373 stars searched, none lost.** 909 stars had failed on network errors in the first pass; retried from 19:47 on the South Africa
+  copy: 865 needed one try, 41 two, 3 three. Never recovered: 0. (Correction: the server switch was at 19:46, not 19:50 as the entry above says.)
+  The final cross-check round (488 signals) started at 00:20; the batch 3 comparison test follows it, then the 302-star top-up.
+  Top-up stage "B4" added to eb_run.py (lock updated), eb_cleanup.py and eb_crosscheck.py: stage name, star list and folder only, no search rule or threshold. Checked: the star
+  lists, folders and storage lines of all earlier stages are unchanged; the 302 stars are in none of the stages A, B, batch 2 or batch 3.

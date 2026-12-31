@@ -55,8 +55,9 @@ STAGES = {"T1": "data/eb_test_T1_2026-12-23.csv", "T2": "data/eb_test_T2_2026-12
           "T1pp": "data/eb_retest_T1pp_r3.csv", "T2pp": "data/eb_retest_T2pp_r3.csv",
           "T3pp": "data/eb_retest_T3pp_r3.csv",
           "T1ppp": "data/eb_retest_T1ppp_r4.csv", "T2ppp": "data/eb_retest_T2ppp_r4.csv",
-          "T3ppp": "data/eb_retest_T3ppp_r4.csv"}
-RUN_LATE = ("B", "B2", "B3")                       # §13: cutoff Jan 2 18:00 PT, then school nights, in this order
+          "T3ppp": "data/eb_retest_T3ppp_r4.csv",
+          "B4": "data/eb_topup_order_2026-12-28.csv"}     # top-up to 100,000 (docs/design_eb_topup_2026-12-28.md)
+RUN_LATE = ("B", "B2", "B3", "B4")                       # §13: cutoff Jan 2 18:00 PT, then school nights, in this order
 TEST_STAGES = ("T1", "T2", "T3", "T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp",
                "T1ppp", "T2ppp", "T3ppp")
 FLIPPED = ("T3", "T3p", "T3pp", "T3ppp")
@@ -64,6 +65,7 @@ B2DIR = os.path.join(X.EXODATA, "eb_search_B2")
 B2_KEEP_GB = 150.0                                 # batch 2: keep light curves only while ≥ 150 GB free (§11.5)
 KEEP_GB = 150.0                                    # §13 (Julien 2026-12-24): B, B2, B3 keep files only while ≥ 150 GB free
 B3DIR = os.path.join(X.EXODATA, "eb_search_B3")
+B4DIR = os.path.join(X.EXODATA, "eb_search_B4")
 ROOTS = None
 
 
@@ -271,7 +273,7 @@ def roots():
         env = os.environ.get("EB_ROOTS")
         if env:                                    # speed only (2026-12-24): the driver searches the SSD once per stage
             have = set(json.loads(env))            # and hands the folder list to every star; the stage's own download
-            for d in (BDIR, B2DIR, B3DIR) + tuple(os.path.join(TESTDIR, s) for s in TEST_STAGES):   # folders are
+            for d in (BDIR, B2DIR, B3DIR, B4DIR) + tuple(os.path.join(TESTDIR, s) for s in TEST_STAGES):   # folders are
                 p = os.path.join(d, "mastDownload", "TESS")                                          # re-checked so a
                 if os.path.isdir(p):                                                                 # folder made later
                     have.add(p)                                                                      # is never missed
@@ -285,9 +287,9 @@ def rows(stage):
     d = pd.read_csv(os.path.join(ROOT, STAGES[stage]))
     if stage == "B":
         d = d[d["role"] == "stageB"].sort_values("order")
-    if stage in ("B2", "B3"):
+    if stage in ("B2", "B3", "B4"):
         d = d.sort_values("order")
-    if stage == "B3":                              # §13: T1′/T2′/T3′ stars (drawn after the lock) never run in batch 3
+    if stage in ("B3", "B4"):                              # §13: T1′/T2′/T3′ stars (drawn after the lock) never run in batch 3
         tt = set()
         for k in ("T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp", "T1ppp", "T2ppp", "T3ppp"):   # §14, §15 tests too
             f = os.path.join(ROOT, STAGES[k])
@@ -447,7 +449,7 @@ def dest_dir(stage):
         return os.path.join(TESTDIR, stage)
     if free_gb(X.EXODATA) < keep_gb(stage):
         return MACSTAGE                                # process-and-delete (§10.5, §11.5, §13)
-    return {"B2": B2DIR, "B3": B3DIR}.get(stage, BDIR)
+    return {"B2": B2DIR, "B3": B3DIR, "B4": B4DIR}.get(stage, BDIR)
 
 
 def keep_gb(stage):
@@ -580,7 +582,7 @@ def unit(stage, tic):
             star["crowdsap"] = crowdsap(files)
             rec.update(status="ok" if o["status"] == "ok" else "no data", search=o, star=star, timing=tm,
                        n_files=len(files), process_and_delete=bool(staged))
-            if stage in ("A", "B", "B2", "B3") and o["status"] == "ok":
+            if stage in ("A", "B", "B2", "B3", "B4") and o["status"] == "ok":
                 cache = os.path.join(PRIV, stage, "xmatch_cache")
                 for d in o["detections"]:
                     cl = d["cls"]["cls"]
@@ -660,7 +662,7 @@ class Prefetch:
 
 def run_units(stage, todo, retry_pass=False):
     c = cfg()
-    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp", "T1ppp", "T2ppp", "T3ppp", "B", "B2", "B3") and c.get("prefetch")) else None
+    pre = Prefetch(stage, c.get("streams", 1)) if (stage in ("T1", "T2", "T1p", "T2p", "T3p", "T1pp", "T2pp", "T3pp", "T1ppp", "T2ppp", "T3ppp", "B", "B2", "B3", "B4") and c.get("prefetch")) else None
     byt = {int(r["tic"]): r for r in rows(stage)}
     running, attempts = {}, {}
     todo = list(todo)
@@ -852,13 +854,13 @@ def write_summary():
         write_lists()
     out = {s: counts(s) for s in STAGES if os.path.exists(os.path.join(ROOT, STAGES[s]))
            and os.path.isdir(os.path.join(PRIV, s, "stars"))}
-    out["running_total"] = sum(out[k]["done"] for k in ("A", "B", "B2", "B3") if k in out)   # §13 goal 50,000 / 100,000
+    out["running_total"] = sum(out[k]["done"] for k in ("A", "B", "B2", "B3", "B4") if k in out)   # §13 goal 50,000 / 100,000
     out["ssd_free_gb"] = round(free_gb(X.EXODATA), 1) if X.available() else None
     out["time"] = time.strftime("%Y-%m-%d %H:%M")
     dump(out, os.path.join(PUB, "counts.json"))
     with open(os.path.join(PUB, "SUMMARY.md"), "w") as f:
         f.write(f"# EB search counts ({out['time']}; counts only)\n\nSSD free: {out['ssd_free_gb']} GB\n\n"
-                f"Running total searched (A + B + batch 2 + batch 3): {out['running_total']} "
+                f"Running total searched (A + B + batch 2 + batch 3 + top-up B4): {out['running_total']} "
                 f"(goal 50,000; stretch 100,000)\n\n")
         for s, c in out.items():
             if isinstance(c, dict) and "done" in c:

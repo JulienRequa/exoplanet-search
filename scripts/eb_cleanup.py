@@ -16,9 +16,9 @@ import os, sys, re, csv, glob, json, time, hashlib, subprocess
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path[:0] = [HERE, ROOT]
 EXO = "/Volumes/Extreme SSD/ExoData"
-DIRS = {"B": "eb_search_B", "B2": "eb_search_B2", "B3": "eb_search_B3"}
+DIRS = {"B": "eb_search_B", "B2": "eb_search_B2", "B3": "eb_search_B3", "B4": "eb_search_B4"}
 LISTS = {"B": "data/eb_stageB_sample_2026-12-23.csv", "B2": "data/eb_batch2_order_2026-12-23.csv",
-         "B3": "data/eb_batch3_order_2026-12-24.csv"}
+         "B3": "data/eb_batch3_order_2026-12-24.csv", "B4": "data/eb_topup_order_2026-12-28.csv"}
 PRIV = os.path.join(ROOT, "private/eb_search"); PUB = os.path.join(ROOT, "results/eb_search")
 OUT = os.path.join(ROOT, "results/eb_cleanup_2026-12-26"); MAN = os.path.join(OUT, "redownload_manifest.csv")
 KEEP = os.path.join(PRIV, "cleanup_kept_sample.csv"); GONE = os.path.join(PRIV, "cleanup_deleted.csv")
