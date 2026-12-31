@@ -1,4 +1,4 @@
-# Cross-check counts 2026-12-31 00:54 (counts only)
+# Cross-check counts 2026-12-31 01:21 (counts only)
 
 ## A: 55 signals
 
@@ -39,4 +39,11 @@
 | known binary, recovered | 2 | 1 | 28 | 1 | 0 | 4 |
 | new binary candidate | 1 | 13 | 25 | 2 | 75 | 0 |
 | new, source not checked | 5 | 2 | 155 | 1 | 209 | 0 |
+
+## B4: 3 signals
+
+| before | known variable, not listed as eclipsing | nearby binary |
+|---|---|---|
+| known binary, new period info | 1 | 1 |
+| new, source not checked | 1 | 0 |
 

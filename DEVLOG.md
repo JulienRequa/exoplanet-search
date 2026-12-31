@@ -2309,3 +2309,6 @@ threshold or star list changed; the two stars are searched later than their plac
 - 2026-12-31 00:55 **batch 3 comparison test, run once: unresolved.** Final cross-check round 00:20-00:54, no failed catalogue. Unmatched signals per 10,000 stars: stage B 42.0,
   batch 2 70.3, batch 3 60.4 (268 of 44,394). Against stage B p = 0.027, against batch 2 p = 0.079. The rate is below the 63 fixed in advance for "stage B was a low draw", so the
   fixed reading is "unresolved". Recorded as is; nothing changes. The 302-star top-up started afterwards.
+- 2026-12-31 01:22 **100,000 stars searched (stage A 3,347, B 10,000, batch 2 39,978, batch 3 46,373, top-up 302).** The top-up ran 00:55-01:19: 302 of 302 ok, 1 network failure,
+  recovered on its first retry. Its cross-check (3 signals, every catalogue answered) left no unmatched signal. It is not part of the batch 3 test. The read-only check of the SSD
+  (Julien, after the crash) started afterwards; the cleanup loop was stopped for it.
