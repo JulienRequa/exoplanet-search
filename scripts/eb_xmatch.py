@@ -17,7 +17,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SNAP = os.path.join(ROOT, "data/eb_catalogs_2026-12-23")
-VIZ = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+VIZ = "https://vizier.idia.ac.za/viz-bin/asu-tsv"      # South Africa copy since 2026-12-30 (was vizier.cfa.harvard.edu)
 EXOFOP = {"toi": "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv",
           "ctoi": "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"}
 ON_TARGET_ARCSEC, NEIGH_ARCMIN, PTOL = 21.0, 2.0, 0.005

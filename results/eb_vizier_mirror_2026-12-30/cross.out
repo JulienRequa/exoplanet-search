@@ -1,0 +1,24 @@
+stars 240 signals 300
+TABLE TESS EB 4584 rows saved, 4584 from the copy: same
+TABLE T10K new 7936 rows saved, 7936 from the copy: same
+TABLE T10K known 2065 rows saved, 2065 from the copy: same
+TABLE Shi EA 1626 rows saved, 1626 from the copy: same
+TABLE OBA EB 3425 rows saved, 3425 from the copy: same
+TABLE Kepler EB 2876 rows saved, 2876 from the copy: same
+catalogues that failed: none
+  TESS EB: signals with a saved match 27, different 0
+  T10K new: signals with a saved match 16, different 0
+  T10K known: signals with a saved match 4, different 0
+  Shi EA: signals with a saved match 12, different 0
+  OBA EB: signals with a saved match 7, different 0
+  Kepler EB: signals with a saved match 8, different 0
+  Gaia EB: signals with a saved match 133, different 0
+  Gaia orbit: signals with a saved match 33, different 0
+  VSX: signals with a saved match 238, different 0
+  Gaia class: signals with a saved match 219, different 0
+  ASAS-SN: signals with a saved match 134, different 0
+  ZTF: signals with a saved match 53, different 0
+  ATLAS: signals with a saved match 50, different 0
+exactly equal, every digit: 300 of 300
+signals with different matches: 0 | with a different label: 0
+PASS cross-check

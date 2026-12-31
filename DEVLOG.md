@@ -2295,3 +2295,9 @@ threshold or star list changed; the two stars are searched later than their plac
   2-4 stars were mid-run; they left no record and start again from scratch. No network retry had been used. All seven jobs were restarted at 12:40 with the same rules and
   settings (Julien's OK); retries and the top-up stay held until VizieR answers. A read-only verify of the SSD, without repairs, follows after the 100,000 stars and the
   batch 3 test (Julien).
+- 2026-12-30 19:50 **catalogue server switched to VizieR's South Africa copy (Julien).** The Harvard server has redirected to itself since about 06:00 and the Strasbourg site is
+  degraded. Rule fixed first (results/eb_vizier_mirror_2026-12-30/RULE.md): switch only if every answer is the same as before. Result: 300 signals of 240 stars, all 13
+  catalogues, equal in every digit, same labels; the six whole tables the same; 400 of 400 look-ups of the search's own code the same; same VSX version (2026-10-18). PASS.
+  Changed: the address in eb_xmatch.py (locked: lock updated, old md5 noted there); in eb_crosscheck.py the copy is asked first, then the two usual servers; the
+  service check in eb_retry.py waits 100 s instead of 40 s, because the copy is slow. No detection rule, threshold, catalogue or matching rule changed.
+  Held since 12:47 for 909 stars; no try had been used.

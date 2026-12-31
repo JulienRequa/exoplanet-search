@@ -19,7 +19,8 @@ OUT = os.path.join(PRIV, "crosscheck")
 PUB = os.path.join(ROOT, "results/eb_crosscheck_2026-12-26")
 ON, NEAR, SAME = 21.0, 120.0, 3.0                      # arcsec (§4)
 pmatch = XM.pmatch                                     # 0.5 % of P, P/2, 2P, P/3, 3P: the locked search's own function
-HOSTS = ("https://vizier.cfa.harvard.edu/viz-bin/asu-tsv", "https://vizier.cds.unistra.fr/viz-bin/asu-tsv")
+HOSTS = ("https://vizier.idia.ac.za/viz-bin/asu-tsv", "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+         "https://vizier.cds.unistra.fr/viz-bin/asu-tsv")     # South Africa copy first since 2026-12-30
 LIMIT, BATCH, MIN_MEM = 20000, 60, 1.1
 BINARY = ("EB-2", "EB-T", "EB-1")
 

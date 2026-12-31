@@ -29,7 +29,7 @@ def vizier_ok():
         ra, dec = C[key][:2]
         q = urllib.parse.urlencode({"-source": src, "-c": f"{ra:.6f} {dec:+.6f}", "-c.rm": XM.NEIGH_ARCMIN, "-out": cols,
                                     "-out.add": "_r", "-out.max": 500})
-        t = XM.fetch(f"{XM.VIZ}?{q}", timeout=40)
+        t = XM.fetch(f"{XM.VIZ}?{q}", timeout=100)                    # the South Africa copy is slow
         if not XM.complete(t) or not len(XM.read_tsv(t)):
             return False
     return True
