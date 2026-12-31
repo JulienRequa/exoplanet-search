@@ -1,0 +1,4 @@
+B: [9, 33] of 10000 = 42.0 per 10,000
+B2: [74, 207] of 39978 = 70.3 per 10,000
+B3: [71, 197] of 44394 = 60.4 per 10,000
+batch 3 against stage B p = 0.02721 | against batch 2 p = 0.07868 | reading: unresolved

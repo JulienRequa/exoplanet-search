@@ -151,6 +151,9 @@ against stage B (42) and batch 2 (70), Fisher p < 0.05 each. Possible outcomes:
 - Anything else: unresolved; quote all three rates.
 Full rule: results/eb_b_vs_b2_2026-12-27/COUNTS.md.
 
+**Result (run once, 2026-12-31): unresolved.** Batch 3 has 268 of 44,394 = 60.4 per 10,000: different from stage B (p 0.027), not from batch 2 (p 0.079), but below the 63
+fixed for "stage B was probably a low draw". Never recovered in batch 3: 0 of 909. The gap stays unexplained; report the three rates side by side, with no cause claimed.
+
 **Failed stars in batch 3: retry rule (Julien, 2026-12-30, before the first pass ended and before the comparison test).** VizieR failed on 2026-12-30 from about 06:00.
 Stars that failed only through network or catalogue look-up errors may be retried up to 5 times (before: once), only while the services answer. No detection rule or
 threshold changed. Reason: only stars with a detection are looked up, so the unrecovered stars are mostly ones with detections and would bias the batch 3 test. The test

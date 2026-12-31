@@ -2306,3 +2306,6 @@ threshold or star list changed; the two stars are searched later than their plac
   The final cross-check round (488 signals) started at 00:20; the batch 3 comparison test follows it, then the 302-star top-up.
   Top-up stage "B4" added to eb_run.py (lock updated), eb_cleanup.py and eb_crosscheck.py: stage name, star list and folder only, no search rule or threshold. Checked: the star
   lists, folders and storage lines of all earlier stages are unchanged; the 302 stars are in none of the stages A, B, batch 2 or batch 3.
+- 2026-12-31 00:55 **batch 3 comparison test, run once: unresolved.** Final cross-check round 00:20-00:54, no failed catalogue. Unmatched signals per 10,000 stars: stage B 42.0,
+  batch 2 70.3, batch 3 60.4 (268 of 44,394). Against stage B p = 0.027, against batch 2 p = 0.079. The rate is below the 63 fixed in advance for "stage B was a low draw", so the
+  fixed reading is "unresolved". Recorded as is; nothing changes. The 302-star top-up started afterwards.

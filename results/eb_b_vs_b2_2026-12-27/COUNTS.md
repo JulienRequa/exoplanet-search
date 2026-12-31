@@ -94,3 +94,15 @@ Batch 3 shares no star with stage B or batch 2, so it can tell which of the two 
 
 49 and 63 are the outer quarters of the range from 42 to 70. Daily reports may show batch 3's provisional counts; the rule does not change with them.
 No reading explains a cause, and none changes a label or the search.
+
+## Batch 3 comparison test: result, run once 2026-12-31 (batch3_output.txt)
+All 909 network failures of batch 3 recovered, and in the last cross-check round (2026-12-31 00:20-00:54) every catalogue answered.
+
+| | both labels, after the cross-check | per 10,000 | p against batch 3 (Fisher) |
+|---|---|---|---|
+| stage B | 42 of 10,000 | 42.0 | 0.027 |
+| batch 2 | 281 of 39,978 | 70.3 | 0.079 |
+| batch 3 (first try after 14:00 Dec 28) | 268 of 44,394 | 60.4 | – |
+
+**Reading under the fixed rule: unresolved.** Batch 3 differs from stage B and not from batch 2, but its rate is between 49 and 63, so the "stage B was
+probably a low draw" line (63 or more) is not met. New binary candidates alone: 9, 74 and 71 signals. No cause found; no label or search changes.
