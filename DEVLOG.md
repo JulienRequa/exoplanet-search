@@ -2314,3 +2314,6 @@ threshold or star list changed; the two stars are searched later than their plac
   (Julien, after the crash) started afterwards; the cleanup loop was stopped for it.
 - 2026-12-31 01:25 **SSD check after the crash: OK.** Read-only file-system check of the whole volume (`diskutil verifyVolume`, no repairs), 01:22-01:25: "appears to be OK", exit code 0;
   drive mounted again, ExoData in place. It checks the drive's file index, not the contents of each file. The cleanup loop stays off: the search is over and 170 GB is free.
+- 2026-12-31 **paper 2 background steps done** (rules locked first: docs/design_eb_paper2_background_2026-12-31.md; results/eb_paper2_background_2026-12-31/README.md). Source
+  check on other sectors: 17 of 449 could be tried (the plan's "about 31" was wrong), 1 became WEAK, 16 still cannot run, 448 stay "source not checked". Pre-screen: 907 signals
+  sorted, 907 private sheets, no verdicts. Tables and figures made from all 100,000 records. Nothing in the search changed.

@@ -1,0 +1,34 @@
+stage,first_label,"EW-like, no catalogue match",at a known TOI,"known binary, new period info","known binary, other period","known binary, recovered","known binary, same period","known variable, not listed as eclipsing",nearby binary,nearby variable,neighbour's binary,"neighbour, new",no match in any catalogue,planet host or TOI/CTOI
+A (known TOI hosts),"EW-like, no catalogue match",52,0,0,0,0,0,0,0,0,0,0,0,1
+A (known TOI hosts),at a known TOI,0,286,0,0,0,0,0,0,0,0,0,0,2
+A (known TOI hosts),"known binary, new period info",0,0,23,0,0,0,0,0,0,0,0,0,24
+A (known TOI hosts),"known binary, recovered",0,0,0,0,27,0,0,0,0,0,0,0,5
+A (known TOI hosts),neighbour's binary,0,0,0,0,0,0,0,0,0,3,0,0,0
+A (known TOI hosts),new binary candidate,0,0,0,0,0,0,0,0,0,0,0,0,3
+A (known TOI hosts),"new, source not checked",0,0,0,0,0,0,0,0,0,0,0,0,20
+B,"EW-like, no catalogue match",475,0,0,8,0,11,49,5,2,0,0,91,0
+B,"known binary, new period info",0,0,45,9,0,0,31,2,0,0,0,0,2
+B,"known binary, recovered",0,0,0,0,109,22,8,0,0,0,0,0,1
+B,neighbour's binary,0,0,0,0,0,0,0,0,0,40,0,0,0
+B,"neighbour, new",0,0,0,0,0,0,0,0,0,0,4,2,0
+B,new binary candidate,0,0,0,0,0,10,4,1,0,0,0,9,0
+B,"new, source not checked",0,0,0,0,0,1,36,0,0,0,0,33,0
+batch 2,"EW-like, no catalogue match",2518,0,0,0,0,0,0,0,0,0,0,0,0
+batch 2,"known binary, new period info",0,0,186,1,0,0,163,3,0,0,0,0,3
+batch 2,"known binary, recovered",0,0,0,2,666,0,33,0,0,0,0,0,1
+batch 2,neighbour's binary,0,0,0,0,0,0,0,0,0,156,0,0,0
+batch 2,"neighbour, new",0,0,0,0,0,0,0,0,0,0,13,0,0
+batch 2,new binary candidate,0,0,0,0,0,11,20,2,0,0,0,74,0
+batch 2,"new, source not checked",0,0,0,1,0,1,123,2,0,0,0,207,0
+batch 3,"EW-like, no catalogue match",2750,0,0,0,0,0,0,0,0,0,0,0,0
+batch 3,"known binary, new period info",0,0,220,1,0,2,161,5,0,0,0,0,3
+batch 3,"known binary, recovered",0,0,0,2,718,1,28,1,0,0,0,0,4
+batch 3,neighbour's binary,0,0,0,0,0,0,0,0,0,145,0,0,0
+batch 3,"neighbour, new",0,0,0,0,0,0,0,0,0,0,20,0,0
+batch 3,new binary candidate,0,0,0,1,0,13,25,2,0,0,0,75,0
+batch 3,"new, source not checked",0,0,0,5,0,2,155,1,0,0,0,209,0
+top-up,"EW-like, no catalogue match",23,0,0,0,0,0,0,0,0,0,0,0,0
+top-up,"known binary, new period info",0,0,0,0,0,0,1,1,0,0,0,0,0
+top-up,"known binary, recovered",0,0,0,0,5,0,0,0,0,0,0,0,0
+top-up,neighbour's binary,0,0,0,0,0,0,0,0,0,1,0,0,0
+top-up,"new, source not checked",0,0,0,0,0,0,1,0,0,0,0,0,0

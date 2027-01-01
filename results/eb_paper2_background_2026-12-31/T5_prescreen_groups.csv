@@ -1,0 +1,7 @@
+part,group,EB-1,EB-2,EB-T,EW-like,All
+known variable,no catalogue period,70,57,39,196,362
+known variable,period agrees,0,4,7,83,94
+known variable,period disagrees,79,76,82,145,382
+planet host,period agrees,2,13,5,4,24
+planet host,period disagrees,4,19,4,18,45
+All,,155,169,137,446,907

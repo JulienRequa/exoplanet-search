@@ -1,0 +1,6 @@
+todo,retry_status,new binary candidate,"new, source not checked"
+crowded,not run,0,7
+no unused sector,not run,0,409
+run,CANNOT_RUN,0,16
+run,WEAK,1,0
+same two sectors again,not run,0,16

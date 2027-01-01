@@ -1,0 +1,21 @@
+stage,stars,what,signals,per_10000,low_68,high_68
+A (known TOI hosts),3347,"binary classes, all",361,1078.6,1021.8,1138.4
+A (known TOI hosts),3347,"EW-like, all",85,254.0,226.5,284.6
+A (known TOI hosts),3347,"no catalogue match, source check passed or weak",0,0.0,0.0,5.5
+A (known TOI hosts),3347,"no catalogue match, source not checked",0,0.0,0.0,5.5
+B,10000,"binary classes, all",209,209.0,194.6,224.5
+B,10000,"EW-like, all",801,801.0,772.7,830.3
+B,10000,"no catalogue match, source check passed or weak",9,9.0,6.1,13.1
+B,10000,"no catalogue match, source not checked",33,33.0,27.3,39.8
+batch 2,39978,"binary classes, all",914,228.6,221.1,236.4
+batch 2,39978,"EW-like, all",3272,818.5,804.1,833.0
+batch 2,39978,"no catalogue match, source check passed or weak",74,18.5,16.4,20.9
+batch 2,39978,"no catalogue match, source not checked",207,51.8,48.2,55.6
+batch 3,46373,"binary classes, all",1015,218.9,212.0,226.0
+batch 3,46373,"EW-like, all",3534,762.1,749.3,775.1
+batch 3,46373,"no catalogue match, source check passed or weak",75,16.2,14.3,18.3
+batch 3,46373,"no catalogue match, source not checked",209,45.1,42.0,48.4
+top-up,302,"binary classes, all",3,99.3,45.3,196.0
+top-up,302,"EW-like, all",29,960.3,783.0,1173.7
+top-up,302,"no catalogue match, source check passed or weak",0,0.0,0.0,61.0
+top-up,302,"no catalogue match, source not checked",0,0.0,0.0,61.0

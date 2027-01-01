@@ -171,7 +171,7 @@ def table():
 
 
 # ------------------------------------------------------------------------------------------------ sheets
-def binned(ph, f, n=100):
+def binned(ph, f, n=400):
     i = np.clip(((ph + .5) * n).astype(int), 0, n - 1)
     return np.array([np.median(f[i == j]) if (i == j).sum() >= 5 else np.nan for j in range(n)])
 
@@ -196,8 +196,8 @@ def sheets(i, n):
             for a, (m, nm) in zip(ax[row], ((.5, "P/2"), (1, "P"), (2, "2P"))):
                 P = r.P * m; ph = ((t - r.t0) / P + .25) % 1 - .25; q = np.linspace(0, len(t) - 1, min(len(t), 6000)).astype(int)
                 a.plot(ph[q], f[q], ".", ms=1.2, color="#b8b7b0", rasterized=True)
-                c = np.arange(-.25, .75, .01) + .005; b = binned((ph - .25), f)
-                a.plot(c, b, "-", lw=1.6, color="#2a78d6")
+                c = (np.arange(400) + .5) / 400 - .25; b = binned((ph - .25), f)
+                a.plot(c, b, "-", lw=1.2, color="#257de0")
                 a.set_xlim(-.25, .75); a.set_title(f"folded at {nm} = {P:.5g} d", fontsize=10); a.grid(alpha=.2)
             lo, hi = np.nanpercentile(f, [.2, 99.8]); pad = .1 * (hi - lo) + 1e-6
             ax[row][0].set_ylim(min(lo, 1 - 1.15 * r.depth) - pad, hi + pad); ax[row][0].set_ylabel(lab, fontsize=8)
