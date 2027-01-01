@@ -164,12 +164,15 @@ results/devset_v3sample_lost_rerun_timingfix_2026-11-24.csv; DEVLOG.
 **Section.** results (development) / methods motivation.
 
 ### R3. Hunt v2: 2,896 open TESS planet candidates (frozen v2)
-**Finding.** v2 run once, as-is, on every open PC TOI in the tested range.
+**Finding.** v2 run once, as-is, on every open PC TOI in the tested range except two (171.01 and 6969.02), left out
+because another TOI on the same star was in a development sample (corrected 2027-01-01; it said every one).
 **Numbers.** 2,896 TOIs (2,891 stars); no 2-minute data 499 (17%); tested 2,397; crashes 0.
 Verdicts: PLANET CANDIDATE 998, PC with weak / not-run checks 984, LIKELY FALSE POSITIVE 414
 (17.3% of tested), with warnings 1. Failed only odd/even (v3 recheck list): 95. Strong fakes
 (rule M8, no matching ExoFOP comment): 105; clean candidates: 854 (96 of them > 1.8 R_Jup,
 flagged as possible brown dwarfs / low-mass stars).
+**Which total (added 2027-01-01).** The counts above are for all 2,397 that ran. For the 2,374 where v2 recovered the catalogue
+period (the basis for R4) the verdicts are 998 / 974 / 401 / 1, and 94 failed only odd/even. Do not mix the two totals.
 **Evidence.** results/hunt_v2_2026-11-25.csv (md5 e492196843d641460e50569919ae1e7d), target list
 md5 684506ef9e006f93f19e50b695e3986f (pushed before the run), results/hunt_v2_compare_2026-11-26/,
 ExoFOP snapshot data/toi_2026-11-26.csv; DEVLOG.
@@ -191,12 +194,12 @@ real FPs are like TFOPWG-dispositioned FPs (which may be the easier, already-res
 its real planets are like confirmed/known planets (often bright hot Jupiters; hunt stars are
 fainter, many from the faint-star QLP search); (2) only testable targets count (no-data and
 period-mismatch excluded, as in the blind rates); (3) "weak / not run" verdicts count as not
-rejected; (4) targets are independent. If (1) fails the estimate is biased; treat ~22% as a
+rejected; (4) targets are independent. If (1) fails the estimate is biased; treat ~21% as a
 rough estimate, not a measurement.
-**Caveat (2026-11-26).** The 414 rejections include secondary-eclipse flags, and the report cards
+**Caveat (2026-11-26).** The 401 rejections (414 counting every star that ran) include secondary-eclipse flags, and the report cards
 (L5) show many of those are false alarms on variable stars (9 of 13 in the first 21 flagged).
 If hunt stars are more variable than the blind sample, r is inflated by false alarms that the
-blind rates do not capture, so ~22% may overestimate the true FP fraction.
+blind rates do not capture, so ~21% may overestimate the true FP fraction.
 **Evidence.** results/hunt_v2_2026-11-25.csv; results/blind_v2_results_2026-11-25.csv; scripts/fp_fraction.py.
 **Section.** results / discussion.
 
