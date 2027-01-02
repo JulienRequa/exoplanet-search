@@ -197,7 +197,8 @@ period-mismatch excluded, as in the blind rates); (3) "weak / not run" verdicts 
 rejected; (4) targets are independent. If (1) fails the estimate is biased; treat ~21% as a
 rough estimate, not a measurement.
 **Caveat (2026-11-26).** The 401 rejections (414 counting every star that ran) include secondary-eclipse flags, and the report cards
-(L5) show many of those are false alarms on variable stars (9 of 13 in the first 21 flagged).
+(L5) show many of those are false alarms on variable stars (10 of 13 in the first 21
+flagged; 21 of 31 over all 51 report cards; corrected 2027-01-01, see L5).
 If hunt stars are more variable than the blind sample, r is inflated by false alarms that the
 blind rates do not capture, so ~21% may overestimate the true FP fraction.
 **Evidence.** results/hunt_v2_2026-11-25.csv; results/blind_v2_results_2026-11-25.csv; scripts/fp_fraction.py.
@@ -330,11 +331,15 @@ borderline. Related: HATS-64 b also lost at 3.1σ (no TTVs known; statistical/sy
 **Finding.** The v2 secondary-eclipse test uses white-noise errors and a wide baseline
 (|phase − 0.5| < 0.25). Variability or a phase curve at P or P/2 can produce a "secondary" that
 disappears when the depth is measured against a local baseline with a red-noise null.
-**Numbers.** Report cards (first 21 flagged): 9 of 13 secondary-eclipse flags not robust
+**Numbers.** Report cards (first 21 flagged): 10 of 13 secondary-eclipse flags not robust
 (local red-noise significance < 3σ), e.g. TOI 5684.01: v2 36.9σ → 1.4σ; the target is a VSX
 RS CVn variable with a 1.084 d periodicity (P = 1.100 d). Implication: some v2 FP catches by
 secondary eclipse (blind: 14) may be right for the wrong reason; to be examined as v3 work
 (blind_v2 would then become v3 dev data, per the 2026-11-25 rule).
+All 51 report cards: of 31 secondary-eclipse flags, 21 fell below 3σ, 9 held up (≥ 3σ) and 1 could not be measured
+(7594.01). The four strong candidates (A–D) are all among the 9.
+**Correction (2027-01-01).** This entry and R4 said 9 of 13. That counted only the cards labelled "variability" and missed
+4802.01 (1.7σ), which is labelled "contamination". Recounted from sec_local_sigma in report_cards.csv; no result or verdict changed.
 **Evidence.** results/report_cards_2026-11-26/ (SUMMARY.md, report_cards.csv); scripts/report_cards.py.
 **Section.** limitations (→ v3: secondary check robust to phase curves and variability).
 

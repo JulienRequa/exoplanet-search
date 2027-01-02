@@ -26,9 +26,12 @@ Notes from looking at the cards (judgement, not rule changes):
 - Targets already listed in a variable-star catalog (so not "new"): 5684.01 and 4976.01 (VSX:
   RS CVn variables), 5871.01 (VSX: eclipsing cataclysmic variable, P = 0.1469 d), 5460.01 (VSX:
   pulsator; its flag is a centroid shift, which pulsation doesn't affect).
-- Pattern: 9 of the 13 secondary-eclipse flags here do not survive the red-noise, local-baseline
+- Pattern: 10 of the 13 secondary-eclipse flags here do not survive the red-noise, local-baseline
   test. v2's secondary check uses white-noise errors and a wide baseline, and stellar variability
   near P or P/2 can mimic it. This goes into limitations (paper 1) and the v3 list.
+- Correction (2027-01-01): the line above said 9 of 13. That counted only the cards labelled
+  "variability" and missed 4802.01 (1.7σ), which is labelled "contamination". Recounted from
+  `sec_local_sigma` in report_cards.csv; no result or assessment changed.
 
 ## Update — all 51 cards + nearby-EB timing test (2026-11-26)
 Cards for the remaining 30 "new" strong fakes were added (same script, same rules). Original
@@ -42,6 +45,11 @@ neb_timing.csv.
 | variability | 20 | see report_cards_final.csv |
 | contamination | 6 | 4802.01 (Gaia EB, same period, 11″), 3115.01, 6583.01, 3179.01, 3183.01, 3210.01 |
 | unclear | 3 | 1538.01, 6435.01 (likely period alias, P ≈ 12.23 d), 7594.01 |
+
+Secondary-eclipse flags over all 51 cards (added 2027-01-01, from `sec_local_sigma`): of 31, 21 fell
+below 3σ, 9 held up (≥ 3σ: 3115.01, 3200.01, 3265.01, 3395.01, 3709.01, 4694.01, 4842.01, 4855.01,
+6569.01) and 1 could not be measured (7594.01). The four strong candidates (3265.01, 3200.01,
+4842.01, 4694.01) are all among the 9.
 
 Timing test results: 4842.01 and 6569.01 → survives (the nearby EB's catalogued ephemeris puts
 its eclipses on only 20–50% of our phase-0.5 windows). 3115.01 stays contamination.
